@@ -1,4 +1,5 @@
 import type { Both, Localized } from '../i18n'
+import type { UnionOf } from '../family/graph'
 import type { Sex } from '../family/kinship'
 import type { families } from './labels'
 import type { people } from './people'
@@ -18,7 +19,7 @@ export type PersonData = {
   sources: number[]
 }
 
-export type Union = { parents: PersonId[]; children: PersonId[] }
+export type Union = UnionOf<PersonId>
 export type ScanData = {
   file: string
   /** portrait is a face, photo is any other picture; no kind means a document */

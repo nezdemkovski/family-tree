@@ -101,3 +101,50 @@ test('descendants, partners and cousins find a place without overlaps', () => {
   expect(layout(big, 'Old M', () => 7).size).toBe(17)
   expect(layout(big, 'A11 M', () => 7).size).toBe(17)
 })
+
+describe('second marriages, divorce and adoption', () => {
+  const graph = createGraph<string>([
+    { parents: ['Dad M', 'Mum F'], children: ['Me M', 'Sis F', 'Ward M'], adopted: ['Ward M'], divorced: true },
+    { parents: ['Dad M', 'Wife2 F'], children: ['HalfD F'] },
+    { parents: ['Mum F', 'Man2 M'], children: ['HalfM M'] },
+    { parents: ['Ex M', 'Wife2 F'], children: ['Step M'], divorced: true },
+    { parents: ['Birth F'], children: ['Ward M'] },
+    { parents: ['Gran F'], children: ['Birth F'] },
+    { parents: ['Grandpa M'], children: ['Dad M'] },
+    { parents: ['Ward M', 'WardWife F'], children: ['WardKid F'] },
+    { parents: ['InLaw M'], children: ['WardWife F'] },
+  ])
+  const kin = createKinship(graph, 'Me M', sex, () => 0)
+  test.each([
+    ['Dad M', 'Mum F', 'бывший муж', 'former husband'],
+    ['Mum F', 'Dad M', 'бывшая жена', 'former wife'],
+    ['Grandpa M', 'Mum F', 'отец бывшего мужа', 'former husband’s father'],
+    ['Wife2 F', 'Me M', 'мачеха', 'stepmother'],
+    ['Man2 M', 'Sis F', 'отчим', 'stepfather'],
+    ['Me M', 'Wife2 F', 'пасынок', 'stepson'],
+    ['Sis F', 'Man2 M', 'падчерица', 'stepdaughter'],
+    ['HalfD F', 'Me M', 'единокровная сестра', 'half-sister'],
+    ['HalfM M', 'Me M', 'единоутробный брат', 'half-brother'],
+    ['Sis F', 'Me M', 'сестра', 'sister'],
+    ['Step M', 'Me M', 'сводный брат', 'stepbrother'],
+    ['Me M', 'Step M', 'сводный брат', 'stepbrother'],
+    ['Dad M', 'Ward M', 'приёмный отец', 'adoptive father'],
+    ['Ward M', 'Mum F', 'приёмный сын', 'adopted son'],
+    ['Ward M', 'Me M', 'приёмный брат', 'adoptive brother'],
+    ['Birth F', 'Ward M', 'мать', 'mother'],
+    ['Gran F', 'Ward M', 'бабушка', 'grandmother'],
+    ['Grandpa M', 'Ward M', 'дед (по усыновлению)', 'grandfather (by adoption)'],
+    ['WardKid F', 'Me M', 'племянница (по усыновлению)', 'niece (by adoption)'],
+  ])('%s to %s', (a, b, ru, en) => expect([kin(a, b)!.ru, kin(a, b)!.en]).toEqual([ru, en]))
+
+  test('everyone still finds a place', () => {
+    for (const root of graph.people) {
+      const places = layout(graph, root, () => 8)
+      expect(places.size, root).toBe(graph.people.length)
+      for (const [a, p] of places)
+        for (const [b, q] of places)
+          if (a < b && p.generation === q.generation)
+            expect(Math.abs(p.x - q.x), `${root}: ${a} ${b}`).toBeGreaterThanOrEqual(15)
+    }
+  })
+})

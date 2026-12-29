@@ -42,17 +42,30 @@ export function layout<Id>(graph: Graph<Id>, root: Id, halfWidth: (id: Id) => nu
   })
   const xs = (block: Block<Id>, ids: Id[]) => ids.map((id) => block.places.get(id)!.x)
 
-  /** Centres children under their parents and keeps the branch between them free. */
+  /**
+   * Centres one row over the other and keeps the branch between them free. Children of a second
+   * marriage step aside to the outer side when the children of the first one are in the way.
+   */
   function join(
     parents: Block<Id>,
     parentIds: Id[],
     children: Block<Id>,
     childIds: Id[],
-    keep: 'parents' | 'children',
+    keep: 'children' | 'left' | 'right',
   ) {
     const shift = middle(xs(parents, parentIds)) - middle(xs(children, childIds))
-    const above = keep === 'parents' ? parents : move(parents, -shift)
-    const below = keep === 'children' ? children : move(children, shift)
+    let above = parents
+    let below = children
+    if (keep === 'children') above = move(parents, -shift)
+    else {
+      below = move(children, shift)
+      const overlaps = [...below.room].flatMap(([g, [l, r]]) => {
+        const taken = parents.room.get(g)
+        return taken ? [keep === 'right' ? taken[1] - l : r - taken[0]] : []
+      })
+      const aside = Math.max(0, ...overlaps)
+      below = move(below, keep === 'right' ? aside : -aside)
+    }
     const branch = [...xs(above, parentIds), ...xs(below, childIds)]
     const generation = above.places.get(parentIds[0])!.generation
     const room: Block<Id>['room'] = new Map([[generation, [Math.min(...branch) - 1, Math.max(...branch) + 1]]])
@@ -76,37 +89,62 @@ export function layout<Id>(graph: Graph<Id>, root: Id, halfWidth: (id: Id) => nu
     return [{ places: left.places, room }, right]
   }
 
-  function withDescendants(id: Id, generation: number): Block<Id> {
-    return graph.unionsOf(id).reduce(
-      (block, union) => {
-        const partners = union.parents.filter((p) => p !== id).map((p) => single(p, generation))
-        const couple = row([block, ...partners])
-        if (!union.children.length) return couple
-        const children = row(union.children.map((c) => withDescendants(c, generation + 1)))
-        return join(couple, union.parents, children, union.children, 'parents')
-      },
-      single(id, generation),
-    )
+  /** A person with their partners and children; `except` is the union that is drawn elsewhere. */
+  function withDescendants(id: Id, generation: number, side: 'left' | 'right' = 'right', except?: object): Block<Id> {
+    return graph
+      .unionsOf(id)
+      .filter((union) => union !== except)
+      .reduce(
+        (block, union) => {
+          const partners = union.parents.filter((p) => p !== id).map((p) => single(p, generation))
+          const couple = row(side === 'left' ? [...partners, block] : [block, ...partners])
+          if (!union.children.length) return couple
+          const children = row(union.children.map((c) => withDescendants(c, generation + 1)))
+          return join(couple, union.parents, children, union.children, side)
+        },
+        single(id, generation),
+      )
   }
 
-  function withAncestors(id: Id, generation: number, side: 'left' | 'right' | 'root'): Block<Id> {
-    const own = side === 'root' ? withDescendants(id, generation) : single(id, generation)
-    const union = graph.bornIn(id)
+  function withAncestors(id: Id, generation: number, side: 'left' | 'right' | 'root', through?: object): Block<Id> {
+    const own = withDescendants(id, generation, side === 'left' ? 'left' : 'right', through)
+    const union = graph.mainUnion(id)
     if (!union) return own
     const others = union.children.filter((c) => c !== id).map((c) => withDescendants(c, generation))
     const children = row(side === 'left' ? [...others, own] : [own, ...others])
     const alone = union.parents.length === 1 && side !== 'root'
-    const above = union.parents.map((p, i) => withAncestors(p, generation - 1, alone ? side : i ? 'right' : 'left'))
-    return join(
-      row(spread(above, union.parents, children, union.children)),
-      union.parents,
-      children,
-      union.children,
-      'children',
+    const above = union.parents.map((p, i) =>
+      withAncestors(p, generation - 1, alone ? side : i ? 'right' : 'left', union),
     )
+    const parents = row(spread(above, union.parents, children, union.children))
+    return join(parents, union.parents, children, union.children, 'children')
   }
 
-  const { places } = withAncestors(root, 0, 'root')
+  /** People the rules above do not reach, such as parents-in-law, stand at the end of their row. */
+  function withRest(block: Block<Id>): Block<Id> {
+    const places = new Map(block.places)
+    const room = new Map(block.room)
+    const generationNear = (id: Id) => {
+      const from = (ids: Id[], step: number) =>
+        ids.filter((near) => places.has(near)).map((near) => places.get(near)!.generation + step)
+      return [...from(graph.partnersOf(id), 0), ...from(graph.childrenOf(id), -1), ...from(graph.parentsOf(id), 1)].at(
+        0,
+      )
+    }
+    for (let left = graph.people.filter((id) => !places.has(id)); left.length;) {
+      const next = left.find((id) => generationNear(id) !== undefined)
+      if (next === undefined) break // not related to anyone on the tree
+      const generation = generationNear(next)!
+      const edge = room.get(generation) ?? [0, 0]
+      const x = edge[1] + halfWidth(next)
+      places.set(next, { x, generation })
+      room.set(generation, [edge[0], x + halfWidth(next)])
+      left = left.filter((id) => id !== next)
+    }
+    return { places, room }
+  }
+
+  const { places } = withRest(withAncestors(root, 0, 'root'))
   const top = Math.min(...[...places.values()].map((p) => p.generation))
   return new Map([...places].map(([id, p]) => [id, { x: Math.round(p.x), generation: p.generation - top }]))
 }

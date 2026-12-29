@@ -69,13 +69,13 @@ The embroidery is generated in `src/lib/embroidery.ts`. The sea, rivers and bord
 The tree is computed. The only facts about kinship are in `unions` in `people.ts`: who the parents are and who their children are.
 
 1. Add the person to `people`: names, dates, sex, family, certainty and a short text in both languages.
-2. Add them to a union: `{ parents: ['papa', 'mama'], children: ['me'] }`. Leave `children` empty for a couple without children on the tree.
+2. Add them to a union: `{ parents: ['papa', 'mama'], children: ['me'] }`. Leave `children` empty for a couple without children on the tree. A second marriage is a second union. Mark `divorced: true` when a couple parted, and list adopted children in `adopted: ['…']` as well as in `children`.
 3. For a new family, add it to `families` in `src/data/labels.ts`, and its colours to `src/index.css`.
 
 Everything else follows from that:
 
 - **Places** (`src/family/layout.ts`): ancestors above, descendants below, brothers and sisters on the outer side of each couple. The cloth grows to fit.
-- **Kinship** (`src/family/kinship.ts`): what anyone is to anyone else, in Russian and English, including cousins and relatives by marriage. The person card shows the chain of people between them.
+- **Kinship** (`src/family/kinship.ts`): what anyone is to anyone else, in Russian and English, including cousins, relatives by marriage, former partners, half-, step- and adoptive family. The person card shows the chain of people between them.
 - **Certainty**: a chain is as reliable as its weakest link, so an ancestor behind a hypothesis is only a possible one.
 
 `bun test` checks the terms, and that no two people or branches overlap.

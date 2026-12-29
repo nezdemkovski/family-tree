@@ -13,6 +13,17 @@ const child = (s: Sex) => bySex(s, term('сын', 'сына', 'son'), term('до
 const partner = (s: Sex) => bySex(s, term('муж', 'мужа', 'husband'), term('жена', 'жены', 'wife'))
 const sibling = (s: Sex) => bySex(s, term('брат', 'брата', 'brother'), term('сестра', 'сестры', 'sister'))
 const uncle = (s: Sex) => bySex(s, term('дядя', 'дяди', 'uncle'), term('тётя', 'тёти', 'aunt'))
+const stepParent = (s: Sex) => bySex(s, term('отчим', 'отчима', 'stepfather'), term('мачеха', 'мачехи', 'stepmother'))
+const stepChild = (s: Sex) =>
+  bySex(s, term('пасынок', 'пасынка', 'stepson'), term('падчерица', 'падчерицы', 'stepdaughter'))
+
+/** Puts a Russian adjective before a term: «приёмный отец», «бывшая жена». */
+function qualify(t: Term, s: Sex, stem: string, en: string): Term {
+  const soft = /[жчшщ]$/.test(stem)
+  const [ru, ruOf] = s === 'm' ? [soft ? 'ий' : 'ый', soft ? 'его' : 'ого'] : ['ая', soft ? 'ей' : 'ой']
+  return term(`${stem}${ru} ${t.ru}`, `${stem}${ruOf} ${t.ruOf}`, en + t.en)
+}
+
 const nephew = (s: Sex) =>
   bySex(s, term('племянник', 'племянника', 'nephew'), term('племянница', 'племянницы', 'niece'))
 
@@ -77,31 +88,74 @@ function blood(a: number, b: number, sex: Sex, near: Sex): Term {
   return cousin(closest + 1, base, sex, closest - 1, distance)
 }
 
-/** What the first person of the path is to the last one. */
-function describe<Id>(from: Id, steps: Step<Id>[], sexOf: (id: Id) => Sex): Term {
-  const terms: Term[] = []
+type Segment<Id> =
+  | { kind: 'blood'; from: Id; up: number; down: number; near: Id; adopted: boolean }
+  | { kind: 'partner'; from: Id; former: boolean }
+
+/** Splits a path at marriages. */
+function split<Id>(from: Id, steps: Step<Id>[]): Segment<Id>[] {
+  const segments: Segment<Id>[] = []
   let at = from
   for (let i = 0; i < steps.length;) {
-    const start = at
     if (steps[i].kind === 'partner') {
-      terms.push(partner(sexOf(start)))
+      segments.push({ kind: 'partner', from: at, former: !!steps[i].special })
       at = steps[i++].to
       continue
     }
-    let up = 0
-    let down = 0
-    let near = start
-    while (steps[i]?.kind === 'up') {
-      at = steps[i++].to
-      up++
+    const segment: Segment<Id> = { kind: 'blood', from: at, up: 0, down: 0, near: at, adopted: false }
+    for (; i < steps.length && steps[i].kind !== 'partner'; i++) {
+      at = steps[i].to
+      segment.adopted ||= !!steps[i].special
+      if (steps[i].kind === 'up') segment.up++
+      else if (!segment.down++) segment.near = at
     }
-    while (steps[i]?.kind === 'down') {
-      at = steps[i++].to
-      if (!down++) near = at
-    }
-    terms.push(blood(up, down, sexOf(start), sexOf(near)))
+    segments.push(segment)
   }
-  return terms.reduceRight((rest, t) => term(`${t.ru} ${rest.ruOf}`, `${t.ruOf} ${rest.ruOf}`, `${rest.en}’s ${t.en}`))
+  return segments
+}
+
+/** What the first person of the path is to the last one. */
+function describe<Id>(from: Id, steps: Step<Id>[], sexOf: (id: Id) => Sex, graph: Graph<Id>): Term {
+  const segments = split(from, steps)
+  const isLink = (s: Segment<Id> | undefined, up: number, down: number) =>
+    s?.kind === 'blood' && s.up === up && s.down === down && !s.adopted
+  const terms: Term[] = []
+  let byAdoption = false
+
+  for (let i = 0; i < segments.length; i++) {
+    const segment = segments[i]
+    const sex = sexOf(segment.from)
+    const next = segments[i + 1]
+    if (segment.kind === 'partner') {
+      if (!segment.former && isLink(next, 0, 1)) {
+        terms.push(stepParent(sex))
+        i++
+      } else terms.push(segment.former ? qualify(partner(sex), sex, 'бывш', 'former ') : partner(sex))
+      continue
+    }
+    if (isLink(segment, 1, 0) && next?.kind === 'partner' && !next.former) {
+      const stepSibling = isLink(segments[i + 2], 0, 1)
+      terms.push(stepSibling ? qualify(sibling(sex), sex, 'сводн', 'step') : stepChild(sex))
+      i += stepSibling ? 2 : 1
+      continue
+    }
+    const { up, down, near, adopted } = segment
+    const plain = blood(up, down, sex, sexOf(near))
+    const close = up + down === 1 || (up === 1 && down === 1)
+    if (adopted && close) terms.push(qualify(plain, sex, 'приёмн', up === 1 && down === 0 ? 'adopted ' : 'adoptive '))
+    else if (up === 1 && down === 1 && graph.areHalfSiblings(segment.from, near)) {
+      // Russian tells a common father from a common mother
+      const common = graph.parentsOf(segment.from).find((p) => graph.parentsOf(near).includes(p))!
+      terms.push(qualify(plain, sex, sexOf(common) === 'm' ? 'единокровн' : 'единоутробн', 'half-'))
+    } else {
+      byAdoption ||= adopted
+      terms.push(plain)
+    }
+  }
+  const whole = terms.reduceRight((rest, t) =>
+    term(`${t.ru} ${rest.ruOf}`, `${t.ruOf} ${rest.ruOf}`, `${rest.en}’s ${t.en}`),
+  )
+  return byAdoption ? { ...whole, ru: `${whole.ru} (по усыновлению)`, en: `${whole.en} (by adoption)` } : whole
 }
 
 /** 0: sure, 1: likely, 2: a guess. */
@@ -142,7 +196,7 @@ export function createKinship<Id>(
       return [kind === 'up' ? linkDoubt(next, here) : linkDoubt(here, next)]
     })
     const doubt = Math.max(0, ...doubts) as Doubt
-    const { ru, en } = describe(from, steps, sexOf)
+    const { ru, en } = describe(from, steps, sexOf, graph)
     return { ru: doubtPrefix.ru[doubt] + ru, en: doubtPrefix.en[doubt] + en, doubt, path }
   }
 }

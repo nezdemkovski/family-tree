@@ -1,6 +1,6 @@
 import { familyIds } from '../data/labels'
 import { getPerson, personIds, rootId, unions } from '../data/people'
-import type { Family, PersonId, Status } from '../data/types'
+import type { Family, PersonId, Status, Union } from '../data/types'
 import { isDirect, placeOf } from '../family'
 
 /** Stitch size in pixels and distance between generations in stitches. */
@@ -105,7 +105,30 @@ export function patternPath(pattern: Pattern, size = CELL, gap?: number): string
   return toPath(cells, size, gap)
 }
 
+/** Branches that would lie on top of each other, as in second marriages, run in separate rows. */
+function assignLanes() {
+  const lanes = new Map<Union, number>()
+  const taken: { generation: number; lane: number; from: number; to: number }[] = []
+  // the direct line keeps the lowest row
+  const ordered = unions.toSorted((a, b) => Number(b.children.some(isDirect)) - Number(a.children.some(isDirect)))
+  for (const union of ordered) {
+    const xs = [...union.parents, ...union.children].map(columnOf)
+    const branch = { generation: generationOf(union.parents[0]), from: Math.min(...xs), to: Math.max(...xs) }
+    let lane = 0
+    while (
+      taken.some(
+        (t) => t.generation === branch.generation && t.lane === lane && t.from <= branch.to && branch.from <= t.to,
+      )
+    )
+      lane++
+    taken.push({ ...branch, lane })
+    lanes.set(union, lane)
+  }
+  return lanes
+}
+
 function embroider() {
+  const lanes = assignLanes()
   const lines = emptyLayer()
   const blooms = emptyLayer()
 
@@ -118,8 +141,9 @@ function embroider() {
   if (generationOf(rootId) === lastGeneration)
     sewPattern(blooms[getPerson(rootId).family], vase, columnOf(rootId) - 7, lastGeneration * ROW + 20)
 
-  for (const { parents, children } of unions) {
-    const branchY = generationOf(parents[0]) * ROW + 21
+  for (const union of unions) {
+    const { parents, children } = union
+    const branchY = generationOf(parents[0]) * ROW + 21 - lanes.get(union)! * 2
     const branch = lines[getPerson(children[0] ?? parents[0]).family]
     const xs = [...parents, ...children].map(columnOf)
     const from = Math.min(...xs)
@@ -145,8 +169,8 @@ function embroider() {
   }
 
   return [
-    ...familyIds.map((family) => ({ family, kind: 'line' as const, d: toPath(lines[family], CELL) })),
-    ...familyIds.map((family) => ({ family, kind: 'bloom' as const, d: toPath(blooms[family], CELL) })),
+    ...familyIds.map((name) => ({ family: name, kind: 'line' as const, d: toPath(lines[name], CELL) })),
+    ...familyIds.map((name) => ({ family: name, kind: 'bloom' as const, d: toPath(blooms[name], CELL) })),
   ].filter((l) => l.d)
 }
 

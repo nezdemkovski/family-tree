@@ -15,7 +15,7 @@ const line = family.lineOf(rootId)
 /** The root and their ancestors, as opposed to brothers, sisters and their families. */
 export const isDirect = (id: PersonId) => line.has(id)
 
-const parents = family.parentsOf(rootId)
+const parents = family.mainUnion(rootId)?.parents ?? []
 /** The root and their parents are shown larger. */
 export const isClosest = (id: PersonId) => id === rootId || parents.includes(id)
 
@@ -36,10 +36,18 @@ export function kinshipOf(from: PersonId, to: PersonId): { label: string; path: 
   return found && { label: localize({ ru: found.ru, en: found.en }), path: found.path }
 }
 
-/** Parents, brothers and sisters, partners and children. */
-export const closeKin = (id: PersonId): PersonId[] => [
-  ...family.parentsOf(id),
-  ...family.siblingsOf(id),
-  ...family.partnersOf(id),
-  ...family.childrenOf(id),
-]
+/** Parents, brothers and sisters, partners and children, stepfamily included. */
+export function closeKin(id: PersonId): PersonId[] {
+  const lasting = (of: PersonId) =>
+    family.unionsOf(of).flatMap((u) => (u.divorced ? [] : u.parents.filter((p) => p !== of)))
+  const parents = family.parentsOf(id)
+  const all = [
+    ...parents,
+    ...parents.flatMap(lasting),
+    ...family.siblingsOf(id),
+    ...family.partnersOf(id),
+    ...family.childrenOf(id),
+    ...lasting(id).flatMap(family.childrenOf),
+  ]
+  return [...new Set(all)].filter((other) => other !== id)
+}
