@@ -1,22 +1,23 @@
 import { useState } from 'react'
-import type { PersonId } from '../data/ids'
-import { families } from '../data/labels'
-import { getPerson, rootId } from '../data/people'
-import { family, kinshipOf } from '../family'
 import { ui } from '../i18n/ui'
+import { useTree } from '../tree/tree'
 import { PersonRow } from './PersonRow'
 import { PersonSelect } from './PersonSelect'
 
-const Thread = ({ to, className }: { to: PersonId; className: string }) => (
-  <span
-    aria-hidden="true"
-    className={`thread absolute left-[17.5px] ${families[getPerson(to).family].text} ${className}`}
-  />
-)
+function Thread({ to, className }: { to: string; className: string }) {
+  const { families, people } = useTree()
+  return (
+    <span
+      aria-hidden="true"
+      className={`thread absolute left-[17.5px] ${families[people[to].family].text} ${className}`}
+    />
+  )
+}
 
 /** What this person is to anyone else on the tree, and the thread of people between them. */
-export function Kinship({ id, onPerson }: { id: PersonId; onPerson: (id: PersonId) => void }) {
-  const [other, setOther] = useState<PersonId>(id === rootId ? family.parentsOf(rootId)[0] : rootId)
+export function Kinship({ id, onPerson }: { id: string; onPerson: (id: string) => void }) {
+  const { root, family, kinshipOf } = useTree()
+  const [other, setOther] = useState<string>(id === root ? family.closeKinOf(root)[0] : root)
   const kinship = kinshipOf(id, other)
   return (
     <>

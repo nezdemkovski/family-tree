@@ -1,15 +1,10 @@
-import type { PersonId } from '../data/ids'
-import { getPerson, personIds } from '../data/people'
-import { lifeOf } from '../family'
-import { lang } from '../i18n'
+import { useTree } from '../tree/tree'
 import { Select } from './ui'
 
-const byName = personIds.toSorted((a, b) => getPerson(a).name.localeCompare(getPerson(b).name, lang))
-
 type Props = {
-  value?: PersonId
-  onPerson: (id: PersonId) => void
-  except?: PersonId
+  value?: string
+  onPerson: (id: string) => void
+  except?: string
   placeholder?: string
   id?: string
   /** the name of the select when nothing beside it says what it is */
@@ -18,19 +13,20 @@ type Props = {
 }
 /** Everyone on the tree by name. */
 export function PersonSelect({ value, onPerson, except, placeholder, label, ...props }: Props) {
+  const { byName, people, lifeOf } = useTree()
   return (
     <Select
       {...props}
       aria-label={label}
       value={value ?? ''}
-      onChange={(e) => e.target.value && onPerson(e.target.value as PersonId)}
+      onChange={(e) => e.target.value && onPerson(e.target.value)}
     >
       {placeholder && <option value="">{placeholder}</option>}
       {byName
         .filter((id) => id !== except)
         .map((id) => (
           <option key={id} value={id}>
-            {getPerson(id).name}, {lifeOf(id)}
+            {people[id].name}, {lifeOf(id)}
           </option>
         ))}
     </Select>

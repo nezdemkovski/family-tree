@@ -1,8 +1,8 @@
-import { localize, type Both } from '../i18n'
-import { SourceId } from './ids'
-import type { Doubt, DoubtData, Search, SearchData, Todo, TodoData } from './types'
+import type { Both } from '../../i18n'
+import type { DoubtData, SearchData, TodoData } from '../../tree/types'
+import { SourceId, type Ids } from './ids'
 
-export const questions: string[] = localize<Both[]>([
+export const questions: Both[] = [
   {
     ru: 'Чьи родители жили в Кривом Роге: Василия (Яков и Наталья Нездемковские) или Клавдии (Павел и Параскева Скриницы)? В какие годы и где они похоронены?',
     en: 'Whose parents lived in Kryvyi Rih: Vasily’s (Yakov and Natalya Nezdemkovski) or Klavdia’s (Pavel and Paraskeva Skrynytsia)? In which years, and where are they buried?',
@@ -35,9 +35,9 @@ export const questions: string[] = localize<Both[]>([
     ru: 'Откуда Яковлевы и Мельниковы приехали в Ракитинку? Из какого документа известны даты рождения Александра Павловича и Варвары Сергеевны?',
     en: 'Where did the Yakovlev and Melnikov families come to Rakitinka from? Which document gave the dates of birth of Aleksandr Pavlovich and Varvara Sergeevna?',
   },
-])
+]
 
-export const todos: Todo[] = localize<TodoData[]>([
+export const todos: TodoData[] = [
   {
     title: { ru: 'Госархив Полтавской области', en: 'State Archives of Poltava Region' },
     text: {
@@ -98,9 +98,9 @@ export const todos: Todo[] = localize<TodoData[]>([
       label: { ru: 'Страницу на «Бессмертном полку»', en: 'The page on the Immortal Regiment website' },
     },
   },
-])
+]
 
-export const doubts: Doubt[] = localize<DoubtData[]>([
+export const doubts: DoubtData<Ids>[] = [
   {
     title: { ru: 'Кривой Рог.', en: 'Kryvyi Rih.' },
     text: {
@@ -157,9 +157,9 @@ export const doubts: Doubt[] = localize<DoubtData[]>([
     },
     sources: [SourceId.ParfenyChildren],
   },
-])
+]
 
-export const searches: Search[] = localize<SearchData[]>([
+export const searches: SearchData[] = [
   {
     where: { ru: 'Книги Верблюжки 1889–1916', en: 'Verbliuzhka registers, 1889–1916' },
     what: {
@@ -239,4 +239,4 @@ export const searches: Search[] = localize<SearchData[]>([
       en: 'Not found. The books are incomplete, and only their text was searched',
     },
   },
-])
+]

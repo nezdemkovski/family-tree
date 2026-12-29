@@ -1,14 +1,8 @@
 import { useEffect, useRef, type ReactNode } from 'react'
-import type { PersonId } from '../data/ids'
-import { families } from '../data/labels'
-import { getPerson, rootId } from '../data/people'
-import { scans } from '../data/scans'
-import { sources } from '../data/sources'
-import { ScanKind } from '../data/types'
-import { family, isClosest, kinshipOf, lifeOf } from '../family'
-import { events } from '../family/events'
 import { ui } from '../i18n/ui'
-import { scanAlt, scanUrl } from '../lib/scans'
+import { scanAlt } from '../lib/scans'
+import { useTree } from '../tree/tree'
+import { ScanKind } from '../tree/types'
 import { Kinship } from './Kinship'
 import { PersonRow } from './PersonRow'
 import { SourceText, Tag } from './ui'
@@ -23,12 +17,13 @@ function Part({ title, children }: { title?: string; children: ReactNode }) {
 }
 
 type Props = {
-  id: PersonId
-  onPerson: (id: PersonId) => void
+  id: string
+  onPerson: (id: string) => void
   onScan: (index: number) => void
   onClose: () => void
 }
 export function PersonDialog({ id, onPerson, onScan, onClose }: Props) {
+  const { root, families, family, people, events, scans, sources, scanUrl, isClosest, kinshipOf, lifeOf } = useTree()
   const ref = useRef<HTMLDialogElement>(null)
   useEffect(() => {
     const dialog = ref.current
@@ -39,10 +34,10 @@ export function PersonDialog({ id, onPerson, onScan, onClose }: Props) {
     ref.current?.scrollTo(0, 0)
   }, [id])
 
-  const p = getPerson(id)
+  const p = people[id]
   const status = family.statusOf(id)
   const kin = family.closeKinOf(id)
-  const role = isClosest(id) ? null : kinshipOf(id, rootId)?.label
+  const role = isClosest(id) ? null : kinshipOf(id, root)?.label
   const life = events.filter((e) => e.people.includes(id))
   const own = scans.map((s, index) => ({ ...s, index })).filter((s) => s.people.includes(id))
   const portrait = own.find((s) => s.kind === ScanKind.Portrait)

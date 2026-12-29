@@ -1,13 +1,10 @@
 import { Certainty } from 'family-engine'
 import { useEffect, useRef, useState } from 'react'
-import { Family, PlaceId, type PersonId } from '../data/ids'
-import { families } from '../data/labels'
-import { mapCells } from '../data/mapCells'
-import { getPerson } from '../data/people'
-import { homeland, mapLabels, places, routes, Side, type Place } from '../data/places'
 import { Section, ui } from '../i18n/ui'
 import { buds, flowers, patternPath } from '../lib/embroidery'
 import { MAP_CELL, MAP_COLS, MAP_ROWS, MapView, toCell } from '../lib/geo'
+import { useTree, type FamilyTree } from '../tree/tree'
+import { Side, type Place } from '../tree/types'
 import { Chips, Refs, SectionHead } from './ui'
 
 const WIDTH = MAP_COLS * MAP_CELL
@@ -25,7 +22,9 @@ const toPixels = (view: MapView, lon: number, lat: number, [dx, dy] = [0, 0]) =>
   return { x: (x + dx) * MAP_CELL, y: (y + dy) * MAP_CELL }
 }
 
-function stopAt(view: MapView, id: PlaceId) {
+type FamilyMapData = NonNullable<FamilyTree['map']>
+
+function stopAt({ places, homeland }: FamilyMapData, view: MapView, id: string) {
   const place = places.find((p) => p.id === id)
   return place
     ? toPixels(view, place.lon, place.lat, place.on[view]?.nudge)
@@ -35,8 +34,8 @@ function stopAt(view: MapView, id: PlaceId) {
 type Point = { x: number; y: number }
 
 /** Arcs from stop to stop, all bent the same way. */
-function routeArcs(view: MapView, stops: PlaceId[], bend: number) {
-  const points = stops.map((id) => stopAt(view, id))
+function routeArcs(map: FamilyMapData, { view, stops, bend }: FamilyMapData['routes'][number]) {
+  const points = stops.map((id) => stopAt(map, view, id))
   return points.slice(1).map((to, i) => {
     const from = points[i]
     const via = { x: (from.x + to.x) / 2 + (to.y - from.y) * bend, y: (from.y + to.y) / 2 - (to.x - from.x) * bend }
@@ -59,23 +58,22 @@ function Stitches({ id, d, className }: { id: string; d: string; className: stri
   )
 }
 
-export function FamilyMap({ onPerson }: { onPerson: (id: PersonId) => void }) {
+export function FamilyMap({ map, onPerson }: { map: FamilyMapData; onPerson: (id: string) => void }) {
+  const { families } = useTree()
+  const { places, routes, homeland } = map
   const [view, setView] = useState<MapView>(MapView.Home)
-  const [chosen, setChosen] = useState<Record<MapView, PlaceId>>({
-    [MapView.Home]: PlaceId.Verblyuzhka,
-    [MapView.Far]: PlaceId.Saryagash,
-  })
+  const [chosen, setChosen] = useState(map.first)
   const cloth = useRef<HTMLDivElement>(null)
   const place = places.find((p) => p.id === chosen[view]) ?? places[0]
 
   // on narrow screens start from the main place of the view
+  const { x: centre } = stopAt(map, view, map.centre[view])
   useEffect(() => {
     const el = cloth.current
-    const { x } = stopAt(view, view === MapView.Home ? PlaceId.Verblyuzhka : PlaceId.Homeland)
-    if (el) el.scrollLeft = Math.max(0, x - el.clientWidth / 2)
-  }, [view])
+    if (el) el.scrollLeft = Math.max(0, centre - el.clientWidth / 2)
+  }, [centre])
 
-  const cells = mapCells[view]
+  const cells = map.cells[view]
   return (
     <section id={Section.Map} className="pt-[clamp(40px,6vw,80px)]">
       <div className="gutter pb-5">
@@ -110,12 +108,12 @@ export function FamilyMap({ onPerson }: { onPerson: (id: PersonId) => void }) {
               .map((r) => (
                 <path
                   key={r.view + r.family + r.label}
-                  d={arcPath(routeArcs(view, r.stops, r.bend))}
+                  d={arcPath(routeArcs(map, r))}
                   className={`fill-none stroke-[2.6] [stroke-dasharray:9_6] ${families[r.family].stroke}`}
                 />
               ))}
           </svg>
-          {mapLabels[view].map((l) => {
+          {map.labels[view].map((l) => {
             const { x, y } = toPixels(view, l.lon, l.lat)
             return (
               <span
@@ -131,7 +129,7 @@ export function FamilyMap({ onPerson }: { onPerson: (id: PersonId) => void }) {
           {routes
             .filter((r) => r.view === view)
             .map((r) => {
-              const { from, via, to } = routeArcs(view, r.stops, r.bend)[r.labelOn]
+              const { from, via, to } = routeArcs(map, r)[r.labelOn]
               const at = r.labelAt ?? 0.5
               const mix = (a: number, b: number, c: number) => (1 - at) ** 2 * a + 2 * at * (1 - at) * b + at ** 2 * c
               return (
@@ -148,10 +146,10 @@ export function FamilyMap({ onPerson }: { onPerson: (id: PersonId) => void }) {
             <button
               type="button"
               onClick={() => setView(MapView.Home)}
-              style={stopStyle(stopAt(MapView.Far, PlaceId.Homeland))}
+              style={stopStyle(stopAt(map, MapView.Far, homeland.id))}
               className="group absolute -translate-1/2"
             >
-              <Bloom family={Family.Skrynytsia} isDocumented />
+              <Bloom family={homeland.family} isDocumented />
               <span
                 className={`absolute bg-linen px-1 text-sm leading-tight font-semibold whitespace-nowrap underline underline-offset-3 ${sides[Side.Top]}`}
               >
@@ -168,7 +166,7 @@ export function FamilyMap({ onPerson }: { onPerson: (id: PersonId) => void }) {
                 type="button"
                 aria-pressed={p.id === place.id}
                 onClick={() => setChosen({ ...chosen, [view]: p.id })}
-                style={stopStyle(stopAt(view, p.id))}
+                style={stopStyle(stopAt(map, view, p.id))}
                 className="group absolute -translate-1/2"
               >
                 <Bloom family={p.family} isDocumented={p.isDocumented} />
@@ -192,7 +190,8 @@ export function FamilyMap({ onPerson }: { onPerson: (id: PersonId) => void }) {
 
 const stopStyle = ({ x, y }: { x: number; y: number }) => ({ left: x, top: y })
 
-function Bloom({ family, isDocumented }: { family: Family; isDocumented: boolean }) {
+function Bloom({ family, isDocumented }: { family: string; isDocumented: boolean }) {
+  const { families } = useTree()
   const pattern = isDocumented ? flowers[Certainty.Sure] : buds[Certainty.Likely]
   const size = pattern.length * 4
   return (
@@ -207,7 +206,8 @@ function Bloom({ family, isDocumented }: { family: Family; isDocumented: boolean
   )
 }
 
-function PlaceInfo({ place, onPerson }: { place: Place; onPerson: (id: PersonId) => void }) {
+function PlaceInfo({ place, onPerson }: { place: Place; onPerson: (id: string) => void }) {
+  const { people } = useTree()
   return (
     <div aria-live="polite" className="content grid items-start gap-x-16 gap-y-5 min-[821px]:grid-cols-[1fr_1.4fr]">
       <div>
@@ -216,7 +216,7 @@ function PlaceInfo({ place, onPerson }: { place: Place; onPerson: (id: PersonId)
           {place.years}. {place.now[0].toUpperCase() + place.now.slice(1)}.
         </p>
         <a
-          href={`https://www.openstreetmap.org/?mlat=${place.lat}&mlon=${place.lon}#map=${place.id === PlaceId.Austria ? 7 : 13}/${place.lat}/${place.lon}`}
+          href={`https://www.openstreetmap.org/?mlat=${place.lat}&mlon=${place.lon}#map=${place.zoom ?? 13}/${place.lat}/${place.lon}`}
           target="_blank"
           rel="noreferrer"
           className="mt-2 inline-block underline underline-offset-3"
@@ -237,7 +237,7 @@ function PlaceInfo({ place, onPerson }: { place: Place; onPerson: (id: PersonId)
               onClick={() => onPerson(id)}
               className="min-h-11 rounded-[3px] border-[1.5px] border-line px-3.5 py-2 text-start text-[15px]"
             >
-              {getPerson(id).name}
+              {people[id].name}
             </button>
           ))}
         </div>

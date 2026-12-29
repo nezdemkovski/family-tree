@@ -1,9 +1,8 @@
 import { Status } from 'family-engine'
 import type { SelectHTMLAttributes, ReactNode } from 'react'
-import type { SourceId } from '../data/ids'
-import { statusNames } from '../data/labels'
-import { sourceIds } from '../data/sources'
-import type { Source } from '../data/types'
+import { statusNames } from '../tree/labels'
+import { useTree } from '../tree/tree'
+import type { Source } from '../tree/types'
 
 const tagStyles: Record<Status, string> = {
   [Status.Confirmed]: 'border-ink bg-ink text-linen',
@@ -25,7 +24,8 @@ export function Tag({ status }: { status: Status }) {
 }
 
 /** Source numbers linking to the list at the end of the page. */
-export function Refs({ ids }: { ids: SourceId[] }) {
+export function Refs({ ids }: { ids: string[] }) {
+  const { sourceIds } = useTree()
   return ids.map((id) => (
     <a key={id} href={`#source-${id}`} className="ml-1 underline underline-offset-3">
       [{sourceIds.indexOf(id) + 1}]

@@ -1,18 +1,22 @@
 import { useState } from 'react'
-import { AnyFamily, families, familyFilters, type FamilyFilter } from '../data/labels'
-import { events } from '../family/events'
 import { Section, ui } from '../i18n/ui'
+import { AnyFamily, familyFilters } from '../lib/filters'
+import { useTree } from '../tree/tree'
 import { Chips, SectionHead } from './ui'
 
-const filters = familyFilters(events)
-
 export function Timeline() {
-  const [family, setFamily] = useState<FamilyFilter>(AnyFamily.All)
+  const { families, events } = useTree()
+  const [family, setFamily] = useState<string>(AnyFamily.All)
   return (
     <section id={Section.Years} className="band">
       <div className="content">
         <SectionHead title={ui.timeline.title}>{ui.timeline.intro}</SectionHead>
-        <Chips label={ui.timeline.filter} options={filters} value={family} onChange={setFamily} />
+        <Chips
+          label={ui.timeline.filter}
+          options={familyFilters(families, events)}
+          value={family}
+          onChange={setFamily}
+        />
         <ul className="mt-[22px] gap-x-14 min-[821px]:columns-2">
           {events
             .filter((e) => family === AnyFamily.All || e.family === family)

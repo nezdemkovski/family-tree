@@ -14,7 +14,8 @@ const comparisons = [
 
 /** A string that decides something: in a type, in a comparison or in a `case`. */
 function isMagic(node: ts.Node): boolean {
-  if (ts.isLiteralTypeNode(node)) return isText(node.literal)
+  // I['person'] names a property, it is not a value
+  if (ts.isLiteralTypeNode(node)) return isText(node.literal) && !ts.isIndexedAccessTypeNode(node.parent)
   if (ts.isCaseClause(node)) return isText(node.expression)
   if (!ts.isBinaryExpression(node) || !comparisons.includes(node.operatorToken.kind)) return false
   return (isText(node.left) || isText(node.right)) && !ts.isTypeOfExpression(node.left)

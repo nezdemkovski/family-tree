@@ -1,14 +1,13 @@
-import { families } from '../data/labels'
-import { scans } from '../data/scans'
-import { stories } from '../data/stories'
 import { Section, ui } from '../i18n/ui'
-import { scanAlt, scanIndex, scanUrl } from '../lib/scans'
+import { scanAlt } from '../lib/scans'
+import { useTree } from '../tree/tree'
 
 export function Stories({ onScan }: { onScan: (index: number) => void }) {
+  const { families, scans, stories, scanUrl } = useTree()
   return (
     <div id={Section.Stories}>
       {stories.map((story) => {
-        const index = scanIndex(story.scan)
+        const index = scans.findIndex((s) => s.file === story.scan)
         const scan = scans[index]
         return (
           <section key={story.family} className={`band text-white ${families[story.family].field}`}>

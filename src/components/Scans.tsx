@@ -1,15 +1,14 @@
 import { useState } from 'react'
-import { AnyFamily, familyFilters, type FamilyFilter } from '../data/labels'
-import { scans } from '../data/scans'
 import { Section, ui } from '../i18n/ui'
-import { scanAlt, scanTitle, scanUrl } from '../lib/scans'
+import { AnyFamily, familyFilters } from '../lib/filters'
+import { scanAlt, scanTitle } from '../lib/scans'
+import { useTree } from '../tree/tree'
 import { Chips, SectionHead } from './ui'
 
-const filters = familyFilters(scans)
-const all = scans.map((scan, index) => ({ scan, index }))
-
 export function Scans({ onScan }: { onScan: (index: number) => void }) {
-  const [family, setFamily] = useState<FamilyFilter>(AnyFamily.All)
+  const { families, scans, scanUrl } = useTree()
+  const [family, setFamily] = useState<string>(AnyFamily.All)
+  const all = scans.map((scan, index) => ({ scan, index }))
   const shown = all.filter(({ scan }) => family === AnyFamily.All || scan.family === family)
   const photos = shown.filter(({ scan }) => scan.kind)
   const papers = shown.filter(({ scan }) => !scan.kind)
@@ -35,7 +34,7 @@ export function Scans({ onScan }: { onScan: (index: number) => void }) {
     <section id={Section.Scans} className="band">
       <div className="content">
         <SectionHead title={ui.scans.title}>{ui.scans.intro}</SectionHead>
-        <Chips label={ui.scans.filter} options={filters} value={family} onChange={setFamily} />
+        <Chips label={ui.scans.filter} options={familyFilters(families, scans)} value={family} onChange={setFamily} />
         {photos.length > 0 && (
           <div className="mt-6 grid grid-cols-2 items-start gap-x-4 gap-y-[30px] min-[601px]:grid-cols-3 min-[601px]:gap-x-8 min-[1000px]:grid-cols-5">
             {photos.map(tile)}

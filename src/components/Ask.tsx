@@ -1,9 +1,10 @@
 import { useState } from 'react'
-import { questions, todos } from '../data/notes'
 import { Section, ui } from '../i18n/ui'
 import { useStoredList } from '../lib/useStoredList'
+import { useTree } from '../tree/tree'
 
 export function Ask() {
+  const { questions, todos } = useTree()
   const [done, toggle] = useStoredList(Section.Ask)
   const [message, setMessage] = useState('')
 

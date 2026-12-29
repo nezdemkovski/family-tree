@@ -13,7 +13,7 @@ export enum Section {
   Sources = 'sources',
 }
 
-/** Everything the interface says. Texts about the family live in src/data. */
+/** Everything the interface says. Texts about a family live in src/trees. */
 export const ui = localize({
   otherLanguage: { ru: 'English', en: 'Русский' },
   sections: { ru: 'Разделы', en: 'Sections' },
@@ -28,16 +28,7 @@ export const ui = localize({
     [Section.Doubts]: { ru: 'Расхождения', en: 'Discrepancies' },
     [Section.Sources]: { ru: 'Источники', en: 'Sources' },
   } satisfies Record<Section, Both>,
-  footer: {
-    ru: 'Исследование продолжается: отдельные записи могли быть пропущены и на просмотренных страницах. О ныне живущих родственниках указаны только имя, год рождения и родство. По состоянию на 29 декабря 2026 года.',
-    en: 'The research continues: single entries may have been missed even on the pages already examined. For living relatives, only the name, year of birth and relationship are given. As of 29 December 2026.',
-  },
   tree: {
-    title: { ru: 'Семейное древо', en: 'Family Tree' },
-    intro: {
-      ru: 'Родословная составлена по архивным документам с 1794 года. Нажмите на цветок, чтобы открыть биографию, документы и источники.',
-      en: 'A genealogy based on archive records dating back to 1794. Select a flower to open a biography with its documents and sources.',
-    },
     sure: { ru: 'подтверждено', en: 'confirmed' },
     likely: { ru: 'вероятно', en: 'likely' },
     guess: { ru: 'предположение', en: 'hypothesis' },

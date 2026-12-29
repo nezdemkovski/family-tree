@@ -1,34 +1,9 @@
-import { localize, type Both, type Localized } from '../i18n'
-import { MapView } from '../lib/geo'
-import { Family, PersonId, PlaceId, SourceId } from './ids'
+import { MapView } from '../../lib/geo'
+import { Side, type MapData, type MapLabelData, type PlaceData, type RouteData } from '../../tree/types'
+import { Family, PersonId, PlaceId, SourceId, type Ids } from './ids'
+import { mapCells } from './mapCells'
 
-export enum Side {
-  Left = 'left',
-  Right = 'right',
-  Top = 'top',
-  Bottom = 'bottom',
-}
-type PlaceData = {
-  id: PlaceId
-  name: Both
-  /** where it is today */
-  now: Both
-  years: Both
-  lat: number
-  lon: number
-  family: Family
-  /** a document names the place; otherwise it is known from the family or only approximately */
-  isDocumented: boolean
-  text: Both
-  people: PersonId[]
-  sources: SourceId[]
-  /** which map shows it, label side, and how many cells to nudge the flower */
-  on: Partial<Record<MapView, { side: Side; nudge?: [number, number] }>>
-}
-
-export type Place = Localized<PlaceData>
-
-export const places: Place[] = localize<PlaceData[]>([
+const places: PlaceData<Ids>[] = [
   {
     id: PlaceId.Verblyuzhka,
     name: { ru: 'Верблюжка', en: 'Verbliuzhka' },
@@ -190,6 +165,7 @@ export const places: Place[] = localize<PlaceData[]>([
     years: { ru: '1945', en: '1945' },
     lat: 47.9,
     lon: 16.4,
+    zoom: 7,
     family: Family.Nezdemkovski,
     isDocumented: false,
     text: {
@@ -251,24 +227,9 @@ export const places: Place[] = localize<PlaceData[]>([
     sources: [SourceId.AleksandrBirth1958, SourceId.NikolaiDeath1982],
     on: { [MapView.Far]: { side: Side.Top } },
   },
-])
+]
 
-/** Centre of the home villages: on the far map they merge into one flower. */
-export const homeland = { lat: 48.45, lon: 33.5 }
-
-type RouteData = {
-  view: MapView
-  family: Family
-  label: Both
-  /** which arc carries the label, and how far along it */
-  labelOn: number
-  labelAt?: number
-  stops: PlaceId[]
-  bend: number
-}
-type Route = Localized<RouteData>
-
-export const routes: Route[] = localize<RouteData[]>([
+const routes: RouteData<Ids>[] = [
   {
     view: MapView.Home,
     family: Family.Skrynytsia,
@@ -322,10 +283,9 @@ export const routes: Route[] = localize<RouteData[]>([
     stops: [PlaceId.Rakitinka, PlaceId.Almaty],
     bend: 0.12,
   },
-])
+]
 
-type MapLabelData = { text: Both; lat: number; lon: number; water?: boolean }
-export const mapLabels = localize<Record<MapView, MapLabelData[]>>({
+const labels: Record<MapView, MapLabelData[]> = {
   [MapView.Home]: [
     { text: { ru: 'Чёрное море', en: 'Black Sea' }, lat: 46.0, lon: 32.0, water: true },
     { text: { ru: 'Азовское море', en: 'Sea of Azov' }, lat: 46.25, lon: 36.3, water: true },
@@ -341,4 +301,14 @@ export const mapLabels = localize<Record<MapView, MapLabelData[]>>({
     { text: { ru: 'Казахстан', en: 'Kazakhstan' }, lat: 48.5, lon: 65 },
     { text: { ru: 'Польша', en: 'Poland' }, lat: 52.3, lon: 19.5 },
   ],
-})
+}
+
+export const map: MapData<Ids> = {
+  places,
+  routes,
+  labels,
+  homeland: { id: PlaceId.Homeland, lat: 48.45, lon: 33.5, family: Family.Skrynytsia },
+  first: { [MapView.Home]: PlaceId.Verblyuzhka, [MapView.Far]: PlaceId.Saryagash },
+  centre: { [MapView.Home]: PlaceId.Verblyuzhka, [MapView.Far]: PlaceId.Homeland },
+  cells: mapCells,
+}

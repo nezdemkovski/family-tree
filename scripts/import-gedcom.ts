@@ -4,8 +4,8 @@
 import { dateRange, LifeEventKind, Sex } from 'family-engine'
 import { nameParts, readGedcom, type ReadPerson } from 'family-engine/gedcom'
 import { readFile } from 'node:fs/promises'
-import { Family, PersonId } from '../src/data/ids'
-import { people, personIds, unions } from '../src/data/people'
+import { Family, PersonId } from '../src/trees/nezdemkovski/ids'
+import { people, unions } from '../src/trees/nezdemkovski/people'
 
 const path = process.argv[2]
 if (!path) throw new Error('Give a file: bun scripts/import-gedcom.ts family.ged')
@@ -17,7 +17,7 @@ const plain = (s: string) => s.toLowerCase().replaceAll('ё', 'е').trim()
 /** The same first name and one of the surnames, and birth years that do not contradict each other. */
 function findOurs(p: ReadPerson): PersonId | undefined {
   const theirs = [p.surname, p.marriedSurname].filter(Boolean).map((s) => plain(s!))
-  const found = personIds.filter((id) =>
+  const found = Object.values(PersonId).filter((id) =>
     [people[id].name.ru, people[id].name.en].some((name) => {
       const { given, surname, birthSurname } = nameParts(name)
       const [a, b] = [year(p.life.birth), year(people[id].life.birth)]

@@ -8,7 +8,7 @@ export enum Family {
   Yakovlev = 'yakovlev',
 }
 
-/** The value is also the file name of a portrait in src/assets/faces. */
+/** The value is also the file name of a portrait in images/faces. */
 export enum PersonId {
   Gavrilo = 'gavrilo',
   Leta = 'leta',
@@ -109,7 +109,7 @@ export enum SourceId {
   Rakitinka = 'rakitinka',
 }
 
-/** The value is the file name in src/assets/scans and src/assets/pages. */
+/** The value is the file name in images/scans and images/pages. */
 export enum ScanId {
   GavriloMariyaLeta1794 = '1794-gavrilo-mariya-leta',
   EvdokiyaGavriloMariya1796 = '1796-evdokiya-gavrilo-mariya',
@@ -161,3 +161,5 @@ export enum PlaceId {
   Almaty = 'almaty',
   Homeland = 'homeland',
 }
+
+export type Ids = { person: PersonId; family: Family; source: SourceId; scan: ScanId; place: PlaceId }

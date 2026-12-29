@@ -1,0 +1,146 @@
+import type { Claim, Life, Sex, Status, Union } from 'family-engine'
+import type { Both, Localized } from '../i18n'
+import type { Colour } from '../lib/colours'
+import type { MapView } from '../lib/geo'
+import type { Page } from '../lib/pages'
+
+/** The enums a tree uses to name its people, sources and so on. The components see plain strings. */
+export type Ids = { person: string; family: string; source: string; scan: string; place: string }
+
+export type FamilyData = { name: Both; colour: Colour }
+export type PersonData<I extends Ids = Ids> = {
+  name: Both
+  /** a short name for lists, the first name by default */
+  short?: Both
+  /** birth surname, when `name` has the husband's; empty when it is not known */
+  born?: Both
+  life: Life
+  sex: Sex
+  family: I['family']
+  text: Both
+  sources: I['source'][]
+}
+
+export enum ScanKind {
+  /** a face */
+  Portrait = 'portrait',
+  /** any other picture */
+  Photo = 'photo',
+}
+export type ScanData<I extends Ids = Ids> = {
+  file: I['scan']
+  /** no kind means a document */
+  kind?: ScanKind
+  year?: string
+  title: Both
+  caption: Both
+  source: I['source']
+  family: I['family']
+  people: I['person'][]
+}
+export type FamilyEventData<I extends Ids = Ids> = {
+  /** EDTF, see the README */
+  date: string
+  text: Both
+  family: I['family']
+  people: I['person'][]
+  birthOf?: I['person']
+  deathOf?: I['person']
+}
+type Grounds<I extends Ids> = { reason: Both; status: Status; sources: I['source'][] }
+/** An entry without a kind is about something else than a link between two people on the tree. */
+export type EvidenceData<I extends Ids = Ids> = Grounds<I> & (Claim<I['person']> | { kind?: undefined; title: Both })
+export type StoryData<I extends Ids = Ids> = {
+  family: I['family']
+  title: Both
+  lead: Both
+  steps: { year: string; text: Both }[]
+  scan: I['scan']
+}
+export type Link = { href: string; label: string }
+export type SourceData = { text: Both; links: Link[] }
+export type TodoData = { title: Both; text: Both; link?: { href: string; label: Both } }
+export type DoubtData<I extends Ids = Ids> = { title: Both; text: Both; sources: I['source'][] }
+export type SearchData = { where: Both; what: Both; result: Both }
+
+export enum Side {
+  Left = 'left',
+  Right = 'right',
+  Top = 'top',
+  Bottom = 'bottom',
+}
+export type PlaceData<I extends Ids = Ids> = {
+  id: I['place']
+  name: Both
+  /** where it is today */
+  now: Both
+  years: Both
+  lat: number
+  lon: number
+  /** how close to look at it on OpenStreetMap */
+  zoom?: number
+  family: I['family']
+  /** a document names the place; otherwise it is known from the family or only approximately */
+  isDocumented: boolean
+  text: Both
+  people: I['person'][]
+  sources: I['source'][]
+  /** which map shows it, label side, and how many cells to nudge the flower */
+  on: Partial<Record<MapView, { side: Side; nudge?: [number, number] }>>
+}
+export type RouteData<I extends Ids = Ids> = {
+  view: MapView
+  family: I['family']
+  label: Both
+  /** which arc carries the label, and how far along it */
+  labelOn: number
+  labelAt?: number
+  stops: I['place'][]
+  bend: number
+}
+export type MapLabelData = { text: Both; lat: number; lon: number; water?: boolean }
+export type MapData<I extends Ids = Ids> = {
+  places: PlaceData<I>[]
+  routes: RouteData<I>[]
+  labels: Record<MapView, MapLabelData[]>
+  /** centre of the home villages: on the far map they merge into one flower */
+  homeland: { id: I['place']; lat: number; lon: number; family: I['family'] }
+  /** the place a map opens with, and the one that phones scroll to */
+  first: Record<MapView, I['place']>
+  centre: Record<MapView, I['place']>
+  /** the cloth, from scripts/build-map.mjs */
+  cells: Record<MapView, { sea: string; rivers: string; borders: string }>
+}
+
+/** Everything one page tells. Parts that are left out do not appear on it. */
+export type TreeData<I extends Ids = Ids> = {
+  page: Page
+  title: Both
+  intro: Both
+  footer: Both
+  /** the person the tree grows from */
+  root: I['person']
+  /** in the order of the filter buttons */
+  families: Record<I['family'], FamilyData>
+  people: Record<I['person'], PersonData<I>>
+  unions: Union<I['person']>[]
+  evidence?: EvidenceData<I>[]
+  events?: FamilyEventData<I>[]
+  stories?: StoryData<I>[]
+  map?: MapData<I>
+  scans?: ScanData<I>[]
+  /** the numbers on the page come from the order */
+  sources?: Record<I['source'], SourceData>
+  questions?: Both[]
+  todos?: TodoData[]
+  doubts?: DoubtData<I>[]
+  searches?: SearchData[]
+}
+
+// what the components see: one language
+export type Person = Localized<PersonData>
+export type Scan = Localized<ScanData>
+export type FamilyEvent = { year: string; day: string; text: string; family: string; people: string[] }
+export type Relation = { title: string; reason: string; status: Status; sources: string[] }
+export type Source = Localized<SourceData>
+export type Place = Localized<PlaceData>

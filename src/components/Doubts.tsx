@@ -1,9 +1,10 @@
-import { doubts, searches } from '../data/notes'
 import { Section, ui } from '../i18n/ui'
+import { useTree } from '../tree/tree'
 import { Row, Table } from './Table'
 import { Refs } from './ui'
 
 export function Doubts() {
+  const { doubts, searches } = useTree()
   return (
     <section id={Section.Doubts} className="band">
       <div className="content">

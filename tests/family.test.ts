@@ -1,10 +1,11 @@
 import { describe, expect, test } from 'bun:test'
-import { PersonId } from '../src/data/ids'
-import { personIds, rootId, unions } from '../src/data/people'
-import { kinshipOf } from '../src/family'
-import { columnOf, generationOf } from '../src/lib/embroidery'
+import { createTree } from '../src/tree/tree'
+import { nezdemkovski } from '../src/trees/nezdemkovski'
+import { PersonId } from '../src/trees/nezdemkovski/ids'
+import { trees } from './trees'
 
-const label = (from: PersonId, to: PersonId = rootId) => kinshipOf(from, to)?.label
+const { kinshipOf, root } = createTree(nezdemkovski)
+const label = (from: PersonId, to: string = root) => kinshipOf(from, to)?.label
 
 describe('our family', () => {
   test('ancestors of the root', () => {
@@ -29,6 +30,13 @@ describe('our family', () => {
     expect(label(PersonId.Klavdia, PersonId.Vasily)).toBe('жена')
     expect(label(PersonId.Nikolai, PersonId.Vasily)).toBe('отец мужа дочери')
   })
+})
+
+describe.each(trees)('the tree of %s', (_, data) => {
+  const { unions } = data
+  const { personIds, kinshipOf, cloth } = createTree(data)
+  const { columnOf, generationOf } = cloth
+
   test('everyone is related to everyone', () => {
     for (const a of personIds)
       for (const b of personIds) if (a !== b) expect(kinshipOf(a, b), `${a} ${b}`).not.toBeNull()
@@ -51,8 +59,8 @@ describe('our family', () => {
         if (a.generation === b.generation) expect(a.to < b.from || b.to < a.from).toBe(true)
   })
   test('no one is their own ancestor', () => {
-    const parentsOf = (id: PersonId) => unions.filter((u) => u.children.includes(id)).flatMap((u) => u.parents)
-    const climb = (id: PersonId, below: PersonId[]) => {
+    const parentsOf = (id: string) => unions.filter((u) => u.children.includes(id)).flatMap((u) => u.parents)
+    const climb = (id: string, below: string[]) => {
       expect(below).not.toContain(id)
       for (const parent of parentsOf(id)) climb(parent, [...below, id])
     }

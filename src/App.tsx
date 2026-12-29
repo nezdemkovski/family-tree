@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { Fragment, useState, type ReactNode } from 'react'
 import { Ask } from './components/Ask'
 import { Doubts } from './components/Doubts'
 import { FamilyMap } from './components/FamilyMap'
@@ -11,30 +11,58 @@ import { Stories } from './components/Stories'
 import { Timeline } from './components/Timeline'
 import { Tree } from './components/Tree'
 import { Rushnyk } from './components/ui'
-import type { PersonId } from './data/ids'
 import { lang, Lang } from './i18n'
-import { ui } from './i18n/ui'
+import { Section, ui } from './i18n/ui'
+import { linkTo } from './lib/pages'
+import { useTree, type FamilyTree } from './tree/tree'
 
-const otherLanguage = lang === Lang.Ru ? { code: Lang.En, href: './en/' } : { code: Lang.Ru, href: '../' }
+const otherLanguage = lang === Lang.Ru ? Lang.En : Lang.Ru
+
+/** What there is to show in each part of the page. An empty part is left out. */
+const contentOf = (tree: FamilyTree): Record<Section, unknown[]> => ({
+  [Section.Tree]: tree.personIds,
+  [Section.Stories]: tree.stories,
+  [Section.Map]: tree.map?.places ?? [],
+  [Section.Years]: tree.events,
+  [Section.Scans]: tree.scans,
+  [Section.Proof]: tree.relations,
+  [Section.Ask]: tree.questions,
+  [Section.Doubts]: tree.doubts,
+  [Section.Sources]: tree.sourceIds,
+})
 
 export function App() {
-  const [person, setPerson] = useState<PersonId | null>(null)
+  const tree = useTree()
+  const content = contentOf(tree)
+  const has = (section: Section) => content[section].length > 0
+  const [person, setPerson] = useState<string | null>(null)
   const [scan, setScan] = useState<number | null>(null)
+
+  const parts: [Section, ReactNode][] = [
+    [Section.Years, <Timeline />],
+    [Section.Scans, <Scans onScan={setScan} />],
+    [Section.Proof, <Proof />],
+    [Section.Ask, <Ask />],
+    [Section.Doubts, <Doubts />],
+    [Section.Sources, <Sources />],
+  ]
 
   return (
     <>
       <nav aria-label={ui.sections} className="sticky top-0 z-10 flex border-b border-line bg-linen">
         <div className="flex min-w-0 flex-1 gap-1 overflow-x-auto pl-[max(5vw-12px,4px)] [scrollbar-width:none]">
-          {Object.entries(ui.nav).map(([id, label]) => (
-            <a key={id} href={`#${id}`} className="flex-none px-3 py-3.5 text-[15px] font-medium hover:text-red">
-              {label}
-            </a>
-          ))}{' '}
+          {Object.values(Section)
+            .filter(has)
+            .map((id) => (
+              <a key={id} href={`#${id}`} className="flex-none px-3 py-3.5 text-[15px] font-medium hover:text-red">
+                {ui.nav[id]}
+              </a>
+            ))}{' '}
         </div>
         <a
-          href={otherLanguage.href}
-          hrefLang={otherLanguage.code}
-          lang={otherLanguage.code}
+          href={linkTo(tree.data.page, tree.data.page, otherLanguage)}
+          hrefLang={otherLanguage}
+          lang={otherLanguage}
           className="flex-none border-l border-line px-4 py-3.5 text-[15px] font-medium hover:text-red min-[821px]:pr-[5vw]"
         >
           {ui.otherLanguage}
@@ -42,23 +70,19 @@ export function App() {
       </nav>
       <Tree onPerson={setPerson} />
       <main>
-        <Stories onScan={setScan} />
-        <FamilyMap onPerson={setPerson} />
-        <Rushnyk />
-        <Timeline />
-        <Rushnyk />
-        <Scans onScan={setScan} />
-        <Rushnyk />
-        <Proof />
-        <Rushnyk />
-        <Ask />
-        <Rushnyk />
-        <Doubts />
-        <Rushnyk />
-        <Sources />
+        {has(Section.Stories) && <Stories onScan={setScan} />}
+        {tree.map && <FamilyMap map={tree.map} onPerson={setPerson} />}
+        {parts
+          .filter(([section]) => has(section))
+          .map(([section, part]) => (
+            <Fragment key={section}>
+              <Rushnyk />
+              {part}
+            </Fragment>
+          ))}
       </main>
       <footer className="band pt-0! text-sm text-soft">
-        <p className="content">{ui.footer}</p>
+        <p className="content">{tree.footer}</p>
       </footer>
 
       {person && <PersonDialog id={person} onPerson={setPerson} onScan={setScan} onClose={() => setPerson(null)} />}

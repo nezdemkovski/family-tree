@@ -1,17 +1,15 @@
-import type { PersonId } from '../data/ids'
-import { families } from '../data/labels'
-import { getPerson } from '../data/people'
-import { patternFor, patternPath } from '../lib/embroidery'
-import { faceUrl } from '../lib/scans'
+import { patternPath } from '../lib/embroidery'
+import { useTree } from '../tree/tree'
 
 const STITCH = 4
 
 /** The same flower or face a person has on the tree, for lists. */
-export function PersonMark({ id }: { id: PersonId }) {
-  const { stroke, border } = families[getPerson(id).family]
+export function PersonMark({ id }: { id: string }) {
+  const { cloth, families, people, faceUrl } = useTree()
+  const { stroke, border } = families[people[id].family]
   const face = faceUrl(id)
   if (face) return <img src={face} alt="" className={`size-10 border-[1.5px] object-cover object-top ${border}`} />
-  const pattern = patternFor(id)
+  const pattern = cloth.patternFor(id)
   const size = pattern.length * STITCH
   return (
     <span aria-hidden="true" className="grid size-10 place-items-center">

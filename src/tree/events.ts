@@ -1,0 +1,23 @@
+import { byDate, dayLabel, lifeEvents, LifeEventKind, yearLabel, type LifeEvent } from 'family-engine'
+import { localize } from '../i18n'
+import type { FamilyEvent, TreeData } from './types'
+
+/** The timeline: events told in full, with births and deaths added from the people themselves. */
+export function eventsOf({ people, events = [] }: TreeData): FamilyEvent[] {
+  const isTold = (id: string, { kind }: LifeEvent) =>
+    events.some((e) => (kind === LifeEventKind.Birth ? e.birthOf : e.deathOf) === id)
+  const added = Object.entries(people).flatMap(([id, person]) =>
+    lifeEvents(person)
+      .filter((e) => !isTold(id, e))
+      .map(({ date, text }) => ({ date, text, family: person.family, people: [id] })),
+  )
+  return [...events, ...added]
+    .toSorted((a, b) => byDate(a.date, b.date))
+    .map(({ date, text, family, people }) => ({
+      year: localize(yearLabel(date)),
+      day: localize(dayLabel(date)),
+      text: localize(text),
+      family,
+      people,
+    }))
+}

@@ -1,8 +1,7 @@
-import { localize } from '../i18n'
-import { Family, ScanId } from './ids'
-import type { Story, StoryData } from './types'
+import type { StoryData } from '../../tree/types'
+import { Family, ScanId, type Ids } from './ids'
 
-export const stories: Story[] = localize<StoryData[]>([
+export const stories: StoryData<Ids>[] = [
   {
     family: Family.Skrynytsia,
     title: { ru: 'Скриницы из Верблюжки', en: 'The Skrynytsia family of Verbliuzhka' },
@@ -125,4 +124,4 @@ export const stories: Story[] = localize<StoryData[]>([
     ],
     scan: ScanId.VasilyStepanovichKramar1930,
   },
-])
+]

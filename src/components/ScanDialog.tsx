@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
-import { scans } from '../data/scans'
-import { sources } from '../data/sources'
 import { ui } from '../i18n/ui'
-import { pageUrl, scanAlt, scanTitle, scanUrl } from '../lib/scans'
+import { scanAlt, scanTitle } from '../lib/scans'
+import { useTree } from '../tree/tree'
 import { SourceText } from './ui'
 
 type Props = { index: number; onChange: (index: number) => void; onClose: () => void }
@@ -13,6 +12,7 @@ enum Key {
 }
 
 export function ScanDialog({ index, onChange, onClose }: Props) {
+  const { scans, sources, scanUrl, pageUrl } = useTree()
   const ref = useRef<HTMLDialogElement>(null)
   const [zoomed, setZoomed] = useState(false)
   const [whole, setWhole] = useState(false)

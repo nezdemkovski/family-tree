@@ -1,7 +1,7 @@
 import { Status } from 'family-engine'
 import { useState } from 'react'
-import { relations } from '../family/relations'
 import { Section, ui } from '../i18n/ui'
+import { useTree } from '../tree/tree'
 import { Row, Table } from './Table'
 import { Chips, Refs, SectionHead, Tag } from './ui'
 
@@ -24,6 +24,7 @@ const groups: Record<Exclude<Filter, Filter.All>, Status[]> = {
 }
 
 export function Proof() {
+  const { relations } = useTree()
   const [filter, setFilter] = useState<Filter>(Filter.All)
   return (
     <section id={Section.Proof} className="band">

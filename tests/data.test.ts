@@ -1,17 +1,17 @@
 import { describe, expect, test } from 'bun:test'
 import { ClaimKind, dateRange } from 'family-engine'
-import { eventData } from '../src/data/events'
-import { evidenceData } from '../src/data/evidence'
-import type { PersonId } from '../src/data/ids'
-import { getPerson, people, personIds, rootId, unions } from '../src/data/people'
-import { family } from '../src/family'
-import { events } from '../src/family/events'
-import { relations } from '../src/family/relations'
+import { createTree } from '../src/tree/tree'
+import { nezdemkovski } from '../src/trees/nezdemkovski'
+import { trees } from './trees'
 
-const life = (id: PersonId) => getPerson(id).life
 const year = (n: number) => Math.floor(n / 10000)
 
-describe('the facts make sense', () => {
+describe.each(trees)('the facts of %s make sense', (_, data) => {
+  const { people, unions, root, events = [], evidence = [] } = data
+  const personIds = Object.keys(people)
+  const life = (id: string) => people[id].life
+  const { family } = createTree(data)
+
   test('nobody dies before being born', () => {
     for (const id of personIds) {
       const { birth, death, missing } = life(id)
@@ -36,7 +36,7 @@ describe('the facts make sense', () => {
         }
   })
   test('events happen within the lives of their people', () => {
-    for (const { date, people: who } of eventData)
+    for (const { date, people: who } of events)
       for (const id of who) {
         const { birth, death, missing } = life(id)
         const end = death ?? missing
@@ -45,7 +45,7 @@ describe('the facts make sense', () => {
       }
   })
   test('evidence speaks of links that are on the tree', () => {
-    for (const e of evidenceData) {
+    for (const e of evidence) {
       if (e.kind === ClaimKind.Parents)
         for (const p of e.parents)
           expect(
@@ -59,7 +59,7 @@ describe('the facts make sense', () => {
     }
   })
   test('everyone but the root and their parents has evidence', () => {
-    const known = [rootId, ...unions.find((u) => u.children.includes(rootId))!.parents]
+    const known = [root, ...family.mainParentsOf(root)]
     for (const id of personIds) if (!known.includes(id)) expect(family.statusOf(id), id).toBeDefined()
   })
   test('every person has both languages', () => {
@@ -69,6 +69,7 @@ describe('the facts make sense', () => {
 })
 
 test('births and deaths reach the timeline once', () => {
+  const { events, relations } = createTree(nezdemkovski)
   expect(events.filter((e) => e.text.includes('Клавдия Павловна')).map((e) => `${e.year} ${e.text}`)).toEqual([
     '1922 Родилась Клавдия Павловна Скриница',
     '1994 Умерла Клавдия Павловна Скриница, 72 года',

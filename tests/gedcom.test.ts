@@ -1,9 +1,13 @@
 import { expect, test } from 'bun:test'
 import { readGedcom } from 'family-engine/gedcom'
-import { getPerson, personIds, unions } from '../src/data/people'
-import { familyGedcom } from '../src/family/gedcom'
+import { gedcomOf } from '../src/tree/gedcom'
+import { createTree } from '../src/tree/tree'
+import { nezdemkovski } from '../src/trees/nezdemkovski'
 
-const text = familyGedcom()
+const tree = createTree(nezdemkovski)
+const { people, personIds } = tree
+const { unions } = nezdemkovski
+const text = gedcomOf(tree)
 test('the file is well formed', () => {
   const lines = text.replace('\uFEFF', '').trim().split('\n')
   expect(lines[0]).toBe('0 HEAD')
@@ -32,10 +36,10 @@ test('nothing is lost on the way there and back', () => {
   )
   for (const id of personIds) {
     const p = back.people.find((x) => x.id === `I${id}`)!
-    const { married: _, ...life } = getPerson(id).life
+    const { married: _, ...life } = people[id].life
     expect(p.life, id).toEqual(life)
-    expect(p.sex).toBe(getPerson(id).sex)
-    expect(p.notes.at(-1), id).toBe(getPerson(id).text)
+    expect(p.sex).toBe(people[id].sex)
+    expect(p.notes.at(-1), id).toBe(people[id].text)
     expect(p.unclear).toEqual([])
   }
   const name = (id: string) => back.people.find((p) => p.id === id)!

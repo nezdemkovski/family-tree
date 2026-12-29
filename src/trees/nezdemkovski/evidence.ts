@@ -1,10 +1,10 @@
 import { ClaimKind, Status } from 'family-engine'
-import { PersonId, SourceId } from './ids'
-import type { EvidenceData } from './types'
+import type { EvidenceData } from '../../tree/types'
+import { PersonId, SourceId, type Ids } from './ids'
 
 // Why we believe that two people are related. The certainty shown on the tree, in the cards and in
 // the table of evidence all comes from here. An entry without a kind is about something else.
-export const evidenceData: EvidenceData[] = [
+export const evidence: EvidenceData<Ids>[] = [
   {
     kind: ClaimKind.Parents,
     parents: [PersonId.Vasily, PersonId.Klavdia],

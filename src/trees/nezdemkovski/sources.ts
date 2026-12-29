@@ -1,9 +1,8 @@
-import { localize } from '../i18n'
+import type { SourceData } from '../../tree/types'
 import { SourceId } from './ids'
-import type { Source, SourceData } from './types'
 
 // The number shown on the page is the place in this list. «Там же» refers to the entry above it.
-const data: Record<SourceId, SourceData> = {
+export const sources: Record<SourceId, SourceData> = {
   [SourceId.Reg1908Marriage2]: {
     text: {
       ru: 'Метрическая книга Верблюжки, 1908, брак № 2. Госархив Кировоградской области, ф. 147, оп. 1, спр. 33, кадр 43.',
@@ -491,6 +490,3 @@ const data: Record<SourceId, SourceData> = {
     ],
   },
 }
-
-export const sourceIds = Object.keys(data) as SourceId[]
-export const sources: Record<SourceId, Source> = localize(data)

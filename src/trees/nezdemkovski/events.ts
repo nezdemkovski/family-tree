@@ -1,9 +1,9 @@
-import { Family, PersonId } from './ids'
-import type { FamilyEventData } from './types'
+import type { FamilyEventData } from '../../tree/types'
+import { Family, PersonId, type Ids } from './ids'
 
 // Births and deaths of people on the tree are added from `life` in people.ts. An event marked with
 // `birthOf` or `deathOf` says more and takes the place of the automatic one.
-export const eventData: FamilyEventData[] = [
+export const events: FamilyEventData<Ids>[] = [
   {
     date: '1794-05-23',
     text: {

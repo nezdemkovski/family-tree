@@ -1,46 +1,33 @@
 import { Certainty } from 'family-engine'
 import { useEffect, useRef, useState } from 'react'
-import type { Family, PersonId } from '../data/ids'
-import { AnyFamily, families, familyFilters, type FamilyFilter } from '../data/labels'
-import { getPerson, personIds } from '../data/people'
-import { isClosest, lifeOf } from '../family'
 import { Section, ui } from '../i18n/ui'
-import {
-  CELL,
-  columnOf,
-  embroidery,
-  flowers,
-  generationOf,
-  LayerKind,
-  patternPath,
-  ROW,
-  TREE_HEIGHT,
-  TREE_WIDTH,
-} from '../lib/embroidery'
-import { faceUrl } from '../lib/scans'
+import { CELL, flowers, patternPath, ROW } from '../lib/embroidery'
+import { AnyFamily, familyFilters } from '../lib/filters'
+import { LayerKind } from '../tree/cloth'
+import { useTree } from '../tree/tree'
 import { PersonSelect } from './PersonSelect'
 import { Chips } from './ui'
 
-const filters = familyFilters(personIds.map(getPerson))
-const top = personIds.filter((id) => generationOf(id) === 0)
-const oldest = top.reduce((sum, id) => sum + columnOf(id), 0) / top.length
 const legend = [
   { pattern: flowers[Certainty.Sure], label: ui.tree.sure },
   { pattern: flowers[Certainty.Likely], label: ui.tree.likely },
   { pattern: flowers[Certainty.Guess], label: ui.tree.guess },
 ]
 
-export function Tree({ onPerson }: { onPerson: (id: PersonId) => void }) {
-  const [family, setFamily] = useState<FamilyFilter>(AnyFamily.All)
-  const cloth = useRef<HTMLDivElement>(null)
+export function Tree({ onPerson }: { onPerson: (id: string) => void }) {
+  const { title, intro, families, people, personIds, cloth, isClosest, lifeOf, faceUrl } = useTree()
+  const [family, setFamily] = useState<string>(AnyFamily.All)
+  const frame = useRef<HTMLDivElement>(null)
+  const top = personIds.filter((id) => cloth.generationOf(id) === 0)
+  const oldest = top.reduce((sum, id) => sum + cloth.columnOf(id), 0) / top.length
 
   // on narrow screens start from the oldest generation, which is at the top
   useEffect(() => {
-    const el = cloth.current
+    const el = frame.current
     if (el) el.scrollLeft = Math.max(0, oldest * CELL - el.clientWidth / 2)
-  }, [])
+  }, [oldest])
 
-  const dim = (f: Family) => (family !== AnyFamily.All && family !== f ? 'opacity-[.14]' : '')
+  const dim = (f: string) => (family !== AnyFamily.All && family !== f ? 'opacity-[.14]' : '')
 
   return (
     <>
@@ -48,9 +35,9 @@ export function Tree({ onPerson }: { onPerson: (id: PersonId) => void }) {
         id={Section.Tree}
         className="gutter grid items-end gap-x-12 gap-y-5 pt-[clamp(24px,4vw,44px)] pb-[22px] min-[821px]:grid-cols-[1.25fr_1fr]"
       >
-        <h1 className="text-[clamp(34px,5vw,52px)]">{ui.tree.title}</h1>
+        <h1 className="text-[clamp(34px,5vw,52px)]">{title}</h1>
         <div>
-          <p className="max-w-[56ch]">{ui.tree.intro}</p>
+          <p className="max-w-[56ch]">{intro}</p>
           <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-soft">
             {legend.map(({ pattern, label }) => (
               <span key={label} className="flex items-center gap-[7px]">
@@ -65,7 +52,12 @@ export function Tree({ onPerson }: { onPerson: (id: PersonId) => void }) {
       </header>
 
       <div className="gutter flex flex-wrap items-center gap-3 pb-4">
-        <Chips label={ui.tree.filter} options={filters} value={family} onChange={setFamily} />
+        <Chips
+          label={ui.tree.filter}
+          options={familyFilters(families, Object.values(people))}
+          value={family}
+          onChange={setFamily}
+        />
         <PersonSelect
           id="find"
           label={ui.tree.find}
@@ -76,18 +68,18 @@ export function Tree({ onPerson }: { onPerson: (id: PersonId) => void }) {
       </div>
 
       <div
-        ref={cloth}
+        ref={frame}
         tabIndex={0}
         role="region"
         aria-label={ui.tree.label}
         className="aida overflow-x-auto border-y border-line"
       >
-        <div className="relative mx-auto mt-3.5" style={{ width: TREE_WIDTH, height: TREE_HEIGHT }}>
+        <div className="relative mx-auto mt-3.5" style={{ width: cloth.width, height: cloth.height }}>
           <svg
             aria-hidden="true"
             className="absolute inset-0 size-full overflow-visible fill-none stroke-[1.9] [stroke-linecap:round] motion-safe:animate-sew"
           >
-            {embroidery.map((l) => (
+            {cloth.layers.map((l) => (
               <path
                 key={l.kind + l.family}
                 d={l.d}
@@ -96,14 +88,14 @@ export function Tree({ onPerson }: { onPerson: (id: PersonId) => void }) {
             ))}
           </svg>
           {personIds.map((id) => {
-            const p = getPerson(id)
+            const p = people[id]
             const face = faceUrl(id)
             return (
               <button
                 key={id}
                 type="button"
                 onClick={() => onPerson(id)}
-                style={{ left: (columnOf(id) + 0.5) * CELL, top: generationOf(id) * ROW * CELL }}
+                style={{ left: (cloth.columnOf(id) + 0.5) * CELL, top: cloth.generationOf(id) * ROW * CELL }}
                 className={`group absolute -translate-x-1/2 rounded-md pt-[66px] text-center leading-[1.22] transition-opacity duration-250 ${isClosest(id) ? 'w-[160px] text-base' : `w-[104px] text-[13px] ${dim(p.family)}`}`}
               >
                 {face && (

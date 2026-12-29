@@ -1,8 +1,7 @@
-import { localize } from '../i18n'
-import { Family, PersonId, ScanId, SourceId } from './ids'
-import { ScanKind, type Scan, type ScanData } from './types'
+import { ScanKind, type ScanData } from '../../tree/types'
+import { Family, PersonId, ScanId, SourceId, type Ids } from './ids'
 
-export const scans: Scan[] = localize<ScanData[]>([
+export const scans: ScanData<Ids>[] = [
   {
     file: ScanId.GavriloMariyaLeta1794,
     year: '1794',
@@ -390,4 +389,4 @@ export const scans: Scan[] = localize<ScanData[]>([
     family: Family.Nezdemkovski,
     people: [PersonId.Vladimir],
   },
-])
+]

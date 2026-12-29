@@ -1,10 +1,9 @@
-import type { PersonId } from '../data/ids'
-import { getPerson } from '../data/people'
-import { lifeOf } from '../family'
+import { useTree } from '../tree/tree'
 import { PersonMark } from './PersonMark'
 
 /** Someone else in the card: their mark from the tree, their name and one more line. */
-export function PersonRow({ id, note, onPerson }: { id: PersonId; note?: string; onPerson: (id: PersonId) => void }) {
+export function PersonRow({ id, note, onPerson }: { id: string; note?: string; onPerson: (id: string) => void }) {
+  const { people, lifeOf } = useTree()
   return (
     <button
       type="button"
@@ -13,7 +12,7 @@ export function PersonRow({ id, note, onPerson }: { id: PersonId; note?: string;
     >
       <PersonMark id={id} />
       <span className="min-w-0 leading-snug">
-        <span className="block font-medium underline-offset-3 group-hover:underline">{getPerson(id).name}</span>
+        <span className="block font-medium underline-offset-3 group-hover:underline">{people[id].name}</span>
         <span className="block text-sm text-soft">
           {note && <span className="sm:hidden">{note} · </span>}
           {lifeOf(id)}
