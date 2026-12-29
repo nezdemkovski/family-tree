@@ -528,6 +528,18 @@ export const scans: ScanData<Ids>[] = [
     people: [PersonId.Emelyan],
   },
   {
+    file: ScanId.Ivan1945,
+    year: '1945',
+    title: { ru: 'Медаль Ивана Шипко', en: 'Medal of Ivan Shipko' },
+    caption: {
+      ru: `Наградной лист: [Иван Шипко](${OutsiderId.IvanFyodorovich}), шофёр 463-й полевой авторемонтной базы 16-го стрелкового корпуса. Под Пабянице вёз горючее, отбил нападение в лесу и вывел машину невредимой. Награждён медалью «За боевые заслуги». Адрес семьи закрыт в самой базе.`,
+      en: `Award sheet: [Ivan Shipko](${OutsiderId.IvanFyodorovich}), a driver of the 463rd field vehicle repair base, 16th Rifle Corps. Near Pabianice, carrying fuel, he beat off an attack in a forest and brought the lorry out intact. He was awarded the Medal “For Battle Merit”. The database itself hides the family’s address.`,
+    },
+    source: SourceId.IvanAward1945,
+    family: Family.Shipko,
+    people: [],
+  },
+  {
     file: ScanId.IvanFyodorovich,
     kind: ScanKind.Portrait,
     title: { ru: 'Иван Шипко, вероятный родственник', en: 'Ivan Shipko, a probable relative' },

@@ -74,6 +74,7 @@ export enum SourceId {
   AkimLosses = 'akim-losses',
   IvanLosses = 'ivan-losses',
   IvanPortrait = 'ivan-portrait',
+  IvanAward1945 = 'ivan-award-1945',
   Birth1912Fyodor = 'birth-1912-fyodor',
   Birth1917Grigory = 'birth-1917-grigory',
   FyodorOfficerCard = 'fyodor-officer-card',
@@ -163,6 +164,7 @@ export enum ScanId {
   Arsen1944 = '1944-arsen-zaryankin',
   FyodorCard1944 = '1944-fyodor-kartochka',
   Emelyan1945 = '1945-emelyan-berlin',
+  Ivan1945 = '1945-ivan-medal',
   IvanFyodorovich = 'ivan-fyodorovich',
 }
 

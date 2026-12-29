@@ -13,8 +13,8 @@ export const outsiders: Record<OutsiderId, OutsiderData> = {
   [OutsiderId.IvanFyodorovich]: {
     name: { ru: 'Иван Фёдорович Шипко', en: 'Ivan Fyodorovich Shipko' },
     text: {
-      ru: '1921–2001, родом из Пташкина. Вероятно, сын Фёдора Константиновича и младший брат Фёдора Фёдоровича. Документа о родителях нет.',
-      en: '1921–2001, born in Ptashkino. Probably a son of Fyodor Konstantinovich and a younger brother of Fyodor Fyodorovich. No document names his parents.',
+      ru: '1921–2001, родом из Пташкина. Прошёл плен, с 1944 года снова в армии, шофёр. Вероятно, сын Фёдора Константиновича и младший брат Фёдора Фёдоровича. Документа о родителях нет.',
+      en: '1921–2001, born in Ptashkino. Survived captivity, back in the army from 1944 as a driver. Probably a son of Fyodor Konstantinovich and a younger brother of Fyodor Fyodorovich. No document names his parents.',
     },
   },
   [OutsiderId.GrigoryFyodorovich]: {

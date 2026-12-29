@@ -150,6 +150,15 @@ export const sources: Record<SourceId, SourceData> = {
       { href: 'https://1418museum.ru/heroes/71446490/', label: '1418museum.ru' },
     ],
   },
+  [SourceId.IvanAward1945]: {
+    text: {
+      ru: 'Приказ 16-го стрелкового корпуса № 66/н, 6 июня 1945 года: Шипко Иван Фёдорович, 1921 года рождения, № 59. ЦАМО, «Память народа».',
+      en: 'Order no. 66/n of the 16th Rifle Corps, 6 June 1945: Ivan Fyodorovich Shipko, born in 1921, no. 59. TsAMO, Memory of the People.',
+    },
+    links: [
+      { href: 'https://pamyat-naroda.ru/heroes/podvig-chelovek_nagrazhdenie29668055/', label: 'pamyat-naroda.ru' },
+    ],
+  },
   [SourceId.Birth1912Fyodor]: {
     text: {
       ru: `Метрическая запись о рождении [Фёдора Шипки](${PersonId.FyodorFyodorovich}), 1 июля 1912 года, № 55. Государственный архив Республики Крым, плёнка FamilySearch 007801138, часть 5, кадр 113.`,
