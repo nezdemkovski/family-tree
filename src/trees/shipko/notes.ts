@@ -65,6 +65,24 @@ export const todos: TodoData[] = [
     },
   },
   {
+    title: { ru: 'Таврическая казённая палата', en: 'Taurida Treasury Chamber' },
+    text: {
+      ru: 'Государственный архив Республики Крым, фонд 68. Казённые палаты вели ревизии и учёт купцов, поэтому здесь могут быть сведения об Антоне Шентяпине: ревизские сказки Мелитополя за 1850 и 1858 годы и списки купцов. Фондов мелитопольской думы, ратуши и мещанской управы нет в перечнях ни крымского, ни запорожского архива.',
+      en: 'State Archives of the Republic of Crimea, fond 68. Treasury chambers kept the tax censuses and the registers of merchants, so it may hold information about Anton Shentyapin: the census lists of Melitopol for 1850 and 1858 and lists of merchants. Neither the Crimean nor the Zaporizhzhia archives list a fond of the Melitopol town council or of its board of townsmen.',
+    },
+  },
+  {
+    title: { ru: 'Государственный архив Запорожской области', en: 'State Archives of Zaporizhzhia Region' },
+    text: {
+      ru: 'Фонд 262, мелитопольский уездный землемер, 1790–1905 годы: дела о городских участках. Фонды 241 и 246: метрические книги Мелитополя, где могут быть брак Ермолая и смерть Антона.',
+      en: 'Fond 262, the Melitopol district land surveyor, 1790–1905: files on town plots. Fonds 241 and 246: parish registers of Melitopol, which may hold the marriage of Ermolay and the death of Anton.',
+    },
+    link: {
+      href: 'https://archivzp.gov.ua/?option=com_content&view=article&id=789',
+      label: { ru: 'Описи:', en: 'Inventories:' },
+    },
+  },
+  {
     title: { ru: 'ЗАГС', en: 'Civil registry' },
     text: {
       ru: 'Записи о смерти Тамары (1994) и Леонида (около 2006, Смоленская область). В них обычно указаны год и место рождения.',
@@ -81,6 +99,20 @@ export const doubts: DoubtData<Ids>[] = [
       en: 'According to family accounts, they were nobles. Parish registers record Ermolay as a merchant’s son and then as a townsman, Konstantin as a townsman and his wife as a peasant. The surname is absent from the list of noble families of Taurida province.',
     },
     sources: [SourceId.Birth1873Anna, SourceId.Birth1881Konstantin, SourceId.Marriage1909, SourceId.NobleFamilies],
+  },
+  {
+    title: { ru: 'Другие Шентяпины.', en: 'Other Shentyapins.' },
+    text: {
+      ru: 'К Мелитополю были приписаны и мещане Фёдор Петрович и Артемий Андреевич Шентябины. В Мелитопольском уезде жил государственный крестьянин Илья Фёдорович, записанный в 1844 году Шиндяпиным, а в 1857 году Шинтяпиным. Фамилия редкая, но родство с купцом Антоном не установлено.',
+      en: 'The townsmen Fyodor Petrovich and Artemy Andreevich Shentyabin were registered in Melitopol too. A state peasant of Melitopol district, Ilya Fyodorovich, was recorded as Shindyapin in 1844 and as Shintyapin in 1857. The surname is rare, but no kinship with the merchant Anton has been established.',
+    },
+    sources: [
+      SourceId.Birth1844Yakov,
+      SourceId.Birth1857Agafia,
+      SourceId.Birth1875Agrippina,
+      SourceId.Marriage1877Artemy,
+      SourceId.IndexShentyapinMelitopol,
+    ],
   },
   {
     title: { ru: 'Другой Константин.', en: 'Another Konstantin.' },
@@ -155,6 +187,14 @@ export const searches: SearchData[] = [
     result: {
       ru: 'Записи нет в указателе и в книге Петровского за январь–апрель 1881 года. Книг этого села за 1879 и 1880 годы среди просмотренных плёнок нет',
       en: 'No entry in the index or in the Petrovskoye register for January–April 1881. The films checked do not include the registers of that village for 1879 and 1880',
+    },
+  },
+  {
+    where: { ru: 'FamilySearch, запорожские и крымские метрики', en: 'FamilySearch, Zaporizhzhia and Crimean parish registers' },
+    what: { ru: 'Антон Шентяпин, рождение и брак Ермолая', en: 'Anton Shentyapin, the birth and marriage of Ermolay' },
+    result: {
+      ru: 'Записей нет в указателе. Книги Мелитополя с 1827 года отсняты, но фамилия могла быть записана иначе',
+      en: 'No entries in the index. The registers of Melitopol from 1827 have been filmed, but the surname could have been recorded differently',
     },
   },
   {

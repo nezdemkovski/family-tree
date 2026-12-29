@@ -103,12 +103,40 @@ export const sources: Record<SourceId, SourceData> = {
     },
     links: [{ href: 'https://1418museum.ru/heroes/51681519/', label: '1418museum.ru' }],
   },
+  [SourceId.Birth1844Yakov]: {
+    text: {
+      ru: 'Метрическая запись о рождении Якова, сына Ильи Шиндяпина, 15 октября 1844 года. Государственный архив Запорожской области, плёнка FamilySearch 007812468, кадр 391.',
+      en: 'Birth record of Yakov, son of Ilya Shindyapin, 15 October 1844. State Archives of Zaporizhzhia Region, FamilySearch film 007812468, frame 391.',
+    },
+    links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9Y-VSZQ-R', label: 'familysearch.org' }],
+  },
+  [SourceId.Birth1857Agafia]: {
+    text: {
+      ru: 'Метрическая запись о рождении Агафии, дочери Ильи Шинтяпина, 10 февраля 1857 года. Государственный архив Запорожской области, плёнка FamilySearch 007789808, кадр 432.',
+      en: 'Birth record of Agafia, daughter of Ilya Shintyapin, 10 February 1857. State Archives of Zaporizhzhia Region, FamilySearch film 007789808, frame 432.',
+    },
+    links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9M-QS67-B', label: 'familysearch.org' }],
+  },
   [SourceId.Birth1873Anna]: {
     text: {
       ru: 'Метрическая запись о рождении Анны Шентяпиной, 21 января 1873 года. Государственный архив Республики Крым, плёнка FamilySearch 007800909, кадр 645.',
       en: 'Birth record of Anna Shentyapina, 21 January 1873. State Archives of the Republic of Crimea, FamilySearch film 007800909, frame 645.',
     },
     links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9F-LXLP', label: 'familysearch.org' }],
+  },
+  [SourceId.Birth1875Agrippina]: {
+    text: {
+      ru: 'Метрическая запись о рождении Агриппины, дочери Фёдора Шентябина, 22 июня 1875 года. Государственный архив Республики Крым, плёнка FamilySearch 007801266, кадр 86.',
+      en: 'Birth record of Agrippina, daughter of Fyodor Shentyabin, 22 June 1875. State Archives of the Republic of Crimea, FamilySearch film 007801266, frame 86.',
+    },
+    links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9F-RW5K-Q', label: 'familysearch.org' }],
+  },
+  [SourceId.Marriage1877Artemy]: {
+    text: {
+      ru: 'Метрическая запись о браке Артемия Шентябина, 11 ноября 1877 года. Государственный архив Республики Крым, плёнка FamilySearch 007801271, кадр 195.',
+      en: 'Marriage record of Artemy Shentyabin, 11 November 1877. State Archives of the Republic of Crimea, FamilySearch film 007801271, frame 195.',
+    },
+    links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9N-XSM1-M', label: 'familysearch.org' }],
   },
   [SourceId.Birth1881Konstantin]: {
     text: {
@@ -284,6 +312,18 @@ export const sources: Record<SourceId, SourceData> = {
       },
       {
         href: 'https://www.familysearch.org/en/search/record/results?f.collectionId=3743680&q.surname=%D0%A8%D0%B5%D0%BD%D1%82%D1%8F%D0%B1%D0%B8%D0%BD',
+        label: 'familysearch.org',
+      },
+    ],
+  },
+  [SourceId.IndexShentyapinMelitopol]: {
+    text: {
+      ru: 'Указатель запорожских метрик FamilySearch, фамилии Шентяпин, Шентябин, Шинтяпин и Шиндяпин.',
+      en: 'FamilySearch index of Zaporizhzhia parish registers, surnames Shentyapin, Shentyabin, Shintyapin and Shindyapin.',
+    },
+    links: [
+      {
+        href: 'https://www.familysearch.org/en/search/record/results?f.collectionId=4135959&q.surname=%D0%A8%D0%B5%D0%BD%D1%82%D1%8F%D0%B1%D0%B8%D0%BD',
         label: 'familysearch.org',
       },
     ],
