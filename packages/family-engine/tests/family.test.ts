@@ -135,4 +135,13 @@ describe('evidence', () => {
     expect(kin([guess, siblings], 'Aunt F', 'Me M')).toBe('aunt')
     expect(kin([guess, siblings], 'Grandpa M', 'Aunt F')).toBe('possibly father')
   })
+  test('whoever married in is as sure as the marriage', () => {
+    const couple: Evidence<string> = {
+      kind: ClaimKind.Couple,
+      couple: ['Aunt F', 'Uncle M'],
+      status: Status.Family,
+    }
+    const married = [...unions, { parents: ['Aunt F', 'Uncle M'], children: [] }]
+    expect(family(married, [couple])('Me M').statusOf('Uncle M')).toBe(Status.Family)
+  })
 })

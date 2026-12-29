@@ -75,10 +75,12 @@ export function createCertainty<Id>(graph: Graph<Id>, root: Id, evidence: Eviden
     }
     const ancestor = graph.siblingsOf(id).find((s) => line.has(s))
     if (ancestor) return siblingStatus(id, ancestor)
-    return graph
+    const asChild = graph
       .parentsOf(id)
       .map((p) => linkStatus(p, id))
       .find(Boolean)
+    // whoever married in is known through the marriage
+    return asChild ?? evidence.find((e) => e.kind === ClaimKind.Couple && e.couple.includes(id))?.status
   }
 
   return { linkStatus, siblingStatus, statusOf }
