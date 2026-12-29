@@ -1,8 +1,9 @@
+import type { Union } from 'family-engine'
 import { localize } from '../i18n'
-import type { Person, PersonData, PersonId, Union } from './types'
+import type { Person, PersonData } from './types'
 
-// Places on the tree, generations and kinship are computed in src/family from `unions` below.
-export const people = {
+// Places on the tree, generations and kinship are computed from `unions` below.
+const data = {
   gavrilo: {
     name: { ru: 'Гаврило Скриниченко', en: 'Gavrilo Skrynychenko' },
     life: { married: '1794' },
@@ -351,13 +352,16 @@ export const people = {
   },
 } satisfies Record<string, PersonData>
 
+export type PersonId = keyof typeof data
+
 /** The person the tree grows from. */
 export const rootId = 'me' satisfies PersonId
-export const personIds = Object.keys(people) as PersonId[]
-const localized: Record<PersonId, Person> = localize<Record<PersonId, PersonData>>(people)
+export const personIds = Object.keys(data) as PersonId[]
+export const people: Record<PersonId, PersonData> = data
+const localized: Record<PersonId, Person> = localize(people)
 export const getPerson = (id: PersonId): Person => localized[id]
 
-export const unions: Union[] = [
+export const unions: Union<PersonId>[] = [
   { parents: ['papa', 'mama'], children: ['me'] },
   { parents: ['nikolai', 'valentina'], children: ['papa'] },
   { parents: ['vasily', 'klavdia'], children: ['mama'] },

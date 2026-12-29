@@ -3,8 +3,8 @@ import { SourceText } from './ui'
 import { ui } from '../i18n/ui'
 
 async function download() {
-  const { toGedcom } = await import('../gedcom/write')
-  const url = URL.createObjectURL(new Blob([toGedcom()], { type: 'text/plain;charset=utf-8' }))
+  const { familyGedcom } = await import('../family/gedcom')
+  const url = URL.createObjectURL(new Blob([familyGedcom()], { type: 'text/plain;charset=utf-8' }))
   const link = document.createElement('a')
   link.href = url
   link.download = 'family-tree.ged'

@@ -4,7 +4,8 @@ import { getPerson, rootId } from '../data/people'
 import { scans } from '../data/scans'
 import { sources } from '../data/sources'
 import type { PersonId } from '../data/types'
-import { closeKin, events, isClosest, kinshipOf, lifeOf, statusOf } from '../family'
+import { family, isClosest, kinshipOf, lifeOf } from '../family'
+import { events } from '../family/events'
 import { scanAlt, scanUrl } from '../lib/scans'
 import { Kinship } from './Kinship'
 import { PersonRow } from './PersonRow'
@@ -38,8 +39,8 @@ export function PersonDialog({ id, onPerson, onScan, onClose }: Props) {
   }, [id])
 
   const p = getPerson(id)
-  const status = statusOf(id)
-  const kin = closeKin(id)
+  const status = family.statusOf(id)
+  const kin = family.closeKinOf(id)
   const role = isClosest(id) ? null : kinshipOf(id, rootId)?.label
   const life = events.filter((e) => e.people.includes(id))
   const own = scans.map((s, index) => ({ ...s, index })).filter((s) => s.people.includes(id))

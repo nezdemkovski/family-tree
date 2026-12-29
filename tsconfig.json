@@ -1,6 +1,7 @@
 {
   "files": [],
   "references": [
+    { "path": "./packages/family-engine" },
     { "path": "./tsconfig.app.json" },
     { "path": "./tsconfig.node.json" }
   ]

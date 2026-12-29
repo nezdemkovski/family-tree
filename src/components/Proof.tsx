@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { Status } from '../data/types'
-import { relations } from '../family'
+import { relations } from '../family/relations'
 import { Row, Table } from './Table'
 import { Chips, Refs, SectionHead, Tag } from './ui'
 import { ui } from '../i18n/ui'

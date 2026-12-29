@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "../../node_modules/.tmp/tsconfig.family-engine.tsbuildinfo",
+    // the engine knows nothing about the site: an import from outside this folder fails the build
+    "rootDir": "src"
+  },
+  "include": ["src"]
+}

@@ -38,6 +38,14 @@ Every push to `master` is built and published to GitHub Pages by `.github/workfl
 
 Built with React, TypeScript, Vite and Tailwind CSS 4.
 
+## How the code is laid out
+
+- `packages/family-engine` computes kinship, certainty, places on the tree, dates and GEDCOM. It is a package of its own and cannot import anything from the site. [Its README](packages/family-engine/README.md) describes the functions.
+- `src/data` holds the facts.
+- `src/family` gives the facts to the engine and puts the answers into the language of the page.
+- `src/lib/embroidery.ts` turns places and branches into stitches.
+- `src/components` holds the page itself.
+
 ## Editing the content
 
 All content lives in `src/data`, apart from the markup. Every text is a pair, `{ ru: '…', en: '…' }`, and the build fails if one language is missing. The words of the interface are in `src/i18n/ui.ts`.
@@ -77,9 +85,9 @@ The tree is computed. The only facts about kinship are in `unions` in `people.ts
 
 Everything else follows from that:
 
-- **Places** (`src/family/layout.ts`): ancestors above, descendants below, brothers and sisters on the outer side of each couple. The cloth grows to fit.
-- **Kinship** (`src/family/kinship.ts`): what anyone is to anyone else, in Russian and English, including cousins, relatives by marriage, former partners, half-, step- and adoptive family. The person card shows the chain of people between them.
-- **Certainty**: a chain is as reliable as its weakest link, so an ancestor behind a hypothesis is only a possible one.
+- **Places** (`layout.ts` in the engine): ancestors above, descendants below, brothers and sisters on the outer side of each couple. The cloth grows to fit.
+- **Kinship** (`kinship.ts` and `words.ts`): what anyone is to anyone else, in Russian and English, including cousins, relatives by marriage, former partners, half-, step- and adoptive family. The person card shows the chain of people between them.
+- **Certainty** (`evidence.ts`): a chain is as reliable as its weakest link, so an ancestor behind a hypothesis is only a possible one.
 
 `bun test` checks the terms, that no two people or branches overlap, and that the facts make sense: nobody dies before being born, parents are older than their children, events fall within a lifetime, and every link has evidence.
 

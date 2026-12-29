@@ -1,14 +1,11 @@
+import type { Claim, Life, Sex, Status } from 'family-engine'
 import type { Both, Localized } from '../i18n'
-import type { UnionOf } from '../family/graph'
-import type { Sex } from '../family/kinship'
-import type { Life } from '../family/date'
 import type { families } from './labels'
-import type { people } from './people'
+import type { PersonId } from './people'
 import type { SourceId } from './sources'
 
-export type PersonId = keyof typeof people
+export type { PersonId, Status }
 export type Family = keyof typeof families
-export type Status = 'ok' | 'doc' | 'fam' | 'maybe' | 'hyp' | 'open'
 
 export type PersonData = {
   name: Both
@@ -23,7 +20,6 @@ export type PersonData = {
   sources: SourceId[]
 }
 
-export type Union = UnionOf<PersonId>
 export type ScanData = {
   file: string
   /** portrait is a face, photo is any other picture; no kind means a document */
@@ -36,7 +32,7 @@ export type ScanData = {
   people: PersonId[]
 }
 export type FamilyEventData = {
-  /** EDTF, see src/family/date.ts */
+  /** EDTF, see the README */
   date: string
   text: Both
   family: Family
@@ -45,13 +41,8 @@ export type FamilyEventData = {
   deathOf?: PersonId
 }
 type Grounds = { reason: Both; status: Status; sources: SourceId[] }
-export type EvidenceData = Grounds &
-  (
-    | { parents: PersonId[]; child: PersonId }
-    | { siblings: [PersonId, PersonId] }
-    | { couple: [PersonId, PersonId] }
-    | { title: Both }
-  )
+/** An entry with a title is about something else than a link between two people on the tree. */
+export type EvidenceData = Grounds & (Claim<PersonId> | { title: Both })
 export type StoryData = {
   family: Family
   title: Both

@@ -1,26 +1,26 @@
+import { certaintyOf, type Certainty } from 'family-engine'
 import { familyIds } from '../data/labels'
-import { getPerson, personIds, rootId, unions } from '../data/people'
-import type { Family, PersonId, Status, Union } from '../data/types'
-import { isDirect, placeOf, statusOf } from '../family'
+import { getPerson, personIds, rootId } from '../data/people'
+import type { Family, PersonId } from '../data/types'
+import { family, isClosest } from '../family'
 
 /** Stitch size in pixels and distance between generations in stitches. */
 export const CELL = 7
 export const ROW = 24
 
-const places = personIds.map(placeOf)
-const columns = places.map((p) => p.x)
-const lastGeneration = Math.max(...places.map((p) => p.generation))
+const { places, branches } = family.layout((id) => (isClosest(id) ? 12 : 8))
+const columns = [...places.values()].map((p) => p.x)
+const lastGeneration = Math.max(...[...places.values()].map((p) => p.generation))
 const LEFT = Math.min(...columns) - 8
 
 /** The cloth grows with the people on it. */
 export const TREE_WIDTH = (Math.max(...columns) + 7 - LEFT) * CELL
 export const TREE_HEIGHT = (lastGeneration * ROW + 31) * CELL
 /** Column of a person on the cloth, in stitches. */
-export const columnOf = (id: PersonId) => placeOf(id).x - LEFT
-export const generationOf = (id: PersonId) => placeOf(id).generation
+export const columnOf = (id: PersonId) => places.get(id)!.x - LEFT
+export const generationOf = (id: PersonId) => places.get(id)!.generation
 
 type Pattern = readonly string[]
-type Certainty = 'sure' | 'likely' | 'guess'
 
 export const flowers: Record<Certainty, Pattern> = {
   sure: [
@@ -73,11 +73,8 @@ const vase: Pattern = [
   '....XXXXXXX....',
 ]
 
-const certainty = (status: Status | undefined): Certainty =>
-  status === 'maybe' ? 'likely' : status === 'hyp' || status === 'open' ? 'guess' : 'sure'
-
 /** Ancestors are full flowers, their brothers and sisters are buds. */
-export const patternFor = (id: PersonId) => (isDirect(id) ? flowers : buds)[certainty(statusOf(id))]
+export const patternFor = (id: PersonId) => (family.isDirect(id) ? flowers : buds)[certaintyOf(family.statusOf(id))]
 
 type Cells = Set<string>
 type Layer = Record<Family, Cells>
@@ -105,30 +102,7 @@ export function patternPath(pattern: Pattern, size = CELL, gap?: number): string
   return toPath(cells, size, gap)
 }
 
-/** Branches that would lie on top of each other, as in second marriages, run in separate rows. */
-function assignLanes() {
-  const lanes = new Map<Union, number>()
-  const taken: { generation: number; lane: number; from: number; to: number }[] = []
-  // the direct line keeps the lowest row
-  const ordered = unions.toSorted((a, b) => Number(b.children.some(isDirect)) - Number(a.children.some(isDirect)))
-  for (const union of ordered) {
-    const xs = [...union.parents, ...union.children].map(columnOf)
-    const branch = { generation: generationOf(union.parents[0]), from: Math.min(...xs), to: Math.max(...xs) }
-    let lane = 0
-    while (
-      taken.some(
-        (t) => t.generation === branch.generation && t.lane === lane && t.from <= branch.to && branch.from <= t.to,
-      )
-    )
-      lane++
-    taken.push({ ...branch, lane })
-    lanes.set(union, lane)
-  }
-  return lanes
-}
-
 function embroider() {
-  const lanes = assignLanes()
   const lines = emptyLayer()
   const blooms = emptyLayer()
 
@@ -141,19 +115,18 @@ function embroider() {
   if (generationOf(rootId) === lastGeneration)
     sewPattern(blooms[getPerson(rootId).family], vase, columnOf(rootId) - 7, lastGeneration * ROW + 20)
 
-  for (const union of unions) {
+  for (const { union, generation, lane, ...branch } of branches) {
     const { parents, children } = union
-    const branchY = generationOf(parents[0]) * ROW + 21 - lanes.get(union)! * 2
-    const branch = lines[getPerson(children[0] ?? parents[0]).family]
-    const xs = [...parents, ...children].map(columnOf)
-    const from = Math.min(...xs)
-    const to = Math.max(...xs)
+    const branchY = generation * ROW + 21 - lane * 2
+    const thread = lines[getPerson(children[0] ?? parents[0]).family]
+    const from = branch.from - LEFT
+    const to = branch.to - LEFT
     for (let x = from; x <= to; x++) {
-      sew(branch, x, branchY)
+      sew(thread, x, branchY)
       // small leaves
       if ((x - from) % 8 === 4 && x < to - 1) {
-        sew(branch, x + 1, branchY + 1)
-        sew(branch, x - 1, branchY - 1)
+        sew(thread, x + 1, branchY + 1)
+        sew(thread, x - 1, branchY - 1)
       }
     }
     for (const id of parents) {
@@ -162,8 +135,8 @@ function embroider() {
     }
     for (const id of children) {
       const p = getPerson(id)
-      const top = generationOf(id) * ROW + (isDirect(id) ? 0 : 4)
-      const solid = certainty(statusOf(id)) === 'sure'
+      const top = generationOf(id) * ROW + (family.isDirect(id) ? 0 : 4)
+      const solid = certaintyOf(family.statusOf(id)) === 'sure'
       for (let y = branchY + 1; y < top; y++) if (solid || y % 2) sew(lines[p.family], columnOf(id), y)
     }
   }

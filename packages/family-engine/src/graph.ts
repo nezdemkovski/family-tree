@@ -1,5 +1,5 @@
 /** The only facts about kinship: who the parents are and who their children are. */
-export type UnionOf<Id> = {
+export type Union<Id> = {
   parents: Id[]
   children: Id[]
   /** those of the children who were adopted; their birth parents can stand in a union of their own */
@@ -8,21 +8,18 @@ export type UnionOf<Id> = {
   divorced?: boolean
 }
 
-export type Step<Id> = {
-  kind: 'up' | 'down' | 'partner'
-  to: Id
-  /** an adoption for a parent and child, a divorce for a couple */
-  special?: boolean
-}
+export type Step<Id> =
+  { kind: 'up' | 'down'; to: Id; adopted: boolean } | { kind: 'partner'; to: Id; divorced: boolean }
 export type Graph<Id> = ReturnType<typeof createGraph<Id>>
 
 const unique = <T>(items: T[]) => [...new Set(items)]
 
-export function createGraph<Id>(unions: UnionOf<Id>[]) {
-  const isAdopted = (union: UnionOf<Id>, id: Id) => union.adopted?.includes(id) ?? false
+export function createGraph<Id>(unions: Union<Id>[]) {
+  const isAdopted = (union: Union<Id>, id: Id) => union.adopted?.includes(id) ?? false
   const childIn = (id: Id) => unions.filter((u) => u.children.includes(id))
   /** Birth parents when they are known, otherwise the adoptive ones: the line the tree follows. */
   const mainUnion = (id: Id) => childIn(id).find((u) => !isAdopted(u, id)) ?? childIn(id).at(0)
+  const mainParentsOf = (id: Id) => mainUnion(id)?.parents ?? []
   const unionsOf = (id: Id) => unions.filter((u) => u.parents.includes(id))
 
   const parentsOf = (id: Id) => unique(childIn(id).flatMap((u) => u.parents))
@@ -32,8 +29,21 @@ export function createGraph<Id>(unions: UnionOf<Id>[]) {
   /** Brothers and sisters who have only one parent in common. */
   const areHalfSiblings = (a: Id, b: Id) => !childIn(a).some((u) => u.children.includes(b)) && siblingsOf(a).includes(b)
 
+  /** Parents, brothers and sisters, partners and children, stepfamily included. */
+  function closeKinOf(id: Id): Id[] {
+    const lasting = (of: Id) => unionsOf(of).flatMap((u) => (u.divorced ? [] : u.parents.filter((p) => p !== of)))
+    return unique([
+      ...parentsOf(id),
+      ...parentsOf(id).flatMap(lasting),
+      ...siblingsOf(id),
+      ...partnersOf(id),
+      ...childrenOf(id),
+      ...lasting(id).flatMap(childrenOf),
+    ]).filter((other) => other !== id)
+  }
+
   /** A person and all their ancestors. */
-  const lineOf = (id: Id): Set<Id> => new Set([id, ...(mainUnion(id)?.parents ?? []).flatMap((p) => [...lineOf(p)])])
+  const lineOf = (id: Id): Set<Id> => new Set([id, ...mainParentsOf(id).flatMap((p) => [...lineOf(p)])])
 
   /**
    * The closest way from one person to another. A blood relation climbs to a common ancestor and
@@ -57,16 +67,16 @@ export function createGraph<Id>(unions: UnionOf<Id>[]) {
       if (!descending)
         for (const union of childIn(id))
           for (const p of union.parents) {
-            const special = isAdopted(union, id)
-            go({ kind: 'up', to: p, special }, special ? 1.5 : 1)
+            const adopted = isAdopted(union, id)
+            go({ kind: 'up', to: p, adopted }, adopted ? 1.5 : 1)
           }
       for (const union of unionsOf(id)) {
         for (const c of union.children) {
-          const special = isAdopted(union, c)
-          go({ kind: 'down', to: c, special }, special ? 1.5 : 1)
+          const adopted = isAdopted(union, c)
+          go({ kind: 'down', to: c, adopted }, adopted ? 1.5 : 1)
         }
-        for (const p of union.parents)
-          if (p !== id) go({ kind: 'partner', to: p, special: union.divorced }, union.divorced ? 1500 : 1000)
+        const { divorced = false } = union
+        for (const p of union.parents) if (p !== id) go({ kind: 'partner', to: p, divorced }, divorced ? 1500 : 1000)
       }
     }
     return null
@@ -76,13 +86,16 @@ export function createGraph<Id>(unions: UnionOf<Id>[]) {
 
   return {
     people,
+    unions,
     mainUnion,
+    mainParentsOf,
     unionsOf,
     parentsOf,
     childrenOf,
     partnersOf,
     siblingsOf,
     areHalfSiblings,
+    closeKinOf,
     lineOf,
     pathBetween,
   }

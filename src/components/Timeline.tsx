@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { familyFilters, families, type FamilyFilter } from '../data/labels'
-import { events } from '../family'
+import { events } from '../family/events'
 import { Chips, SectionHead } from './ui'
 import { ui } from '../i18n/ui'
 

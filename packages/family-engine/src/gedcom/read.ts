@@ -1,12 +1,12 @@
-import type { Life } from '../family/date'
-import type { UnionOf } from '../family/graph'
-import type { Sex } from '../family/kinship'
+import type { Union } from '../graph'
+import type { Life } from '../life'
+import type { Sex } from '../words'
 import { fromGedcomDate } from './date'
 
 type Node = { tag: string; ref?: string; value: string; children: Node[] }
 
 /** GEDCOM is a list of lines with levels; this turns it into a tree. */
-export function parseGedcom(text: string): Node[] {
+function parseGedcom(text: string): Node[] {
   const roots: Node[] = []
   const open: Node[] = []
   text
@@ -47,8 +47,8 @@ export type ReadPerson = {
   unclear: string[]
 }
 
-/** People and families of a GEDCOM file in the shape our tree uses. */
-export function readGedcom(text: string): { people: ReadPerson[]; unions: UnionOf<string>[] } {
+/** People and families of a GEDCOM file in the shape of the engine. */
+export function readGedcom(text: string): { people: ReadPerson[]; unions: Union<string>[] } {
   const records = parseGedcom(text)
   const people = records
     .filter((r) => r.tag === 'INDI' && r.ref)
@@ -95,7 +95,7 @@ export function readGedcom(text: string): { people: ReadPerson[]; unions: UnionO
       ?.children.some((c) => c.tag === 'FAMC' && c.value === familyId && first(c, 'PEDI')?.value === 'adopted') ?? false
   const unions = records
     .filter((r) => r.tag === 'FAM')
-    .map((r): UnionOf<string> => {
+    .map((r): Union<string> => {
       const refs = (...tags: string[]) => tags.flatMap((t) => all(r, t)).map((n) => n.value.slice(1, -1))
       const children = refs('CHIL')
       const adopted = children.filter((c) => adoptedIn(c, r.ref!))

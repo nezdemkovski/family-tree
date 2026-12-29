@@ -2,11 +2,10 @@
 // bun scripts/import-gedcom.ts path/to/file.ged
 // Nothing is written: names need an English spelling, links need evidence, and living people your consent.
 import { readFile } from 'node:fs/promises'
+import { dateRange } from 'family-engine'
+import { nameParts, readGedcom, type ReadPerson } from 'family-engine/gedcom'
 import { people, personIds, unions } from '../src/data/people'
 import type { PersonId } from '../src/data/types'
-import { dateRange } from '../src/family/date'
-import { readGedcom, type ReadPerson } from '../src/gedcom/read'
-import { nameParts } from '../src/gedcom/write'
 
 const path = process.argv[2]
 if (!path) throw new Error('Give a file: bun scripts/import-gedcom.ts family.ged')
@@ -45,7 +44,7 @@ for (const p of file.people) {
   const ours = known.get(p.id)
   if (!ours) continue
   for (const key of ['birth', 'death'] as const) {
-    const [theirs, mine] = [p.life[key], people[ours].life[key as 'birth']]
+    const [theirs, mine] = [p.life[key], people[ours].life[key]]
     if (theirs && theirs !== mine) console.log(`// ${ours}: ${key} ${theirs} in the file, ${mine ?? 'unknown'} here`)
   }
 }

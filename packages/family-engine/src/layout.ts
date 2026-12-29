@@ -1,6 +1,16 @@
-import type { Graph } from './graph'
+import type { Graph, Union } from './graph'
 
 export type Place = { x: number; generation: number }
+/** The line that joins a couple and their children, below the parents' generation. */
+export type Branch<Id> = {
+  union: Union<Id>
+  generation: number
+  from: number
+  to: number
+  /** branches that would lie on top of each other, as in second marriages, have different lanes */
+  lane: number
+}
+export type Layout<Id> = { places: Map<Id, Place>; branches: Branch<Id>[] }
 
 /** A group of people with fixed distances and the room they take in every generation. */
 type Block<Id> = { places: Map<Id, Place>; room: Map<number, [left: number, right: number]> }
@@ -35,7 +45,7 @@ const middle = (xs: number[]) => (Math.min(...xs) + Math.max(...xs)) / 2
  * Places everyone around the root: ancestors above, descendants below. Brothers and sisters stand on
  * the outer side of a couple, so that husband and wife stay next to each other.
  */
-export function layout<Id>(graph: Graph<Id>, root: Id, halfWidth: (id: Id) => number): Map<Id, Place> {
+export function layout<Id>(graph: Graph<Id>, root: Id, halfWidth: (id: Id) => number): Layout<Id> {
   const single = (id: Id, generation: number): Block<Id> => ({
     places: new Map([[id, { x: 0, generation }]]),
     room: new Map([[generation, [-halfWidth(id), halfWidth(id)]]]),
@@ -144,7 +154,27 @@ export function layout<Id>(graph: Graph<Id>, root: Id, halfWidth: (id: Id) => nu
     return { places, room }
   }
 
-  const { places } = withRest(withAncestors(root, 0, 'root'))
-  const top = Math.min(...[...places.values()].map((p) => p.generation))
-  return new Map([...places].map(([id, p]) => [id, { x: Math.round(p.x), generation: p.generation - top }]))
+  const placed = withRest(withAncestors(root, 0, 'root')).places
+  const top = Math.min(...[...placed.values()].map((p) => p.generation))
+  const places = new Map([...placed].map(([id, p]) => [id, { x: Math.round(p.x), generation: p.generation - top }]))
+  return { places, branches: branchesOf(graph, places, graph.lineOf(root)) }
+}
+
+function branchesOf<Id>(graph: Graph<Id>, places: Map<Id, Place>, line: Set<Id>): Branch<Id>[] {
+  const branches = graph.unions
+    .filter((union) => places.has(union.parents[0]))
+    .map((union): Branch<Id> => {
+      const xs = [...union.parents, ...union.children].map((id) => places.get(id)!.x)
+      const { generation } = places.get(union.parents[0])!
+      return { union, generation, from: Math.min(...xs), to: Math.max(...xs), lane: 0 }
+    })
+  // the direct line keeps the lowest lane
+  const isDirect = (branch: Branch<Id>) => branch.union.children.some((id) => line.has(id))
+  const done: Branch<Id>[] = []
+  for (const branch of branches.toSorted((a, b) => Number(isDirect(b)) - Number(isDirect(a)))) {
+    const near = done.filter((b) => b.generation === branch.generation && b.from <= branch.to && branch.from <= b.to)
+    while (near.some((b) => b.lane === branch.lane)) branch.lane++
+    done.push(branch)
+  }
+  return branches
 }

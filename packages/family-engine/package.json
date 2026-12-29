@@ -1,0 +1,10 @@
+{
+  "name": "family-engine",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./gedcom": "./src/gedcom/index.ts"
+  }
+}
