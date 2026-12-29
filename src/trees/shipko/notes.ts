@@ -28,6 +28,14 @@ export const questions: Both[] = [
     en: `Did [Maria Zhivzhir](${PersonId.Maria}) have an elder brother, [Aleksey](${OutsiderId.AlekseyZhivzhir})? What was her mother’s name?`,
   },
   {
+    ru: `Какими были отчество, год и место рождения [Дмитрия Лебедева](${PersonId.DmitryLebedev})? Где и когда он женился на [Марии](${PersonId.Maria}) и сохранилось ли свидетельство о браке или разводе?`,
+    en: `What were [Dmitry Lebedev](${PersonId.DmitryLebedev})’s patronymic, year and place of birth? Where and when did he marry [Maria](${PersonId.Maria}), and has a marriage or divorce certificate survived?`,
+  },
+  {
+    ru: `Когда родилась и где похоронена [Прасковья Миланченко](${PersonId.Praskovya})? В каком храме она служила? Правильно ли записана фамилия Миланченко?`,
+    en: `When was [Praskovya Milanchenko](${PersonId.Praskovya}) born and where is she buried? In which church did she serve? Is the surname Milanchenko written correctly?`,
+  },
+  {
     ru: `Чем занималась [Мария Ефремовна](${PersonId.Maria}) во время войны? Сохранились ли документы или награды?`,
     en: `What did [Maria Efremovna](${PersonId.Maria}) do during the war? Have any documents or awards survived?`,
   },

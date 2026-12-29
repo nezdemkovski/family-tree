@@ -266,4 +266,20 @@ export const searches: SearchData[] = [
     },
     date: '2026-12-29',
   },
+  {
+    where: { ru: 'Общий поиск в интернете', en: 'General web search' },
+    what: {
+      ru: `[Прасковья](${PersonId.Praskovya}) и [Иван](${PersonId.IvanMilanchenko}) Миланченко, конезавод № 33`,
+      en: `[Praskovya](${PersonId.Praskovya}) and [Ivan](${PersonId.IvanMilanchenko}) Milanchenko, stud farm no. 33`,
+    },
+    result: {
+      ru: 'Людей не нашли. Место установлено: конзавод № 33 — прежнее название посёлка Восход Новокубанского района. По журналу «Золотой мустанг», конный завод «Восход» получил этот номер в 1924 году',
+      en: 'The people were not found. The place is identified: Konzavod No. 33 is the former name of the settlement of Voskhod, Novokubansk district. According to the magazine Zolotoy Mustang, the Voskhod stud farm was given this number in 1924',
+    },
+    left: {
+      ru: '«Память народа» по фамилиям Миланченко, Миланченков и Мильченко. Похозяйственные книги посёлка Восход',
+      en: 'Memory of the People for the surnames Milanchenko, Milanchenkov and Milchenko. The household books of the settlement of Voskhod',
+    },
+    date: '2026-12-29',
+  },
 ]

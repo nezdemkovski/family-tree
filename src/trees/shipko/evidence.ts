@@ -87,9 +87,30 @@ export const evidence: EvidenceData<Ids>[] = [
   },
   {
     kind: ClaimKind.Parents,
-    parents: [PersonId.Maria],
+    parents: [PersonId.DmitryLebedev, PersonId.Maria],
     child: PersonId.Elena,
+    reason: {
+      ru: `По рассказу семьи, отчество [Елены](${PersonId.Elena}) согласуется.`,
+      en: `From the family account. [Elena](${PersonId.Elena})’s patronymic agrees with it.`,
+    },
+    status: Status.Family,
+    sources: [SourceId.FamilyAccount],
+  },
+  {
+    kind: ClaimKind.Couple,
+    couple: [PersonId.Praskovya, PersonId.IvanMilanchenko],
     reason: { ru: 'По рассказу семьи.', en: 'From the family account.' },
+    status: Status.Family,
+    sources: [SourceId.FamilyAccount],
+  },
+  {
+    kind: ClaimKind.Parents,
+    parents: [PersonId.Efrem],
+    child: PersonId.Praskovya,
+    reason: {
+      ru: `Семья назвала её родной сестрой [Марии](${PersonId.Maria}), отчество и девичья фамилия совпадают.`,
+      en: `The family named her as [Maria](${PersonId.Maria})’s full sister. The patronymic and maiden name agree.`,
+    },
     status: Status.Family,
     sources: [SourceId.FamilyAccount],
   },

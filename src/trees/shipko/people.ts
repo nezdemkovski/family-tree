@@ -502,14 +502,48 @@ export const people: Record<PersonId, PersonData<Ids>> = {
   },
   [PersonId.Maria]: {
     name: { ru: 'Мария Ефремовна Лебедева (Живжир)', en: 'Maria Efremovna Lebedeva (née\u00a0Zhivzhir)' },
-    life: { birth: '1925' },
+    life: { birth: '1924-09-05' },
     sex: Sex.Female,
     family: Family.Lebedev,
     text: {
-      ru: 'По данным семьи, родом из Гулькевичей или Кропоткина на Кубани.',
-      en: 'According to the family, she came from Gulkevichi or Kropotkin in the Kuban region.',
+      ru: `По данным семьи, родом из Гулькевичей или Кропоткина на Кубани. Была замужем за [Дмитрием Лебедевым](${PersonId.DmitryLebedev}), брак расторгла. Родная сестра [Прасковьи](${PersonId.Praskovya}). Раньше в семье называли и 1925 год рождения, документ предстоит найти.`,
+      en: `According to the family, she came from Gulkevichi or Kropotkin in the Kuban region. She was married to [Dmitry Lebedev](${PersonId.DmitryLebedev}) and divorced him. Full sister of [Praskovya](${PersonId.Praskovya}). The family had earlier given 1925 as her year of birth too, and a document has yet to be found.`,
     },
     lifeSources: { [LifeEventKind.Birth]: [SourceId.FamilyAccount] },
+    sources: [SourceId.FamilyAccount],
+  },
+
+  [PersonId.DmitryLebedev]: {
+    name: { ru: 'Дмитрий Лебедев', en: 'Dmitry Lebedev' },
+    life: {},
+    sex: Sex.Male,
+    family: Family.Lebedev,
+    text: {
+      ru: `Первый известный носитель фамилии Лебедев в этой ветви. Был женат на [Марии Живжир](${PersonId.Maria}), брак расторгнут. Отчество и дату рождения предстоит найти.`,
+      en: `The first known Lebedev in this branch. He was married to [Maria Zhivzhir](${PersonId.Maria}), and they divorced. His patronymic and date of birth have yet to be found.`,
+    },
+    sources: [SourceId.FamilyAccount],
+  },
+  [PersonId.Praskovya]: {
+    name: { ru: 'Прасковья Ефремовна Миланченко (Живжир)', en: 'Praskovya Efremovna Milanchenko (née\u00a0Zhivzhir)' },
+    life: {},
+    sex: Sex.Female,
+    family: Family.Lebedev,
+    text: {
+      ru: `Родная сестра [Марии](${PersonId.Maria}), в семье её звали бабушкой Пашей. Жила в Краснодарском крае, в посёлке Конзавод № 33, ныне Восход Новокубанского района. По рассказу семьи, служила в храме и была известной народной целительницей: лечила людей травами и молитвами. Муж [Иван Миланченко](${PersonId.IvanMilanchenko}).`,
+      en: `Full sister of [Maria](${PersonId.Maria}), known in the family as Granny Pasha. She lived in Krasnodar region, in the settlement of Konzavod No. 33 (“stud farm no. 33”), now Voskhod in Novokubansk district. According to the family, she served in a church and was a well-known folk healer who treated people with herbs and prayers. Her husband was [Ivan Milanchenko](${PersonId.IvanMilanchenko}).`,
+    },
+    sources: [SourceId.FamilyAccount],
+  },
+  [PersonId.IvanMilanchenko]: {
+    name: { ru: 'Иван Миланченко', en: 'Ivan Milanchenko' },
+    life: {},
+    sex: Sex.Male,
+    family: Family.Lebedev,
+    text: {
+      ru: `Муж [Прасковьи Живжир](${PersonId.Praskovya}), в семье его звали дедушкой Ваней. Фамилия записана на слух.`,
+      en: `Husband of [Praskovya Zhivzhir](${PersonId.Praskovya}), known in the family as Grandpa Vanya. The surname was written down by ear.`,
+    },
     sources: [SourceId.FamilyAccount],
   },
 
@@ -604,12 +638,15 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sources: [SourceId.FamilyAccount, SourceId.ArsenLosses, SourceId.BelRadzima],
   },
   [PersonId.Elena]: {
-    name: { ru: 'Елена Лебедева', en: 'Elena Lebedeva' },
+    name: { ru: 'Елена Дмитриевна Лебедева', en: 'Elena Dmitrievna Lebedeva' },
     life: {},
     mayBeLiving: true,
     sex: Sex.Female,
     family: Family.Lebedev,
-    text: { ru: `Дочь [Марии Ефремовны](${PersonId.Maria}).`, en: `Daughter of [Maria Efremovna](${PersonId.Maria}).` },
+    text: {
+      ru: `Дочь [Дмитрия Лебедева](${PersonId.DmitryLebedev}) и [Марии Ефремовны](${PersonId.Maria}).`,
+      en: `Daughter of [Dmitry Lebedev](${PersonId.DmitryLebedev}) and [Maria Efremovna](${PersonId.Maria}).`,
+    },
     sources: [SourceId.FamilyAccount],
   },
   [PersonId.Andrey]: {
@@ -670,8 +707,9 @@ export const unions: Union<PersonId>[] = [
   },
   { parents: [PersonId.LyudmilaLeonidovna, PersonId.Vladimir], children: [PersonId.ElenaLyudmilas] },
   { parents: [PersonId.Egor, PersonId.NatalyaTodorova], children: [PersonId.Alla] },
-  { parents: [PersonId.Maria], children: [PersonId.Elena] },
-  { parents: [PersonId.Efrem], children: [PersonId.Maria] },
+  { parents: [PersonId.DmitryLebedev, PersonId.Maria], children: [PersonId.Elena] },
+  { parents: [PersonId.Praskovya, PersonId.IvanMilanchenko], children: [] },
+  { parents: [PersonId.Efrem], children: [PersonId.Maria, PersonId.Praskovya] },
   { parents: [PersonId.Nikolay, PersonId.Lidia], children: [PersonId.Emelyan, PersonId.AndreyNikolaevich] },
   { parents: [PersonId.Emelyan], children: [PersonId.Leonid] },
   {

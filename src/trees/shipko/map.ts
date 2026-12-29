@@ -194,7 +194,7 @@ const places: PlaceData<Ids>[] = [
     id: PlaceId.Gulkevichi,
     name: { ru: 'Гулькевичи', en: 'Gulkevichi' },
     now: { ru: 'Краснодарский край, Россия', en: 'Krasnodar region, Russia' },
-    years: { ru: '1925', en: '1925' },
+    years: { ru: '1924', en: '1924' },
     lat: 45.3603,
     lon: 40.6944,
     family: Family.Lebedev,
