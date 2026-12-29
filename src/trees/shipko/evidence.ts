@@ -109,6 +109,28 @@ export const evidence: EvidenceData<Ids>[] = [
   },
   {
     kind: ClaimKind.Parents,
+    parents: [PersonId.ArsentyZaryankin],
+    child: PersonId.LidiaZaryankina,
+    reason: {
+      ru: `Семья назвала её родной сестрой [Евгения](${PersonId.EvgenyZaryankin}).`,
+      en: `The family named her as [Evgeny](${PersonId.EvgenyZaryankin})’s full sister.`,
+    },
+    status: Status.Family,
+    sources: [SourceId.FamilyAccount],
+  },
+  {
+    kind: ClaimKind.Parents,
+    parents: [PersonId.ArsentyZaryankin],
+    child: PersonId.SofyaArsentyevna,
+    reason: {
+      ru: `Семья назвала её родной сестрой [Евгения](${PersonId.EvgenyZaryankin}).`,
+      en: `The family named her as [Evgeny](${PersonId.EvgenyZaryankin})’s full sister.`,
+    },
+    status: Status.Family,
+    sources: [SourceId.FamilyAccount],
+  },
+  {
+    kind: ClaimKind.Parents,
     parents: [PersonId.DmitryLebedev, PersonId.Maria],
     child: PersonId.Elena,
     reason: {
@@ -131,14 +153,14 @@ export const evidence: EvidenceData<Ids>[] = [
   },
   {
     kind: ClaimKind.Parents,
-    parents: [PersonId.Maria],
+    parents: [PersonId.MikhailLebedev, PersonId.Maria],
     child: PersonId.VladimirMikhailovich,
     reason: {
-      ru: `По рассказу семьи. Отчество [Владимира](${PersonId.VladimirMikhailovich}) показывает, что его отца звали Михаилом.`,
-      en: `From the family account. [Vladimir](${PersonId.VladimirMikhailovich})’s patronymic shows that his father’s name was Mikhail.`,
+      ru: `Мать назвала семья. Отчество и фамилия [Владимира](${PersonId.VladimirMikhailovich}) совпадают с именем и фамилией мужа [Марии](${PersonId.Maria}) в свидетельстве о браке 1946 года. Документ о рождении предстоит найти.`,
+      en: `The family named the mother. [Vladimir](${PersonId.VladimirMikhailovich})’s patronymic and surname agree with those of [Maria](${PersonId.Maria})’s husband in the marriage certificate of 1946. A birth document has yet to be found.`,
     },
-    status: Status.Family,
-    sources: [SourceId.FamilyAccount],
+    status: Status.Likely,
+    sources: [SourceId.FamilyAccount, SourceId.Marriage1946Maria],
   },
   {
     kind: ClaimKind.Parents,
@@ -160,7 +182,7 @@ export const evidence: EvidenceData<Ids>[] = [
   },
   {
     kind: ClaimKind.Parents,
-    parents: [PersonId.Efrem],
+    parents: [PersonId.Efrem, PersonId.Evdokia],
     child: PersonId.Praskovya,
     reason: {
       ru: `Семья назвала её родной сестрой [Марии](${PersonId.Maria}), отчество и девичья фамилия совпадают.`,
@@ -171,14 +193,32 @@ export const evidence: EvidenceData<Ids>[] = [
   },
   {
     kind: ClaimKind.Parents,
-    parents: [PersonId.Efrem],
+    parents: [PersonId.Efrem, PersonId.Evdokia],
     child: PersonId.Maria,
     reason: {
-      ru: `Семья назвала отчество и девичью фамилию [Марии](${PersonId.Maria}).`,
-      en: `The family gave [Maria](${PersonId.Maria})’s patronymic and maiden name.`,
+      ru: `Оба родителя названы в свидетельстве о рождении.`,
+      en: `Both parents are named in the birth certificate.`,
     },
-    status: Status.Family,
-    sources: [SourceId.FamilyAccount],
+    status: Status.Document,
+    sources: [SourceId.Birth1924Maria],
+  },
+  {
+    kind: ClaimKind.Parents,
+    parents: [PersonId.MitrofanZhivzhir],
+    child: PersonId.Efrem,
+    reason: {
+      ru: `Отчество «Митрофанович» стоит в свидетельстве о рождении [Марии](${PersonId.Maria}).`,
+      en: `The birth certificate of [Maria](${PersonId.Maria}) gives the patronymic Mitrofanovich.`,
+    },
+    status: Status.Document,
+    sources: [SourceId.Birth1924Maria],
+  },
+  {
+    kind: ClaimKind.Couple,
+    couple: [PersonId.MikhailLebedev, PersonId.Maria],
+    reason: { ru: 'Свидетельство о браке от 3 марта 1946 года.', en: 'The marriage certificate of 3 March 1946.' },
+    status: Status.Document,
+    sources: [SourceId.Marriage1946Maria],
   },
   {
     kind: ClaimKind.Parents,

@@ -636,4 +636,25 @@ export const sources: Record<SourceId, SourceData> = {
       },
     ],
   },
+  [SourceId.Birth1924Maria]: {
+    text: {
+      ru: `Повторное свидетельство о рождении [Марии Живжиронко](${PersonId.Maria}), запись № 121 от 8 сентября 1924 года. Выдано Гулькевичским бюро ЗАГС 18 мая, вероятно, 1953 года. Семейный архив.`,
+      en: `Duplicate birth certificate of [Maria Zhivzhironko](${PersonId.Maria}), entry no. 121 of 8 September 1924. Issued by the Gulkevichi registry office on 18 May, probably in 1953. Family archive.`,
+    },
+    links: [],
+  },
+  [SourceId.Marriage1946Maria]: {
+    text: {
+      ru: `Свидетельство о браке № 156 от 3 марта 1946 года: [Михаил Лебедев](${PersonId.MikhailLebedev}) и [Мария Живжирова](${PersonId.Maria}). Семейный архив.`,
+      en: `Marriage certificate no. 156 of 3 March 1946: [Mikhail Lebedev](${PersonId.MikhailLebedev}) and [Maria Zhivzhirova](${PersonId.Maria}). Family archive.`,
+    },
+    links: [],
+  },
+  [SourceId.Passport1980Maria]: {
+    text: {
+      ru: `Паспорт [Марии Ефремовны Лебедевой](${PersonId.Maria}), выдан в Новом Узене 27 февраля 1980 года. Семейный архив.`,
+      en: `Passport of [Maria Efremovna Lebedeva](${PersonId.Maria}), issued in Novy Uzen on 27 February 1980. Family archive.`,
+    },
+    links: [],
+  },
 }

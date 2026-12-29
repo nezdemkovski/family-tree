@@ -198,13 +198,13 @@ const places: PlaceData<Ids>[] = [
     lat: 45.3603,
     lon: 40.6944,
     family: Family.Lebedev,
-    isDocumented: false,
+    isDocumented: true,
     text: {
-      ru: `По данным семьи, [Мария Живжир](${PersonId.Maria}) родом из Гулькевичей или соседнего Кропоткина. В том же районе в 1912 году родился [Алексей Ефремович Живжир](${OutsiderId.AlekseyZhivzhir}), возможно, её брат.`,
-      en: `According to the family, [Maria Zhivzhir](${PersonId.Maria}) came from Gulkevichi or from neighbouring Kropotkin. [Aleksey Efremovich Zhivzhir](${OutsiderId.AlekseyZhivzhir}), possibly her brother, was born in the same district in 1912.`,
+      ru: `[Мария Живжир](${PersonId.Maria}) родилась в 1924 году на хуторе Подольском Гулькевичского района. В том же районе в 1912 году родился [Алексей Ефремович Живжир](${OutsiderId.AlekseyZhivzhir}), возможно, её брат.`,
+      en: `[Maria Zhivzhir](${PersonId.Maria}) was born in 1924 in the hamlet of Podolsky, Gulkevichi district. [Aleksey Efremovich Zhivzhir](${OutsiderId.AlekseyZhivzhir}), possibly her brother, was born in the same district in 1912.`,
     },
-    people: [PersonId.Maria, PersonId.Efrem],
-    sources: [SourceId.FamilyAccount, SourceId.AlekseyZhivzhir],
+    people: [PersonId.Maria, PersonId.Efrem, PersonId.Evdokia],
+    sources: [SourceId.Birth1924Maria, SourceId.AlekseyZhivzhir],
     on: { [MapView.Far]: { side: Side.Bottom } },
   },
   {

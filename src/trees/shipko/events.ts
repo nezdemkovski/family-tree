@@ -93,4 +93,14 @@ export const events: Record<EventId, FamilyEventData<Ids>> = {
     people: [PersonId.Emelyan],
     sources: [SourceId.Award1945],
   },
+  [EventId.MariaMarriage1946]: {
+    date: '1946-03-03',
+    text: {
+      ru: `[Мария Живжир](${PersonId.Maria}) вышла замуж за [Михаила Лебедева](${PersonId.MikhailLebedev})`,
+      en: `[Maria Zhivzhir](${PersonId.Maria}) married [Mikhail Lebedev](${PersonId.MikhailLebedev})`,
+    },
+    family: Family.Lebedev,
+    people: [PersonId.Maria, PersonId.MikhailLebedev],
+    sources: [SourceId.Marriage1946Maria],
+  },
 }

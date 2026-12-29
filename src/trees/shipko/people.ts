@@ -489,16 +489,38 @@ export const people: Record<PersonId, PersonData<Ids>> = {
   },
 
   // Lebedev and Zhivzhir
-  [PersonId.Efrem]: {
-    name: { ru: 'Ефрем Живжир', en: 'Efrem Zhivzhir' },
+  [PersonId.MitrofanZhivzhir]: {
+    name: { ru: 'Митрофан Живжир', en: 'Mitrofan Zhivzhir' },
     life: {},
     sex: Sex.Male,
     family: Family.Lebedev,
     text: {
-      ru: `Известен по отчеству и девичьей фамилии дочерей. По рассказу семьи, в семье родилось 13 детей, но большинство умерли маленькими. Выросли трое: [Мария](${PersonId.Maria}), [Прасковья](${PersonId.Praskovya}) и брат, который уехал в Петербург, его имя забыто. У Марии был дядя [Трофим](${OutsiderId.Trofim}) из Краснодара. Большинство Живжиров в метриках происходят из села Бересняги под Каневом.`,
-      en: `Known from his daughters’ patronymic and maiden name. According to the family, there were 13 children, but most died young. Three grew up: [Maria](${PersonId.Maria}), [Praskovya](${PersonId.Praskovya}) and a brother who moved to St Petersburg and whose name is forgotten. Maria had an uncle, [Trofim](${OutsiderId.Trofim}), in Krasnodar. Most of the Zhivzhirs in parish registers come from the village of Beresnyagi near Kanev.`,
+      ru: `Известен по отчеству [Ефрема](${PersonId.Efrem}) в свидетельстве о рождении внучки [Марии](${PersonId.Maria}).`,
+      en: `Known from the patronymic of [Efrem](${PersonId.Efrem}) in the birth certificate of his granddaughter [Maria](${PersonId.Maria}).`,
     },
-    sources: [SourceId.FamilyAccount, SourceId.IndexZhivzhir],
+    sources: [SourceId.Birth1924Maria],
+  },
+  [PersonId.Efrem]: {
+    name: { ru: 'Ефрем Митрофанович Живжир', en: 'Efrem Mitrofanovich Zhivzhir' },
+    life: {},
+    sex: Sex.Male,
+    family: Family.Lebedev,
+    text: {
+      ru: `В свидетельстве о рождении [Марии](${PersonId.Maria}) записан как Живжиронко, русский. Жена [Евдокия Ивановна](${PersonId.Evdokia}). По рассказу семьи, у них родилось 13 детей, но большинство умерли маленькими. Выросли трое: [Мария](${PersonId.Maria}), [Прасковья](${PersonId.Praskovya}) и брат, который уехал в Петербург, его имя забыто. У Марии был дядя [Трофим](${OutsiderId.Trofim}) из Краснодара. Большинство Живжиров в метриках происходят из села Бересняги под Каневом.`,
+      en: `The birth certificate of [Maria](${PersonId.Maria}) gives his surname as Zhivzhironko and records him as Russian. His wife was [Evdokia Ivanovna](${PersonId.Evdokia}). According to the family, they had 13 children, but most died young. Three grew up: [Maria](${PersonId.Maria}), [Praskovya](${PersonId.Praskovya}) and a brother who moved to St Petersburg and whose name is forgotten. Maria had an uncle, [Trofim](${OutsiderId.Trofim}), in Krasnodar. Most of the Zhivzhirs in parish registers come from the village of Beresnyagi near Kanev.`,
+    },
+    sources: [SourceId.Birth1924Maria, SourceId.FamilyAccount, SourceId.IndexZhivzhir],
+  },
+  [PersonId.Evdokia]: {
+    name: { ru: 'Евдокия Ивановна Живжир', en: 'Evdokia Ivanovna Zhivzhir' },
+    life: {},
+    sex: Sex.Female,
+    family: Family.Lebedev,
+    text: {
+      ru: `Жена [Ефрема](${PersonId.Efrem}). Названа матерью в свидетельстве о рождении [Марии](${PersonId.Maria}) под фамилией Живжиронко, русская. Девичью фамилию предстоит найти.`,
+      en: `Wife of [Efrem](${PersonId.Efrem}). The birth certificate of [Maria](${PersonId.Maria}) names her as the mother, with the surname Zhivzhironko, and records her as Russian. Her maiden name has yet to be found.`,
+    },
+    sources: [SourceId.Birth1924Maria],
   },
   [PersonId.Maria]: {
     name: { ru: 'Мария Ефремовна Лебедева (Живжир)', en: 'Maria Efremovna Lebedeva (née\u00a0Zhivzhir)' },
@@ -506,21 +528,32 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Female,
     family: Family.Lebedev,
     text: {
-      ru: `По данным семьи, родом из Гулькевичей или Кропоткина на Кубани. Была замужем за [Дмитрием Лебедевым](${PersonId.DmitryLebedev}), брак расторгла. Родная сестра [Прасковьи](${PersonId.Praskovya}). Раньше в семье называли и 1925 год рождения, документ предстоит найти.`,
-      en: `According to the family, she came from Gulkevichi or Kropotkin in the Kuban region. She was married to [Dmitry Lebedev](${PersonId.DmitryLebedev}) and divorced him. Full sister of [Praskovya](${PersonId.Praskovya}). The family had earlier given 1925 as her year of birth too, and a document has yet to be found.`,
+      ru: `Родилась на хуторе Подольском, ныне Гулькевичский район Краснодарского края. Паспорт называет местом рождения Тысячный сельсовет Кавказского района. Девичья фамилия записана по-разному: Живжиронко в свидетельстве о рождении, Живжирова в свидетельстве о браке, а в семье её помнят как Живжир. 3 марта 1946 года вышла замуж за [Михаила Лебедева](${PersonId.MikhailLebedev}) и взяла его фамилию. Дочери [Елена](${PersonId.Elena}) и [Валентина](${PersonId.Valentina}) от [Дмитрия](${PersonId.DmitryLebedev}). В 1980 году получила паспорт в Новом Узене в Казахстане, ныне Жанаозен.`,
+      en: `Born in the hamlet of Podolsky, now in Gulkevichi district, Krasnodar region. Her passport gives Tysyachny village council, Kavkazsky district, as her birthplace. Her maiden name is recorded in different ways: Zhivzhironko in the birth certificate and Zhivzhirova in the marriage certificate, while the family remembers her as Zhivzhir. On 3 March 1946 she married [Mikhail Lebedev](${PersonId.MikhailLebedev}) and took his surname. Her daughters [Elena](${PersonId.Elena}) and [Valentina](${PersonId.Valentina}) are by [Dmitry](${PersonId.DmitryLebedev}). In 1980 she was issued a passport in Novy Uzen in Kazakhstan, now Zhanaozen.`,
     },
-    lifeSources: { [LifeEventKind.Birth]: [SourceId.FamilyAccount] },
-    sources: [SourceId.FamilyAccount],
+    lifeSources: { [LifeEventKind.Birth]: [SourceId.Birth1924Maria, SourceId.Passport1980Maria] },
+    sources: [SourceId.Birth1924Maria, SourceId.Marriage1946Maria, SourceId.Passport1980Maria, SourceId.FamilyAccount],
   },
 
+  [PersonId.MikhailLebedev]: {
+    name: { ru: 'Михаил Стефанович Лебедев', en: 'Mikhail Stefanovich Lebedev' },
+    life: {},
+    sex: Sex.Male,
+    family: Family.Lebedev,
+    text: {
+      ru: `Муж [Марии](${PersonId.Maria}), брак зарегистрирован 3 марта 1946 года. От него она получила фамилию Лебедева. Вероятно, отец [Владимира Михайловича](${PersonId.VladimirMikhailovich}).`,
+      en: `Husband of [Maria](${PersonId.Maria}); the marriage was registered on 3 March 1946. She took the surname Lebedeva from him. He was probably the father of [Vladimir Mikhailovich](${PersonId.VladimirMikhailovich}).`,
+    },
+    sources: [SourceId.Marriage1946Maria, SourceId.FamilyAccount],
+  },
   [PersonId.DmitryLebedev]: {
     name: { ru: 'Дмитрий Лебедев', en: 'Dmitry Lebedev' },
     life: {},
     sex: Sex.Male,
     family: Family.Lebedev,
     text: {
-      ru: `Первый известный носитель фамилии Лебедев в этой ветви. Был женат на [Марии Живжир](${PersonId.Maria}), брак расторгнут. Отчество и дату рождения предстоит найти.`,
-      en: `The first known Lebedev in this branch. He was married to [Maria Zhivzhir](${PersonId.Maria}), and they divorced. His patronymic and date of birth have yet to be found.`,
+      ru: `Отец [Елены](${PersonId.Elena}) и [Валентины](${PersonId.Valentina}). Семья назвала его Лебедевым, но эту фамилию [Мария](${PersonId.Maria}) получила ещё в 1946 году от [Михаила](${PersonId.MikhailLebedev}). Возможно, на самом деле фамилия Дмитрия была другой. Отчество и дату рождения предстоит найти.`,
+      en: `Father of [Elena](${PersonId.Elena}) and [Valentina](${PersonId.Valentina}). The family called him Lebedev, but [Maria](${PersonId.Maria}) already had that surname from [Mikhail](${PersonId.MikhailLebedev}) in 1946, so Dmitry’s real surname may have been different. His patronymic and date of birth have yet to be found.`,
     },
     sources: [SourceId.FamilyAccount],
   },
@@ -642,8 +675,30 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Male,
     family: Family.Zaryankin,
     text: {
-      ru: `Отец [Фёдора](${PersonId.FyodorZaryankin}), муж [Софьи](${PersonId.SofyaZaryankina}). По данным семьи, похоронен в деревне Бель. Дату рождения предстоит найти.`,
-      en: `Father of [Fyodor](${PersonId.FyodorZaryankin}), husband of [Sofya](${PersonId.SofyaZaryankina}). According to the family, he is buried in the village of Bel. His date of birth has yet to be found.`,
+      ru: `Отец [Фёдора](${PersonId.FyodorZaryankin}), муж [Софьи](${PersonId.SofyaZaryankina}), в семье его звали Женей. Сёстры [Лидия](${PersonId.LidiaZaryankina}) и [Софья](${PersonId.SofyaArsentyevna}). По данным семьи, похоронен в деревне Бель. Дату рождения предстоит найти.`,
+      en: `Father of [Fyodor](${PersonId.FyodorZaryankin}), husband of [Sofya](${PersonId.SofyaZaryankina}), called Zhenya in the family. His sisters were [Lidia](${PersonId.LidiaZaryankina}) and [Sofya](${PersonId.SofyaArsentyevna}). According to the family, he is buried in the village of Bel. His date of birth has yet to be found.`,
+    },
+    sources: [SourceId.FamilyAccount],
+  },
+  [PersonId.LidiaZaryankina]: {
+    name: { ru: 'Лидия Арсентьевна Зарянкина', en: 'Lidia Arsentyevna Zaryankina' },
+    life: {},
+    sex: Sex.Female,
+    family: Family.Zaryankin,
+    text: {
+      ru: `Родная сестра [Евгения](${PersonId.EvgenyZaryankin}). По рассказу семьи, в войну вышла замуж в Риге и осталась там. Фамилия по мужу неизвестна.`,
+      en: `Full sister of [Evgeny](${PersonId.EvgenyZaryankin}). According to the family, she married in Riga during the war and stayed there. Her married name is not known.`,
+    },
+    sources: [SourceId.FamilyAccount],
+  },
+  [PersonId.SofyaArsentyevna]: {
+    name: { ru: 'Софья Арсентьевна Зарянкина', en: 'Sofya Arsentyevna Zaryankina' },
+    life: {},
+    sex: Sex.Female,
+    family: Family.Zaryankin,
+    text: {
+      ru: `Родная сестра [Евгения](${PersonId.EvgenyZaryankin}), в семье её звали Соней. По рассказу семьи, жила в Витебской области рядом с братом. Софьей названа и [жена Евгения](${PersonId.SofyaZaryankina}): две ли это женщины, предстоит уточнить.`,
+      en: `Full sister of [Evgeny](${PersonId.EvgenyZaryankin}), called Sonya in the family. According to the family, she lived in Vitebsk region near her brother. [Evgeny’s wife](${PersonId.SofyaZaryankina}) was also named as Sofya, and whether they were two different women has yet to be settled.`,
     },
     sources: [SourceId.FamilyAccount],
   },
@@ -703,8 +758,8 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Male,
     family: Family.Lebedev,
     text: {
-      ru: `Сын [Марии Ефремовны](${PersonId.Maria}), брат [Елены](${PersonId.Elena}) и [Валентины](${PersonId.Valentina}) по матери.`,
-      en: `Son of [Maria Efremovna](${PersonId.Maria}), half-brother of [Elena](${PersonId.Elena}) and [Valentina](${PersonId.Valentina}) on their mother’s side.`,
+      ru: `Сын [Марии Ефремовны](${PersonId.Maria}) и, вероятно, [Михаила Лебедева](${PersonId.MikhailLebedev}), брат [Елены](${PersonId.Elena}) и [Валентины](${PersonId.Valentina}) по матери.`,
+      en: `Son of [Maria Efremovna](${PersonId.Maria}) and probably of [Mikhail Lebedev](${PersonId.MikhailLebedev}), half-brother of [Elena](${PersonId.Elena}) and [Valentina](${PersonId.Valentina}) on their mother’s side.`,
     },
     sources: [SourceId.FamilyAccount],
   },
@@ -775,7 +830,10 @@ export const unions: Union<PersonId>[] = [
   { parents: [PersonId.Anatoly, PersonId.Alla], children: [PersonId.Andrey] },
   { parents: [PersonId.FyodorZaryankin, PersonId.Elena], children: [PersonId.Natalya] },
   { parents: [PersonId.EvgenyZaryankin, PersonId.SofyaZaryankina], children: [PersonId.FyodorZaryankin] },
-  { parents: [PersonId.ArsentyZaryankin], children: [PersonId.EvgenyZaryankin] },
+  {
+    parents: [PersonId.ArsentyZaryankin],
+    children: [PersonId.EvgenyZaryankin, PersonId.LidiaZaryankina, PersonId.SofyaArsentyevna],
+  },
   {
     parents: [PersonId.Leonid, PersonId.Tamara],
     children: [PersonId.EvgenyLeonidovich, PersonId.Anatoly, PersonId.LyudmilaLeonidovna],
@@ -783,10 +841,11 @@ export const unions: Union<PersonId>[] = [
   { parents: [PersonId.LyudmilaLeonidovna, PersonId.Vladimir], children: [PersonId.ElenaLyudmilas] },
   { parents: [PersonId.Egor, PersonId.NatalyaTodorova], children: [PersonId.Alla] },
   { parents: [PersonId.DmitryLebedev, PersonId.Maria], children: [PersonId.Elena, PersonId.Valentina] },
-  { parents: [PersonId.Maria], children: [PersonId.VladimirMikhailovich] },
+  { parents: [PersonId.MikhailLebedev, PersonId.Maria], children: [PersonId.VladimirMikhailovich] },
   { parents: [PersonId.Valentina], children: [PersonId.Igor] },
   { parents: [PersonId.Praskovya, PersonId.IvanMilanchenko], children: [] },
-  { parents: [PersonId.Efrem], children: [PersonId.Maria, PersonId.Praskovya] },
+  { parents: [PersonId.Efrem, PersonId.Evdokia], children: [PersonId.Maria, PersonId.Praskovya] },
+  { parents: [PersonId.MitrofanZhivzhir], children: [PersonId.Efrem] },
   { parents: [PersonId.Nikolay, PersonId.Lidia], children: [PersonId.Emelyan, PersonId.AndreyNikolaevich] },
   { parents: [PersonId.Emelyan], children: [PersonId.Leonid] },
   {

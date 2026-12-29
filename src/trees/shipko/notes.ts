@@ -24,12 +24,16 @@ export const questions: Both[] = [
     en: `When were [Fyodor](${PersonId.FyodorZaryankin}) and [Evgeny](${PersonId.EvgenyZaryankin}) Zaryankin born? What were [Sofya](${PersonId.SofyaZaryankina})’s patronymic and maiden name? Was Evgeny’s father killed in the war? Are there any photographs of the graves in the village of Bel?`,
   },
   {
-    ru: `Как звали брата [Марии Живжир](${PersonId.Maria}), который уехал в Петербург? Не [Алексей](${OutsiderId.AlekseyZhivzhir}) ли это? Как звали их мать? По чьей линии был дядя [Трофим](${OutsiderId.Trofim}) из Краснодара?`,
-    en: `What was the name of [Maria Zhivzhir](${PersonId.Maria})’s brother who moved to St Petersburg? Could he be [Aleksey](${OutsiderId.AlekseyZhivzhir})? What was their mother’s name? On which side was uncle [Trofim](${OutsiderId.Trofim}) of Krasnodar?`,
+    ru: `Как звали брата [Марии Живжир](${PersonId.Maria}), который уехал в Петербург? Не [Алексей](${OutsiderId.AlekseyZhivzhir}) ли это? Какой была девичья фамилия их матери, [Евдокии Ивановны](${PersonId.Evdokia})? По чьей линии был дядя [Трофим](${OutsiderId.Trofim}) из Краснодара?`,
+    en: `What was the name of [Maria Zhivzhir](${PersonId.Maria})’s brother who moved to St Petersburg? Could he be [Aleksey](${OutsiderId.AlekseyZhivzhir})? What was the maiden name of their mother, [Evdokia Ivanovna](${PersonId.Evdokia})? On which side was uncle [Trofim](${OutsiderId.Trofim}) of Krasnodar?`,
   },
   {
-    ru: `Какими были отчество, год и место рождения [Дмитрия Лебедева](${PersonId.DmitryLebedev})? Где и когда он женился на [Марии](${PersonId.Maria}) и сохранилось ли свидетельство о браке или разводе?`,
-    en: `What were [Dmitry Lebedev](${PersonId.DmitryLebedev})’s patronymic, year and place of birth? Where and when did he marry [Maria](${PersonId.Maria}), and has a marriage or divorce certificate survived?`,
+    ru: `Какими были фамилия, отчество, год и место рождения [Дмитрия](${PersonId.DmitryLebedev}), отца [Елены](${PersonId.Elena}) и [Валентины](${PersonId.Valentina})? Был ли он женат на [Марии](${PersonId.Maria}) и когда она рассталась с [Михаилом Лебедевым](${PersonId.MikhailLebedev})? Ответ может быть в свидетельстве о рождении дочери.`,
+    en: `What were the surname, patronymic, year and place of birth of [Dmitry](${PersonId.DmitryLebedev}), the father of [Elena](${PersonId.Elena}) and [Valentina](${PersonId.Valentina})? Was he married to [Maria](${PersonId.Maria}), and when did she part from [Mikhail Lebedev](${PersonId.MikhailLebedev})? A daughter’s birth certificate may give the answer.`,
+  },
+  {
+    ru: `Звали ли Софьей и [жену](${PersonId.SofyaZaryankina}), и [сестру](${PersonId.SofyaArsentyevna}) [Евгения Зарянкина](${PersonId.EvgenyZaryankin}), или имя одной из них другое? Какую фамилию носила [Лидия](${PersonId.LidiaZaryankina}) в Риге?`,
+    en: `Were both the [wife](${PersonId.SofyaZaryankina}) and the [sister](${PersonId.SofyaArsentyevna}) of [Evgeny Zaryankin](${PersonId.EvgenyZaryankin}) called Sofya, or did one of them have another name? What was [Lidia](${PersonId.LidiaZaryankina})’s surname in Riga?`,
   },
   {
     ru: `Когда родилась и где похоронена [Прасковья Миланченко](${PersonId.Praskovya})? В каком храме она служила? Правильно ли записана фамилия Миланченко?`,
@@ -104,6 +108,14 @@ export const todos: TodoData[] = [
 ]
 
 export const doubts: DoubtData<Ids>[] = [
+  {
+    title: { ru: 'Живжир, Живжирова или Живжиронко.', en: 'Zhivzhir, Zhivzhirova or Zhivzhironko.' },
+    text: {
+      ru: `Девичья фамилия [Марии](${PersonId.Maria}) записана в документах по-разному: в свидетельстве о рождении Живжиронко, в свидетельстве о браке Живжирова. В семье говорят Живжир. Год, место, имя и отчество указывают на одного человека. Искать семью нужно под всеми тремя вариантами.`,
+      en: `Documents record [Maria](${PersonId.Maria})’s maiden name differently: Zhivzhironko in the birth certificate and Zhivzhirova in the marriage certificate. The family says Zhivzhir. The year, place, first name and patronymic point to one person. The family should be searched for under all three spellings.`,
+    },
+    sources: [SourceId.Birth1924Maria, SourceId.Marriage1946Maria, SourceId.FamilyAccount],
+  },
   {
     title: { ru: 'Сословие Шентябиных.', en: 'The estate of the Shentyabins.' },
     text: {

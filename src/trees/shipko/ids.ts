@@ -46,8 +46,11 @@ export enum PersonId {
   Nikolay1915 = 'nikolay-1915',
   Egor = 'egor',
   NatalyaTodorova = 'natalya-todorova',
+  MitrofanZhivzhir = 'mitrofan-zhivzhir',
   Efrem = 'efrem',
+  Evdokia = 'evdokia',
   Maria = 'maria',
+  MikhailLebedev = 'mikhail-lebedev',
   DmitryLebedev = 'dmitry-lebedev',
   Praskovya = 'praskovya',
   IvanMilanchenko = 'ivan-milanchenko',
@@ -59,6 +62,8 @@ export enum PersonId {
   Alla = 'alla',
   ArsentyZaryankin = 'arsenty-zaryankin',
   EvgenyZaryankin = 'evgeny-zaryankin',
+  LidiaZaryankina = 'lidia-zaryankina',
+  SofyaArsentyevna = 'sofya-arsentyevna',
   SofyaZaryankina = 'sofya-zaryankina',
   FyodorZaryankin = 'fyodor-zaryankin',
   Elena = 'elena',
@@ -150,6 +155,9 @@ export enum SourceId {
   BelRadzima = 'bel-radzima',
   AlekseyZhivzhir = 'aleksey-zhivzhir',
   IndexZhivzhir = 'index-zhivzhir',
+  Birth1924Maria = 'birth-1924-maria',
+  Marriage1946Maria = 'marriage-1946-maria',
+  Passport1980Maria = 'passport-1980-maria',
 }
 
 /** The value is the file name in images/scans. */
@@ -215,6 +223,9 @@ export enum ScanId {
   Emelyan1945 = '1945-emelyan-berlin',
   Ivan1945 = '1945-ivan-medal',
   AndreyAward1945 = '1945-andrey-slava',
+  Maria1924 = '1924-maria-zhivzhir',
+  MariaMarriage1946 = '1946-maria-lebedeva-brak',
+  MariaPassport1980 = '1980-maria-lebedeva-pasport',
   IvanFyodorovich = 'ivan-fyodorovich',
 }
 
@@ -266,6 +277,7 @@ export enum EventId {
   EmelyanDonets1943 = 'emelyan-donets-1943',
   EmelyanVistula1944 = 'emelyan-vistula-1944',
   EmelyanBerlin1945 = 'emelyan-berlin-1945',
+  MariaMarriage1946 = 'maria-marriage-1946',
 }
 
 export type Ids = {

@@ -744,6 +744,45 @@ export const scans: ScanData<Ids>[] = [
     people: [PersonId.AndreyFedotovich],
   },
   {
+    file: ScanId.Maria1924,
+    year: '1924',
+    title: { ru: 'Мария Живжиронко, свидетельство о рождении', en: 'Maria Zhivzhironko, birth certificate' },
+    caption: {
+      ru: `[Мария](${PersonId.Maria}) родилась 5 сентября 1924 года на хуторе Подольском, запись № 121 от 8 сентября. Родители [Ефрем Митрофанович](${PersonId.Efrem}) и [Евдокия Ивановна](${PersonId.Evdokia}) Живжиронко, оба русские. Свидетельство повторное, выдано в Гулькевичах 18 мая. Год выдачи читается неуверенно, вероятно, 1953-й.`,
+      en: `[Maria](${PersonId.Maria}) was born on 5 September 1924 in the hamlet of Podolsky, entry no. 121 of 8 September. The parents are [Efrem Mitrofanovich](${PersonId.Efrem}) and [Evdokia Ivanovna](${PersonId.Evdokia}) Zhivzhironko, both Russian. This is a duplicate, issued in Gulkevichi on 18 May. The year of issue is hard to read, probably 1953.`,
+    },
+    source: SourceId.Birth1924Maria,
+    family: Family.Lebedev,
+    people: [PersonId.Maria, PersonId.Efrem, PersonId.Evdokia],
+  },
+  {
+    file: ScanId.MariaMarriage1946,
+    year: '1946',
+    title: {
+      ru: 'Мария Живжирова и Михаил Лебедев, свидетельство о браке',
+      en: 'Maria Zhivzhirova and Mikhail Lebedev, marriage certificate',
+    },
+    caption: {
+      ru: `Брак № 156 от 3 марта 1946 года: [Михаил Стефанович Лебедев](${PersonId.MikhailLebedev}) и [Мария Ефремовна Живжирова](${PersonId.Maria}). После брака оба Лебедевы. Место регистрации читается неуверенно, вероятно, «Арм. гор. ЗАГС», то есть Армавир.`,
+      en: `Marriage no. 156 of 3 March 1946: [Mikhail Stefanovich Lebedev](${PersonId.MikhailLebedev}) and [Maria Efremovna Zhivzhirova](${PersonId.Maria}). After the marriage both are Lebedev. The place of registration is hard to read, probably “Arm. city registry office”, that is Armavir.`,
+    },
+    source: SourceId.Marriage1946Maria,
+    family: Family.Lebedev,
+    people: [PersonId.Maria, PersonId.MikhailLebedev],
+  },
+  {
+    file: ScanId.MariaPassport1980,
+    year: '1980',
+    title: { ru: 'Мария Лебедева, паспорт', en: 'Maria Lebedeva, passport' },
+    caption: {
+      ru: `Паспорт [Марии Ефремовны Лебедевой](${PersonId.Maria}) выдан 27 февраля 1980 года в Новом Узене Мангышлакской области. Родилась 5 сентября 1924 года, Тысячный сельсовет Кавказского района Краснодарского края. Номер паспорта закрыт.`,
+      en: `The passport of [Maria Efremovna Lebedeva](${PersonId.Maria}), issued on 27 February 1980 in Novy Uzen, Mangyshlak region. Born on 5 September 1924, Tysyachny village council, Kavkazsky district, Krasnodar region. The passport number is covered.`,
+    },
+    source: SourceId.Passport1980Maria,
+    family: Family.Lebedev,
+    people: [PersonId.Maria],
+  },
+  {
     file: ScanId.IvanFyodorovich,
     kind: ScanKind.Portrait,
     title: { ru: 'Иван Шипко, вероятный родственник', en: 'Ivan Shipko, a probable relative' },
