@@ -194,4 +194,38 @@ export const searches: SearchData[] = [
     },
     date: '2026-12-29',
   },
+  {
+    where: {
+      ru: '«Память народа», фамилия Тодоров',
+      en: 'Memory of the People, surname Todorov',
+    },
+    what: {
+      ru: `[Егор Тодоров](${PersonId.Egor}) и другие Тодоровы из Горловки`,
+      en: `[Egor Todorov](${PersonId.Egor}) and other Todorovs of Gorlovka`,
+    },
+    result: {
+      ru: 'Егора или Георгия Тодорова, связанного с Горловкой, среди просмотренных записей нет. Но Тодоровы жили там и до войны: Степан Васильевич, 1910 года рождения, и Иван Назарович, 1910 года рождения, из Новогорловки, Иван Фёдорович, 1915 года рождения, с шахты № 8. Все трое погибли на фронте. Степана в 1944 году призвал Ольшанский военкомат Одесской области, а в Ольшанке жили болгары-переселенцы. Родство с Егором не доказано',
+      en: 'Among the entries viewed there is no Egor or Georgy Todorov linked to Gorlovka. But Todorovs lived there before the war too: Stepan Vasilyevich, born in 1910, and Ivan Nazarovich, born in 1910, of Novogorlovka, and Ivan Fyodorovich, born in 1915, of mine no. 8. All three were killed at the front. Stepan was called up in 1944 by the Olshanka military office of Odessa region, and Olshanka was a settlement of Bulgarian colonists. Their kinship with Egor is not proved',
+    },
+    left: {
+      ru: 'По месту рождения «Сталинская область» просмотрены все пять страниц. По имени Егор просмотрена первая страница, по имени Георгий первые три. Нужны отчество или год рождения Егора',
+      en: 'All five pages for the birthplace “Stalino region” were viewed, but only the first page for the name Egor and the first three for Georgy. Egor’s patronymic or year of birth is needed',
+    },
+    date: '2026-12-29',
+  },
+  {
+    where: {
+      ru: 'Открытый список жертв политических репрессий в СССР',
+      en: 'Open List of victims of political repression in the USSR',
+    },
+    what: {
+      ru: `[Егор](${PersonId.Egor}) или Георгий Тодоров`,
+      en: `[Egor](${PersonId.Egor}) or Georgy Todorov`,
+    },
+    result: {
+      ru: 'Егора Тодорова нет. Прочитаны карточки двух Георгиев. Георгий Иванович, 1920 года рождения, был на спецпоселении, его дело хранится в Одесской области. Георгий Петрович, 1894 года рождения, из села Стыла, записан греком и жил в Сталино. Горловка в карточках не названа',
+      en: 'There is no Egor Todorov. The entries of two Georgys were read. Georgy Ivanovich, born in 1920, was sent to a special settlement, and his file is kept in Odessa region. Georgy Petrovich, born in 1894, of the village of Styla, is recorded as a Greek and lived in Stalino. Neither entry mentions Gorlovka',
+    },
+    date: '2026-12-29',
+  },
 ]
