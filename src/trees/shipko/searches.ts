@@ -247,4 +247,23 @@ export const searches: SearchData[] = [
     },
     date: '2026-12-29',
   },
+  {
+    where: {
+      ru: '«Реабілітовані історією», Днепропетровская область, книга 2; «Болгари Кіровоградщини — жертви комуністичного терору» (2024); общий поиск в интернете',
+      en: '“Rehabilitated by History”, Dnipropetrovsk region, book 2; “Bulgarians of the Kirovohrad Region, Victims of Communist Terror” (2024); general web search',
+    },
+    what: {
+      ru: `[Наталья Тодорова](${PersonId.NatalyaTodorova}) и Тодоровы из Кривого Рога`,
+      en: `[Natalya Todorova](${PersonId.NatalyaTodorova}) and the Todorovs of Krivoy Rog`,
+    },
+    result: {
+      ru: 'Наталья не найдена. В днепропетровской книге один Тодоров: Илья Ананьевич, 1888 года рождения, болгарин родом из Болгарии, расстрелян в 1938 году. Он жил в Солонянском районе. В кировоградской книге трое из Ольшанского района: Антон Яковлевич, Василий Петрович и Демьян Яковлевич. Ни Кривой Рог, ни Горловка у них не названы, родство не доказано',
+      en: 'Natalya was not found. The Dnipropetrovsk book has one Todorov: Ilya Ananyevich, born in 1888, a Bulgarian from Bulgaria, shot in 1938. He lived in Solone district. The Kirovohrad book has three from Olshanka district: Anton Yakovlevich, Vasily Petrovich and Demyan Yakovlevich. Neither Krivoy Rog nor Gorlovka is mentioned for them, and no kinship is proved',
+    },
+    left: {
+      ru: 'Другие книги по Днепропетровской области. «Память народа» по месту рождения «Кривой Рог» и деревья FamilySearch не открылись',
+      en: 'The other books on Dnipropetrovsk region. Memory of the People for the birthplace Krivoy Rog and the FamilySearch trees did not open',
+    },
+    date: '2026-12-29',
+  },
 ]

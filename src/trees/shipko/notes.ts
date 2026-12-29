@@ -32,8 +32,12 @@ export const questions: Both[] = [
     en: `What did [Maria Efremovna](${PersonId.Maria}) do during the war? Have any documents or awards survived?`,
   },
   {
-    ru: `Какими были отчество, год и место рождения [Егора Тодорова](${PersonId.Egor})? Приехал он из самой Болгарии или из болгарских сёл Украины, Бессарабии или Крыма? Как звали мать [Аллы](${PersonId.Alla})?`,
-    en: `What were [Egor Todorov](${PersonId.Egor})’s patronymic, year and place of birth? Did he come from Bulgaria itself or from the Bulgarian villages of Ukraine, Bessarabia or Crimea? What was the name of [Alla](${PersonId.Alla})’s mother?`,
+    ru: `Какими были отчество, год и место рождения [Егора Тодорова](${PersonId.Egor})? Приехал он из самой Болгарии или из болгарских сёл Украины, Бессарабии или Крыма?`,
+    en: `What were [Egor Todorov](${PersonId.Egor})’s patronymic, year and place of birth? Did he come from Bulgaria itself or from the Bulgarian villages of Ukraine, Bessarabia or Crimea?`,
+  },
+  {
+    ru: `Какими были девичья фамилия и отчество [Натальи Тодоровой](${PersonId.NatalyaTodorova})? Родственники в Кривом Роге были с её стороны или со стороны [Егора](${PersonId.Egor}), и какие у них фамилии?`,
+    en: `What were [Natalya Todorova](${PersonId.NatalyaTodorova})’s maiden name and patronymic? Were the relatives in Krivoy Rog on her side or on [Egor](${PersonId.Egor})’s, and what were their surnames?`,
   },
   {
     ru: 'Сохранилась ли газетная статья о Шипко, руководителе колхоза в районе Щёлкино? В каком году она вышла?',

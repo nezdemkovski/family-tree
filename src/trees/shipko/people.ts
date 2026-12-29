@@ -476,6 +476,18 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sources: [SourceId.FamilyAccount],
   },
 
+  [PersonId.NatalyaTodorova]: {
+    name: { ru: 'Наталья Тодорова', en: 'Natalya Todorova' },
+    life: {},
+    sex: Sex.Female,
+    family: Family.Todorov,
+    text: {
+      ru: `Жена [Егора](${PersonId.Egor}). По рассказу семьи, в Кривом Роге жили родственники, возможно, с её стороны. Отчество и девичью фамилию предстоит найти.`,
+      en: `Wife of [Egor](${PersonId.Egor}). According to the family, there were relatives in Krivoy Rog, possibly on her side. Her patronymic and maiden name have yet to be found.`,
+    },
+    sources: [SourceId.FamilyAccount],
+  },
+
   // Lebedev and Zhivzhir
   [PersonId.Efrem]: {
     name: { ru: 'Ефрем Живжир', en: 'Efrem Zhivzhir' },
@@ -514,13 +526,69 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     },
     sources: [SourceId.FamilyAccount],
   },
+  // the brother and sister of Anatoly; of the living only the name and kinship are given
+  [PersonId.EvgenyLeonidovich]: {
+    name: { ru: 'Евгений Леонидович Шипко', en: 'Evgeny Leonidovich Shipko' },
+    life: {},
+    mayBeLiving: true,
+    sex: Sex.Male,
+    family: Family.Shipko,
+    text: {
+      ru: `Сын [Леонида](${PersonId.Leonid}) и [Тамары](${PersonId.Tamara}), старший брат [Анатолия](${PersonId.Anatoly}).`,
+      en: `Son of [Leonid](${PersonId.Leonid}) and [Tamara](${PersonId.Tamara}), elder brother of [Anatoly](${PersonId.Anatoly}).`,
+    },
+    sources: [SourceId.FamilyAccount],
+  },
+  [PersonId.LyudmilaLeonidovna]: {
+    name: { ru: 'Людмила Леонидовна Шипко', en: 'Lyudmila Leonidovna Shipko' },
+    life: {},
+    mayBeLiving: true,
+    sex: Sex.Female,
+    family: Family.Shipko,
+    text: {
+      ru: `Дочь [Леонида](${PersonId.Leonid}) и [Тамары](${PersonId.Tamara}), младшая сестра [Анатолия](${PersonId.Anatoly}).`,
+      en: `Daughter of [Leonid](${PersonId.Leonid}) and [Tamara](${PersonId.Tamara}), younger sister of [Anatoly](${PersonId.Anatoly}).`,
+    },
+    sources: [SourceId.FamilyAccount],
+  },
+  [PersonId.Vladimir]: {
+    name: { ru: 'Владимир, муж Людмилы', en: 'Vladimir, husband of Lyudmila' },
+    short: { ru: 'Владимир', en: 'Vladimir' },
+    life: {},
+    mayBeLiving: true,
+    folded: true,
+    sex: Sex.Male,
+    family: Family.Shipko,
+    text: {
+      ru: `Муж [Людмилы](${PersonId.LyudmilaLeonidovna}).`,
+      en: `Husband of [Lyudmila](${PersonId.LyudmilaLeonidovna}).`,
+    },
+    sources: [SourceId.FamilyAccount],
+  },
+  [PersonId.ElenaLyudmilas]: {
+    name: { ru: 'Елена, дочь Людмилы', en: 'Elena, daughter of Lyudmila' },
+    short: { ru: 'Елена', en: 'Elena' },
+    life: {},
+    mayBeLiving: true,
+    folded: true,
+    sex: Sex.Female,
+    family: Family.Shipko,
+    text: {
+      ru: `Дочь [Людмилы](${PersonId.LyudmilaLeonidovna}) и [Владимира](${PersonId.Vladimir}).`,
+      en: `Daughter of [Lyudmila](${PersonId.LyudmilaLeonidovna}) and [Vladimir](${PersonId.Vladimir}).`,
+    },
+    sources: [SourceId.FamilyAccount],
+  },
   [PersonId.Alla]: {
     name: { ru: 'Алла Егоровна Шипко (Тодорова)', en: 'Alla Egorovna Shipko (née\u00a0Todorova)' },
     life: {},
     mayBeLiving: true,
     sex: Sex.Female,
     family: Family.Todorov,
-    text: { ru: `Дочь [Егора Тодорова](${PersonId.Egor}).`, en: `Daughter of [Egor Todorov](${PersonId.Egor}).` },
+    text: {
+      ru: `Дочь [Егора](${PersonId.Egor}) и [Натальи Тодоровых](${PersonId.NatalyaTodorova}). Двоюродная сестра [Тамары Тодоровой](${OutsiderId.TamaraTodorova}).`,
+      en: `Daughter of [Egor](${PersonId.Egor}) and [Natalya Todorova](${PersonId.NatalyaTodorova}). Cousin of [Tamara Todorova](${OutsiderId.TamaraTodorova}).`,
+    },
     sources: [SourceId.FamilyAccount],
   },
   [PersonId.FyodorZaryankin]: {
@@ -596,8 +664,12 @@ export const unions: Union<PersonId>[] = [
   { parents: [PersonId.Andrey, PersonId.Natalya], children: [PersonId.Ekaterina] },
   { parents: [PersonId.Anatoly, PersonId.Alla], children: [PersonId.Andrey] },
   { parents: [PersonId.FyodorZaryankin, PersonId.Elena], children: [PersonId.Natalya] },
-  { parents: [PersonId.Leonid, PersonId.Tamara], children: [PersonId.Anatoly] },
-  { parents: [PersonId.Egor], children: [PersonId.Alla] },
+  {
+    parents: [PersonId.Leonid, PersonId.Tamara],
+    children: [PersonId.EvgenyLeonidovich, PersonId.Anatoly, PersonId.LyudmilaLeonidovna],
+  },
+  { parents: [PersonId.LyudmilaLeonidovna, PersonId.Vladimir], children: [PersonId.ElenaLyudmilas] },
+  { parents: [PersonId.Egor, PersonId.NatalyaTodorova], children: [PersonId.Alla] },
   { parents: [PersonId.Maria], children: [PersonId.Elena] },
   { parents: [PersonId.Efrem], children: [PersonId.Maria] },
   { parents: [PersonId.Nikolay, PersonId.Lidia], children: [PersonId.Emelyan, PersonId.AndreyNikolaevich] },

@@ -45,9 +45,14 @@ export enum PersonId {
   Aleksandr = 'aleksandr',
   Nikolay1915 = 'nikolay-1915',
   Egor = 'egor',
+  NatalyaTodorova = 'natalya-todorova',
   Efrem = 'efrem',
   Maria = 'maria',
   Anatoly = 'anatoly',
+  EvgenyLeonidovich = 'evgeny-leonidovich',
+  LyudmilaLeonidovna = 'lyudmila-leonidovna',
+  Vladimir = 'vladimir',
+  ElenaLyudmilas = 'elena-daughter-of-lyudmila',
   Alla = 'alla',
   FyodorZaryankin = 'fyodor-zaryankin',
   Elena = 'elena',
@@ -223,6 +228,7 @@ export enum PlaceId {
 
 /** People outside the tree who are named in the texts. */
 export enum OutsiderId {
+  TamaraTodorova = 'tamara-todorova',
   KlavdiaShipka = 'klavdia-shipka',
   IvanFyodorovich = 'ivan-fyodorovich',
   GrigoryFyodorovich = 'grigory-fyodorovich',

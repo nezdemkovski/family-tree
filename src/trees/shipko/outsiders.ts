@@ -56,6 +56,10 @@ export const outsiders: Record<OutsiderId, OutsiderData> = {
       en: 'Born in 1912 in Gulkevichi district. Possibly the elder brother of Maria Zhivzhir.',
     },
   },
+  [OutsiderId.TamaraTodorova]: {
+    name: { ru: 'Тамара Тодорова', en: 'Tamara Todorova' },
+    text: { ru: 'Двоюродная сестра Аллы Егоровны.', en: 'A cousin of Alla Egorovna.' },
+  },
   [OutsiderId.KonstantinAntonovich]: {
     name: { ru: 'Константин Антонович Шинтябин', en: 'Konstantin Antonovich Shintyabin' },
     text: {
