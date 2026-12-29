@@ -69,6 +69,25 @@ export const sources: Record<SourceId, SourceData> = {
       },
     ],
   },
+  [SourceId.DmitryCaptivity]: {
+    text: {
+      ru: `Именной список бывших военнопленных из спецлагерей НКВД, направленных в 26-ю запасную бригаду в Моздок, не позднее 26 марта 1942 года: [Шибко Дмитрий Федотович](${PersonId.Dmitry}), № 23. ЦАМО, ф. 58, оп. 818883, д. 1486.`,
+      en: `List of former prisoners of war sent from NKVD special camps to the 26th Reserve Brigade in Mozdok, no later than 26 March 1942: [Dmitry Fedotovich Shibko](${PersonId.Dmitry}), no. 23. TsAMO, fond 58, inv. 818883, file 1486.`,
+    },
+    links: [
+      {
+        href: 'https://pamyat-naroda.ru/heroes/memorial-chelovek_dopolnitelnoe_donesenie81608370/',
+        label: 'pamyat-naroda.ru',
+      },
+    ],
+  },
+  [SourceId.FyodorLosses]: {
+    text: {
+      ru: `«Память народа», пять документов: [Шипко Фёдор Фёдорович](${PersonId.FyodorFyodorovich}), 1912 года рождения. Среди них приказ об исключении из списков, ЦАМО, ф. 33, оп. 11458, д. 262.`,
+      en: `Memory of the People, five documents: [Fyodor Fyodorovich Shipko](${PersonId.FyodorFyodorovich}), born in 1912. They include the order striking him off the lists, TsAMO, fond 33, inv. 11458, file 262.`,
+    },
+    links: [{ href: 'https://pamyat-naroda.ru/heroes/person-hero91062060/', label: 'pamyat-naroda.ru' }],
+  },
   [SourceId.Order1943]: {
     text: {
       ru: `Приказ 99-го армейского пушечного артиллерийского полка № 15/н, 26 июля 1943 года: [Шибко Емельян Николаевич](${PersonId.Emelyan}). ЦАМО, ф. 33, оп. 717037, д. 425.`,

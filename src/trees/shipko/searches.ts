@@ -87,4 +87,37 @@ export const searches: SearchData[] = [
       en: 'A request to the Bulgarian archives needs a patronymic or a year of birth',
     },
   },
+  {
+    where: {
+      ru: '«Память народа» и Книга Памяти Крыма, 29 декабря 2026 года',
+      en: 'Memory of the People and the Crimean Book of Memory, 29 December 2026',
+    },
+    what: {
+      ru: `[Георгий](${PersonId.Georgy}), [Дмитрий](${PersonId.Dmitry}) и [Фёдор Фёдорович](${PersonId.FyodorFyodorovich}) Шипко`,
+      en: `[Georgy](${PersonId.Georgy}), [Dmitry](${PersonId.Dmitry}) and [Fyodor Fyodorovich](${PersonId.FyodorFyodorovich}) Shipko`,
+    },
+    result: {
+      ru: 'Даты подтвердились. Найден список 1942 года, где Дмитрий, вероятно, записан как Шибко',
+      en: 'The dates are confirmed. A list of 1942 was found where Dmitry is probably recorded as Shibko',
+    },
+    left: {
+      ru: 'В Книге Памяти есть Аким Николаевич Шипко, 1918 года рождения, из Ленинского района, и Иван Фёдорович Шипко из Маяк-Салынского. Их родство не проверено',
+      en: 'The Book of Memory also lists Akim Nikolaevich Shipko, born in 1918, of Leninsky district, and Ivan Fyodorovich Shipko of Mayak-Salyn district. Their kinship has not been checked',
+    },
+  },
+  {
+    where: {
+      ru: 'FamilySearch, указатель крымских метрик, 29 декабря 2026 года',
+      en: 'FamilySearch, index of Crimean parish registers, 29 December 2026',
+    },
+    what: {
+      ru: `Смерть [Корнилия Ковалеридзе](${PersonId.Kornily}), рождение [Фёдора Фёдоровича](${PersonId.FyodorFyodorovich})`,
+      en: `The death of [Kornily Kovaleridze](${PersonId.Kornily}), the birth of [Fyodor Fyodorovich](${PersonId.FyodorFyodorovich})`,
+    },
+    result: {
+      ru: 'Обе даты есть в указателе: 7 марта 1889 года и 1 июля 1912 года',
+      en: 'Both dates are in the index: 7 March 1889 and 1 July 1912',
+    },
+    left: { ru: 'Сами записи на снимках не прочитаны', en: 'The records themselves have not been read on the scans' },
+  },
 ]

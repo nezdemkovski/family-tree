@@ -61,7 +61,7 @@ export const events: Record<EventId, FamilyEventData<Ids>> = {
     },
     family: Family.Shipko,
     people: [PersonId.Georgy],
-    sources: [SourceId.GeorgyLosses, SourceId.CrimeaMemoryBook],
+    sources: [SourceId.GeorgyLosses],
   },
   [EventId.EmelyanDonets1943]: {
     date: '1943-07-17',

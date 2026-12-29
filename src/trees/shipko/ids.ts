@@ -65,6 +65,8 @@ export enum SourceId {
   IndexShipka = 'index-shipka',
   CrimeaMemoryBook = 'crimea-memory-book',
   GeorgyLosses = 'georgy-losses',
+  DmitryCaptivity = 'dmitry-captivity',
+  FyodorLosses = 'fyodor-losses',
   Order1943 = 'order-1943',
   Award1944 = 'award-1944',
   Award1945 = 'award-1945',

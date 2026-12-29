@@ -133,14 +133,14 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Male,
     family: Family.Shipko,
     text: {
-      ru: 'Родился в Карангите, жил в селе Ленинское. Пропал без вести в июле 1944 года.',
-      en: 'Born in Karangit, lived in the village of Leninskoye. Went missing in July 1944.',
+      ru: 'Родился в Карангите, жил в селе Ленинское. Вероятно, это он под фамилией Шибко записан в списке бывших военнопленных 1942 года: боец 21-го истребительного батальона, освобождён из плена и направлен в запасную бригаду в Моздок. Пропал без вести в июле 1944 года.',
+      en: 'Born in Karangit, lived in the village of Leninskoye. He is probably the Shibko in a 1942 list of former prisoners of war: a private of the 21st Destruction Battalion, freed from captivity and sent to a reserve brigade in Mozdok. Went missing in July 1944.',
     },
     lifeSources: {
       [LifeEventKind.Birth]: [SourceId.Birth1902Dmitry],
       [LifeEventKind.Missing]: [SourceId.CrimeaMemoryBook],
     },
-    sources: [SourceId.Birth1902Dmitry, SourceId.CrimeaMemoryBook],
+    sources: [SourceId.Birth1902Dmitry, SourceId.CrimeaMemoryBook, SourceId.DmitryCaptivity],
   },
   [PersonId.FyodorFyodorovich]: {
     name: { ru: 'Фёдор Фёдорович Шипко', en: 'Fyodor Fyodorovich Shipko' },
@@ -149,14 +149,14 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Male,
     family: Family.Shipko,
     text: {
-      ru: 'Родился в деревне Каялы-Сарт. Лейтенант, пропал без вести в августе 1941 года.',
-      en: 'Born in the village of Kayaly-Sart. A lieutenant who went missing in August 1941.',
+      ru: 'Родился в деревне Каялы-Сарт. В армии с октября 1934 года, младший лейтенант 862-го стрелкового полка. Пропал без вести в августе 1941 года.',
+      en: 'Born in the village of Kayaly-Sart. In the army from October 1934, a junior lieutenant of the 862nd Rifle Regiment. Went missing in August 1941.',
     },
     lifeSources: {
       [LifeEventKind.Birth]: [SourceId.CrimeaMemoryBook, SourceId.IndexShipka],
-      [LifeEventKind.Missing]: [SourceId.CrimeaMemoryBook],
+      [LifeEventKind.Missing]: [SourceId.CrimeaMemoryBook, SourceId.FyodorLosses],
     },
-    sources: [SourceId.IndexShipka, SourceId.CrimeaMemoryBook],
+    sources: [SourceId.IndexShipka, SourceId.CrimeaMemoryBook, SourceId.FyodorLosses],
   },
   [PersonId.Leonid]: {
     name: { ru: 'Леонид Емельянович Шипко', en: 'Leonid Emelyanovich Shipko' },

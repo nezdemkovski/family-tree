@@ -157,10 +157,27 @@ export const doubts: DoubtData<Ids>[] = [
   {
     title: { ru: 'Шипко или Шибко.', en: 'Shipko or Shibko.' },
     text: {
-      ru: `В метриках фамилия написана «Шипка», в военных документах [Емельяна](${PersonId.Emelyan}) «Шибко». Имя, отчество, год рождения и район совпадают.`,
-      en: `Parish registers spell the surname “Шипка” (Shipka), and [Emelyan](${PersonId.Emelyan})’s military documents “Шибко” (Shibko). The first name, patronymic, year of birth and district agree.`,
+      ru: `В метриках фамилия написана «Шипка», в военных документах [Емельяна](${PersonId.Emelyan}) «Шибко». Имя, отчество, год рождения и район совпадают. Так же, «Шибко», в 1942 году записан, вероятно, и [Дмитрий](${PersonId.Dmitry}). По рассказам семьи, раньше фамилия встречалась и в этом виде.`,
+      en: `Parish registers spell the surname “Шипка” (Shipka), and [Emelyan](${PersonId.Emelyan})’s military documents “Шибко” (Shibko). The first name, patronymic, year of birth and district agree. [Dmitry](${PersonId.Dmitry}) was probably recorded as Shibko too, in 1942. According to family accounts, the surname used to occur in this form as well.`,
     },
-    sources: [SourceId.Birth1902Emelyan, SourceId.Award1945, SourceId.EmelyanRoadOfMemory],
+    sources: [
+      SourceId.Birth1902Emelyan,
+      SourceId.Award1945,
+      SourceId.EmelyanRoadOfMemory,
+      SourceId.DmitryCaptivity,
+      SourceId.FamilyAccount,
+    ],
+  },
+  {
+    title: {
+      ru: `Когда пропал [Фёдор Фёдорович](${PersonId.FyodorFyodorovich}).`,
+      en: `When [Fyodor Fyodorovich](${PersonId.FyodorFyodorovich}) went missing.`,
+    },
+    text: {
+      ru: 'В Книге Памяти указан август 1941 года, в списке военкомата 27 августа, в донесении сентябрь, в базе офицеров 1 сентября. В Книге Памяти он лейтенант, в военных документах младший лейтенант.',
+      en: 'The Book of Memory gives August 1941, the list of the military office 27 August, a loss report September and the database of officers 1 September. The Book of Memory calls him a lieutenant, the military documents a junior lieutenant.',
+    },
+    sources: [SourceId.CrimeaMemoryBook, SourceId.FyodorLosses],
   },
   {
     title: { ru: 'Какая Бель.', en: 'Which Bel.' },
