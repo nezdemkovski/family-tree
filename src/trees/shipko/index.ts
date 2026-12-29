@@ -22,8 +22,8 @@ export const shipko: TreeData<Ids> = {
     en: 'The genealogy of Ekaterina Nezdemkovski, née Shipko, based on family accounts, Crimean parish registers from 1873 onwards and military documents. Select a flower to open a biography with its documents and sources.',
   },
   footer: {
-    ru: 'Исследование продолжается: родство старших поколений отчасти держится на рассказах семьи. О ныне живущих родственниках указаны только имя и родство. По состоянию на 29 декабря 2026 года.',
-    en: 'The research continues: kinship in the older generations rests partly on family accounts. For living relatives, only the name and relationship are given. As of 29 December 2026.',
+    ru: 'Исследование продолжается: родство старших поколений отчасти держится на рассказах семьи. О ныне живущих родственниках, как правило, указаны только имя и родство. По состоянию на 29 декабря 2026 года.',
+    en: 'The research continues: kinship in the older generations rests partly on family accounts. For living relatives, as a rule, only the name and relationship are given. As of 29 December 2026.',
   },
   root: PersonId.Ekaterina,
   families: {

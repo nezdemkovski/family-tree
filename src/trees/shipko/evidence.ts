@@ -119,6 +119,39 @@ export const evidence: EvidenceData<Ids>[] = [
     sources: [SourceId.FamilyAccount],
   },
   {
+    kind: ClaimKind.Parents,
+    parents: [PersonId.DmitryLebedev, PersonId.Maria],
+    child: PersonId.Valentina,
+    reason: {
+      ru: `По рассказу семьи, [Валентина](${PersonId.Valentina}) и [Елена](${PersonId.Elena}) родные сёстры. Отчество взято из имени отца.`,
+      en: `From the family account, [Valentina](${PersonId.Valentina}) and [Elena](${PersonId.Elena}) are full sisters. The patronymic is taken from the father’s first name.`,
+    },
+    status: Status.Family,
+    sources: [SourceId.FamilyAccount],
+  },
+  {
+    kind: ClaimKind.Parents,
+    parents: [PersonId.Maria],
+    child: PersonId.VladimirMikhailovich,
+    reason: {
+      ru: `По рассказу семьи. Отчество [Владимира](${PersonId.VladimirMikhailovich}) показывает, что его отца звали Михаилом.`,
+      en: `From the family account. [Vladimir](${PersonId.VladimirMikhailovich})’s patronymic shows that his father’s name was Mikhail.`,
+    },
+    status: Status.Family,
+    sources: [SourceId.FamilyAccount],
+  },
+  {
+    kind: ClaimKind.Parents,
+    parents: [PersonId.Valentina],
+    child: PersonId.Igor,
+    reason: {
+      ru: `По рассказу семьи.`,
+      en: `From the family account.`,
+    },
+    status: Status.Family,
+    sources: [SourceId.FamilyAccount],
+  },
+  {
     kind: ClaimKind.Couple,
     couple: [PersonId.Praskovya, PersonId.IvanMilanchenko],
     reason: { ru: 'По рассказу семьи.', en: 'From the family account.' },
