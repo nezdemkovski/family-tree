@@ -684,16 +684,40 @@ export const scans: ScanData<Ids>[] = [
     people: [PersonId.Emelyan],
   },
   {
+    file: ScanId.Arsenty1943,
+    year: '1943',
+    title: { ru: 'Арсентий Зарянкин убит под Курском', en: 'Arsenty Zaryankin killed near Kursk' },
+    caption: {
+      ru: `Строка № 64. «Зорянкин» [Арсентий Ипатович](${PersonId.ArsentyZaryankin}), красноармеец, ездовой батареи 45-миллиметровых пушек, 1897 года рождения. Убит 16 июля 1943 года. Жена [Ефимия](${PersonId.EvfimiaZaryankina}), Дубровенский район, Бельский сельсовет.`,
+      en: `Line no. 64. “Зорянкин” (Zoryankin) [Arsenty Ipatovich](${PersonId.ArsentyZaryankin}), Red Army private, driver in a battery of 45-mm guns, born in 1897. Killed on 16 July 1943. His wife is [Efimia](${PersonId.EvfimiaZaryankina}), Dubrovno district, Bel village council.`,
+    },
+    source: SourceId.ArsentyLosses1943,
+    family: Family.Zaryankin,
+    people: [PersonId.ArsentyZaryankin, PersonId.EvfimiaZaryankina],
+  },
+  {
+    file: ScanId.Lidia1943,
+    year: '1943',
+    title: { ru: 'Карточка Лидии Зарянкиной', en: 'Card of Lidia Zaryankina' },
+    caption: {
+      ru: `2 сентября 1943 года. «Зырянкина» [Лидия Арсентьевна](${PersonId.LidiaZaryankina}), 1922 года рождения, рядовая, семь классов, белоруска. Работала на заводе имени Петровского в Березниках. Родилась в деревне Бель Дубровенского района.`,
+      en: `2 September 1943. “Зырянкина” (Zyryankina) [Lidia Arsentyevna](${PersonId.LidiaZaryankina}), born in 1922, private, seven years of school, Belarusian. She worked at the Petrovsky plant in Berezniki. Born in the village of Bel, Dubrovno district.`,
+    },
+    source: SourceId.LidiaCard1943,
+    family: Family.Zaryankin,
+    people: [PersonId.LidiaZaryankina],
+  },
+  {
     file: ScanId.Arsen1944,
     year: '1944',
-    title: { ru: 'Арсен Зарянкин из деревни Бель', en: 'Arsen Zaryankin of the village of Bel' },
+    title: { ru: 'Арсентий Зарянкин в списке пропавших', en: 'Arsenty Zaryankin in the list of the missing' },
     caption: {
-      ru: `Строка № 9 в списке потерь Дубровенского района. Арсен Ипатович Зарянкин, 1895 года рождения, из деревни Бель, пропал без вести в мае 1944 года. Возможный родственник [Фёдора Зарянкина](${PersonId.FyodorZaryankin}), родство не доказано.`,
-      en: `Line no. 9 in the list of losses for Dubrovno district. Arsen Ipatovich Zaryankin, born in 1895, of the village of Bel, went missing in May 1944. A possible relative of [Fyodor Zaryankin](${PersonId.FyodorZaryankin}); the kinship is not proven.`,
+      ru: `Строка № 9 в послевоенном списке Дубровенского района. «Арсен Епатович», 1895 года рождения, из деревни Бель, считается пропавшим без вести в мае 1944 года. Жена «Авхимья Андреевна». На самом деле [Арсентий](${PersonId.ArsentyZaryankin}) погиб в июле 1943 года, это видно из донесения его дивизии.`,
+      en: `Line no. 9 in the post-war list of Dubrovno district. “Арсен Епатович” (Arsen Epatovich), born in 1895, of the village of Bel, counted as missing since May 1944. His wife is “Авхимья Андреевна” (Avkhimya Andreevna). In fact [Arsenty](${PersonId.ArsentyZaryankin}) was killed in July 1943, as his division’s report shows.`,
     },
     source: SourceId.ArsenLosses,
     family: Family.Zaryankin,
-    people: [],
+    people: [PersonId.ArsentyZaryankin, PersonId.EvfimiaZaryankina],
   },
   {
     file: ScanId.FyodorCard1944,
@@ -793,6 +817,18 @@ export const scans: ScanData<Ids>[] = [
     source: SourceId.Award1944Trofim,
     family: Family.Lebedev,
     people: [PersonId.TrofimZhivzhir],
+  },
+  {
+    file: ScanId.LidiaGrave,
+    year: '2016',
+    title: { ru: 'Могила Лидии Бареевой в Риге', en: 'Grave of Lidia Bareeva in Riga' },
+    caption: {
+      ru: `Болдерайское кладбище, сектор 26. На камне: «Бареева Лидия Арсентьевна, 23.04.1922 – 19.12.2016». Вероятно, это [Лидия Зарянкина](${PersonId.LidiaZaryankina}).`,
+      en: `Bolderāja cemetery, sector 26. The stone reads “Бареева Лидия Арсентьевна, 23.04.1922 – 19.12.2016” (Lidia Arsentyevna Bareeva). This is probably [Lidia Zaryankina](${PersonId.LidiaZaryankina}).`,
+    },
+    source: SourceId.LidiaGrave,
+    family: Family.Zaryankin,
+    people: [PersonId.LidiaZaryankina],
   },
   {
     file: ScanId.IvanFyodorovich,

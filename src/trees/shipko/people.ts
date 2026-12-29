@@ -669,16 +669,42 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     },
     sources: [SourceId.FamilyAccount],
   },
-  [PersonId.ArsentyZaryankin]: {
-    name: { ru: 'Арсентий Зарянкин', en: 'Arsenty Zaryankin' },
+  [PersonId.IpatZaryankin]: {
+    name: { ru: 'Ипат Зарянкин', en: 'Ipat Zaryankin' },
     life: {},
     sex: Sex.Male,
     family: Family.Zaryankin,
     text: {
-      ru: `Известен по отчеству [Евгения](${PersonId.EvgenyZaryankin}). Возможно, это [Арсен Ипатович Зарянкин](${OutsiderId.ArsenIpatovich}) из деревни Бель, 1895 года рождения, но родство не доказано.`,
-      en: `Known from the patronymic of [Evgeny](${PersonId.EvgenyZaryankin}). He may be [Arsen Ipatovich Zaryankin](${OutsiderId.ArsenIpatovich}) of the village of Bel, born in 1895, but the kinship is not proven.`,
+      ru: `Отец [Арсентия](${PersonId.ArsentyZaryankin}). Известен только по отчеству сына, которое одинаково записано в двух военных документах.`,
+      en: `Father of [Arsenty](${PersonId.ArsentyZaryankin}). Known only from his son’s patronymic, given alike in two war documents.`,
     },
-    sources: [SourceId.FamilyAccount, SourceId.ArsenLosses],
+    sources: [SourceId.ArsentyLosses1943, SourceId.ArsenLosses],
+  },
+  [PersonId.ArsentyZaryankin]: {
+    name: { ru: 'Арсентий Ипатович Зарянкин', en: 'Arsenty Ipatovich Zaryankin' },
+    life: { birth: '1895/1897', death: '1943-07-16' },
+    sex: Sex.Male,
+    family: Family.Zaryankin,
+    text: {
+      ru: `Из деревни Бель Дубровенского района, муж [Евфимии](${PersonId.EvfimiaZaryankina}). Призван в июне 1941 года. Красноармеец, ездовой батареи 45-миллиметровых пушек 800-го стрелкового полка 143-й стрелковой дивизии. Убит 16 июля 1943 года, во время Курской битвы, похоронен в километре западнее деревни Фёдоровка Малоархангельского района. Дома об этом, видимо, не знали: послевоенный список района считает его пропавшим без вести в мае 1944 года. Год рождения в одном документе 1897, в другом 1895.`,
+      en: `Of the village of Bel, Dubrovno district, husband of [Evfimia](${PersonId.EvfimiaZaryankina}). Called up in June 1941. A Red Army private, driver in the battery of 45-mm guns of the 800th Rifle Regiment, 143rd Rifle Division. Killed on 16 July 1943, during the Battle of Kursk, and buried a kilometre west of the village of Fyodorovka, Maloarkhangelsk district. His home district apparently did not know: its post-war list counts him as missing since May 1944. One document gives 1897 as his year of birth, the other 1895.`,
+    },
+    lifeSources: {
+      [LifeEventKind.Birth]: [SourceId.ArsentyLosses1943, SourceId.ArsenLosses],
+      [LifeEventKind.Death]: [SourceId.ArsentyLosses1943],
+    },
+    sources: [SourceId.ArsentyLosses1943, SourceId.ArsenLosses, SourceId.FamilyAccount],
+  },
+  [PersonId.EvfimiaZaryankina]: {
+    name: { ru: 'Евфимия Андреевна Зарянкина', en: 'Evfimia Andreevna Zaryankina' },
+    life: {},
+    sex: Sex.Female,
+    family: Family.Zaryankin,
+    text: {
+      ru: `Жена [Арсентия](${PersonId.ArsentyZaryankin}). В 1943 году записана как Ефимия Ан., после войны как Авхимья Андреевна, жила в деревне Бель. Вероятно, мать [Евгения](${PersonId.EvgenyZaryankin}), [Лидии](${PersonId.LidiaZaryankina}) и [Софьи](${PersonId.SofyaArsentyevna}). Девичья фамилия неизвестна.`,
+      en: `Wife of [Arsenty](${PersonId.ArsentyZaryankin}). Recorded in 1943 as Efimia An. and after the war as Avkhimya Andreevna, living in the village of Bel. Probably the mother of [Evgeny](${PersonId.EvgenyZaryankin}), [Lidia](${PersonId.LidiaZaryankina}) and [Sofya](${PersonId.SofyaArsentyevna}). Her maiden name is not known.`,
+    },
+    sources: [SourceId.ArsentyLosses1943, SourceId.ArsenLosses],
   },
   [PersonId.EvgenyZaryankin]: {
     name: { ru: 'Евгений Арсентьевич Зарянкин', en: 'Evgeny Arsentyevich Zaryankin' },
@@ -686,21 +712,25 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Male,
     family: Family.Zaryankin,
     text: {
-      ru: `Отец [Фёдора](${PersonId.FyodorZaryankin}), муж [Софьи](${PersonId.SofyaZaryankina}), в семье его звали Женей. Сёстры [Лидия](${PersonId.LidiaZaryankina}) и [Софья](${PersonId.SofyaArsentyevna}). По данным семьи, похоронен в деревне Бель. Дату рождения предстоит найти.`,
-      en: `Father of [Fyodor](${PersonId.FyodorZaryankin}), husband of [Sofya](${PersonId.SofyaZaryankina}), called Zhenya in the family. His sisters were [Lidia](${PersonId.LidiaZaryankina}) and [Sofya](${PersonId.SofyaArsentyevna}). According to the family, he is buried in the village of Bel. His date of birth has yet to be found.`,
+      ru: `Сын [Арсентия](${PersonId.ArsentyZaryankin}), отец [Фёдора](${PersonId.FyodorZaryankin}), муж [Софьи](${PersonId.SofyaZaryankina}), в семье его звали Женей. Сёстры [Лидия](${PersonId.LidiaZaryankina}) и [Софья](${PersonId.SofyaArsentyevna}). По данным семьи, похоронен в деревне Бель. Дату рождения предстоит найти.`,
+      en: `Son of [Arsenty](${PersonId.ArsentyZaryankin}), father of [Fyodor](${PersonId.FyodorZaryankin}), husband of [Sofya](${PersonId.SofyaZaryankina}), called Zhenya in the family. His sisters were [Lidia](${PersonId.LidiaZaryankina}) and [Sofya](${PersonId.SofyaArsentyevna}). According to the family, he is buried in the village of Bel. His date of birth has yet to be found.`,
     },
     sources: [SourceId.FamilyAccount],
   },
   [PersonId.LidiaZaryankina]: {
-    name: { ru: 'Лидия Арсентьевна Зарянкина', en: 'Lidia Arsentyevna Zaryankina' },
-    life: {},
+    name: { ru: 'Лидия Арсентьевна Бареева (Зарянкина)', en: 'Lidia Arsentyevna Bareeva (née\u00a0Zaryankina)' },
+    life: { birth: '1922-04-23', death: '2016-12-19' },
     sex: Sex.Female,
     family: Family.Zaryankin,
     text: {
-      ru: `Родная сестра [Евгения](${PersonId.EvgenyZaryankin}). По рассказу семьи, в войну вышла замуж в Риге и осталась там. Фамилия по мужу неизвестна.`,
-      en: `Full sister of [Evgeny](${PersonId.EvgenyZaryankin}). According to the family, she married in Riga during the war and stayed there. Her married name is not known.`,
+      ru: `Родная сестра [Евгения](${PersonId.EvgenyZaryankin}). Родилась в деревне Бель. В войну работала на заводе имени Петровского в Березниках, оттуда её призвали в армию: 3 сентября 1943 года она уехала с эшелоном из Молотова, нынешней Перми. По рассказу семьи, в войну вышла замуж в Риге и осталась там. В 1985 году Лидия Арсентьевна Бареева, родившаяся в 1922 году в Дубровенском районе, награждена орденом Отечественной войны II степени. Похоронена в Риге, на Болдерайском кладбище.`,
+      en: `Full sister of [Evgeny](${PersonId.EvgenyZaryankin}). Born in the village of Bel. During the war she worked at the Petrovsky plant in Berezniki and was called up from there: on 3 September 1943 she left Molotov, now Perm, on a troop train. According to the family, she married in Riga during the war and stayed there. In 1985 Lidia Arsentyevna Bareeva, born in Dubrovno district in 1922, received the Order of the Patriotic War, 2nd class. She is buried in the Bolderāja cemetery in Riga.`,
     },
-    sources: [SourceId.FamilyAccount],
+    lifeSources: {
+      [LifeEventKind.Birth]: [SourceId.LidiaGrave, SourceId.LidiaCard1943],
+      [LifeEventKind.Death]: [SourceId.LidiaGrave],
+    },
+    sources: [SourceId.LidiaCard1943, SourceId.LidiaAward1985, SourceId.LidiaGrave, SourceId.FamilyAccount],
   },
   [PersonId.SofyaArsentyevna]: {
     name: { ru: 'Софья Арсентьевна Зарянкина', en: 'Sofya Arsentyevna Zaryankina' },
@@ -731,11 +761,11 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Male,
     family: Family.Zaryankin,
     text: {
-      ru: `Сын [Евгения](${PersonId.EvgenyZaryankin}) и [Софьи](${PersonId.SofyaZaryankina}). По данным семьи, родился в Белоруссии, вероятно, в августе 1952, 1953 или 1954 года. Похоронен в деревне Бель, там же похоронен его отец. В документах Зарянкины часто встречаются в Бели Дубровенского района Витебской области.`,
-      en: `Son of [Evgeny](${PersonId.EvgenyZaryankin}) and [Sofya](${PersonId.SofyaZaryankina}). According to the family, he was born in Belarus, probably in August of 1952, 1953 or 1954. He is buried in the village of Bel, where his father is buried too. In documents the Zaryankins often appear in Bel, Dubrovno district, Vitebsk region.`,
+      ru: `Сын [Евгения](${PersonId.EvgenyZaryankin}) и [Софьи](${PersonId.SofyaZaryankina}). По данным семьи, родился в Белоруссии, вероятно, в августе 1952, 1953 или 1954 года. Похоронен в деревне Бель, там же похоронен его отец. Это Бель Дубровенского района Витебской области: оттуда его дед [Арсентий](${PersonId.ArsentyZaryankin}) и тётя [Лидия](${PersonId.LidiaZaryankina}).`,
+      en: `Son of [Evgeny](${PersonId.EvgenyZaryankin}) and [Sofya](${PersonId.SofyaZaryankina}). According to the family, he was born in Belarus, probably in August of 1952, 1953 or 1954. He is buried in the village of Bel, where his father is buried too. This is Bel in Dubrovno district, Vitebsk region, the home of his grandfather [Arsenty](${PersonId.ArsentyZaryankin}) and his aunt [Lidia](${PersonId.LidiaZaryankina}).`,
     },
     lifeSources: { [LifeEventKind.Birth]: [SourceId.FamilyAccount] },
-    sources: [SourceId.FamilyAccount, SourceId.ArsenLosses, SourceId.BelRadzima],
+    sources: [SourceId.FamilyAccount, SourceId.ArsenLosses, SourceId.LidiaCard1943],
   },
   [PersonId.Elena]: {
     name: { ru: 'Елена Дмитриевна Лебедева', en: 'Elena Dmitrievna Lebedeva' },
@@ -840,9 +870,10 @@ export const unions: Union<PersonId>[] = [
   { parents: [PersonId.Andrey, PersonId.Natalya], children: [PersonId.Ekaterina] },
   { parents: [PersonId.Anatoly, PersonId.Alla], children: [PersonId.Andrey] },
   { parents: [PersonId.FyodorZaryankin, PersonId.Elena], children: [PersonId.Natalya] },
+  { parents: [PersonId.IpatZaryankin], children: [PersonId.ArsentyZaryankin] },
   { parents: [PersonId.EvgenyZaryankin, PersonId.SofyaZaryankina], children: [PersonId.FyodorZaryankin] },
   {
-    parents: [PersonId.ArsentyZaryankin],
+    parents: [PersonId.ArsentyZaryankin, PersonId.EvfimiaZaryankina],
     children: [PersonId.EvgenyZaryankin, PersonId.LidiaZaryankina, PersonId.SofyaArsentyevna],
   },
   {

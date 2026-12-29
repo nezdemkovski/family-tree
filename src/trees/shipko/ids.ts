@@ -61,7 +61,9 @@ export enum PersonId {
   Vladimir = 'vladimir',
   ElenaLyudmilas = 'elena-daughter-of-lyudmila',
   Alla = 'alla',
+  IpatZaryankin = 'ipat-zaryankin',
   ArsentyZaryankin = 'arsenty-zaryankin',
+  EvfimiaZaryankina = 'evfimia-zaryankina',
   EvgenyZaryankin = 'evgeny-zaryankin',
   LidiaZaryankina = 'lidia-zaryankina',
   SofyaArsentyevna = 'sofya-arsentyevna',
@@ -162,6 +164,11 @@ export enum SourceId {
   LowisWikipedia = 'lowis-wikipedia',
   LowisForum = 'lowis-forum',
   Award1944Trofim = 'award-1944-trofim',
+  ArsentyLosses1943 = 'arsenty-losses-1943',
+  LidiaCard1943 = 'lidia-card-1943',
+  LidiaAward1985 = 'lidia-award-1985',
+  LidiaGrave = 'lidia-grave',
+  BelParish = 'bel-parish',
 }
 
 /** The value is the file name in images/scans. */
@@ -231,6 +238,9 @@ export enum ScanId {
   MariaMarriage1946 = '1946-maria-lebedeva-brak',
   MariaPassport1980 = '1980-maria-lebedeva-pasport',
   Trofim1944 = '1944-trofim-zhivzhirenko',
+  Arsenty1943 = '1943-arsenty-zaryankin',
+  Lidia1943 = '1943-lidia-zaryankina',
+  LidiaGrave = '2016-lidia-bareeva-mogila',
   IvanFyodorovich = 'ivan-fyodorovich',
 }
 
@@ -253,7 +263,6 @@ export enum PlaceId {
 
 /** People outside the tree who are named in the texts. */
 export enum OutsiderId {
-  ArsenIpatovich = 'arsen-ipatovich',
   TamaraTodorova = 'tamara-todorova',
   KlavdiaShipka = 'klavdia-shipka',
   IvanFyodorovich = 'ivan-fyodorovich',

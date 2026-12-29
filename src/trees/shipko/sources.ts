@@ -683,4 +683,46 @@ export const sources: Record<SourceId, SourceData> = {
     },
     links: [{ href: 'https://pamyat-naroda.ru/heroes/person-hero74863167/', label: 'pamyat-naroda.ru' }],
   },
+  [SourceId.ArsentyLosses1943]: {
+    text: {
+      ru: `Донесение о потерях 143-й стрелковой дивизии, июль 1943 года, № 64: Зорянкин Арсентий Ипатович. ЦАМО, ф. 58, оп. 18001, д. 919.`,
+      en: `Casualty report of the 143rd Rifle Division, July 1943, no. 64: Arsenty Ipatovich Zoryankin. TsAMO, fond 58, opis 18001, delo 919.`,
+    },
+    links: [
+      { href: 'https://pamyat-naroda.ru/heroes/memorial-chelovek_donesenie53406759/', label: 'pamyat-naroda.ru' },
+    ],
+  },
+  [SourceId.LidiaCard1943]: {
+    text: {
+      ru: `Регистрационная карточка Молотовского военно-пересыльного пункта, 2 сентября 1943 года: Зырянкина Лидия Арсентьевна. ЦАМО, оп. 568112, д. 32.`,
+      en: `Registration card of the Molotov military transit point, 2 September 1943: Lidia Arsentyevna Zyryankina. TsAMO, opis 568112, delo 32.`,
+    },
+    links: [{ href: 'https://pamyat-naroda.ru/heroes/memorial-chelovek_vpp30055583/', label: 'pamyat-naroda.ru' }],
+  },
+  [SourceId.LidiaAward1985]: {
+    text: {
+      ru: `Юбилейная картотека: Бареева Лидия Арсентьевна, 1922 года рождения, Дубровенский район, орден Отечественной войны II степени, 6 апреля 1985 года.`,
+      en: `Jubilee award index: Lidia Arsentyevna Bareeva, born in 1922, Dubrovno district, Order of the Patriotic War, 2nd class, 6 April 1985.`,
+    },
+    links: [
+      {
+        href: 'https://pamyat-naroda.ru/heroes/podvig-chelovek_yubileinaya_kartoteka1510818945/',
+        label: 'pamyat-naroda.ru',
+      },
+    ],
+  },
+  [SourceId.LidiaGrave]: {
+    text: {
+      ru: `Латвийская база захоронений Cemety: Лидия Бареева, 23 апреля 1922 — 19 декабря 2016, Болдерайское кладбище, Рига, сектор 26.`,
+      en: `Latvian burial database Cemety: Lidija Barejeva, 23 April 1922 – 19 December 2016, Bolderāja cemetery, Riga, sector 26.`,
+    },
+    links: [{ href: 'https://cemety.lv/public/deceaseds/1915568?type=deceased', label: 'cemety.lv' }],
+  },
+  [SourceId.BelParish]: {
+    text: {
+      ru: `Форум ВГД, список селений Холбнянской волости: Бель, Хоминский православный приход, 66 дворов и 483 жителя.`,
+      en: `VGD forum, list of the settlements of Kholbnya volost: Bel, Khomino Orthodox parish, 66 households and 483 residents.`,
+    },
+    links: [{ href: 'https://forum.vgd.ru/post/4409/117803/p3657607.htm', label: 'forum.vgd.ru' }],
+  },
 }

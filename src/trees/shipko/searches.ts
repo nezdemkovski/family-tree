@@ -355,4 +355,86 @@ export const searches: SearchData[] = [
     },
     date: '2026-12-30',
   },
+  {
+    where: { ru: `«Память народа», Зарянкины из деревни Бель`, en: `Memory of the People, the Zaryankins of Bel` },
+    what: {
+      ru: `[Арсентий](${PersonId.ArsentyZaryankin}), [Евгений](${PersonId.EvgenyZaryankin}), [Лидия](${PersonId.LidiaZaryankina}) и [Софья](${PersonId.SofyaArsentyevna}), написания Зарянкин, Зорянкин и Зырянкин`,
+      en: `[Arsenty](${PersonId.ArsentyZaryankin}), [Evgeny](${PersonId.EvgenyZaryankin}), [Lidia](${PersonId.LidiaZaryankina}) and [Sofya](${PersonId.SofyaArsentyevna}), spellings Zaryankin, Zoryankin and Zyryankin`,
+    },
+    result: {
+      ru: `Найдены донесение о гибели Арсентия в июле 1943 года (ЦАМО, ф. 58, оп. 18001, д. 919), карточка Лидии (Молотовский пересыльный пункт, оп. 568112, д. 32, стр. 537) и её награда 1985 года под фамилией Бареева. О Евгении и Софье записей нет. Из Бели воевали и Илья Николаевич, Фома Максимович, Иван, Василий и Семён Ефимовичи, Фёдор Иванович Зарянкины, родство с ними не установлено`,
+      en: `Found the report of Arsenty’s death in July 1943 (TsAMO, fond 58, opis 18001, delo 919), Lidia’s card (Molotov transit point, opis 568112, delo 32, page 537) and her award of 1985 under the surname Bareeva. There are no records of Evgeny and Sofya. Other Zaryankins of Bel also served: Ilya Nikolaevich, Foma Maksimovich, Ivan, Vasily and Semyon Efimovich, and Fyodor Ivanovich; no kinship with them is established`,
+    },
+    left: {
+      ru: `Путь Лидии после 3 сентября 1943 года и её воинская часть`,
+      en: `Lidia’s path after 3 September 1943 and her unit`,
+    },
+    date: '2026-12-30',
+  },
+  {
+    where: { ru: `Cemety, захоронения Латвии`, en: `Cemety, burials in Latvia` },
+    what: {
+      ru: `[Лидия](${PersonId.LidiaZaryankina}), фамилия Бареева, и её муж`,
+      en: `[Lidia](${PersonId.LidiaZaryankina}), surname Bareeva, and her husband`,
+    },
+    result: {
+      ru: `Одна Лидия Бареева: 23 апреля 1922 — 19 декабря 2016, Болдерайское кладбище в Риге, есть фотография могилы. На этом кладбище Бареевых-мужчин в базе нет, четверо похоронены на других, связь с ними не видна`,
+      en: `One Lidija Barejeva: 23 April 1922 – 19 December 2016, Bolderāja cemetery in Riga, with a photograph of the grave. The database has no men named Barejevs in that cemetery; four are buried elsewhere, with no visible link`,
+    },
+    left: {
+      ru: `Запись о браке в рижском ЗАГСе. В базе есть не все кладбища`,
+      en: `The marriage record in the Riga civil registry. The database does not cover every cemetery`,
+    },
+    link: 'https://cemety.lv/public/deceaseds/1915568?type=deceased',
+    date: '2026-12-30',
+  },
+  {
+    where: { ru: `Метрики и переписи деревни Бель`, en: `Parish registers and censuses of the village of Bel` },
+    what: {
+      ru: `Предки [Арсентия](${PersonId.ArsentyZaryankin}), отец [Ипат](${PersonId.IpatZaryankin})`,
+      en: `Ancestors of [Arsenty](${PersonId.ArsentyZaryankin}), his father [Ipat](${PersonId.IpatZaryankin})`,
+    },
+    result: {
+      ru: `Бель относилась к Хоминскому приходу. Его книги за 1877, 1881 и 1885 годы лежат в Национальном историческом архиве Беларуси (ф. 2301, оп. 2, д. 33, 35, 148), снимков в сети не нашлось. В указателе FamilySearch Зарянкиных из Могилёвской губернии нет`,
+      en: `Bel belonged to the Khomino parish. Its registers for 1877, 1881 and 1885 are in the National Historical Archives of Belarus (fond 2301, opis 2, files 33, 35, 148); no images were found online. The FamilySearch index has no Zaryankins of Mogilev province`,
+    },
+    left: {
+      ru: `Сами книги, ревизские сказки и перепись 1925 года не прочитаны`,
+      en: `The registers themselves, the census lists and the 1925 census have not been read`,
+    },
+    date: '2026-12-30',
+  },
+  {
+    where: {
+      ru: `Союз возрождения родословных традиций, потери Могилёвской губернии 1914–1918 годов`,
+      en: `Union for the Revival of Genealogical Traditions, casualties of Mogilev province, 1914–1918`,
+    },
+    what: { ru: `Зарянкины, буква З целиком`, en: `Zaryankins, the whole letter З` },
+    result: {
+      ru: `Зарянкиных нет. Есть «Зырянкин Феокт. Ник.» из Горецкого уезда, ранен 23 декабря 1914 года, связь с семьёй не видна`,
+      en: `No Zaryankins. There is Feoktist Nik. Zyryankin of Gorki district, wounded on 23 December 1914, with no visible link to the family`,
+    },
+    left: {
+      ru: `База «Памяти героев Великой войны» не открылась из-за ошибки сертификата`,
+      en: `The database of heroes of the Great War did not open because of a certificate error`,
+    },
+    link: 'https://svrt.ru/1914/mogilev/1914-mogilev-z.pdf',
+    date: '2026-12-30',
+  },
+  {
+    where: {
+      ru: `Книга «Память. Дубровенский район» и базы репрессированных`,
+      en: `The book “Memory. Dubrovno District” and databases of the repressed`,
+    },
+    what: { ru: `Зарянкины из деревни Бель`, en: `Zaryankins of the village of Bel` },
+    result: {
+      ru: `Поиск в сети о репрессированных Зарянкиных ничего не дал`,
+      en: `A web search for repressed Zaryankins gave nothing`,
+    },
+    left: {
+      ru: `Обе книги «Память» (1996 и 1997) не прочитаны, база «Мемориала» не открылась`,
+      en: `Both volumes of “Memory” (1996 and 1997) have not been read, and the Memorial database did not open`,
+    },
+    date: '2026-12-30',
+  },
 ]

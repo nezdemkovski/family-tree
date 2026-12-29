@@ -20,8 +20,8 @@ export const questions: Both[] = [
     en: `Does the family know of [Tamara](${PersonId.Tamara})’s brothers and sisters: [Ekaterina](${PersonId.Ekaterina1909}), [Nadezhda](${PersonId.Nadezhda}), [Maria](${PersonId.Maria1912}), [Aleksandr](${PersonId.Aleksandr}), [Nikolay](${PersonId.Nikolay1915}) and Vasily?`,
   },
   {
-    ru: `Когда родились [Фёдор](${PersonId.FyodorZaryankin}) и [Евгений](${PersonId.EvgenyZaryankin}) Зарянкины? Какими были отчество и девичья фамилия [Софьи](${PersonId.SofyaZaryankina})? Погиб ли отец Евгения на войне? Сохранились ли фотографии могил в деревне Бель?`,
-    en: `When were [Fyodor](${PersonId.FyodorZaryankin}) and [Evgeny](${PersonId.EvgenyZaryankin}) Zaryankin born? What were [Sofya](${PersonId.SofyaZaryankina})’s patronymic and maiden name? Was Evgeny’s father killed in the war? Are there any photographs of the graves in the village of Bel?`,
+    ru: `Когда родились [Фёдор](${PersonId.FyodorZaryankin}) и [Евгений](${PersonId.EvgenyZaryankin}) Зарянкины? Какими были отчество и девичья фамилия [Софьи](${PersonId.SofyaZaryankina})? Сохранились ли фотографии могил в деревне Бель?`,
+    en: `When were [Fyodor](${PersonId.FyodorZaryankin}) and [Evgeny](${PersonId.EvgenyZaryankin}) Zaryankin born? What were [Sofya](${PersonId.SofyaZaryankina})’s patronymic and maiden name? Are there any photographs of the graves in the village of Bel?`,
   },
   {
     ru: `Как звали брата [Марии Живжир](${PersonId.Maria}), который уехал в Петербург? Не [Алексей](${OutsiderId.AlekseyZhivzhir}) ли это? Какой была девичья фамилия их матери, [Евдокии Ивановны](${PersonId.Evdokia})? Помнит ли семья, что дядя [Трофим](${PersonId.TrofimZhivzhir}) из Краснодара воевал и как звали его детей?`,
@@ -32,8 +32,8 @@ export const questions: Both[] = [
     en: `What were the surname, patronymic, year and place of birth of [Dmitry](${PersonId.DmitryLebedev}), the father of [Elena](${PersonId.Elena}) and [Valentina](${PersonId.Valentina})? Was he married to [Maria](${PersonId.Maria}), and when did she part from [Mikhail Lebedev](${PersonId.MikhailLebedev})? A daughter’s birth certificate may give the answer.`,
   },
   {
-    ru: `Звали ли Софьей и [жену](${PersonId.SofyaZaryankina}), и [сестру](${PersonId.SofyaArsentyevna}) [Евгения Зарянкина](${PersonId.EvgenyZaryankin}), или имя одной из них другое? Какую фамилию носила [Лидия](${PersonId.LidiaZaryankina}) в Риге?`,
-    en: `Were both the [wife](${PersonId.SofyaZaryankina}) and the [sister](${PersonId.SofyaArsentyevna}) of [Evgeny Zaryankin](${PersonId.EvgenyZaryankin}) called Sofya, or did one of them have another name? What was [Lidia](${PersonId.LidiaZaryankina})’s surname in Riga?`,
+    ru: `Звали ли Софьей и [жену](${PersonId.SofyaZaryankina}), и [сестру](${PersonId.SofyaArsentyevna}) [Евгения Зарянкина](${PersonId.EvgenyZaryankin}), или имя одной из них другое? Помнит ли семья фамилию Бареева, которую [Лидия](${PersonId.LidiaZaryankina}), вероятно, носила в Риге, и как звали её мужа и детей?`,
+    en: `Were both the [wife](${PersonId.SofyaZaryankina}) and the [sister](${PersonId.SofyaArsentyevna}) of [Evgeny Zaryankin](${PersonId.EvgenyZaryankin}) called Sofya, or did one of them have another name? Does the family remember the surname Bareeva, which [Lidia](${PersonId.LidiaZaryankina}) probably had in Riga, and the names of her husband and children?`,
   },
   {
     ru: `Когда родилась и где похоронена [Прасковья Миланченко](${PersonId.Praskovya})? В каком храме она служила? Правильно ли записана фамилия Миланченко?`,
@@ -61,10 +61,31 @@ export const todos: TodoData[] = [
   {
     title: { ru: 'Зональный государственный архив в Орше', en: 'Zonal State Archives in Orsha' },
     text: {
-      ru: `Похозяйственные книги Бельского сельсовета за 1944–1960 годы, фонд 763. В них семьи записаны по дворам, с годами рождения. Там может быть семья [Фёдора Зарянкина](${PersonId.FyodorZaryankin}).`,
-      en: `Household books of the Bel village council for 1944–1960, fond 763. They list families by household with years of birth, and may include the family of [Fyodor Zaryankin](${PersonId.FyodorZaryankin}).`,
+      ru: `Похозяйственные книги Бельского сельсовета за 1944–1960 годы, фонд 763. В них семьи записаны по дворам, с годами рождения. Там могут быть [Евфимия](${PersonId.EvfimiaZaryankina}), [Евгений](${PersonId.EvgenyZaryankin}) и [Фёдор Зарянкин](${PersonId.FyodorZaryankin}).`,
+      en: `Household books of the Bel village council for 1944–1960, fond 763. They list families by household with years of birth, and may include [Evfimia](${PersonId.EvfimiaZaryankina}), [Evgeny](${PersonId.EvgenyZaryankin}) and [Fyodor Zaryankin](${PersonId.FyodorZaryankin}).`,
     },
     link: { href: 'https://fk.archives.gov.by/fond/15460/', label: { ru: 'Фонд 763:', en: 'Fond 763:' } },
+  },
+  {
+    title: {
+      ru: 'Национальный исторический архив Беларуси в Минске',
+      en: 'National Historical Archives of Belarus in Minsk',
+    },
+    text: {
+      ru: `Метрические книги Хоминской церкви Горецкого уезда, фонд 2301, опись 2, дела 33, 35 и 148 за 1877, 1881 и 1885 годы, и книги разных церквей уезда, опись 1. В них могут быть брак [Ипата](${PersonId.IpatZaryankin}) и рождение [Арсентия](${PersonId.ArsentyZaryankin}), 1895–1897 годы. Есть ли книга за эти годы, нужно спросить в архиве.`,
+      en: `Parish registers of the Khomino church, Gorki district, fond 2301, opis 2, files 33, 35 and 148 for 1877, 1881 and 1885, and the registers of various churches of the district, opis 1. They may hold the marriage of [Ipat](${PersonId.IpatZaryankin}) and the birth of [Arsenty](${PersonId.ArsentyZaryankin}), 1895–1897. The archives should be asked whether a register for those years survives.`,
+    },
+  },
+  {
+    title: { ru: 'Подворная перепись деревни Бель, 1925 год', en: 'Household census of the village of Bel, 1925' },
+    text: {
+      ru: `На странице Бели на Radzima.net одна из участниц пишет, что у неё есть копия переписи, и предлагает поделиться. Там может быть двор [Арсентия](${PersonId.ArsentyZaryankin}) и [Евфимии](${PersonId.EvfimiaZaryankina}) с детьми и их возрастом.`,
+      en: `On the Radzima.net page of Bel a member writes that she has a copy of the census and offers to share it. It may list the household of [Arsenty](${PersonId.ArsentyZaryankin}) and [Evfimia](${PersonId.EvfimiaZaryankina}) with the ages of their children.`,
+    },
+    link: {
+      href: 'https://www.radzima.net/ru/miejsce/bel_1.html',
+      label: { ru: 'Страница деревни:', en: 'Village page:' },
+    },
   },
   {
     title: { ru: 'Архивный отдел Ленинского района Крыма', en: 'Archives of the Leninsky district of Crimea' },
@@ -236,13 +257,5 @@ export const doubts: DoubtData<Ids>[] = [
       SourceId.IvanPortrait,
       SourceId.IndexShipka,
     ],
-  },
-  {
-    title: { ru: 'Какая Бель.', en: 'Which Bel.' },
-    text: {
-      ru: 'По рассказам семьи, деревня находится под Гомелем, в Дубровском районе. По документам Зарянкины жили в Бели Дубровенского района Витебской области. Ответит адрес кладбища или фотография могилы.',
-      en: 'According to family accounts, the village is near Gomel, in Dubrovsky district. In documents the Zaryankins lived in Bel, Dubrovno district, Vitebsk region. The address of the cemetery or a photograph of the grave will settle this.',
-    },
-    sources: [SourceId.FamilyAccount, SourceId.ArsenLosses],
   },
 ]
