@@ -46,6 +46,13 @@ export const sources: Record<SourceId, SourceData> = {
     },
     links: [],
   },
+  [SourceId.FamilyTree]: {
+    text: {
+      ru: `Семейное древо, которое ведёт [Юрий Нездемковский](${PersonId.Yuri}), по состоянию на декабрь 2026 года.`,
+      en: `The family tree kept by [Yuri Nezdemkovski](${PersonId.Yuri}), as of December 2026.`,
+    },
+    links: [],
+  },
   [SourceId.NatalyaAccount]: {
     text: {
       ru: `Рассказы [Натальи Яковлевой](${PersonId.NatalyaYakovleva}), 2026 год.`,

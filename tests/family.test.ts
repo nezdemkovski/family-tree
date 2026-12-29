@@ -25,6 +25,20 @@ describe('our family', () => {
     expect(label(PersonId.VasilyPavlovich, PersonId.Klavdia)).toBe('брат')
     expect(label(PersonId.Pavel, PersonId.VasilyPavlovich)).toBe('вероятно, отец')
   })
+  test('brother, sister and nephew of the root', () => {
+    expect(label(PersonId.Dmitry)).toBe('брат')
+    expect(label(PersonId.Yana)).toBe('сестра')
+    expect(label(PersonId.Michal)).toBe('племянник')
+  })
+  test('the families of the uncles', () => {
+    expect(label(PersonId.Viktor)).toBe('дядя')
+    expect(label(PersonId.Lyudmila)).toBe('жена дяди')
+    expect(label(PersonId.Galina, PersonId.Viktor)).toBe('бывшая жена')
+    expect(label(PersonId.Svetlana, PersonId.Viktor)).toBe('жена')
+    expect(label(PersonId.Sergey)).toBe('двоюродный брат')
+    expect(label(PersonId.Sergey, PersonId.AleksandrViktorovich)).toContain('брат')
+    expect(label(PersonId.Timur)).toBe('двоюродный племянник')
+  })
   test('relatives by marriage', () => {
     expect(label(PersonId.Nikolai, PersonId.NatalyaYakovleva)).toBe('отец мужа')
     expect(label(PersonId.Klavdia, PersonId.Vasily)).toBe('жена')
@@ -52,11 +66,13 @@ describe.each(trees)('the tree of %s', (_, data) => {
   test('branches of different families never touch', () => {
     const branches = unions.map(({ parents, children }) => {
       const xs = [...parents, ...children].map((id) => columnOf(id))
-      return { generation: generationOf(parents[0]), from: Math.min(...xs), to: Math.max(...xs) }
+      return { parents, generation: generationOf(parents[0]), from: Math.min(...xs), to: Math.max(...xs) }
     })
     for (const [i, a] of branches.entries())
       for (const b of branches.slice(i + 1))
-        if (a.generation === b.generation) expect(a.to < b.from || b.to < a.from).toBe(true)
+        // two marriages of one person meet at that person, and the engine draws them on different lanes
+        if (a.generation === b.generation && !a.parents.some((p) => b.parents.includes(p)))
+          expect(a.to < b.from || b.to < a.from).toBe(true)
   })
   test('no one is their own ancestor', () => {
     const parentsOf = (id: string) => unions.filter((u) => u.children.includes(id)).flatMap((u) => u.parents)
