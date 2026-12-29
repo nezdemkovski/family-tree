@@ -146,11 +146,11 @@ export const evidence: EvidenceData<Ids>[] = [
     parents: [PersonId.KonstantinShipka],
     child: PersonId.Fyodor,
     reason: {
-      ru: 'Отчество и фамилия стоят в указателе метрик. Сами записи предстоит прочитать.',
-      en: 'The patronymic and surname are given in the index of parish registers. The records themselves have yet to be read.',
+      ru: `Назван Феодором Константиновым Шипкой в записях 1912 и 1917 годов. Во второй крёстный его сына [Феодот Константинов Шипка](${PersonId.Fedot}) из той же волости.`,
+      en: `Named as Feodor Konstantinov Shipka in the records of 1912 and 1917. In the second, his son’s godfather is [Feodot Konstantinov Shipka](${PersonId.Fedot}) of the same volost.`,
     },
     status: Status.Document,
-    sources: [SourceId.IndexShipka],
+    sources: [SourceId.Birth1912Fyodor, SourceId.Birth1917Grigory],
   },
   {
     kind: ClaimKind.Parents,
@@ -201,11 +201,23 @@ export const evidence: EvidenceData<Ids>[] = [
     parents: [PersonId.Fyodor],
     child: PersonId.FyodorFyodorovich,
     reason: {
-      ru: 'Имя, отчество и год совпадают в указателе метрик и в Книге Памяти.',
-      en: 'The first name, patronymic and year agree in the index of parish registers and in the Book of Memory.',
+      ru: 'Имя, отчество, год и местность совпадают в метрике, в Книге Памяти и в офицерской карточке.',
+      en: 'The first name, patronymic, year and area agree in the parish record, the Book of Memory and the officer’s card.',
     },
     status: Status.Confirmed,
-    sources: [SourceId.IndexShipka, SourceId.CrimeaMemoryBook],
+    sources: [SourceId.Birth1912Fyodor, SourceId.CrimeaMemoryBook, SourceId.FyodorOfficerCard],
+  },
+  {
+    title: {
+      ru: `[Иван Фёдорович Шипко](${OutsiderId.IvanFyodorovich}) ↔ [Фёдор Константинович](${PersonId.Fyodor})`,
+      en: `[Ivan Fyodorovich Shipko](${OutsiderId.IvanFyodorovich}) ↔ [Fyodor Konstantinovich](${PersonId.Fyodor})`,
+    },
+    reason: {
+      ru: `Вероятно, сын. У [Ивана](${OutsiderId.IvanFyodorovich}) и [Фёдора Фёдоровича](${PersonId.FyodorFyodorovich}) одна редкая фамилия, одно отчество и одно село: Пташкино до 1948 года называлось Джелькеджи-Эли, в 1926 году там жили 135 человек. Имён родителей [Ивана](${OutsiderId.IvanFyodorovich}) документы не называют. Доказать родство может запись ЗАГС 1921 года или рассказ его семьи.`,
+      en: `Probably a son. [Ivan](${OutsiderId.IvanFyodorovich}) and [Fyodor Fyodorovich](${PersonId.FyodorFyodorovich}) share a rare surname, a patronymic and a village: Ptashkino was called Dzhelkedzhi-Eli until 1948, and 135 people lived there in 1926. The documents do not name [Ivan](${OutsiderId.IvanFyodorovich})’s parents. A civil register entry of 1921 or an account from his family could prove the kinship.`,
+    },
+    status: Status.Likely,
+    sources: [SourceId.IvanPortrait, SourceId.IvanLosses, SourceId.FyodorOfficerCard, SourceId.Ptashkino],
   },
   {
     kind: ClaimKind.Parents,

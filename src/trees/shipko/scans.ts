@@ -1,4 +1,4 @@
-import type { ScanData } from '../../tree/types'
+import { ScanKind, type ScanData } from '../../tree/types'
 import { Family, OutsiderId, PersonId, ScanId, SourceId, type Ids } from './ids'
 
 export const scans: ScanData<Ids>[] = [
@@ -345,6 +345,18 @@ export const scans: ScanData<Ids>[] = [
     people: [PersonId.Maria1912, PersonId.Konstantin, PersonId.Agrippina, PersonId.PyotrAvdeev],
   },
   {
+    file: ScanId.Fyodor1912,
+    year: '1912',
+    title: { ru: 'Рождение Фёдора Шипки', en: 'Birth of Fyodor Shipka' },
+    caption: {
+      ru: `Запись № 55: [Фёдор](${PersonId.FyodorFyodorovich}) родился 1 июля, крещён 8 июля 1912 года. Отец, крестьянин Келебердянской волости [Феодор Константинов Шипка](${PersonId.Fyodor}), мать Параскева Евфимиева. Крёстная из деревни Марьевки.`,
+      en: `Entry no. 55: [Fyodor](${PersonId.FyodorFyodorovich}) was born on 1 July and baptised on 8 July 1912. The father is [Feodor Konstantinov Shipka](${PersonId.Fyodor}), a peasant of Keleberda volost, the mother is Paraskeva Evfimieva. The godmother is from the village of Maryevka.`,
+    },
+    source: SourceId.Birth1912Fyodor,
+    family: Family.Shipko,
+    people: [PersonId.FyodorFyodorovich, PersonId.Fyodor],
+  },
+  {
     file: ScanId.Aleksandr1913,
     year: '1913',
     title: { ru: 'Рождение Александра', en: 'Birth of Aleksandr' },
@@ -384,6 +396,18 @@ export const scans: ScanData<Ids>[] = [
     people: [PersonId.Nikolay, PersonId.KonstantinShipka],
   },
   {
+    file: ScanId.Grigory1917,
+    year: '1917',
+    title: { ru: 'Рождение Григория Шипки', en: 'Birth of Grigory Shipka' },
+    caption: {
+      ru: `Запись № 16: [Григорий](${OutsiderId.GrigoryFyodorovich}) родился 4 апреля, крещён 8 апреля 1917 года. Родители [Феодор Константинов Шипка](${PersonId.Fyodor}) и Параскева Евфимиева. Крёстный [Феодот Константинов Шипка](${PersonId.Fedot}).`,
+      en: `Entry no. 16: [Grigory](${OutsiderId.GrigoryFyodorovich}) was born on 4 April and baptised on 8 April 1917. The parents are [Feodor Konstantinov Shipka](${PersonId.Fyodor}) and Paraskeva Evfimieva. The godfather is [Feodot Konstantinov Shipka](${PersonId.Fedot}).`,
+    },
+    source: SourceId.Birth1917Grigory,
+    family: Family.Shipko,
+    people: [PersonId.Fyodor, PersonId.Fedot],
+  },
+  {
     file: ScanId.Fyodor1941,
     year: '1941',
     title: { ru: 'Приказ: Фёдор Шипко пропал без вести', en: 'Order: Fyodor Shipko missing in action' },
@@ -412,8 +436,8 @@ export const scans: ScanData<Ids>[] = [
     year: '1941',
     title: { ru: 'Иван Шипко, возможный родственник', en: 'Ivan Shipko, a possible relative' },
     caption: {
-      ru: `Строка № 4. Иван Фёдорович Шипко, 1921 года рождения, призван в июне 1941 года и в том же году попал в плен в Алуште. Он мог быть сыном [Фёдора](${PersonId.Fyodor}), но это не доказано.`,
-      en: `Line no. 4. Ivan Fyodorovich Shipko, born in 1921, was called up in June 1941 and taken prisoner in Alushta the same year. He may have been a son of [Fyodor](${PersonId.Fyodor}), but this is not proven.`,
+      ru: `Строка № 4. [Иван Фёдорович Шипко](${OutsiderId.IvanFyodorovich}), 1921 года рождения, призван в июне 1941 года и в том же году попал в плен в Алуште. Вероятно, сын [Фёдора](${PersonId.Fyodor}).`,
+      en: `Line no. 4. [Ivan Fyodorovich Shipko](${OutsiderId.IvanFyodorovich}), born in 1921, was called up in June 1941 and taken prisoner in Alushta the same year. Probably a son of [Fyodor](${PersonId.Fyodor}).`,
     },
     source: SourceId.IvanLosses,
     family: Family.Shipko,
@@ -480,6 +504,18 @@ export const scans: ScanData<Ids>[] = [
     people: [],
   },
   {
+    file: ScanId.FyodorCard1944,
+    year: '1944',
+    title: { ru: 'Офицерская карточка Фёдора Шипко', en: 'Officer’s card of Fyodor Shipko' },
+    caption: {
+      ru: `Уроженец Маяк-Салынского района, «с. Элькуджиэли», нынешнего Пташкина. На обороте: в сентябре 1941 года [Фёдор](${PersonId.FyodorFyodorovich}) попал в окружение вместе с 197-й дивизией и к своим не вышел.`,
+      en: `Born in Mayak-Salyn district, “с. Элькуджиэли” (the village of Elkudzhieli), now Ptashkino. The back says that in September 1941 [Fyodor](${PersonId.FyodorFyodorovich}) was encircled with the 197th Division and did not get out.`,
+    },
+    source: SourceId.FyodorOfficerCard,
+    family: Family.Shipko,
+    people: [PersonId.FyodorFyodorovich],
+  },
+  {
     file: ScanId.Emelyan1945,
     year: '1945',
     title: { ru: 'Наградной лист: бои в Берлине', en: 'Award recommendation: the fighting in Berlin' },
@@ -490,5 +526,17 @@ export const scans: ScanData<Ids>[] = [
     source: SourceId.Award1945,
     family: Family.Shipko,
     people: [PersonId.Emelyan],
+  },
+  {
+    file: ScanId.IvanFyodorovich,
+    kind: ScanKind.Portrait,
+    title: { ru: 'Иван Шипко, вероятный родственник', en: 'Ivan Shipko, a probable relative' },
+    caption: {
+      ru: `[Иван Фёдорович Шипко](${OutsiderId.IvanFyodorovich}), 1921–2001. Вероятно, младший брат [Фёдора Фёдоровича](${PersonId.FyodorFyodorovich}). В базе снимок растянут в ширину, здесь пропорции исправлены.`,
+      en: `[Ivan Fyodorovich Shipko](${OutsiderId.IvanFyodorovich}), 1921–2001. Probably a younger brother of [Fyodor Fyodorovich](${PersonId.FyodorFyodorovich}). The database shows the photograph stretched in width. Here the proportions are corrected.`,
+    },
+    source: SourceId.IvanPortrait,
+    family: Family.Shipko,
+    people: [],
   },
 ]

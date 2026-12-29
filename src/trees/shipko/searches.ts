@@ -112,10 +112,10 @@ export const searches: SearchData[] = [
       en: `The death of [Kornily Kovaleridze](${PersonId.Kornily}), the birth of [Fyodor Fyodorovich](${PersonId.FyodorFyodorovich})`,
     },
     result: {
-      ru: 'Обе даты есть в указателе: 7 марта 1889 года и 1 июля 1912 года',
-      en: 'Both dates are in the index: 7 March 1889 and 1 July 1912',
+      ru: 'Обе даты есть в указателе: 7 марта 1889 года и 1 июля 1912 года. Запись 1912 года прочитана: плёнка 007801138, часть 5, кадр 113, № 55',
+      en: 'Both dates are in the index: 7 March 1889 and 1 July 1912. The record of 1912 has been read: film 007801138, item 5, frame 113, no. 55',
     },
-    left: { ru: 'Сами записи на снимках не прочитаны', en: 'The records themselves have not been read on the scans' },
+    left: { ru: 'Запись 1889 года на снимке не прочитана', en: 'The record of 1889 has not been read on the scan' },
     date: '2026-12-29',
   },
   {
@@ -124,16 +124,16 @@ export const searches: SearchData[] = [
       en: 'Memory of the People, the Crimean Book of Memory and the FamilySearch index of Crimean parish registers',
     },
     what: {
-      ru: 'Чьи сыновья Аким Николаевич Шипко, 1918 года рождения, и Иван Фёдорович Шипко, 1921 года рождения',
-      en: 'Whose sons were Akim Nikolaevich Shipko, born in 1918, and Ivan Fyodorovich Shipko, born in 1921',
+      ru: `Чьи сыновья Аким Николаевич Шипко, 1918 года рождения, и [Иван Фёдорович Шипко](${OutsiderId.IvanFyodorovich}), 1921 года рождения`,
+      en: `Whose sons were Akim Nikolaevich Shipko, born in 1918, and [Ivan Fyodorovich Shipko](${OutsiderId.IvanFyodorovich}), born in 1921`,
     },
     result: {
-      ru: 'Родство не доказано. Донесения о потерях прочитаны на снимках: ЦАМО, ф. 58, оп. 977521, д. 357, № 5 (Аким) и список, где Иван под № 4. Родителей по имени они не называют. Рождений обоих в указателе нет ни под Шипка, ни под Шипко, ни под Шибка',
-      en: 'The kinship is not proved. The loss reports were read on the scans: TsAMO, fond 58, inv. 977521, file 357, no. 5 (Akim), and a list with Ivan as no. 4. They do not name the parents. The index has neither birth under Shipka, Shipko or Shibka',
+      ru: 'Родство не доказано. Донесения о потерях прочитаны на снимках: ЦАМО, ф. 58, оп. 977521, д. 357, № 5 (Аким) и список, где Иван под № 4. Родителей по имени они не называют. Рождений обоих в указателе нет ни под Шипка, ни под Шипко, ни под Шибка. Иван родом из Пташкина, прежнего Джелькеджи-Эли. То же село стоит в офицерской карточке Фёдора Фёдоровича, 1912 года рождения. Прочитана и метрика Григория, сына Фёдора Константиновича: плёнка 007801322, часть 1, кадр 65, № 16. Возможно, он же Григорий Фёдорович Шибко, 1917 года рождения, раненный в 1944 году в 708-м полку',
+      en: 'The kinship is not proved. The loss reports were read on the scans: TsAMO, fond 58, inv. 977521, file 357, no. 5 (Akim), and a list with Ivan as no. 4. They do not name the parents. The index has neither birth under Shipka, Shipko or Shibka. Ivan came from Ptashkino, formerly Dzhelkedzhi-Eli. The officer’s card of Fyodor Fyodorovich, born in 1912, gives the same village. The birth record of Grigory, a son of Fyodor Konstantinovich, was read too: film 007801322, item 1, frame 65, no. 16. He may be the Grigory Fyodorovich Shibko, born in 1917, who was wounded in 1944 in the 708th Regiment',
     },
     left: {
-      ru: 'Метрики 1918 года и книги ЗАГС 1921 года, которых нет в указателе',
-      en: 'The parish registers of 1918 and the civil registers of 1921, which are not indexed',
+      ru: 'Метрики 1918 года и книги ЗАГС 1921 года, которых нет в указателе. Записи 1908 и 1910 годов о дочерях Фёдора Константиновича. Карточки «Памяти народа» с закрытыми снимками. Медаль 1945 года другого или того же Ивана Фёдоровича Шипко, person-hero76117852',
+      en: 'The parish registers of 1918 and the civil registers of 1921, which are not indexed. The records of 1908 and 1910 for the daughters of Fyodor Konstantinovich. Memory of the People cards with closed scans. The medal of 1945 of the same or another Ivan Fyodorovich Shipko, person-hero76117852',
     },
     date: '2026-12-29',
   },

@@ -79,10 +79,10 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Male,
     family: Family.Shipko,
     text: {
-      ru: 'По указателю метрик, с женой Параскевой Евфимьевной крестил пятерых детей с 1908 по 1917 год.',
-      en: 'According to the index of parish registers, he and his wife Paraskeva Evfimyevna had five children baptised between 1908 and 1917.',
+      ru: 'Крестьянин Келебердянской волости. С женой Параскевой Евфимьевной крестил в Крыму пятерых детей с 1908 по 1917 год. В 1917 году крёстным был его брат Федот.',
+      en: 'A peasant of Keleberda volost. He and his wife Paraskeva Evfimyevna had five children baptised in Crimea between 1908 and 1917. In 1917 the godfather was his brother Fedot.',
     },
-    sources: [SourceId.IndexShipka],
+    sources: [SourceId.IndexShipka, SourceId.Birth1912Fyodor, SourceId.Birth1917Grigory],
   },
   [PersonId.Daniil]: {
     name: { ru: 'Даниил Константинович Шипка', en: 'Daniil Konstantinovich Shipka' },
@@ -161,14 +161,14 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Male,
     family: Family.Shipko,
     text: {
-      ru: 'Родился в деревне Каялы-Сарт. В армии с октября 1934 года, младший лейтенант 862-го стрелкового полка. Пропал без вести в августе 1941 года.',
-      en: 'Born in the village of Kayaly-Sart. In the army from October 1934, a junior lieutenant of the 862nd Rifle Regiment. Went missing in August 1941.',
+      ru: 'Уроженец Маяк-Салынского района Крыма. В армии с октября 1934 года, младший лейтенант, командир стрелковой роты 862-го полка. Пропал без вести в августе или сентябре 1941 года, когда 197-я дивизия попала в окружение.',
+      en: 'Born in Mayak-Salyn district, Crimea. In the army from October 1934, a junior lieutenant, commander of a rifle company in the 862nd Regiment. Went missing in August or September 1941, when the 197th Division was encircled.',
     },
     lifeSources: {
-      [LifeEventKind.Birth]: [SourceId.CrimeaMemoryBook, SourceId.IndexShipka],
+      [LifeEventKind.Birth]: [SourceId.Birth1912Fyodor, SourceId.CrimeaMemoryBook],
       [LifeEventKind.Missing]: [SourceId.CrimeaMemoryBook, SourceId.FyodorLosses],
     },
-    sources: [SourceId.IndexShipka, SourceId.CrimeaMemoryBook, SourceId.FyodorLosses],
+    sources: [SourceId.Birth1912Fyodor, SourceId.CrimeaMemoryBook, SourceId.FyodorLosses, SourceId.FyodorOfficerCard],
   },
   [PersonId.Leonid]: {
     name: { ru: 'Леонид Емельянович Шипко', en: 'Leonid Emelyanovich Shipko' },

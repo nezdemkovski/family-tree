@@ -140,6 +140,49 @@ export const sources: Record<SourceId, SourceData> = {
     },
     links: [{ href: 'https://pamyat-naroda.ru/heroes/person-hero125267870/', label: 'pamyat-naroda.ru' }],
   },
+  [SourceId.IvanPortrait]: {
+    text: {
+      ru: 'Фотография и наградная карточка Ивана Фёдоровича Шипко, 1921–2001. «Память народа» и «Дорога памяти», орден Отечественной войны II степени, место рождения Пташкино.',
+      en: 'Photograph and award card of Ivan Fyodorovich Shipko, 1921–2001. Memory of the People and Road of Memory, Order of the Patriotic War, 2nd class, born in Ptashkino.',
+    },
+    links: [
+      { href: 'https://pamyat-naroda.ru/heroes/person-hero89565980/', label: 'pamyat-naroda.ru' },
+      { href: 'https://1418museum.ru/heroes/71446490/', label: '1418museum.ru' },
+    ],
+  },
+  [SourceId.Birth1912Fyodor]: {
+    text: {
+      ru: `Метрическая запись о рождении [Фёдора Шипки](${PersonId.FyodorFyodorovich}), 1 июля 1912 года, № 55. Государственный архив Республики Крым, плёнка FamilySearch 007801138, часть 5, кадр 113.`,
+      en: `Birth record of [Fyodor Shipka](${PersonId.FyodorFyodorovich}), 1 July 1912, no. 55. State Archives of the Republic of Crimea, FamilySearch film 007801138, item 5, frame 113.`,
+    },
+    links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9F-F79B-1', label: 'familysearch.org' }],
+  },
+  [SourceId.Birth1917Grigory]: {
+    text: {
+      ru: 'Метрическая запись о рождении Григория Шипки, 4 апреля 1917 года, № 16. Государственный архив Республики Крым, плёнка FamilySearch 007801322, часть 1, кадр 65.',
+      en: 'Birth record of Grigory Shipka, 4 April 1917, no. 16. State Archives of the Republic of Crimea, FamilySearch film 007801322, item 1, frame 65.',
+    },
+    links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9N-N3C1-7', label: 'familysearch.org' }],
+  },
+  [SourceId.FyodorOfficerCard]: {
+    text: {
+      ru: `Учётно-послужная карточка [Фёдора Фёдоровича Шипко](${PersonId.FyodorFyodorovich}), картотека ЦАМО.`,
+      en: `Service record card of [Fyodor Fyodorovich Shipko](${PersonId.FyodorFyodorovich}), TsAMO card index.`,
+    },
+    links: [{ href: 'https://pamyat-naroda.ru/heroes/kld-card_uchet_officer13873291/', label: 'pamyat-naroda.ru' }],
+  },
+  [SourceId.Ptashkino]: {
+    text: {
+      ru: 'Село Пташкино, до 1948 года Джелькеджи-Эли. Население в 1926 году 135 человек.',
+      en: 'The village of Ptashkino, Dzhelkedzhi-Eli until 1948. Its population in 1926 was 135.',
+    },
+    links: [
+      {
+        href: 'https://ru.wikipedia.org/wiki/%D0%9F%D1%82%D0%B0%D1%88%D0%BA%D0%B8%D0%BD%D0%BE',
+        label: 'ru.wikipedia.org',
+      },
+    ],
+  },
   [SourceId.Order1943]: {
     text: {
       ru: `Приказ 99-го армейского пушечного артиллерийского полка № 15/н, 26 июля 1943 года: [Шибко Емельян Николаевич](${PersonId.Emelyan}). ЦАМО, ф. 33, оп. 717037, д. 425.`,

@@ -175,18 +175,35 @@ export const doubts: DoubtData<Ids>[] = [
       en: `When [Fyodor Fyodorovich](${PersonId.FyodorFyodorovich}) went missing.`,
     },
     text: {
-      ru: 'В Книге Памяти указан август 1941 года, в списке военкомата 27 августа, в донесении сентябрь, в базе офицеров 1 сентября. В Книге Памяти он лейтенант, в военных документах младший лейтенант.',
-      en: 'The Book of Memory gives August 1941, the list of the military office 27 August, a loss report September and the database of officers 1 September. The Book of Memory calls him a lieutenant, the military documents a junior lieutenant.',
+      ru: 'В Книге Памяти указан август 1941 года, в списке военкомата 27 августа, в донесении и офицерской карточке сентябрь, в базе офицеров 1 сентября. В Книге Памяти он лейтенант, в военных документах младший лейтенант.',
+      en: 'The Book of Memory gives August 1941, the list of the military office 27 August, a loss report and the officer’s card September and the database of officers 1 September. The Book of Memory calls him a lieutenant, the military documents a junior lieutenant.',
     },
-    sources: [SourceId.CrimeaMemoryBook, SourceId.FyodorLosses],
+    sources: [SourceId.CrimeaMemoryBook, SourceId.FyodorLosses, SourceId.FyodorOfficerCard],
+  },
+  {
+    title: {
+      ru: `Где родился [Фёдор Фёдорович](${PersonId.FyodorFyodorovich}).`,
+      en: `Where [Fyodor Fyodorovich](${PersonId.FyodorFyodorovich}) was born.`,
+    },
+    text: {
+      ru: 'В Книге Памяти указана деревня Каялы-Сарт, в офицерской карточке Элькуджиэли, нынешнее Пташкино. Обе в Маяк-Салынском районе. Метрика деревню не называет.',
+      en: 'The Book of Memory gives the village of Kayaly-Sart, the officer’s card Elkudzhieli, now Ptashkino. Both are in Mayak-Salyn district. The parish record does not name the village.',
+    },
+    sources: [SourceId.CrimeaMemoryBook, SourceId.FyodorOfficerCard, SourceId.Birth1912Fyodor],
   },
   {
     title: { ru: 'Аким и Иван Шипко.', en: 'Akim and Ivan Shipko.' },
     text: {
-      ru: `Аким Николаевич, 1918 года рождения, из Ленинского района мог быть сыном [Николая Константиновича](${PersonId.Nikolay}). Иван Фёдорович, 1921 года рождения, из Маяк-Салынского района мог быть сыном [Фёдора Константиновича](${PersonId.Fyodor}). Совпадают отчество, возраст и места, но родителей документы не называют, а записей о рождении в указателе нет. В Крыму жили и другие Шипко.`,
-      en: `Akim Nikolaevich, born in 1918, of Leninsky district, could be a son of [Nikolay Konstantinovich](${PersonId.Nikolay}). Ivan Fyodorovich, born in 1921, of Mayak-Salyn district, could be a son of [Fyodor Konstantinovich](${PersonId.Fyodor}). The patronymics, ages and places agree, but the documents do not name the parents, and the index has no birth records. Other Shipko families lived in Crimea too.`,
+      ru: `Аким Николаевич, 1918 года рождения, из Ленинского района мог быть сыном [Николая Константиновича](${PersonId.Nikolay}). [Иван Фёдорович](${OutsiderId.IvanFyodorovich}), 1921 года рождения, вероятно, был сыном [Фёдора Константиновича](${PersonId.Fyodor}): он из того же села, что и [Фёдор Фёдорович](${PersonId.FyodorFyodorovich}). Родителей обоих документы не называют, а записей о рождении в указателе нет. В Крыму жили и другие Шипко.`,
+      en: `Akim Nikolaevich, born in 1918, of Leninsky district, could be a son of [Nikolay Konstantinovich](${PersonId.Nikolay}). [Ivan Fyodorovich](${OutsiderId.IvanFyodorovich}), born in 1921, was probably a son of [Fyodor Konstantinovich](${PersonId.Fyodor}): he came from the same village as [Fyodor Fyodorovich](${PersonId.FyodorFyodorovich}). The documents do not name the parents of either man, and the index has no birth records. Other Shipko families lived in Crimea too.`,
     },
-    sources: [SourceId.CrimeaMemoryBook, SourceId.AkimLosses, SourceId.IvanLosses, SourceId.IndexShipka],
+    sources: [
+      SourceId.CrimeaMemoryBook,
+      SourceId.AkimLosses,
+      SourceId.IvanLosses,
+      SourceId.IvanPortrait,
+      SourceId.IndexShipka,
+    ],
   },
   {
     title: { ru: 'Какая Бель.', en: 'Which Bel.' },

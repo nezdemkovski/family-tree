@@ -10,6 +10,20 @@ export const outsiders: Record<OutsiderId, OutsiderData> = {
       en: 'Daughter of Nikolay Konstantinovich. The record names Anastasia Mikhailovna as her mother.',
     },
   },
+  [OutsiderId.IvanFyodorovich]: {
+    name: { ru: 'Иван Фёдорович Шипко', en: 'Ivan Fyodorovich Shipko' },
+    text: {
+      ru: '1921–2001, родом из Пташкина. Вероятно, сын Фёдора Константиновича и младший брат Фёдора Фёдоровича. Документа о родителях нет.',
+      en: '1921–2001, born in Ptashkino. Probably a son of Fyodor Konstantinovich and a younger brother of Fyodor Fyodorovich. No document names his parents.',
+    },
+  },
+  [OutsiderId.GrigoryFyodorovich]: {
+    name: { ru: 'Григорий Фёдорович Шипка', en: 'Grigory Fyodorovich Shipka' },
+    text: {
+      ru: 'Сын Фёдора Константиновича, родился 4 апреля 1917 года.',
+      en: 'Son of Fyodor Konstantinovich, born on 4 April 1917.',
+    },
+  },
   [OutsiderId.PyotrPopov]: {
     name: { ru: 'Пётр Попов', en: 'Pyotr Popov' },
     text: { ru: 'Муж Марии Ковалеридзе.', en: 'Husband of Maria Kovaleridze.' },

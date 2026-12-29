@@ -73,6 +73,11 @@ export enum SourceId {
   IndexShibka = 'index-shibka',
   AkimLosses = 'akim-losses',
   IvanLosses = 'ivan-losses',
+  IvanPortrait = 'ivan-portrait',
+  Birth1912Fyodor = 'birth-1912-fyodor',
+  Birth1917Grigory = 'birth-1917-grigory',
+  FyodorOfficerCard = 'fyodor-officer-card',
+  Ptashkino = 'ptashkino',
   Order1943 = 'order-1943',
   Award1944 = 'award-1944',
   Award1945 = 'award-1945',
@@ -143,9 +148,11 @@ export enum ScanId {
   Ekaterina1909 = '1909-ekaterina-shentyabina',
   Nadezhda1911 = '1911-nadezhda-shendyapina',
   Maria1912 = '1912-maria-shentyapina',
+  Fyodor1912 = '1912-fyodor-shipka',
   Aleksandr1913 = '1913-aleksandr-shindyapin',
   Nikolay1915 = '1915-nikolay-shentyabin',
   Klavdia1916 = '1916-klavdia-shvedovka',
+  Grigory1917 = '1917-grigory-shipka',
   Fyodor1941 = '1941-fyodor-propal',
   Akim1941 = '1941-akim-propal',
   Ivan1941 = '1941-ivan-plen',
@@ -154,7 +161,9 @@ export enum ScanId {
   Georgy1944 = '1944-georgy-propal',
   Emelyan1944 = '1944-emelyan-visla',
   Arsen1944 = '1944-arsen-zaryankin',
+  FyodorCard1944 = '1944-fyodor-kartochka',
   Emelyan1945 = '1945-emelyan-berlin',
+  IvanFyodorovich = 'ivan-fyodorovich',
 }
 
 /** Places on the map. The homeland is the centre of the home villages. */
@@ -177,6 +186,8 @@ export enum PlaceId {
 /** People outside the tree who are named in the texts. */
 export enum OutsiderId {
   KlavdiaShipka = 'klavdia-shipka',
+  IvanFyodorovich = 'ivan-fyodorovich',
+  GrigoryFyodorovich = 'grigory-fyodorovich',
   PyotrPopov = 'pyotr-popov',
   IvanAvdeev = 'ivan-avdeev',
   YakovAvdeev = 'yakov-avdeev',
