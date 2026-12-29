@@ -1,21 +1,21 @@
 import { useState } from 'react'
-import { familyFilters, families, type FamilyFilter } from '../data/labels'
+import { AnyFamily, families, familyFilters, type FamilyFilter } from '../data/labels'
 import { events } from '../family/events'
+import { Section, ui } from '../i18n/ui'
 import { Chips, SectionHead } from './ui'
-import { ui } from '../i18n/ui'
 
 const filters = familyFilters(events)
 
 export function Timeline() {
-  const [family, setFamily] = useState<FamilyFilter>('all')
+  const [family, setFamily] = useState<FamilyFilter>(AnyFamily.All)
   return (
-    <section id="years" className="band">
+    <section id={Section.Years} className="band">
       <div className="content">
         <SectionHead title={ui.timeline.title}>{ui.timeline.intro}</SectionHead>
         <Chips label={ui.timeline.filter} options={filters} value={family} onChange={setFamily} />
         <ul className="mt-[22px] gap-x-14 min-[821px]:columns-2">
           {events
-            .filter((e) => family === 'all' || e.family === family)
+            .filter((e) => family === AnyFamily.All || e.family === family)
             .map((e) => (
               <li
                 key={e.year + e.text}

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { dayLabel, lifeEvents, lifeLabel, parseDate, yearLabel } from '../src'
+import { dayLabel, LifeEventKind, lifeEvents, lifeLabel, parseDate, Sex, yearLabel } from '../src'
 
 describe('dates', () => {
   test.each([
@@ -14,18 +14,21 @@ describe('dates', () => {
     ['1802', '', ''],
   ])('day of %s', (date, ru, en) => expect(dayLabel(date)).toEqual({ ru, en }))
   test('life labels', () => {
-    expect(lifeLabel({ birth: '1804~', death: '1864-07-03' }, 'f').ru).toBe('ок. 1804 – 1864')
-    expect(lifeLabel({ birth: '1912-05-08', death: '1958-11-28' }, 'm').ru).toBe('1912–1958')
-    expect(lifeLabel({ birth: '1906', missing: '1944-06' }, 'm').ru).toBe('1906 – пропал в 1944')
-    expect(lifeLabel({ death: '1906-10-10' }, 'f').ru).toBe('умерла в 1906')
-    expect(lifeLabel({ mentioned: '1927/..' }, 'f').en).toBe('mentioned from 1927')
-    expect(lifeLabel({ birth: '1989-11-27' }, 'm', true)).toEqual({ ru: 'р. 27.11.1989', en: 'b. 27 November 1989' })
-    expect(lifeLabel({}, 'f').ru).toBe('годы неизвестны')
+    expect(lifeLabel({ birth: '1804~', death: '1864-07-03' }, Sex.Female).ru).toBe('ок. 1804 – 1864')
+    expect(lifeLabel({ birth: '1912-05-08', death: '1958-11-28' }, Sex.Male).ru).toBe('1912–1958')
+    expect(lifeLabel({ birth: '1906', missing: '1944-06' }, Sex.Male).ru).toBe('1906 – пропал в 1944')
+    expect(lifeLabel({ death: '1906-10-10' }, Sex.Female).ru).toBe('умерла в 1906')
+    expect(lifeLabel({ mentioned: '1927/..' }, Sex.Female).en).toBe('mentioned from 1927')
+    expect(lifeLabel({ birth: '1989-11-27' }, Sex.Male, true)).toEqual({
+      ru: 'р. 27.11.1989',
+      en: 'b. 27 November 1989',
+    })
+    expect(lifeLabel({}, Sex.Female).ru).toBe('годы неизвестны')
   })
   test('ages at death', () => {
     const died = (birth: string, death: string) => {
-      const events = lifeEvents({ name: { ru: 'Анна', en: 'Anna' }, sex: 'f', life: { birth, death } })
-      return events.find((e) => e.kind === 'death')!.text.ru
+      const events = lifeEvents({ name: { ru: 'Анна', en: 'Anna' }, sex: Sex.Female, life: { birth, death } })
+      return events.find((e) => e.kind === LifeEventKind.Death)!.text.ru
     }
     expect(died('1919-02-20', '2003-02-19')).toBe('Умерла Анна, 83 года')
     expect(died('1919-02-20', '2003-02-20')).toBe('Умерла Анна, 84 года')
@@ -36,7 +39,7 @@ describe('dates', () => {
   })
   test('only a definite date is an event', () => {
     const life = { birth: '1870~', death: '1942/1943', missing: '1944-06' }
-    const events = lifeEvents({ name: { ru: 'Яков', en: 'Yakov' }, sex: 'm', life })
+    const events = lifeEvents({ name: { ru: 'Яков', en: 'Yakov' }, sex: Sex.Male, life })
     expect(events.map((e) => e.text.en)).toEqual(['Yakov went missing'])
   })
   test('a wrong date is an error', () => expect(() => parseDate('8 мая 1912')).toThrow())

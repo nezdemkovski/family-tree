@@ -6,6 +6,11 @@ import type { Bilingual } from './text'
  *   1870~        about 1870     1821-02-06? probably      1838/1842   between the two
  *   1927/..      from 1927 on
  */
+export enum Sign {
+  About = '~',
+  Probably = '?',
+  Open = '..',
+}
 type Point = { year: number; month?: number; day?: number }
 type Parsed = { from: Point; to?: Point; open: boolean; about: boolean; probably: boolean }
 
@@ -18,10 +23,10 @@ export function parseDate(text: string): Parsed {
   }
   return {
     from: point(start),
-    to: end && end !== '..' ? point(end) : undefined,
-    open: end === '..',
-    about: sign === '~',
-    probably: sign === '?',
+    to: end && end !== Sign.Open ? point(end) : undefined,
+    open: end === Sign.Open,
+    about: sign === Sign.About,
+    probably: sign === Sign.Probably,
   }
 }
 

@@ -1,6 +1,8 @@
+import { ClaimKind } from 'family-engine'
 import { evidenceData } from '../data/evidence'
+import type { PersonId } from '../data/ids'
 import { getPerson } from '../data/people'
-import type { EvidenceData, PersonId, Relation } from '../data/types'
+import type { EvidenceData, Relation } from '../data/types'
 import { localize } from '../i18n'
 
 const shortName = (id: PersonId) => getPerson(id).short ?? getPerson(id).name.split(' ')[0]
@@ -8,9 +10,9 @@ const and = localize({ ru: ' и ', en: ' and ' })
 const spouses = localize({ ru: 'муж и жена', en: 'husband and wife' })
 
 function titleOf(e: EvidenceData): string {
-  if ('parents' in e) return `${e.parents.map(shortName).join(and)} → ${shortName(e.child)}`
-  if ('siblings' in e) return e.siblings.map(shortName).join(' ↔ ')
-  if ('couple' in e) return `${e.couple.map(shortName).join(' ↔ ')}, ${spouses}`
+  if (e.kind === ClaimKind.Parents) return `${e.parents.map(shortName).join(and)} → ${shortName(e.child)}`
+  if (e.kind === ClaimKind.Siblings) return e.siblings.map(shortName).join(' ↔ ')
+  if (e.kind === ClaimKind.Couple) return `${e.couple.map(shortName).join(' ↔ ')}, ${spouses}`
   return localize(e.title)
 }
 

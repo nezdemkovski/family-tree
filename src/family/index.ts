@@ -1,7 +1,7 @@
 import { createFamily, lifeLabel } from 'family-engine'
 import { evidenceData } from '../data/evidence'
+import type { PersonId } from '../data/ids'
 import { people, rootId, unions } from '../data/people'
-import type { PersonId } from '../data/types'
 import { localize } from '../i18n'
 
 // Our facts from src/data, worked out by the engine and put into the language of the page.
@@ -10,7 +10,7 @@ export const family = createFamily<PersonId>({
   root: rootId,
   people,
   unions,
-  evidence: evidenceData.flatMap((e) => ('title' in e ? [] : [e])),
+  evidence: evidenceData.filter((e) => e.kind !== undefined),
 })
 
 /** The root and their parents are shown larger. */

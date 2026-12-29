@@ -52,6 +52,7 @@ All content lives in `src/data`, apart from the markup. Every text is a pair, `{
 
 | File | What it holds |
 | --- | --- |
+| `ids.ts` | Permanent names of people, sources, scans, places and families |
 | `people.ts` | People, and who is whose parent (`unions`) |
 | `events.ts` | Events told in full; births and deaths come from `people.ts` |
 | `stories.ts` | Family stories |
@@ -62,15 +63,15 @@ All content lives in `src/data`, apart from the markup. Every text is a pair, `{
 | `notes.ts` | Questions, doubts and unsuccessful searches |
 | `sources.ts` | Sources, each under a permanent name |
 
-Sources are referred to by name, such as `'reg-1908-marriage-2'`. The number on the page is worked out from the order.
+Everything is referred to through enums, such as `PersonId.Ivan` or `SourceId.Reg1908Marriage2`, so a typo fails the build. The number of a source on the page is worked out from the order in `sources.ts`. `tests/enums.test.ts` keeps plain strings out of types and comparisons.
 
 Dates are written once, in [EDTF](https://www.loc.gov/standards/datetime/): `1912-05-08`, `1912-03`, `1870~` for about 1870, `1838/1842` for one of these years, `1821-02-06?` for probably. The labels in both languages, ages and the births and deaths on the timeline follow from them.
 
 Images are matched by file name:
 
-- `src/assets/scans/` holds the images listed in `scans.ts`.
+- `src/assets/scans/` holds the images listed in `scans.ts`, named after the value in `ScanId`.
 - `src/assets/pages/` holds the whole archive page for a scan with the same name.
-- `src/assets/faces/` holds the small portraits on the tree, named after the person's key in `people.ts`.
+- `src/assets/faces/` holds the small portraits on the tree, named after the value in `PersonId`.
 
 The embroidery is generated in `src/lib/embroidery.ts`. The sea, rivers and borders of the map are precomputed by `bun scripts/build-map.mjs`, which is only needed after changing the map edges in `src/lib/geo.ts`.
 
@@ -78,10 +79,10 @@ The embroidery is generated in `src/lib/embroidery.ts`. The sea, rivers and bord
 
 The tree is computed. The only facts about kinship are in `unions` in `people.ts`: who the parents are and who their children are.
 
-1. Add the person to `people`: name, dates, sex, family and a short text in both languages.
-2. Add them to a union: `{ parents: ['papa', 'mama'], children: ['me'] }`. Leave `children` empty for a couple without children on the tree. A second marriage is a second union. Mark `divorced: true` when a couple parted, and list adopted children in `adopted: ['…']` as well as in `children`.
+1. Add a name to `PersonId` in `ids.ts` and the person to `people`: name, dates, sex, family and a short text in both languages.
+2. Add them to a union: `{ parents: [PersonId.Ivan, PersonId.Pelageya], children: [PersonId.Rodion] }`. Leave `children` empty for a couple without children on the tree. A second marriage is a second union. Mark `divorced: true` when a couple parted, and list adopted children in `adopted` as well as in `children`.
 3. Say in `evidence.ts` why you believe the link, how certain it is and what the sources are. The flower on the tree, the card and the table of evidence all use it.
-4. For a new family, add it to `families` in `src/data/labels.ts`, and its colours to `src/index.css`.
+4. For a new family, add it to `Family` in `ids.ts`, to `families` in `labels.ts`, and its colours to `src/index.css`.
 
 Everything else follows from that:
 

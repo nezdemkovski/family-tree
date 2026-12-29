@@ -1,6 +1,6 @@
 import { sourceIds, sources } from '../data/sources'
+import { Section, ui } from '../i18n/ui'
 import { SourceText } from './ui'
-import { ui } from '../i18n/ui'
 
 async function download() {
   const { familyGedcom } = await import('../family/gedcom')
@@ -14,7 +14,7 @@ async function download() {
 
 export function Sources() {
   return (
-    <section id="sources" className="band">
+    <section id={Section.Sources} className="band">
       <div className="content">
         <h2 className="heading">{ui.sources}</h2>
         <ol className="mt-[22px] list-decimal gap-x-14 pl-7 text-sm min-[821px]:columns-2">

@@ -1,17 +1,20 @@
-import { toGedcom } from 'family-engine/gedcom'
+import { ClaimKind } from 'family-engine'
+import { GedcomLanguage, toGedcom } from 'family-engine/gedcom'
 import { eventData } from '../data/events'
 import { evidenceData } from '../data/evidence'
+import type { PersonId } from '../data/ids'
 import { statusNames } from '../data/labels'
 import { getPerson, personIds, rootId, unions } from '../data/people'
 import { sourceIds, sources } from '../data/sources'
-import type { PersonId } from '../data/types'
-import { lang, localize } from '../i18n'
+import { lang, Lang, localize } from '../i18n'
 import { family } from '.'
 
 function groundsFor(parent: PersonId, child: PersonId): string | undefined {
   const status = family.linkStatus(parent, child)
   if (!status) return undefined
-  const written = evidenceData.find((e) => 'parents' in e && e.child === child && e.parents.includes(parent))
+  const written = evidenceData.find(
+    (e) => e.kind === ClaimKind.Parents && e.child === child && e.parents.includes(parent),
+  )
   return [getPerson(parent).name, statusNames[status], written && localize(written.reason)].filter(Boolean).join('. ')
 }
 
@@ -19,7 +22,7 @@ function groundsFor(parent: PersonId, child: PersonId): string | undefined {
 export const familyGedcom = () =>
   toGedcom<PersonId>({
     program: 'nezdemkovski-family-tree',
-    language: lang === 'ru' ? 'Russian' : 'English',
+    language: lang === Lang.Ru ? GedcomLanguage.Russian : GedcomLanguage.English,
     submitter: getPerson(rootId).name,
     people: personIds.map((id) => {
       const { name, born, sex, life, text, sources: from } = getPerson(id)

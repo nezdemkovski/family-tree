@@ -1,16 +1,16 @@
 import { useState } from 'react'
-import { familyFilters, type FamilyFilter } from '../data/labels'
+import { AnyFamily, familyFilters, type FamilyFilter } from '../data/labels'
 import { scans } from '../data/scans'
+import { Section, ui } from '../i18n/ui'
 import { scanAlt, scanTitle, scanUrl } from '../lib/scans'
 import { Chips, SectionHead } from './ui'
-import { ui } from '../i18n/ui'
 
 const filters = familyFilters(scans)
 const all = scans.map((scan, index) => ({ scan, index }))
 
 export function Scans({ onScan }: { onScan: (index: number) => void }) {
-  const [family, setFamily] = useState<FamilyFilter>('all')
-  const shown = all.filter(({ scan }) => family === 'all' || scan.family === family)
+  const [family, setFamily] = useState<FamilyFilter>(AnyFamily.All)
+  const shown = all.filter(({ scan }) => family === AnyFamily.All || scan.family === family)
   const photos = shown.filter(({ scan }) => scan.kind)
   const papers = shown.filter(({ scan }) => !scan.kind)
 
@@ -32,7 +32,7 @@ export function Scans({ onScan }: { onScan: (index: number) => void }) {
   )
 
   return (
-    <section id="scans" className="band">
+    <section id={Section.Scans} className="band">
       <div className="content">
         <SectionHead title={ui.scans.title}>{ui.scans.intro}</SectionHead>
         <Chips label={ui.scans.filter} options={filters} value={family} onChange={setFamily} />

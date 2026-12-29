@@ -1,6 +1,9 @@
 /** The page is built twice: Russian at the root, English in /en/. The language comes from <html lang>. */
-type Lang = 'ru' | 'en'
-export const lang: Lang = globalThis.document?.documentElement.lang === 'en' ? 'en' : 'ru'
+export enum Lang {
+  Ru = 'ru',
+  En = 'en',
+}
+export const lang = globalThis.document?.documentElement.lang === Lang.En ? Lang.En : Lang.Ru
 
 /** A text in both languages. A missing translation is a type error. */
 export type Both = { ru: string; en: string }
@@ -8,7 +11,7 @@ export type Both = { ru: string; en: string }
 /** The same data with every pair of texts replaced by a single string. */
 export type Localized<T> = T extends Both ? string : T extends object ? { [Key in keyof T]: Localized<T[Key]> } : T
 
-const isBoth = (value: object): value is Both => 'ru' in value && 'en' in value
+const isBoth = (value: object): value is Both => Lang.Ru in value && Lang.En in value
 
 export function localize<T>(data: T): Localized<T> {
   const pick = (value: unknown): unknown => {

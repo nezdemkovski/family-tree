@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { questions, todos } from '../data/notes'
+import { Section, ui } from '../i18n/ui'
 import { useStoredList } from '../lib/useStoredList'
-import { ui } from '../i18n/ui'
 
 export function Ask() {
-  const [done, toggle] = useStoredList('ask')
+  const [done, toggle] = useStoredList(Section.Ask)
   const [message, setMessage] = useState('')
 
   const copy = async () => {
@@ -18,7 +18,7 @@ export function Ask() {
   }
 
   return (
-    <section id="ask" className="band">
+    <section id={Section.Ask} className="band">
       <div className="content grid gap-x-16 gap-y-9 min-[821px]:grid-cols-[1.2fr_1fr]">
         <div>
           <h2 className="heading">{ui.ask.title}</h2>

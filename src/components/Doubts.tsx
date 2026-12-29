@@ -1,11 +1,11 @@
 import { doubts, searches } from '../data/notes'
+import { Section, ui } from '../i18n/ui'
 import { Row, Table } from './Table'
 import { Refs } from './ui'
-import { ui } from '../i18n/ui'
 
 export function Doubts() {
   return (
-    <section id="doubts" className="band">
+    <section id={Section.Doubts} className="band">
       <div className="content">
         <h2 className="heading">{ui.doubts.title}</h2>
         <ul className="mt-[22px] gap-x-14 min-[821px]:columns-2">

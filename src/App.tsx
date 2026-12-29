@@ -11,11 +11,11 @@ import { Stories } from './components/Stories'
 import { Timeline } from './components/Timeline'
 import { Tree } from './components/Tree'
 import { Rushnyk } from './components/ui'
-import type { PersonId } from './data/types'
-import { lang } from './i18n'
+import type { PersonId } from './data/ids'
+import { lang, Lang } from './i18n'
 import { ui } from './i18n/ui'
 
-const otherLanguage = lang === 'ru' ? { code: 'en', href: './en/' } : { code: 'ru', href: '../' }
+const otherLanguage = lang === Lang.Ru ? { code: Lang.En, href: './en/' } : { code: Lang.Ru, href: '../' }
 
 export function App() {
   const [person, setPerson] = useState<PersonId | null>(null)

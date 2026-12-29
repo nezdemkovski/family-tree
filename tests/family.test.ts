@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
+import { PersonId } from '../src/data/ids'
 import { personIds, rootId, unions } from '../src/data/people'
-import type { PersonId } from '../src/data/types'
 import { kinshipOf } from '../src/family'
 import { columnOf, generationOf } from '../src/lib/embroidery'
 
@@ -8,26 +8,26 @@ const label = (from: PersonId, to: PersonId = rootId) => kinshipOf(from, to)?.la
 
 describe('our family', () => {
   test('ancestors of the root', () => {
-    expect(label('mama')).toBe('мать')
-    expect(label('nikolai')).toBe('дед')
-    expect(label('klavdia')).toBe('бабушка')
-    expect(label('pavel')).toBe('вероятно, прадед')
-    expect(label('gavrilo')).toBe('возможно, прапрапрапрадед')
+    expect(label(PersonId.NatalyaYakovleva)).toBe('мать')
+    expect(label(PersonId.Nikolai)).toBe('дед')
+    expect(label(PersonId.Klavdia)).toBe('бабушка')
+    expect(label(PersonId.Pavel)).toBe('вероятно, прадед')
+    expect(label(PersonId.Gavrilo)).toBe('возможно, прапрапрапрадед')
   })
   test('brothers and sisters of ancestors', () => {
-    expect(label('vasp')).toBe('брат бабушки')
-    expect(label('konst')).toBe('вероятно, брат бабушки')
-    expect(label('akilina')).toBe('вероятно, сестра прадеда')
-    expect(label('feodosia')).toBe('возможно, сестра прапрапрадеда')
-    expect(label('vasp', 'mama')).toBe('дядя')
+    expect(label(PersonId.VasilyPavlovich)).toBe('брат бабушки')
+    expect(label(PersonId.Konstantin)).toBe('вероятно, брат бабушки')
+    expect(label(PersonId.Akilina)).toBe('вероятно, сестра прадеда')
+    expect(label(PersonId.Feodosia)).toBe('возможно, сестра прапрапрадеда')
+    expect(label(PersonId.VasilyPavlovich, PersonId.NatalyaYakovleva)).toBe('дядя')
     // he is surely Klavdia's brother, but their father is only likely
-    expect(label('vasp', 'klavdia')).toBe('брат')
-    expect(label('pavel', 'vasp')).toBe('вероятно, отец')
+    expect(label(PersonId.VasilyPavlovich, PersonId.Klavdia)).toBe('брат')
+    expect(label(PersonId.Pavel, PersonId.VasilyPavlovich)).toBe('вероятно, отец')
   })
   test('relatives by marriage', () => {
-    expect(label('nikolai', 'mama')).toBe('отец мужа')
-    expect(label('klavdia', 'vasily')).toBe('жена')
-    expect(label('nikolai', 'vasily')).toBe('отец мужа дочери')
+    expect(label(PersonId.Nikolai, PersonId.NatalyaYakovleva)).toBe('отец мужа')
+    expect(label(PersonId.Klavdia, PersonId.Vasily)).toBe('жена')
+    expect(label(PersonId.Nikolai, PersonId.Vasily)).toBe('отец мужа дочери')
   })
   test('everyone is related to everyone', () => {
     for (const a of personIds)

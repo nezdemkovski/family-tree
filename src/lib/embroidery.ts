@@ -1,7 +1,7 @@
-import { certaintyOf, type Certainty } from 'family-engine'
+import { Certainty, certaintyOf } from 'family-engine'
+import type { Family, PersonId } from '../data/ids'
 import { familyIds } from '../data/labels'
 import { getPerson, personIds, rootId } from '../data/people'
-import type { Family, PersonId } from '../data/types'
 import { family, isClosest } from '../family'
 
 /** Stitch size in pixels and distance between generations in stitches. */
@@ -21,9 +21,15 @@ export const columnOf = (id: PersonId) => places.get(id)!.x - LEFT
 export const generationOf = (id: PersonId) => places.get(id)!.generation
 
 type Pattern = readonly string[]
+const STITCH = 'X'
+
+export enum LayerKind {
+  Line = 'line',
+  Bloom = 'bloom',
+}
 
 export const flowers: Record<Certainty, Pattern> = {
-  sure: [
+  [Certainty.Sure]: [
     '....X....',
     '.X.XXX.X.',
     '..XXXXX..',
@@ -34,7 +40,7 @@ export const flowers: Record<Certainty, Pattern> = {
     '.X.XXX.X.',
     '....X....',
   ],
-  likely: [
+  [Certainty.Likely]: [
     '....X....',
     '.X..X..X.',
     '..X.X.X..',
@@ -45,7 +51,7 @@ export const flowers: Record<Certainty, Pattern> = {
     '.X..X..X.',
     '....X....',
   ],
-  guess: [
+  [Certainty.Guess]: [
     '....X....',
     '.........',
     '..X...X..',
@@ -58,9 +64,9 @@ export const flowers: Record<Certainty, Pattern> = {
   ],
 }
 export const buds: Record<Certainty, Pattern> = {
-  sure: ['..X..', '.XXX.', 'XX.XX', '.XXX.', '..X..'],
-  likely: ['..X..', '.X.X.', 'X...X', '.X.X.', '..X..'],
-  guess: ['..X..', '.....', 'X.X.X', '.....', '..X..'],
+  [Certainty.Sure]: ['..X..', '.XXX.', 'XX.XX', '.XXX.', '..X..'],
+  [Certainty.Likely]: ['..X..', '.X.X.', 'X...X', '.X.X.', '..X..'],
+  [Certainty.Guess]: ['..X..', '.....', 'X.X.X', '.....', '..X..'],
 }
 const vase: Pattern = [
   'XXXXXXXXXXXXXXX',
@@ -82,7 +88,7 @@ const emptyLayer = () => Object.fromEntries(familyIds.map((id) => [id, new Set()
 const sew = (cells: Cells, x: number, y: number) => cells.add(`${x},${y}`)
 
 function sewPattern(cells: Cells, pattern: Pattern, x: number, y: number) {
-  pattern.forEach((row, dy) => [...row].forEach((c, dx) => c === 'X' && sew(cells, x + dx, y + dy)))
+  pattern.forEach((row, dy) => [...row].forEach((c, dx) => c === STITCH && sew(cells, x + dx, y + dy)))
 }
 
 /** Every stitch is a cross; all stitches of one colour share a single path. */
@@ -136,14 +142,14 @@ function embroider() {
     for (const id of children) {
       const p = getPerson(id)
       const top = generationOf(id) * ROW + (family.isDirect(id) ? 0 : 4)
-      const solid = certaintyOf(family.statusOf(id)) === 'sure'
+      const solid = certaintyOf(family.statusOf(id)) === Certainty.Sure
       for (let y = branchY + 1; y < top; y++) if (solid || y % 2) sew(lines[p.family], columnOf(id), y)
     }
   }
 
   return [
-    ...familyIds.map((name) => ({ family: name, kind: 'line' as const, d: toPath(lines[name], CELL) })),
-    ...familyIds.map((name) => ({ family: name, kind: 'bloom' as const, d: toPath(blooms[name], CELL) })),
+    ...familyIds.map((name) => ({ family: name, kind: LayerKind.Line, d: toPath(lines[name], CELL) })),
+    ...familyIds.map((name) => ({ family: name, kind: LayerKind.Bloom, d: toPath(blooms[name], CELL) })),
   ].filter((l) => l.d)
 }
 

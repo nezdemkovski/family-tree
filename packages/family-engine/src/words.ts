@@ -1,28 +1,46 @@
 import type { Bilingual } from './text'
 
-export type Sex = 'm' | 'f'
+export enum Sex {
+  Male = 'm',
+  Female = 'f',
+}
 /** Russian needs the genitive to chain terms: «отец мужа дочери». English chains with possessives. */
 export type Term = Bilingual & { ruOf: string }
 
 const term = (ru: string, ruOf: string, en: string): Term => ({ ru, ruOf, en })
 
 export const words = {
-  parent: { m: term('отец', 'отца', 'father'), f: term('мать', 'матери', 'mother') },
-  child: { m: term('сын', 'сына', 'son'), f: term('дочь', 'дочери', 'daughter') },
-  partner: { m: term('муж', 'мужа', 'husband'), f: term('жена', 'жены', 'wife') },
-  sibling: { m: term('брат', 'брата', 'brother'), f: term('сестра', 'сестры', 'sister') },
-  uncle: { m: term('дядя', 'дяди', 'uncle'), f: term('тётя', 'тёти', 'aunt') },
-  nephew: { m: term('племянник', 'племянника', 'nephew'), f: term('племянница', 'племянницы', 'niece') },
-  grandparent: { m: term('дед', 'деда', 'grandfather'), f: term('бабушка', 'бабушки', 'grandmother') },
-  grandchild: { m: term('внук', 'внука', 'grandson'), f: term('внучка', 'внучки', 'granddaughter') },
-  stepParent: { m: term('отчим', 'отчима', 'stepfather'), f: term('мачеха', 'мачехи', 'stepmother') },
-  stepChild: { m: term('пасынок', 'пасынка', 'stepson'), f: term('падчерица', 'падчерицы', 'stepdaughter') },
+  parent: { [Sex.Male]: term('отец', 'отца', 'father'), [Sex.Female]: term('мать', 'матери', 'mother') },
+  child: { [Sex.Male]: term('сын', 'сына', 'son'), [Sex.Female]: term('дочь', 'дочери', 'daughter') },
+  partner: { [Sex.Male]: term('муж', 'мужа', 'husband'), [Sex.Female]: term('жена', 'жены', 'wife') },
+  sibling: { [Sex.Male]: term('брат', 'брата', 'brother'), [Sex.Female]: term('сестра', 'сестры', 'sister') },
+  uncle: { [Sex.Male]: term('дядя', 'дяди', 'uncle'), [Sex.Female]: term('тётя', 'тёти', 'aunt') },
+  nephew: {
+    [Sex.Male]: term('племянник', 'племянника', 'nephew'),
+    [Sex.Female]: term('племянница', 'племянницы', 'niece'),
+  },
+  grandparent: {
+    [Sex.Male]: term('дед', 'деда', 'grandfather'),
+    [Sex.Female]: term('бабушка', 'бабушки', 'grandmother'),
+  },
+  grandchild: {
+    [Sex.Male]: term('внук', 'внука', 'grandson'),
+    [Sex.Female]: term('внучка', 'внучки', 'granddaughter'),
+  },
+  stepParent: {
+    [Sex.Male]: term('отчим', 'отчима', 'stepfather'),
+    [Sex.Female]: term('мачеха', 'мачехи', 'stepmother'),
+  },
+  stepChild: {
+    [Sex.Male]: term('пасынок', 'пасынка', 'stepson'),
+    [Sex.Female]: term('падчерица', 'падчерицы', 'stepdaughter'),
+  },
 } satisfies Record<string, Record<Sex, Term>>
 
 /** Puts a Russian adjective before a term: «приёмный отец», «бывшая жена», «двоюродный дядя». */
 export function qualify(t: Term, sex: Sex, stem: string, en: string): Term {
   const soft = /[жчшщ]$/.test(stem)
-  const [ru, ruOf] = sex === 'm' ? [soft ? 'ий' : 'ый', soft ? 'его' : 'ого'] : ['ая', soft ? 'ей' : 'ой']
+  const [ru, ruOf] = sex === Sex.Male ? [soft ? 'ий' : 'ый', soft ? 'его' : 'ого'] : ['ая', soft ? 'ей' : 'ой']
   return term(`${stem}${ru} ${t.ru}`, `${stem}${ruOf} ${t.ruOf}`, en)
 }
 

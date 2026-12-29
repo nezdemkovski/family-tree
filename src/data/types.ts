@@ -1,11 +1,6 @@
 import type { Claim, Life, Sex, Status } from 'family-engine'
 import type { Both, Localized } from '../i18n'
-import type { families } from './labels'
-import type { PersonId } from './people'
-import type { SourceId } from './sources'
-
-export type { PersonId, Status }
-export type Family = keyof typeof families
+import type { Family, PersonId, ScanId, SourceId } from './ids'
 
 export type PersonData = {
   name: Both
@@ -20,10 +15,16 @@ export type PersonData = {
   sources: SourceId[]
 }
 
+export enum ScanKind {
+  /** a face */
+  Portrait = 'portrait',
+  /** any other picture */
+  Photo = 'photo',
+}
 export type ScanData = {
-  file: string
-  /** portrait is a face, photo is any other picture; no kind means a document */
-  kind?: 'portrait' | 'photo'
+  file: ScanId
+  /** no kind means a document */
+  kind?: ScanKind
   year?: string
   title: Both
   caption: Both
@@ -41,14 +42,14 @@ export type FamilyEventData = {
   deathOf?: PersonId
 }
 type Grounds = { reason: Both; status: Status; sources: SourceId[] }
-/** An entry with a title is about something else than a link between two people on the tree. */
-export type EvidenceData = Grounds & (Claim<PersonId> | { title: Both })
+/** An entry without a kind is about something else than a link between two people on the tree. */
+export type EvidenceData = Grounds & (Claim<PersonId> | { kind?: undefined; title: Both })
 export type StoryData = {
   family: Family
   title: Both
   lead: Both
   steps: { year: string; text: Both }[]
-  scan: string
+  scan: ScanId
 }
 export type Link = { href: string; label: string }
 export type SourceData = { text: Both; links: Link[] }

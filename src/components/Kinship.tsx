@@ -1,7 +1,7 @@
 import { useState } from 'react'
+import type { PersonId } from '../data/ids'
 import { families } from '../data/labels'
 import { getPerson, rootId } from '../data/people'
-import type { PersonId } from '../data/types'
 import { family, kinshipOf } from '../family'
 import { ui } from '../i18n/ui'
 import { PersonRow } from './PersonRow'

@@ -1,16 +1,17 @@
 import { useEffect, useRef, type ReactNode } from 'react'
+import type { PersonId } from '../data/ids'
 import { families } from '../data/labels'
 import { getPerson, rootId } from '../data/people'
 import { scans } from '../data/scans'
 import { sources } from '../data/sources'
-import type { PersonId } from '../data/types'
+import { ScanKind } from '../data/types'
 import { family, isClosest, kinshipOf, lifeOf } from '../family'
 import { events } from '../family/events'
+import { ui } from '../i18n/ui'
 import { scanAlt, scanUrl } from '../lib/scans'
 import { Kinship } from './Kinship'
 import { PersonRow } from './PersonRow'
 import { SourceText, Tag } from './ui'
-import { ui } from '../i18n/ui'
 
 function Part({ title, children }: { title?: string; children: ReactNode }) {
   return (
@@ -44,7 +45,7 @@ export function PersonDialog({ id, onPerson, onScan, onClose }: Props) {
   const role = isClosest(id) ? null : kinshipOf(id, rootId)?.label
   const life = events.filter((e) => e.people.includes(id))
   const own = scans.map((s, index) => ({ ...s, index })).filter((s) => s.people.includes(id))
-  const portrait = own.find((s) => s.kind === 'portrait')
+  const portrait = own.find((s) => s.kind === ScanKind.Portrait)
   const papers = own.filter((s) => s !== portrait)
 
   return (

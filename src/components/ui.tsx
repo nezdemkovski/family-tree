@@ -1,15 +1,17 @@
-import type { ComponentProps, ReactNode } from 'react'
+import { Status } from 'family-engine'
+import type { SelectHTMLAttributes, ReactNode } from 'react'
+import type { SourceId } from '../data/ids'
 import { statusNames } from '../data/labels'
-import { sourceIds, type SourceId } from '../data/sources'
-import type { Source, Status } from '../data/types'
+import { sourceIds } from '../data/sources'
+import type { Source } from '../data/types'
 
 const tagStyles: Record<Status, string> = {
-  ok: 'border-ink bg-ink text-linen',
-  doc: 'border-ink bg-ink text-linen',
-  fam: 'text-blue',
-  maybe: 'text-red',
-  hyp: 'border-dashed text-soft',
-  open: 'border-dashed text-soft',
+  [Status.Confirmed]: 'border-ink bg-ink text-linen',
+  [Status.Document]: 'border-ink bg-ink text-linen',
+  [Status.Family]: 'text-blue',
+  [Status.Likely]: 'text-red',
+  [Status.Hypothesis]: 'border-dashed text-soft',
+  [Status.Open]: 'border-dashed text-soft',
 }
 
 export function Tag({ status }: { status: Status }) {
@@ -86,7 +88,7 @@ export function SectionHead({ title, children }: { title: string; children: Reac
 export const Rushnyk = () => <div aria-hidden="true" className="rushnyk" />
 
 /** A native select with our own arrow. */
-export function Select({ className = '', ...props }: ComponentProps<'select'>) {
+export function Select({ className = '', ...props }: SelectHTMLAttributes<HTMLSelectElement>) {
   return (
     <span className={`relative block text-ink ${className}`}>
       <select

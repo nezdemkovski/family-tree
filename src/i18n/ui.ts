@@ -1,20 +1,33 @@
-import { localize } from '.'
+import { localize, type Both } from '.'
+
+/** Parts of the page. The values are their addresses. */
+export enum Section {
+  Tree = 'tree',
+  Stories = 'stories',
+  Map = 'map',
+  Years = 'years',
+  Scans = 'scans',
+  Proof = 'proof',
+  Ask = 'ask',
+  Doubts = 'doubts',
+  Sources = 'sources',
+}
 
 /** Everything the interface says. Texts about the family live in src/data. */
 export const ui = localize({
   otherLanguage: { ru: 'English', en: 'Русский' },
   sections: { ru: 'Разделы', en: 'Sections' },
   nav: {
-    tree: { ru: 'Древо', en: 'Tree' },
-    stories: { ru: 'Истории семей', en: 'Family stories' },
-    map: { ru: 'Карта', en: 'Map' },
-    years: { ru: 'Хронология', en: 'Timeline' },
-    scans: { ru: 'Документы', en: 'Documents' },
-    proof: { ru: 'Доказательства', en: 'Evidence' },
-    ask: { ru: 'Вопросы', en: 'Questions' },
-    doubts: { ru: 'Расхождения', en: 'Discrepancies' },
-    sources: { ru: 'Источники', en: 'Sources' },
-  },
+    [Section.Tree]: { ru: 'Древо', en: 'Tree' },
+    [Section.Stories]: { ru: 'Истории семей', en: 'Family stories' },
+    [Section.Map]: { ru: 'Карта', en: 'Map' },
+    [Section.Years]: { ru: 'Хронология', en: 'Timeline' },
+    [Section.Scans]: { ru: 'Документы', en: 'Documents' },
+    [Section.Proof]: { ru: 'Доказательства', en: 'Evidence' },
+    [Section.Ask]: { ru: 'Вопросы', en: 'Questions' },
+    [Section.Doubts]: { ru: 'Расхождения', en: 'Discrepancies' },
+    [Section.Sources]: { ru: 'Источники', en: 'Sources' },
+  } satisfies Record<Section, Both>,
   footer: {
     ru: 'Исследование продолжается: отдельные записи могли быть пропущены и на просмотренных страницах. О ныне живущих родственниках указаны только имя, год рождения и родство. По состоянию на 29 декабря 2026 года.',
     en: 'The research continues: single entries may have been missed even on the pages already examined. For living relatives, only the name, year of birth and relationship are given. As of 29 December 2026.',

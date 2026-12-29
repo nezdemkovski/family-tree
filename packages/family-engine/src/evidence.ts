@@ -1,36 +1,55 @@
 import type { Graph } from './graph'
 
-/** From confirmed by several sources to an open question. */
-const scale = ['ok', 'doc', 'fam', 'maybe', 'hyp', 'open'] as const
-export type Status = (typeof scale)[number]
+/** How well something is known, from the best to the worst. */
+export enum Status {
+  Confirmed = 'ok',
+  Document = 'doc',
+  Family = 'fam',
+  Likely = 'maybe',
+  Hypothesis = 'hyp',
+  Open = 'open',
+}
+const scale = Object.values(Status)
 
-export type Claim<Id> = { parents: Id[]; child: Id } | { siblings: [Id, Id] } | { couple: [Id, Id] }
+export enum ClaimKind {
+  Parents = 'parents',
+  Siblings = 'siblings',
+  Couple = 'couple',
+}
+export type Claim<Id> =
+  | { kind: ClaimKind.Parents; parents: Id[]; child: Id }
+  | { kind: ClaimKind.Siblings; siblings: [Id, Id] }
+  | { kind: ClaimKind.Couple; couple: [Id, Id] }
 export type Evidence<Id> = Claim<Id> & { status: Status }
 
 type Known = Status | undefined
 const worst = (...statuses: Known[]): Known => scale.findLast((status) => statuses.includes(status))
 
-export type Certainty = 'sure' | 'likely' | 'guess'
+export enum Certainty {
+  Sure = 'sure',
+  Likely = 'likely',
+  Guess = 'guess',
+}
 const certainties: Record<Status, Certainty> = {
-  ok: 'sure',
-  doc: 'sure',
-  fam: 'sure',
-  maybe: 'likely',
-  hyp: 'guess',
-  open: 'guess',
+  [Status.Confirmed]: Certainty.Sure,
+  [Status.Document]: Certainty.Sure,
+  [Status.Family]: Certainty.Sure,
+  [Status.Likely]: Certainty.Likely,
+  [Status.Hypothesis]: Certainty.Guess,
+  [Status.Open]: Certainty.Guess,
 }
 /** A chain is as reliable as its weakest link. A link nobody questioned is sure. */
-export const certaintyOf = (...links: Known[]): Certainty => certainties[worst(...links) ?? 'ok']
+export const certaintyOf = (...links: Known[]): Certainty => certainties[worst(...links) ?? Status.Confirmed]
 
 /** How well each link is known, worked out from the evidence and the shape of the tree. */
 export function createCertainty<Id>(graph: Graph<Id>, root: Id, evidence: Evidence<Id>[]) {
   const line = graph.lineOf(root)
   const siblingEvidence = (a: Id, b: Id) =>
-    evidence.find((e) => 'siblings' in e && e.siblings.includes(a) && e.siblings.includes(b))?.status
+    evidence.find((e) => e.kind === ClaimKind.Siblings && e.siblings.includes(a) && e.siblings.includes(b))?.status
 
   /** How well it is known that one person is the parent of another. */
   function linkStatus(parent: Id, child: Id): Known {
-    const direct = evidence.find((e) => 'parents' in e && e.child === child && e.parents.includes(parent))
+    const direct = evidence.find((e) => e.kind === ClaimKind.Parents && e.child === child && e.parents.includes(parent))
     if (direct) return direct.status
     // known only as a brother or sister of an ancestor: then the parents are as sure as both links
     const ancestor = graph.siblingsOf(child).find((s) => line.has(s) && siblingEvidence(child, s))

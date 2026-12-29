@@ -1,58 +1,62 @@
+import { Status } from 'family-engine'
 import { localize, type Both } from '../i18n'
-import type { Family, Status } from './types'
+import { Family } from './ids'
 
 type FamilyStyle = { name: Both; text: string; field: string; stroke: string; border: string }
 
-/** Every family on the page. To add one, add an entry here and its colours in index.css. */
+/** Every family on the page. To add one, add it to `Family` in ids.ts, an entry here and its colours in index.css. */
 // full class names, so that Tailwind can find them
-export const families = localize({
-  skrynytsia: {
+export const families = localize<Record<Family, FamilyStyle>>({
+  [Family.Skrynytsia]: {
     name: { ru: 'Скриницы', en: 'Skrynytsia' },
     text: 'text-red',
     field: 'bg-field-red',
     stroke: 'stroke-red',
     border: 'border-red',
   },
-  nezdemkovski: {
+  [Family.Nezdemkovski]: {
     name: { ru: 'Нездемковские', en: 'Nezdemkovski' },
     text: 'text-blue',
     field: 'bg-field-blue',
     stroke: 'stroke-blue',
     border: 'border-blue',
   },
-  serooki: {
+  [Family.Serooki]: {
     name: { ru: 'Сероокие', en: 'Serooki' },
     text: 'text-black',
     field: 'bg-field-black',
     stroke: 'stroke-black',
     border: 'border-black',
   },
-  yakovlev: {
+  [Family.Yakovlev]: {
     name: { ru: 'Яковлевы', en: 'Yakovlev' },
     text: 'text-green',
     field: 'bg-field-green',
     stroke: 'stroke-green',
     border: 'border-green',
   },
-} satisfies Record<string, FamilyStyle>)
-
-export const familyIds = Object.keys(families) as Family[]
-
-export const statusNames: Record<Status, string> = localize({
-  ok: { ru: 'Подтверждено', en: 'Confirmed' },
-  doc: { ru: 'Документ', en: 'Document' },
-  fam: { ru: 'По данным семьи', en: 'Family testimony' },
-  maybe: { ru: 'Вероятно', en: 'Likely' },
-  hyp: { ru: 'Предположение', en: 'Hypothesis' },
-  open: { ru: 'Открытый вопрос', en: 'Open question' },
 })
 
-export type FamilyFilter = Family | 'all'
+export const familyIds = Object.values(Family)
+
+export const statusNames = localize<Record<Status, Both>>({
+  [Status.Confirmed]: { ru: 'Подтверждено', en: 'Confirmed' },
+  [Status.Document]: { ru: 'Документ', en: 'Document' },
+  [Status.Family]: { ru: 'По данным семьи', en: 'Family testimony' },
+  [Status.Likely]: { ru: 'Вероятно', en: 'Likely' },
+  [Status.Hypothesis]: { ru: 'Предположение', en: 'Hypothesis' },
+  [Status.Open]: { ru: 'Открытый вопрос', en: 'Open question' },
+})
+
+export enum AnyFamily {
+  All = 'all',
+}
+export type FamilyFilter = Family | AnyFamily
 /** Filter buttons for the families that occur in a list. */
 export function familyFilters(items: { family: Family }[]) {
   const present = familyIds.filter((id) => items.some((item) => item.family === id))
   return {
-    all: localize({ ru: 'Все', en: 'All' }),
+    [AnyFamily.All]: localize({ ru: 'Все', en: 'All' }),
     ...Object.fromEntries(present.map((id) => [id, families[id].name])),
   } as Record<FamilyFilter, string>
 }

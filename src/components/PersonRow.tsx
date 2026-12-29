@@ -1,5 +1,5 @@
+import type { PersonId } from '../data/ids'
 import { getPerson } from '../data/people'
-import type { PersonId } from '../data/types'
 import { lifeOf } from '../family'
 import { PersonMark } from './PersonMark'
 

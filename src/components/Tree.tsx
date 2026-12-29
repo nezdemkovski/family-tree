@@ -1,14 +1,17 @@
+import { Certainty } from 'family-engine'
 import { useEffect, useRef, useState } from 'react'
-import { families, familyFilters, type FamilyFilter } from '../data/labels'
+import type { Family, PersonId } from '../data/ids'
+import { AnyFamily, families, familyFilters, type FamilyFilter } from '../data/labels'
 import { getPerson, personIds } from '../data/people'
-import type { Family, PersonId } from '../data/types'
 import { isClosest, lifeOf } from '../family'
+import { Section, ui } from '../i18n/ui'
 import {
   CELL,
   columnOf,
   embroidery,
   flowers,
   generationOf,
+  LayerKind,
   patternPath,
   ROW,
   TREE_HEIGHT,
@@ -17,19 +20,18 @@ import {
 import { faceUrl } from '../lib/scans'
 import { PersonSelect } from './PersonSelect'
 import { Chips } from './ui'
-import { ui } from '../i18n/ui'
 
 const filters = familyFilters(personIds.map(getPerson))
 const top = personIds.filter((id) => generationOf(id) === 0)
 const oldest = top.reduce((sum, id) => sum + columnOf(id), 0) / top.length
 const legend = [
-  { pattern: flowers.sure, label: ui.tree.sure },
-  { pattern: flowers.likely, label: ui.tree.likely },
-  { pattern: flowers.guess, label: ui.tree.guess },
+  { pattern: flowers[Certainty.Sure], label: ui.tree.sure },
+  { pattern: flowers[Certainty.Likely], label: ui.tree.likely },
+  { pattern: flowers[Certainty.Guess], label: ui.tree.guess },
 ]
 
 export function Tree({ onPerson }: { onPerson: (id: PersonId) => void }) {
-  const [family, setFamily] = useState<FamilyFilter>('all')
+  const [family, setFamily] = useState<FamilyFilter>(AnyFamily.All)
   const cloth = useRef<HTMLDivElement>(null)
 
   // on narrow screens start from the oldest generation, which is at the top
@@ -38,12 +40,12 @@ export function Tree({ onPerson }: { onPerson: (id: PersonId) => void }) {
     if (el) el.scrollLeft = Math.max(0, oldest * CELL - el.clientWidth / 2)
   }, [])
 
-  const dim = (f: Family) => (family !== 'all' && family !== f ? 'opacity-[.14]' : '')
+  const dim = (f: Family) => (family !== AnyFamily.All && family !== f ? 'opacity-[.14]' : '')
 
   return (
     <>
       <header
-        id="tree"
+        id={Section.Tree}
         className="gutter grid items-end gap-x-12 gap-y-5 pt-[clamp(24px,4vw,44px)] pb-[22px] min-[821px]:grid-cols-[1.25fr_1fr]"
       >
         <h1 className="text-[clamp(34px,5vw,52px)]">{ui.tree.title}</h1>
@@ -66,7 +68,7 @@ export function Tree({ onPerson }: { onPerson: (id: PersonId) => void }) {
         <Chips label={ui.tree.filter} options={filters} value={family} onChange={setFamily} />
         <PersonSelect
           id="find"
-          aria-label={ui.tree.find}
+          label={ui.tree.find}
           placeholder={ui.tree.find}
           onPerson={onPerson}
           className="max-w-full min-w-[260px]"
@@ -89,7 +91,7 @@ export function Tree({ onPerson }: { onPerson: (id: PersonId) => void }) {
               <path
                 key={l.kind + l.family}
                 d={l.d}
-                className={`transition-opacity duration-250 ${families[l.family].stroke} ${dim(l.family) || (l.kind === 'line' ? 'opacity-[.62]' : '')}`}
+                className={`transition-opacity duration-250 ${families[l.family].stroke} ${dim(l.family) || (l.kind === LayerKind.Line ? 'opacity-[.62]' : '')}`}
               />
             ))}
           </svg>

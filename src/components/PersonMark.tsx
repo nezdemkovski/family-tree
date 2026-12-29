@@ -1,6 +1,6 @@
+import type { PersonId } from '../data/ids'
 import { families } from '../data/labels'
 import { getPerson } from '../data/people'
-import type { PersonId } from '../data/types'
 import { patternFor, patternPath } from '../lib/embroidery'
 import { faceUrl } from '../lib/scans'
 

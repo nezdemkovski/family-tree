@@ -3,16 +3,16 @@
 Works out a family from two kinds of facts: who the parents are, and why we believe it. It has no dependencies and knows nothing about the site. Every label comes as a pair, `{ ru, en }`.
 
 ```ts
-import { createFamily } from 'family-engine'
+import { ClaimKind, createFamily, Sex, Status } from 'family-engine'
 
 const family = createFamily({
 	root: 'me',
-	people: { me: { sex: 'm' }, mum: { sex: 'f' }, gran: { sex: 'f' } },
+	people: { me: { sex: Sex.Male }, mum: { sex: Sex.Female }, gran: { sex: Sex.Female } },
 	unions: [
 		{ parents: ['mum'], children: ['me'] },
 		{ parents: ['gran'], children: ['mum'] },
 	],
-	evidence: [{ parents: ['gran'], child: 'mum', status: 'maybe' }],
+	evidence: [{ kind: ClaimKind.Parents, parents: ['gran'], child: 'mum', status: Status.Likely }],
 })
 
 family.kinshipOf('gran', 'me')
@@ -30,6 +30,8 @@ family.kinshipOf('gran', 'me')
 | `isDirect(id)` | Whether the person is the root or an ancestor of the root |
 | `statusOf(id)`, `linkStatus(parent, child)` | How well a person or a link is known |
 | `layout(halfWidth)` | A place for everyone, and the branches between them |
+
+The ids can be any strings. An enum of ids catches typos.
 
 A union can be `divorced` and can list `adopted` children. A second marriage is a second union.
 

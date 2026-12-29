@@ -1,11 +1,16 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { scans } from '../data/scans'
 import { sources } from '../data/sources'
+import { ui } from '../i18n/ui'
 import { pageUrl, scanAlt, scanTitle, scanUrl } from '../lib/scans'
 import { SourceText } from './ui'
-import { ui } from '../i18n/ui'
 
 type Props = { index: number; onChange: (index: number) => void; onClose: () => void }
+
+enum Key {
+  Left = 'ArrowLeft',
+  Right = 'ArrowRight',
+}
 
 export function ScanDialog({ index, onChange, onClose }: Props) {
   const ref = useRef<HTMLDialogElement>(null)
@@ -26,8 +31,8 @@ export function ScanDialog({ index, onChange, onClose }: Props) {
   }
   const onKeyDown = (e: KeyboardEvent) => {
     if (zoomed) return // arrows pan a zoomed scan
-    if (e.key === 'ArrowLeft') go(-1)
-    if (e.key === 'ArrowRight') go(1)
+    if (e.key === Key.Left) go(-1)
+    if (e.key === Key.Right) go(1)
   }
   const button =
     'min-h-11 grow rounded-[3px] border-[1.5px] border-white/40 px-[9px] py-2 text-sm font-semibold sm:grow-0 sm:px-3.5 sm:text-base'

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { createFamily, type Evidence, type Sex, type Union } from '../src'
+import { ClaimKind, createFamily, Status, type Evidence, type Sex, type Union } from '../src'
 
 /** An invented family. The sex of a person is the last letter of the name. */
 function family(unions: Union<string>[], evidence?: Evidence<string>[]) {
@@ -108,16 +108,30 @@ describe('evidence', () => {
   ]
   const kin = (evidence: Evidence<string>[], a: string, b: string) =>
     family(unions, evidence)('Me M').kinshipOf(a, b)!.label.en
-  const guess: Evidence<string> = { parents: ['Grandpa M'], child: 'Dad M', status: 'hyp' }
+  const guess: Evidence<string> = {
+    kind: ClaimKind.Parents,
+    parents: ['Grandpa M'],
+    child: 'Dad M',
+    status: Status.Hypothesis,
+  }
 
   test('a link nobody questioned is sure', () => expect(kin([], 'Grandpa M', 'Me M')).toBe('grandfather'))
   test('a chain is as reliable as its weakest link', () => {
-    const likely: Evidence<string> = { parents: ['Dad M'], child: 'Me M', status: 'maybe' }
+    const likely: Evidence<string> = {
+      kind: ClaimKind.Parents,
+      parents: ['Dad M'],
+      child: 'Me M',
+      status: Status.Likely,
+    }
     expect(kin([likely], 'Grandpa M', 'Me M')).toBe('probably grandfather')
     expect(kin([likely, guess], 'Grandpa M', 'Me M')).toBe('possibly grandfather')
   })
   test('brothers and sisters can be surer than their parents', () => {
-    const siblings: Evidence<string> = { siblings: ['Aunt F', 'Dad M'], status: 'ok' }
+    const siblings: Evidence<string> = {
+      kind: ClaimKind.Siblings,
+      siblings: ['Aunt F', 'Dad M'],
+      status: Status.Confirmed,
+    }
     expect(kin([guess, siblings], 'Aunt F', 'Me M')).toBe('aunt')
     expect(kin([guess, siblings], 'Grandpa M', 'Aunt F')).toBe('possibly father')
   })

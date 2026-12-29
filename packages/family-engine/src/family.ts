@@ -1,7 +1,8 @@
 import { createCertainty, type Evidence } from './evidence'
 import { createGraph, type Union } from './graph'
-import { createKinship, type Sex } from './kinship'
+import { createKinship } from './kinship'
 import { layout } from './layout'
+import type { Sex } from './words'
 
 export type FamilyFacts<Id extends string> = {
   /** the person the tree grows from */

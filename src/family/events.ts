@@ -1,11 +1,13 @@
-import { byDate, dayLabel, lifeEvents, yearLabel, type LifeEvent } from 'family-engine'
+import { byDate, dayLabel, LifeEventKind, lifeEvents, yearLabel, type LifeEvent } from 'family-engine'
 import { eventData } from '../data/events'
+import type { PersonId } from '../data/ids'
 import { people, personIds } from '../data/people'
-import type { FamilyEvent, FamilyEventData, PersonId } from '../data/types'
+import type { FamilyEvent, FamilyEventData } from '../data/types'
 import { localize } from '../i18n'
 
 function fromLife(id: PersonId): FamilyEventData[] {
-  const isTold = ({ kind }: LifeEvent) => eventData.some((e) => (kind === 'birth' ? e.birthOf : e.deathOf) === id)
+  const isTold = ({ kind }: LifeEvent) =>
+    eventData.some((e) => (kind === LifeEventKind.Birth ? e.birthOf : e.deathOf) === id)
   return lifeEvents(people[id])
     .filter((e) => !isTold(e))
     .map(({ date, text }) => ({ date, text, family: people[id].family, people: [id] }))

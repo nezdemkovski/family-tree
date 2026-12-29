@@ -1,9 +1,10 @@
 import { localize } from '../i18n'
+import { Family, ScanId } from './ids'
 import type { Story, StoryData } from './types'
 
 export const stories: Story[] = localize<StoryData[]>([
   {
-    family: 'skrynytsia',
+    family: Family.Skrynytsia,
     title: { ru: 'Скриницы из Верблюжки', en: 'The Skrynytsia family of Verbliuzhka' },
     lead: {
       ru: 'Крестьянская семья из Верблюжки: Гаврило, Иван, Родион, Павел, Клавдия. К 1864 году фамилию Скриниченко стали записывать как Скрыница, позднее Скриница.',
@@ -40,10 +41,10 @@ export const stories: Story[] = localize<StoryData[]>([
         },
       },
     ],
-    scan: '1908-marriage-pavel-paraskeva-act2',
+    scan: ScanId.MarriagePavelParaskevaAct21908,
   },
   {
-    family: 'nezdemkovski',
+    family: Family.Nezdemkovski,
     title: { ru: 'Нездемковские с хутора Исаевка', en: 'The Nezdemkovski family of the hamlet of Isaivka' },
     lead: {
       ru: 'Семья происходит с Полтавщины, из села Солошино и соседнего хутора Исаевка. В 1923 году на хуторе числилось тридцать избирателей.',
@@ -80,10 +81,10 @@ export const stories: Story[] = localize<StoryData[]>([
         },
       },
     ],
-    scan: '1945-vasily-soloshino',
+    scan: ScanId.VasilySoloshino1945,
   },
   {
-    family: 'serooki',
+    family: Family.Serooki,
     title: {
       ru: 'Сероокие, торговцы из Григоро-Бригадировки',
       en: 'The Serooki family, traders from Hryhoro-Bryhadyrivka',
@@ -122,6 +123,6 @@ export const stories: Story[] = localize<StoryData[]>([
         },
       },
     ],
-    scan: '1930-vasily-stepanovich-kramar',
+    scan: ScanId.VasilyStepanovichKramar1930,
   },
 ])

@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test'
-import { dateRange } from 'family-engine'
+import { ClaimKind, dateRange } from 'family-engine'
 import { eventData } from '../src/data/events'
 import { evidenceData } from '../src/data/evidence'
+import type { PersonId } from '../src/data/ids'
 import { getPerson, people, personIds, rootId, unions } from '../src/data/people'
-import type { PersonId } from '../src/data/types'
 import { family } from '../src/family'
 import { events } from '../src/family/events'
 import { relations } from '../src/family/relations'
@@ -46,14 +46,16 @@ describe('the facts make sense', () => {
   })
   test('evidence speaks of links that are on the tree', () => {
     for (const e of evidenceData) {
-      if ('parents' in e)
+      if (e.kind === ClaimKind.Parents)
         for (const p of e.parents)
           expect(
             unions.some((u) => u.parents.includes(p) && u.children.includes(e.child)),
             `${p} ${e.child}`,
           ).toBe(true)
-      if ('siblings' in e) expect(unions.some((u) => e.siblings.every((s) => u.children.includes(s)))).toBe(true)
-      if ('couple' in e) expect(unions.some((u) => e.couple.every((s) => u.parents.includes(s)))).toBe(true)
+      if (e.kind === ClaimKind.Siblings)
+        expect(unions.some((u) => e.siblings.every((s) => u.children.includes(s)))).toBe(true)
+      if (e.kind === ClaimKind.Couple)
+        expect(unions.some((u) => e.couple.every((s) => u.parents.includes(s)))).toBe(true)
     }
   })
   test('everyone but the root and their parents has evidence', () => {

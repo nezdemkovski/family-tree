@@ -1,13 +1,28 @@
-import { parseDate } from '../date'
+import { parseDate, Sign } from '../date'
+
+enum Qualifier {
+  About = 'ABT',
+  Calculated = 'CAL',
+  Estimated = 'EST',
+  From = 'FROM',
+}
+/** How each qualifier ends a date of ours. */
+const endings: Record<Qualifier, string> = {
+  [Qualifier.About]: Sign.About,
+  [Qualifier.Calculated]: Sign.About,
+  [Qualifier.Estimated]: Sign.Probably,
+  [Qualifier.From]: `/${Sign.Open}`,
+}
 
 const months = 'JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split(' ')
 
 export function toGedcomDate(edtf: string): string {
   const { from, to, open, about, probably } = parseDate(edtf)
   const point = ({ year, month, day }: typeof from) => [day, month && months[month - 1], year].filter(Boolean).join(' ')
-  if (open) return `FROM ${point(from)}`
+  if (open) return `${Qualifier.From} ${point(from)}`
   if (to) return `BET ${point(from)} AND ${point(to)}`
-  return `${about ? 'ABT ' : probably ? 'EST ' : ''}${point(from)}`
+  const qualifier = about ? Qualifier.About : probably ? Qualifier.Estimated : undefined
+  return [qualifier, point(from)].filter(Boolean).join(' ')
 }
 
 /** Back to EDTF. Undefined for what our dates cannot say, such as BEF 1900 or a free text. */
@@ -29,5 +44,6 @@ export function fromGedcomDate(text: string): string | undefined {
   const single = /^(?:(ABT|CAL|EST|FROM) )?(.+)$/i.exec(date)
   const only = single && point(single[2])
   if (!only) return undefined
-  return only + ({ ABT: '~', CAL: '~', EST: '?', FROM: '/..' }[single[1]?.toUpperCase()] ?? '')
+  const qualifier = Object.values(Qualifier).find((q) => q === single[1]?.toUpperCase())
+  return qualifier ? only + endings[qualifier] : only
 }

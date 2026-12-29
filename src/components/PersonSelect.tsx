@@ -1,5 +1,5 @@
+import type { PersonId } from '../data/ids'
 import { getPerson, personIds } from '../data/people'
-import type { PersonId } from '../data/types'
 import { lifeOf } from '../family'
 import { lang } from '../i18n'
 import { Select } from './ui'
@@ -12,13 +12,19 @@ type Props = {
   except?: PersonId
   placeholder?: string
   id?: string
-  'aria-label'?: string
+  /** the name of the select when nothing beside it says what it is */
+  label?: string
   className?: string
 }
 /** Everyone on the tree by name. */
-export function PersonSelect({ value, onPerson, except, placeholder, ...props }: Props) {
+export function PersonSelect({ value, onPerson, except, placeholder, label, ...props }: Props) {
   return (
-    <Select {...props} value={value ?? ''} onChange={(e) => e.target.value && onPerson(e.target.value as PersonId)}>
+    <Select
+      {...props}
+      aria-label={label}
+      value={value ?? ''}
+      onChange={(e) => e.target.value && onPerson(e.target.value as PersonId)}
+    >
       {placeholder && <option value="">{placeholder}</option>}
       {byName
         .filter((id) => id !== except)

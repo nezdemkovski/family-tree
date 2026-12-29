@@ -2,7 +2,7 @@
 // Only needed after changing the map edges in src/lib/geo.ts: bun scripts/build-map.mjs
 // Data: Natural Earth (public domain).
 import { readFile, writeFile } from 'node:fs/promises'
-import { MAP_CELL, MAP_COLS, MAP_ROWS, toCell, views } from '../src/lib/geo.ts'
+import { MAP_CELL, MAP_COLS, MAP_ROWS, MapView, toCell } from '../src/lib/geo.ts'
 
 const SOURCE = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/'
 const load = async (name) => {
@@ -16,14 +16,16 @@ const load = async (name) => {
 const [countries, lakes, rivers, small] = await Promise.all(
   ['ne_10m_admin_0_countries_ukr', 'ne_10m_lakes', 'ne_10m_rivers_lake_centerlines', 'ne_10m_rivers_europe'].map(load),
 )
+const Geometry = { Polygons: 'MultiPolygon', Lines: 'MultiLineString' }
 const RIVERS = {
-  far: /^(Dnipro|Dnepre|Danube|Donau|Volga|Don|Ural|Syr {1,2}Darya|Amu {1,2}Darya|Vistula|Elbe|Dniester)$/,
-  home: /^(Dnipro|Dnepre|Dniester|Danube|Pivdennyy Buh|Bug|Donets|Inhulets|Ingulets|Vorskla|Psel|Samara|Orel)$/,
+  [MapView.Far]: /^(Dnipro|Dnepre|Danube|Donau|Volga|Don|Ural|Syr {1,2}Darya|Amu {1,2}Darya|Vistula|Elbe|Dniester)$/,
+  [MapView.Home]:
+    /^(Dnipro|Dnepre|Dniester|Danube|Pivdennyy Buh|Bug|Donets|Inhulets|Ingulets|Vorskla|Psel|Samara|Orel)$/,
 }
 
 /** Fills the cells whose centre lies inside the polygon. */
 function fill(grid, geometry, view, value) {
-  const polygons = geometry.type === 'MultiPolygon' ? geometry.coordinates : [geometry.coordinates]
+  const polygons = geometry.type === Geometry.Polygons ? geometry.coordinates : [geometry.coordinates]
   for (const rings of polygons) {
     const crossings = Array.from({ length: MAP_ROWS }, () => [])
     for (const ring of rings) {
@@ -50,7 +52,7 @@ function fill(grid, geometry, view, value) {
 }
 
 function line(cells, geometry, view) {
-  const lines = geometry.type === 'MultiLineString' ? geometry.coordinates : [geometry.coordinates]
+  const lines = geometry.type === Geometry.Lines ? geometry.coordinates : [geometry.coordinates]
   for (const points of lines) {
     for (let i = 1; i < points.length; i++) {
       const [x0, y0] = toCell(view, ...points[i - 1])
@@ -82,12 +84,12 @@ function toPath(test) {
 }
 
 const result = {}
-for (const view of Object.keys(views)) {
+for (const view of Object.values(MapView)) {
   const land = empty(0)
   countries.forEach((c, i) => fill(land, c.geometry, view, i + 1))
   lakes.forEach((l) => fill(land, l.geometry, view, 0))
   const water = empty(false)
-  for (const r of [...rivers, ...(view === 'home' ? small : [])])
+  for (const r of [...rivers, ...(view === MapView.Home ? small : [])])
     if (RIVERS[view].test(r.properties.name ?? '')) line(water, r.geometry, view)
   const border = (r, c) =>
     land[r][c] > 0 && [land[r][c + 1], land[r + 1]?.[c]].some((other) => other > 0 && other !== land[r][c])

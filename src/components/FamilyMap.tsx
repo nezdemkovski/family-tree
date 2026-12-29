@@ -1,22 +1,23 @@
+import { Certainty } from 'family-engine'
 import { useEffect, useRef, useState } from 'react'
+import { Family, PlaceId, type PersonId } from '../data/ids'
 import { families } from '../data/labels'
 import { mapCells } from '../data/mapCells'
 import { getPerson } from '../data/people'
-import { homeland, mapLabels, places, routes, type Place } from '../data/places'
-import type { Family, PersonId } from '../data/types'
+import { homeland, mapLabels, places, routes, Side, type Place } from '../data/places'
+import { Section, ui } from '../i18n/ui'
 import { buds, flowers, patternPath } from '../lib/embroidery'
-import { MAP_CELL, MAP_COLS, MAP_ROWS, toCell, type MapView } from '../lib/geo'
+import { MAP_CELL, MAP_COLS, MAP_ROWS, MapView, toCell } from '../lib/geo'
 import { Chips, Refs, SectionHead } from './ui'
-import { ui } from '../i18n/ui'
 
 const WIDTH = MAP_COLS * MAP_CELL
 const HEIGHT = MAP_ROWS * MAP_CELL
-const viewNames: Record<MapView, string> = { home: ui.map.home, far: ui.map.far }
-const sides = {
-  left: 'right-full mr-1 text-end',
-  right: 'left-full ml-1 text-start',
-  top: 'bottom-full mb-1 left-1/2 -translate-x-1/2 text-center',
-  bottom: 'top-full mt-1 left-1/2 -translate-x-1/2 text-center',
+const viewNames: Record<MapView, string> = { [MapView.Home]: ui.map.home, [MapView.Far]: ui.map.far }
+const sides: Record<Side, string> = {
+  [Side.Left]: 'right-full mr-1 text-end',
+  [Side.Right]: 'left-full ml-1 text-start',
+  [Side.Top]: 'bottom-full mb-1 left-1/2 -translate-x-1/2 text-center',
+  [Side.Bottom]: 'top-full mt-1 left-1/2 -translate-x-1/2 text-center',
 }
 
 const toPixels = (view: MapView, lon: number, lat: number, [dx, dy] = [0, 0]) => {
@@ -24,7 +25,7 @@ const toPixels = (view: MapView, lon: number, lat: number, [dx, dy] = [0, 0]) =>
   return { x: (x + dx) * MAP_CELL, y: (y + dy) * MAP_CELL }
 }
 
-function stopAt(view: MapView, id: string) {
+function stopAt(view: MapView, id: PlaceId) {
   const place = places.find((p) => p.id === id)
   return place
     ? toPixels(view, place.lon, place.lat, place.on[view]?.nudge)
@@ -34,7 +35,7 @@ function stopAt(view: MapView, id: string) {
 type Point = { x: number; y: number }
 
 /** Arcs from stop to stop, all bent the same way. */
-function routeArcs(view: MapView, stops: string[], bend: number) {
+function routeArcs(view: MapView, stops: PlaceId[], bend: number) {
   const points = stops.map((id) => stopAt(view, id))
   return points.slice(1).map((to, i) => {
     const from = points[i]
@@ -59,21 +60,24 @@ function Stitches({ id, d, className }: { id: string; d: string; className: stri
 }
 
 export function FamilyMap({ onPerson }: { onPerson: (id: PersonId) => void }) {
-  const [view, setView] = useState<MapView>('home')
-  const [chosen, setChosen] = useState<Record<MapView, string>>({ home: 'verblyuzhka', far: 'saryagash' })
+  const [view, setView] = useState<MapView>(MapView.Home)
+  const [chosen, setChosen] = useState<Record<MapView, PlaceId>>({
+    [MapView.Home]: PlaceId.Verblyuzhka,
+    [MapView.Far]: PlaceId.Saryagash,
+  })
   const cloth = useRef<HTMLDivElement>(null)
   const place = places.find((p) => p.id === chosen[view]) ?? places[0]
 
   // on narrow screens start from the main place of the view
   useEffect(() => {
     const el = cloth.current
-    const { x } = stopAt(view, view === 'home' ? 'verblyuzhka' : 'homeland')
+    const { x } = stopAt(view, view === MapView.Home ? PlaceId.Verblyuzhka : PlaceId.Homeland)
     if (el) el.scrollLeft = Math.max(0, x - el.clientWidth / 2)
   }, [view])
 
   const cells = mapCells[view]
   return (
-    <section id="map" className="pt-[clamp(40px,6vw,80px)]">
+    <section id={Section.Map} className="pt-[clamp(40px,6vw,80px)]">
       <div className="gutter pb-5">
         <div className="content">
           <SectionHead title={ui.map.title}>{ui.map.intro}</SectionHead>
@@ -129,27 +133,27 @@ export function FamilyMap({ onPerson }: { onPerson: (id: PersonId) => void }) {
             .map((r) => {
               const { from, via, to } = routeArcs(view, r.stops, r.bend)[r.labelOn]
               const at = r.labelAt ?? 0.5
-              const mix = (k: 'x' | 'y') => (1 - at) ** 2 * from[k] + 2 * at * (1 - at) * via[k] + at ** 2 * to[k]
+              const mix = (a: number, b: number, c: number) => (1 - at) ** 2 * a + 2 * at * (1 - at) * b + at ** 2 * c
               return (
                 <span
                   key={r.view + r.family + r.label}
-                  style={{ left: mix('x'), top: mix('y') }}
+                  style={{ left: mix(from.x, via.x, to.x), top: mix(from.y, via.y, to.y) }}
                   className={`absolute -translate-1/2 bg-linen px-1.5 text-[13px] leading-tight font-medium whitespace-nowrap ${families[r.family].text}`}
                 >
                   {r.label}
                 </span>
               )
             })}
-          {view === 'far' && (
+          {view === MapView.Far && (
             <button
               type="button"
-              onClick={() => setView('home')}
-              style={stopStyle(stopAt('far', 'homeland'))}
+              onClick={() => setView(MapView.Home)}
+              style={stopStyle(stopAt(MapView.Far, PlaceId.Homeland))}
               className="group absolute -translate-1/2"
             >
-              <Bloom family="skrynytsia" certainty="sure" />
+              <Bloom family={Family.Skrynytsia} isDocumented />
               <span
-                className={`absolute bg-linen px-1 text-sm leading-tight font-semibold whitespace-nowrap underline underline-offset-3 ${sides.top}`}
+                className={`absolute bg-linen px-1 text-sm leading-tight font-semibold whitespace-nowrap underline underline-offset-3 ${sides[Side.Top]}`}
               >
                 {ui.map.home}
               </span>
@@ -167,9 +171,9 @@ export function FamilyMap({ onPerson }: { onPerson: (id: PersonId) => void }) {
                 style={stopStyle(stopAt(view, p.id))}
                 className="group absolute -translate-1/2"
               >
-                <Bloom family={p.family} certainty={p.certainty} />
+                <Bloom family={p.family} isDocumented={p.isDocumented} />
                 <span
-                  className={`absolute rounded-[3px] bg-linen px-1.5 py-0.5 text-sm leading-tight font-semibold whitespace-nowrap underline-offset-3 group-hover:underline group-aria-pressed:bg-ink group-aria-pressed:text-linen ${sides[on.side]} ${on.side === 'left' || on.side === 'right' ? 'top-1/2 -translate-y-1/2' : ''}`}
+                  className={`absolute rounded-[3px] bg-linen px-1.5 py-0.5 text-sm leading-tight font-semibold whitespace-nowrap underline-offset-3 group-hover:underline group-aria-pressed:bg-ink group-aria-pressed:text-linen ${sides[on.side]} ${on.side === Side.Left || on.side === Side.Right ? 'top-1/2 -translate-y-1/2' : ''}`}
                 >
                   {p.name}
                 </span>
@@ -188,8 +192,8 @@ export function FamilyMap({ onPerson }: { onPerson: (id: PersonId) => void }) {
 
 const stopStyle = ({ x, y }: { x: number; y: number }) => ({ left: x, top: y })
 
-function Bloom({ family, certainty }: { family: Family; certainty: Place['certainty'] }) {
-  const pattern = certainty === 'sure' ? flowers.sure : buds.likely
+function Bloom({ family, isDocumented }: { family: Family; isDocumented: boolean }) {
+  const pattern = isDocumented ? flowers[Certainty.Sure] : buds[Certainty.Likely]
   const size = pattern.length * 4
   return (
     <svg
@@ -212,7 +216,7 @@ function PlaceInfo({ place, onPerson }: { place: Place; onPerson: (id: PersonId)
           {place.years}. {place.now[0].toUpperCase() + place.now.slice(1)}.
         </p>
         <a
-          href={`https://www.openstreetmap.org/?mlat=${place.lat}&mlon=${place.lon}#map=${place.id === 'austria' ? 7 : 13}/${place.lat}/${place.lon}`}
+          href={`https://www.openstreetmap.org/?mlat=${place.lat}&mlon=${place.lon}#map=${place.id === PlaceId.Austria ? 7 : 13}/${place.lat}/${place.lon}`}
           target="_blank"
           rel="noreferrer"
           className="mt-2 inline-block underline underline-offset-3"

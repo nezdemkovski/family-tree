@@ -8,8 +8,14 @@ export type Union<Id> = {
   divorced?: boolean
 }
 
+export enum StepKind {
+  Up = 'up',
+  Down = 'down',
+  Partner = 'partner',
+}
 export type Step<Id> =
-  { kind: 'up' | 'down'; to: Id; adopted: boolean } | { kind: 'partner'; to: Id; divorced: boolean }
+  | { kind: StepKind.Up | StepKind.Down; to: Id; adopted: boolean }
+  | { kind: StepKind.Partner; to: Id; divorced: boolean }
 export type Graph<Id> = ReturnType<typeof createGraph<Id>>
 
 const unique = <T>(items: T[]) => [...new Set(items)]
@@ -62,21 +68,27 @@ export function createGraph<Id>(unions: Union<Id>[]) {
       if (seen.has(key)) continue
       seen.add(key)
       const go = (step: Step<Id>, price: number) =>
-        queue.push({ id: step.to, descending: step.kind === 'down', cost: cost + price, steps: [...steps, step] })
+        queue.push({
+          id: step.to,
+          descending: step.kind === StepKind.Down,
+          cost: cost + price,
+          steps: [...steps, step],
+        })
 
       if (!descending)
         for (const union of childIn(id))
           for (const p of union.parents) {
             const adopted = isAdopted(union, id)
-            go({ kind: 'up', to: p, adopted }, adopted ? 1.5 : 1)
+            go({ kind: StepKind.Up, to: p, adopted }, adopted ? 1.5 : 1)
           }
       for (const union of unionsOf(id)) {
         for (const c of union.children) {
           const adopted = isAdopted(union, c)
-          go({ kind: 'down', to: c, adopted }, adopted ? 1.5 : 1)
+          go({ kind: StepKind.Down, to: c, adopted }, adopted ? 1.5 : 1)
         }
         const { divorced = false } = union
-        for (const p of union.parents) if (p !== id) go({ kind: 'partner', to: p, divorced }, divorced ? 1500 : 1000)
+        for (const p of union.parents)
+          if (p !== id) go({ kind: StepKind.Partner, to: p, divorced }, divorced ? 1500 : 1000)
       }
     }
     return null

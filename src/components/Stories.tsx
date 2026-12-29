@@ -1,12 +1,12 @@
 import { families } from '../data/labels'
 import { scans } from '../data/scans'
 import { stories } from '../data/stories'
+import { Section, ui } from '../i18n/ui'
 import { scanAlt, scanIndex, scanUrl } from '../lib/scans'
-import { ui } from '../i18n/ui'
 
 export function Stories({ onScan }: { onScan: (index: number) => void }) {
   return (
-    <div id="stories">
+    <div id={Section.Stories}>
       {stories.map((story) => {
         const index = scanIndex(story.scan)
         const scan = scans[index]
