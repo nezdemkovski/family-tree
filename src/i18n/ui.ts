@@ -22,8 +22,8 @@ export const ui = localize({
   tree: {
     title: { ru: 'Семейное древо', en: 'Family Tree' },
     intro: {
-      ru: 'Родословная составлена по архивным документам с 1794 года. Подробнее всего представлена материнская линия: Скриницы, Нездемковские и Сероокие. Нажмите на цветок, чтобы открыть биографию, документы и источники.',
-      en: 'A genealogy based on archive records dating back to 1794. The maternal line is covered in most detail: the Skrynytsia, Nezdemkovski and Serooki families. Select a flower to open a biography with its documents and sources.',
+      ru: 'Родословная составлена по архивным документам с 1794 года. Нажмите на цветок, чтобы открыть биографию, документы и источники.',
+      en: 'A genealogy based on archive records dating back to 1794. Select a flower to open a biography with its documents and sources.',
     },
     sure: { ru: 'подтверждено', en: 'confirmed' },
     likely: { ru: 'вероятно', en: 'likely' },
