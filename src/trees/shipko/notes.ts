@@ -157,11 +157,12 @@ export const doubts: DoubtData<Ids>[] = [
   {
     title: { ru: 'Шипко или Шибко.', en: 'Shipko or Shibko.' },
     text: {
-      ru: `В метриках фамилия написана «Шипка», в военных документах [Емельяна](${PersonId.Emelyan}) «Шибко». Имя, отчество, год рождения и район совпадают. Так же, «Шибко», в 1942 году записан, вероятно, и [Дмитрий](${PersonId.Dmitry}). По рассказам семьи, раньше фамилия встречалась и в этом виде.`,
-      en: `Parish registers spell the surname “Шипка” (Shipka), and [Emelyan](${PersonId.Emelyan})’s military documents “Шибко” (Shibko). The first name, patronymic, year of birth and district agree. [Dmitry](${PersonId.Dmitry}) was probably recorded as Shibko too, in 1942. According to family accounts, the surname used to occur in this form as well.`,
+      ru: `В метриках фамилия написана «Шипка», а в записях о детях [Николая](${PersonId.Nikolay}), по указателю, и «Шибка». В военных документах [Емельяна](${PersonId.Emelyan}) стоит «Шибко». Имя, отчество, год рождения и район совпадают. Так же, «Шибко», в 1942 году записан, вероятно, и [Дмитрий](${PersonId.Dmitry}). По рассказам семьи, раньше фамилия встречалась и в этом виде.`,
+      en: `Parish registers spell the surname “Шипка” (Shipka) and, according to the index, also “Шибка” (Shibka) in records of [Nikolay](${PersonId.Nikolay})’s children. [Emelyan](${PersonId.Emelyan})’s military documents have “Шибко” (Shibko). The first name, patronymic, year of birth and district agree. [Dmitry](${PersonId.Dmitry}) was probably recorded as Shibko too, in 1942. According to family accounts, the surname used to occur in this form as well.`,
     },
     sources: [
       SourceId.Birth1902Emelyan,
+      SourceId.IndexShibka,
       SourceId.Award1945,
       SourceId.EmelyanRoadOfMemory,
       SourceId.DmitryCaptivity,
@@ -178,6 +179,14 @@ export const doubts: DoubtData<Ids>[] = [
       en: 'The Book of Memory gives August 1941, the list of the military office 27 August, a loss report September and the database of officers 1 September. The Book of Memory calls him a lieutenant, the military documents a junior lieutenant.',
     },
     sources: [SourceId.CrimeaMemoryBook, SourceId.FyodorLosses],
+  },
+  {
+    title: { ru: 'Аким и Иван Шипко.', en: 'Akim and Ivan Shipko.' },
+    text: {
+      ru: `Аким Николаевич, 1918 года рождения, из Ленинского района мог быть сыном [Николая Константиновича](${PersonId.Nikolay}). Иван Фёдорович, 1921 года рождения, из Маяк-Салынского района мог быть сыном [Фёдора Константиновича](${PersonId.Fyodor}). Совпадают отчество, возраст и места, но родителей документы не называют, а записей о рождении в указателе нет. В Крыму жили и другие Шипко.`,
+      en: `Akim Nikolaevich, born in 1918, of Leninsky district, could be a son of [Nikolay Konstantinovich](${PersonId.Nikolay}). Ivan Fyodorovich, born in 1921, of Mayak-Salyn district, could be a son of [Fyodor Konstantinovich](${PersonId.Fyodor}). The patronymics, ages and places agree, but the documents do not name the parents, and the index has no birth records. Other Shipko families lived in Crimea too.`,
+    },
+    sources: [SourceId.CrimeaMemoryBook, SourceId.AkimLosses, SourceId.IvanLosses, SourceId.IndexShipka],
   },
   {
     title: { ru: 'Какая Бель.', en: 'Which Bel.' },

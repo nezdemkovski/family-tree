@@ -79,6 +79,25 @@ export const evidence: EvidenceData<Ids>[] = [
     sources: [SourceId.FamilyAccount, SourceId.Birth1902Emelyan, SourceId.EmelyanRoadOfMemory],
   },
   {
+    kind: ClaimKind.Couple,
+    couple: [PersonId.Nikolay, PersonId.Lidia],
+    reason: { ru: 'Запись о браке 12 ноября 1893 года.', en: 'The marriage record of 12 November 1893.' },
+    status: Status.Document,
+    sources: [SourceId.Marriage1893Nikolay],
+  },
+  {
+    title: {
+      ru: `Лидия Шибко (умерла в 1905 году) ↔ [Лидия Ивановна](${PersonId.Lidia})`,
+      en: `Lidia Shibko (died in 1905) ↔ [Lidia Ivanovna](${PersonId.Lidia})`,
+    },
+    reason: {
+      ru: `Совпадают имя, отчество, возраст и Келебердинская волость. Через полгода [Николай](${PersonId.Nikolay}) женился вторым браком, обе записи сделал один священник. Мужа запись о смерти не называет. В указателе она стоит под 1908 годом, но в книге указан 1905-й.`,
+      en: `The first name, patronymic, age and Keleberda volost agree. Half a year later [Nikolay](${PersonId.Nikolay}) married for the second time, and the same priest made both records. The death record does not name her husband. The index puts it under 1908, but the register says 1905.`,
+    },
+    status: Status.Likely,
+    sources: [SourceId.Death1905Lidia, SourceId.Marriage1893Nikolay, SourceId.Marriage1906Nikolay],
+  },
+  {
     kind: ClaimKind.Parents,
     parents: [PersonId.Nikolay, PersonId.Lidia],
     child: PersonId.Emelyan,

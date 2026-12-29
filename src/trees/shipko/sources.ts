@@ -50,6 +50,39 @@ export const sources: Record<SourceId, SourceData> = {
       },
     ],
   },
+  [SourceId.Marriage1893Nikolay]: {
+    text: {
+      ru: `Метрическая запись о браке [Николая Шипки](${PersonId.Nikolay}) и [Лидии Давиды](${PersonId.Lidia}), 12 ноября 1893 года. Государственный архив Республики Крым, плёнка FamilySearch 007800989, кадр 621.`,
+      en: `Marriage record of [Nikolay Shipka](${PersonId.Nikolay}) and [Lidia Davida](${PersonId.Lidia}), 12 November 1893. State Archives of the Republic of Crimea, FamilySearch film 007800989, frame 621.`,
+    },
+    links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9F-FQZV-H', label: 'familysearch.org' }],
+  },
+  [SourceId.Death1905Lidia]: {
+    text: {
+      ru: `Метрическая запись о смерти [Лидии Шибко](${PersonId.Lidia}), 26 ноября 1905 года. Государственный архив Республики Крым, плёнка FamilySearch 007801051, кадр 9.`,
+      en: `Death record of [Lidia Shibko](${PersonId.Lidia}), 26 November 1905. State Archives of the Republic of Crimea, FamilySearch film 007801051, frame 9.`,
+    },
+    links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9F-RSPF-B', label: 'familysearch.org' }],
+  },
+  [SourceId.Marriage1906Nikolay]: {
+    text: {
+      ru: `Метрическая запись о браке [Николая Шипки](${PersonId.Nikolay}) и Анастасии Пузырёвой, 14 мая 1906 года. Государственный архив Республики Крым, плёнка FamilySearch 007801056, кадр 106.`,
+      en: `Marriage record of [Nikolay Shipka](${PersonId.Nikolay}) and Anastasia Puzyreva, 14 May 1906. State Archives of the Republic of Crimea, FamilySearch film 007801056, frame 106.`,
+    },
+    links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9F-X3SX-V', label: 'familysearch.org' }],
+  },
+  [SourceId.IndexShibka]: {
+    text: {
+      ru: `Указатель крымских метрик FamilySearch, фамилия Шибка: дети [Николая Константиновича](${PersonId.Nikolay}).`,
+      en: `FamilySearch index of Crimean parish registers, surname Shibka: the children of [Nikolay Konstantinovich](${PersonId.Nikolay}).`,
+    },
+    links: [
+      {
+        href: 'https://www.familysearch.org/en/search/record/results?f.collectionId=3743680&q.surname=%D0%A8%D0%B8%D0%B1%D0%BA%D0%B0',
+        label: 'familysearch.org',
+      },
+    ],
+  },
   [SourceId.CrimeaMemoryBook]: {
     text: {
       ru: 'Книга Памяти Крыма, том 2, по электронной копии: Шипко, Шентябины.',
@@ -87,6 +120,25 @@ export const sources: Record<SourceId, SourceData> = {
       en: `Memory of the People, five documents: [Fyodor Fyodorovich Shipko](${PersonId.FyodorFyodorovich}), born in 1912. They include the order striking him off the lists, TsAMO, fond 33, inv. 11458, file 262.`,
     },
     links: [{ href: 'https://pamyat-naroda.ru/heroes/person-hero91062060/', label: 'pamyat-naroda.ru' }],
+  },
+  [SourceId.AkimLosses]: {
+    text: {
+      ru: 'Список Ленинского райвоенкомата о потерях: Шипко Аким Николаевич, 1918 года рождения, № 5. ЦАМО, ф. 58, оп. 977521, д. 357.',
+      en: 'List of losses of the Leninsky district military office: Akim Nikolaevich Shipko, born in 1918, no. 5. TsAMO, fond 58, inv. 977521, file 357.',
+    },
+    links: [
+      {
+        href: 'https://pamyat-naroda.ru/heroes/memorial-chelovek_dopolnitelnoe_donesenie66825179/',
+        label: 'pamyat-naroda.ru',
+      },
+    ],
+  },
+  [SourceId.IvanLosses]: {
+    text: {
+      ru: '«Память народа», два документа: Шипко Иван Фёдорович, 1921 года рождения. Во втором, списке части 1944 года, он записан как Шитко, ЦАМО, ф. 1656, оп. 2, д. 145а.',
+      en: 'Memory of the People, two documents: Ivan Fyodorovich Shipko, born in 1921. The second, a unit list of 1944, records him as Shitko, TsAMO, fond 1656, inv. 2, file 145a.',
+    },
+    links: [{ href: 'https://pamyat-naroda.ru/heroes/person-hero125267870/', label: 'pamyat-naroda.ru' }],
   },
   [SourceId.Order1943]: {
     text: {
