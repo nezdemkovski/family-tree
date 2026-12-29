@@ -10,7 +10,7 @@ The page looks like a rushnyk, a Ukrainian embroidered towel. Every line, flower
 
 ## What is on the page
 
-- **Family tree.** Click a flower to open a person: relatives, dates, scans and sources. The flower shows how certain we are: full, open or barely stitched.
+- **Family tree.** Click a flower to open a person: relatives, dates, scans and sources. The flower shows how certain we are: full, open or barely stitched, always of the same size.
   Every card has an address of its own, such as `?person=pavel`, to send as a link.
 - **Family stories.** A short story of each line.
 - **Map.** The home villages and the long way to Prague, Austria, Omsk and Kazakhstan.

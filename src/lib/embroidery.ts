@@ -6,45 +6,11 @@ export const CELL = 7
 export type Pattern = readonly string[]
 const STITCH = 'X'
 
+/** One flower for everyone, of one size and outline. The less certain we are, the emptier it is. */
 export const flowers: Record<Certainty, Pattern> = {
-  [Certainty.Sure]: [
-    '....X....',
-    '.X.XXX.X.',
-    '..XXXXX..',
-    '.XXX.XXX.',
-    'XXX...XXX',
-    '.XXX.XXX.',
-    '..XXXXX..',
-    '.X.XXX.X.',
-    '....X....',
-  ],
-  [Certainty.Likely]: [
-    '....X....',
-    '.X..X..X.',
-    '..X.X.X..',
-    '...X.X...',
-    'XXX...XXX',
-    '...X.X...',
-    '..X.X.X..',
-    '.X..X..X.',
-    '....X....',
-  ],
-  [Certainty.Guess]: [
-    '....X....',
-    '.........',
-    '..X...X..',
-    '....X....',
-    'X..X.X..X',
-    '....X....',
-    '..X...X..',
-    '.........',
-    '....X....',
-  ],
-}
-export const buds: Record<Certainty, Pattern> = {
-  [Certainty.Sure]: ['..X..', '.XXX.', 'XX.XX', '.XXX.', '..X..'],
-  [Certainty.Likely]: ['..X..', '.X.X.', 'X...X', '.X.X.', '..X..'],
-  [Certainty.Guess]: ['..X..', '.....', 'X.X.X', '.....', '..X..'],
+  [Certainty.Sure]: ['...X...', '.XXXXX.', '.XX.XX.', 'XX.X.XX', '.XX.XX.', '.XXXXX.', '...X...'],
+  [Certainty.Likely]: ['...X...', '.XX.XX.', '.X...X.', 'X..X..X', '.X...X.', '.XX.XX.', '...X...'],
+  [Certainty.Guess]: ['...X...', '.X...X.', '.......', 'X.....X', '.......', '.X...X.', '...X...'],
 }
 export const vase: Pattern = [
   'XXXXXXXXXXXXXXX',

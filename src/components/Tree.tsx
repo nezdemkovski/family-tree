@@ -66,7 +66,7 @@ export function Tree({ onPerson }: { onPerson: (id: string) => void }) {
             <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-soft">
               {legend.map(({ pattern, label }) => (
                 <span key={label} className="flex items-center gap-[7px]">
-                  <svg viewBox="0 0 63 63" aria-hidden="true" className="size-6 fill-none stroke-red stroke-[2.6]">
+                  <svg viewBox="0 0 49 49" aria-hidden="true" className="size-6 fill-none stroke-red stroke-[2.6]">
                     <path d={patternPath(pattern)} />
                   </svg>
                   {label}
@@ -140,7 +140,7 @@ export function Tree({ onPerson }: { onPerson: (id: string) => void }) {
                   <img
                     src={face}
                     alt=""
-                    className={`absolute top-1 left-1/2 h-[58px] w-[50px] -translate-x-1/2 border-2 object-cover ${families[p.family].border}`}
+                    className={`absolute top-0 left-1/2 size-[50px] -translate-x-1/2 border-2 object-cover object-top ${families[p.family].border}`}
                   />
                 )}
                 <b

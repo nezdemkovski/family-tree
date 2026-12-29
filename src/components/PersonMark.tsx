@@ -1,7 +1,7 @@
 import { patternPath } from '../lib/embroidery'
 import { useTree } from '../tree/tree'
 
-const STITCH = 4
+const STITCH = 5
 
 /** The same flower or face a person has on the tree, for lists. */
 export function PersonMark({ id }: { id: string }) {

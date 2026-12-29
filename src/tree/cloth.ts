@@ -1,10 +1,10 @@
 import { Certainty, certaintyOf, type Family } from 'family-engine'
-import { buds, CELL, flowers, sew, sewPattern, toPath, vase, type Cells } from '../lib/embroidery'
+import { CELL, flowers, sew, sewPattern, toPath, vase, type Cells } from '../lib/embroidery'
 import type { Label } from './label'
 import type { Person } from './types'
 
 /** Heights in stitches: a flower, a flower with the gap below it, and the distance between lanes. */
-const FLOWER = 9
+const FLOWER = 7
 export const LABEL = FLOWER + 1
 const LANE = 4
 
@@ -49,9 +49,7 @@ export function weave({ root, family, families, people, personIds, isClosest, la
   }
   const topOf = (id: string) => tops[generationOf(id)]
 
-  /** Ancestors and the closest family are full flowers, brothers and sisters are buds. */
-  const patternFor = (id: string) =>
-    (family.isDirect(id) || isClosest(id) ? flowers : buds)[certaintyOf(family.statusOf(id))]
+  const patternFor = (id: string) => flowers[certaintyOf(family.statusOf(id))]
 
   const familyIds = Object.keys(families)
   const emptyLayer = () => Object.fromEntries(familyIds.map((id): [string, Cells] => [id, new Set()]))
@@ -59,9 +57,7 @@ export function weave({ root, family, families, people, personIds, isClosest, la
   const blooms = emptyLayer()
 
   for (const id of personIds) {
-    const pattern = patternFor(id)
-    const size = pattern.length
-    sewPattern(blooms[people[id].family], pattern, columnOf(id) - (size >> 1), topOf(id) + FLOWER - size)
+    sewPattern(blooms[people[id].family], patternFor(id), columnOf(id) - (FLOWER >> 1), topOf(id))
   }
   // the tree grows out of a vase, unless there are children below the root
   const hasVase = generationOf(root) === lastGeneration
@@ -76,7 +72,7 @@ export function weave({ root, family, families, people, personIds, isClosest, la
     const isBetween = (id: string) => generationOf(id) === generation && columnOf(id) > from && columnOf(id) < to
     if (!children.length && !personIds.some(isBetween)) {
       // a couple without children is joined flower to flower, unless someone stands between them
-      for (let x = from + 6; x <= to - 6; x++) sew(thread, x, tops[generation] + 4)
+      for (let x = from + 6; x <= to - 6; x++) sew(thread, x, tops[generation] + (FLOWER >> 1))
       continue
     }
     for (let x = from; x <= to; x++) {
@@ -93,7 +89,7 @@ export function weave({ root, family, families, people, personIds, isClosest, la
     }
     for (const id of children) {
       const p = people[id]
-      const top = topOf(id) + (family.isDirect(id) ? 0 : 4)
+      const top = topOf(id)
       const solid = certaintyOf(family.statusOf(id)) === Certainty.Sure
       for (let y = branchY + 1; y < top; y++) if (solid || y % 2) sew(lines[p.family], columnOf(id), y)
     }

@@ -1,7 +1,7 @@
 import { Certainty } from 'family-engine'
 import { useEffect, useRef, useState } from 'react'
 import { Section, ui } from '../i18n/ui'
-import { buds, flowers, patternPath } from '../lib/embroidery'
+import { flowers, patternPath } from '../lib/embroidery'
 import { MAP_CELL, MAP_COLS, MAP_ROWS, MapView, toCell, type MapEdges } from '../lib/geo'
 import { firstMentions } from '../lib/personLinks'
 import { useTree, type FamilyTree } from '../tree/tree'
@@ -195,7 +195,7 @@ const stopStyle = ({ x, y }: { x: number; y: number }) => ({ left: x, top: y })
 
 function Bloom({ family, isDocumented }: { family: string; isDocumented: boolean }) {
   const { families } = useTree()
-  const pattern = isDocumented ? flowers[Certainty.Sure] : buds[Certainty.Likely]
+  const pattern = flowers[isDocumented ? Certainty.Sure : Certainty.Likely]
   const size = pattern.length * 4
   return (
     <svg
