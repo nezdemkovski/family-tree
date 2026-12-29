@@ -77,7 +77,7 @@ const certainty = (status: Status | undefined): Certainty =>
   status === 'maybe' ? 'likely' : status === 'hyp' || status === 'open' ? 'guess' : 'sure'
 
 /** Ancestors are full flowers, their brothers and sisters are buds. */
-const patternFor = (id: PersonId) => (isDirect(id) ? flowers : buds)[certainty(statusOf(id))]
+export const patternFor = (id: PersonId) => (isDirect(id) ? flowers : buds)[certainty(statusOf(id))]
 
 type Cells = Set<string>
 type Layer = Record<Family, Cells>

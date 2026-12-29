@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type { ComponentProps, ReactNode } from 'react'
 import { statusNames } from '../data/labels'
 import { sourceIds, type SourceId } from '../data/sources'
 import type { Source, Status } from '../data/types'
@@ -84,3 +84,22 @@ export function SectionHead({ title, children }: { title: string; children: Reac
 }
 
 export const Rushnyk = () => <div aria-hidden="true" className="rushnyk" />
+
+/** A native select with our own arrow. */
+export function Select({ className = '', ...props }: ComponentProps<'select'>) {
+  return (
+    <span className={`relative block text-ink ${className}`}>
+      <select
+        {...props}
+        className="min-h-11 w-full appearance-none truncate rounded-[3px] border-[1.5px] border-line bg-linen py-2 pr-10 pl-3 text-base"
+      />
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 12 8"
+        className="pointer-events-none absolute top-1/2 right-3.5 w-3 -translate-y-1/2 fill-none stroke-current stroke-[1.6]"
+      >
+        <path d="M1 1.5l5 5 5-5" />
+      </svg>
+    </span>
+  )
+}

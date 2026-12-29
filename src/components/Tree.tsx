@@ -15,7 +15,7 @@ import {
   TREE_WIDTH,
 } from '../lib/embroidery'
 import { faceUrl } from '../lib/scans'
-import { Chips } from './ui'
+import { Chips, Select } from './ui'
 import { lang } from '../i18n'
 import { ui } from '../i18n/ui'
 
@@ -65,12 +65,12 @@ export function Tree({ onPerson }: { onPerson: (id: PersonId) => void }) {
 
       <div className="gutter flex flex-wrap items-center gap-3 pb-4">
         <Chips label={ui.tree.filter} options={filters} value={family} onChange={setFamily} />
-        <select
+        <Select
           id="find"
           aria-label={ui.tree.find}
           value=""
           onChange={(e) => e.target.value && onPerson(e.target.value as PersonId)}
-          className="min-h-11 max-w-full rounded-[3px] border-[1.5px] border-line bg-linen px-3 py-2"
+          className="max-w-full min-w-[260px]"
         >
           <option value="">{ui.tree.find}</option>
           {byName.map((id) => (
@@ -78,7 +78,7 @@ export function Tree({ onPerson }: { onPerson: (id: PersonId) => void }) {
               {getPerson(id).name}, {lifeOf(id)}
             </option>
           ))}
-        </select>
+        </Select>
       </div>
 
       <div
