@@ -92,7 +92,8 @@ The tree is computed. The only facts about kinship are in `unions` in `people.ts
 
 Everything else follows from that:
 
-- **Places** (`layout.ts` in the engine): ancestors above, descendants below, brothers and sisters on the outer side of each couple. The cloth grows to fit.
+- **Places** (`layout.ts` in the engine): ancestors above, descendants below, brothers and sisters on the outer side of each couple, partners of a second marriage on the other side. The cloth grows to fit.
+- **Labels** (`label.ts`): the text under a flower, cut into lines. The longest line decides how much room a person gets, and the tallest label how high a generation is, so nothing is placed by hand. `tests/cloth.test.ts` checks that no text touches another or a thread, on our trees and on made-up families.
 - **Kinship** (`kinship.ts` and `words.ts`): what anyone is to anyone else, in Russian and English, including cousins, relatives by marriage, former partners, half-, step- and adoptive family. The person card shows the chain of people between them.
 - **Certainty** (`evidence.ts`): a chain is as reliable as its weakest link, so an ancestor behind a hypothesis is only a possible one.
 

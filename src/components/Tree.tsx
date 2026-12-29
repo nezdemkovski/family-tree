@@ -1,9 +1,10 @@
 import { Certainty, certaintyOf } from 'family-engine'
 import { use, useEffect, useRef, useState } from 'react'
 import { Section, ui } from '../i18n/ui'
-import { CELL, flowers, patternPath, ROW } from '../lib/embroidery'
+import { CELL, flowers, patternPath } from '../lib/embroidery'
 import { AnyFamily, familyFilters } from '../lib/filters'
-import { LayerKind } from '../tree/cloth'
+import { LABEL, LayerKind } from '../tree/cloth'
+import { lineHeights } from '../tree/label'
 import { FoldingContext } from '../tree/folding'
 import { useTree } from '../tree/tree'
 import { PersonLink } from './PersonLink'
@@ -26,7 +27,7 @@ export function Tree({ onPerson }: { onPerson: (id: string) => void }) {
     cloth,
     family: kin,
     isClosest,
-    lifeOf,
+    labelOf,
     linkOf,
     faceUrl,
   } = useTree()
@@ -121,12 +122,19 @@ export function Tree({ onPerson }: { onPerson: (id: string) => void }) {
           {personIds.map((id) => {
             const p = people[id]
             const face = faceUrl(id)
+            const label = labelOf(id)
+            const isLarge = isClosest(id)
+            const line = lineHeights[isLarge ? 'large' : 'small']
             return (
               <PersonLink
                 key={id}
                 id={id}
-                style={{ left: (cloth.columnOf(id) + 0.5) * CELL, top: cloth.generationOf(id) * ROW * CELL }}
-                className={`group absolute -translate-x-1/2 rounded-md pt-[66px] text-center leading-[1.22] transition-opacity duration-250 ${isClosest(id) ? 'w-[168px] text-base' : `w-[104px] text-[13px] ${dim(p.family)}`}`}
+                style={{
+                  left: (cloth.columnOf(id) + 0.5) * CELL,
+                  top: cloth.topOf(id) * CELL,
+                  paddingTop: LABEL * CELL,
+                }}
+                className={`group absolute -translate-x-1/2 w-max min-w-[100px] rounded-md text-center whitespace-nowrap transition-opacity duration-250 ${isLarge ? '' : dim(p.family)}`}
               >
                 {face && (
                   <img
@@ -135,11 +143,30 @@ export function Tree({ onPerson }: { onPerson: (id: string) => void }) {
                     className={`absolute top-1 left-1/2 h-[58px] w-[50px] -translate-x-1/2 border-2 object-cover ${families[p.family].border}`}
                   />
                 )}
-                <b className="block bg-linen whitespace-pre-line font-semibold underline-offset-3 group-hover:underline group-hover:decoration-2">
-                  {/* neighbours are close: one word per line */}
-                  {isClosest(id) ? p.name : p.name.replaceAll(' ', '\n')}
+                <b
+                  style={{ lineHeight: `${line.given}px` }}
+                  className={`block font-semibold underline-offset-3 group-hover:underline group-hover:decoration-2 ${isLarge ? 'text-lg' : 'text-sm'}`}
+                >
+                  {label.given}{' '}
                 </b>
-                <span className="block bg-linen text-soft">{lifeOf(id)}</span>
+                {label.rest.map((word) => (
+                  <span
+                    key={word}
+                    style={{ lineHeight: `${line.rest}px` }}
+                    className={`block ${isLarge ? 'text-[15px]' : 'text-[13px]'}`}
+                  >
+                    {word}{' '}
+                  </span>
+                ))}
+                {label.life.map((text) => (
+                  <span
+                    key={text}
+                    style={{ lineHeight: `${line.life}px` }}
+                    className={`block text-soft ${isLarge ? 'text-sm' : 'text-xs'}`}
+                  >
+                    {text}{' '}
+                  </span>
+                ))}
               </PersonLink>
             )
           })}

@@ -1,8 +1,7 @@
 import { Certainty } from 'family-engine'
 
-/** Stitch size in pixels and distance between generations in stitches. */
+/** Stitch size in pixels. */
 export const CELL = 7
-export const ROW = 24
 
 export type Pattern = readonly string[]
 const STITCH = 'X'

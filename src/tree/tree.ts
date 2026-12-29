@@ -1,11 +1,11 @@
 import { createFamily, lifeLabel } from 'family-engine'
 import { createContext, use } from 'react'
 import { lang, localize } from '../i18n'
-import { ui } from '../i18n/ui'
 import { colours, type ColourClasses } from '../lib/colours'
 import { linkTo } from '../lib/pages'
 import { weave } from './cloth'
 import { eventsOf } from './events'
+import { labelOf } from './label'
 import { relationsOf } from './relations'
 import { storiesOf } from './stories'
 import type { Outsider, Person, Source, TreeData } from './types'
@@ -43,8 +43,7 @@ export function createTree(data: TreeData, images = noImages) {
 
   /** «1912–1958», «р. ок. 1870», «упомянут в 1895» */
   function lifeOf(id: string): string {
-    const { life, sex, page, mayBeLiving } = people[id]
-    if (page !== undefined) return ui.person.ownPage
+    const { life, sex, mayBeLiving } = people[id]
     if (mayBeLiving && !Object.keys(life).length) return ''
     return localize(lifeLabel(life, sex, id === root))
   }
@@ -53,6 +52,8 @@ export function createTree(data: TreeData, images = noImages) {
     const { page } = people[id]
     return page === undefined ? undefined : linkTo(page, data.page)
   }
+
+  const labels = Object.fromEntries(personIds.map((id) => [id, labelOf(people[id].name, lifeOf(id), isClosest(id))]))
 
   return {
     data,
@@ -70,9 +71,11 @@ export function createTree(data: TreeData, images = noImages) {
     isClosest,
     lifeOf,
     linkOf,
+    /** The text under a flower. */
+    labelOf: (id: string) => labels[id],
     /** What one person is to another, with the chain of people between them. */
     kinshipOf: (from: string, to: string) => localize(family.kinshipOf(from, to)),
-    cloth: weave({ root, family, families, people, personIds, isClosest }),
+    cloth: weave({ root, family, families, people, personIds, isClosest, labelOf: (id) => labels[id] }),
 
     events,
     relations: relationsOf(evidence, people),

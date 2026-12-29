@@ -132,7 +132,6 @@ export const ui = localize({
     papers: { ru: 'Документы и фотографии', en: 'Documents and photographs' },
     kinship: { ru: 'Степень родства', en: 'Kinship' },
     kinshipWith: { ru: 'По отношению к кому', en: 'In relation to' },
-    ownPage: { ru: 'отдельная страница', en: 'separate page' },
     noKinship: { ru: 'Связь не найдена', en: 'No connection found' },
   },
 })

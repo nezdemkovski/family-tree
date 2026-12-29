@@ -390,7 +390,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
   [PersonId.NatalyaYakovleva]: {
     name: {
       ru: 'Наталья Васильевна Яковлева (Нездемковская)',
-      en: 'Natalya Vasilievna Yakovleva (née Nezdemkovskaya)',
+      en: 'Natalya Vasilievna Yakovleva (née\u00a0Nezdemkovskaya)',
     },
     short: { ru: 'Наталья Яковлева', en: 'Natalya Yakovleva' },
     life: { birth: '1962' },
