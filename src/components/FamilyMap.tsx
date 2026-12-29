@@ -2,7 +2,7 @@ import { Certainty } from 'family-engine'
 import { useEffect, useRef, useState } from 'react'
 import { Section, ui } from '../i18n/ui'
 import { buds, flowers, patternPath } from '../lib/embroidery'
-import { MAP_CELL, MAP_COLS, MAP_ROWS, MapView, toCell } from '../lib/geo'
+import { MAP_CELL, MAP_COLS, MAP_ROWS, MapView, toCell, type MapEdges } from '../lib/geo'
 import { useTree, type FamilyTree } from '../tree/tree'
 import { Side, type Place } from '../tree/types'
 import { PersonLink } from './PersonLink'
@@ -18,18 +18,18 @@ const sides: Record<Side, string> = {
   [Side.Bottom]: 'top-full mt-1 left-1/2 -translate-x-1/2 text-center',
 }
 
-const toPixels = (view: MapView, lon: number, lat: number, [dx, dy] = [0, 0]) => {
-  const [x, y] = toCell(view, lon, lat)
+type FamilyMapData = NonNullable<FamilyTree['map']>
+
+const toPixels = (edges: MapEdges, lon: number, lat: number, [dx, dy] = [0, 0]) => {
+  const [x, y] = toCell(edges, lon, lat)
   return { x: (x + dx) * MAP_CELL, y: (y + dy) * MAP_CELL }
 }
 
-type FamilyMapData = NonNullable<FamilyTree['map']>
-
-function stopAt({ places, homeland }: FamilyMapData, view: MapView, id: string) {
+function stopAt({ places, homeland, views }: FamilyMapData, view: MapView, id: string) {
   const place = places.find((p) => p.id === id)
   return place
-    ? toPixels(view, place.lon, place.lat, place.on[view]?.nudge)
-    : toPixels(view, homeland.lon, homeland.lat)
+    ? toPixels(views[view], place.lon, place.lat, place.on[view]?.nudge)
+    : toPixels(views[view], homeland.lon, homeland.lat)
 }
 
 type Point = { x: number; y: number }
@@ -115,7 +115,7 @@ export function FamilyMap({ map, onPerson }: { map: FamilyMapData; onPerson: (id
               ))}
           </svg>
           {map.labels[view].map((l) => {
-            const { x, y } = toPixels(view, l.lon, l.lat)
+            const { x, y } = toPixels(map.views[view], l.lon, l.lat)
             return (
               <span
                 key={l.text}

@@ -4,6 +4,7 @@ import type { TreeData } from '../../tree/types'
 import { events } from './events'
 import { evidence } from './evidence'
 import { Family, PersonId, type Ids } from './ids'
+import { map } from './map'
 import { doubts, questions, searches, todos } from './notes'
 import { people, unions } from './people'
 import { scans } from './scans'
@@ -36,6 +37,7 @@ export const shipko: TreeData<Ids> = {
   evidence,
   events,
   stories,
+  map,
   scans,
   sources,
   questions,

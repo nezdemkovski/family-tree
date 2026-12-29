@@ -95,4 +95,19 @@ export enum ScanId {
   Emelyan1945 = '1945-emelyan-berlin',
 }
 
-export type Ids = { person: PersonId; family: Family; source: SourceId; scan: ScanId; place: never }
+/** Places on the map. The homeland is the centre of the home villages. */
+export enum PlaceId {
+  SemKolodezei = 'sem-kolodezei',
+  KopKipchak = 'kop-kipchak',
+  Karangit = 'karangit',
+  SheikhEli = 'sheikh-eli',
+  Melitopol = 'melitopol',
+  Shvedovka = 'shvedovka',
+  Bel = 'bel',
+  Horlivka = 'horlivka',
+  Gulkevichi = 'gulkevichi',
+  Berlin = 'berlin',
+  Homeland = 'homeland',
+}
+
+export type Ids = { person: PersonId; family: Family; source: SourceId; scan: ScanId; place: PlaceId }

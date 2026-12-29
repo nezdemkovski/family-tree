@@ -1,7 +1,7 @@
 import type { Claim, Life, Sex, Status, Union } from 'family-engine'
 import type { Both, Localized } from '../i18n'
 import type { Colour } from '../lib/colours'
-import type { MapView } from '../lib/geo'
+import type { MapEdges, MapView } from '../lib/geo'
 import type { Page } from '../lib/pages'
 
 /** The enums a tree uses to name its people, sources and so on. The components see plain strings. */
@@ -107,6 +107,8 @@ export type MapData<I extends Ids = Ids> = {
   places: PlaceData<I>[]
   routes: RouteData<I>[]
   labels: Record<MapView, MapLabelData[]>
+  /** what each map shows */
+  views: Record<MapView, MapEdges>
   /** centre of the home villages: on the far map they merge into one flower */
   homeland: { id: I['place']; lat: number; lon: number; family: I['family'] }
   /** the place a map opens with, and the one that phones scroll to */

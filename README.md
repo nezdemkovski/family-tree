@@ -74,7 +74,7 @@ Images are matched by file name, inside the folder of the tree:
 - `images/pages/` holds the whole archive page for a scan with the same name.
 - `images/faces/` holds the small portraits on the tree, named after the value in `PersonId`.
 
-The embroidery is generated in `src/tree/cloth.ts` and `src/lib/embroidery.ts`. The sea, rivers and borders of the map are precomputed by `bun scripts/build-map.mjs`, which is only needed after changing the map edges in `src/lib/geo.ts`.
+The embroidery is generated in `src/tree/cloth.ts` and `src/lib/embroidery.ts`. The sea, rivers and borders of the map are precomputed by `bun scripts/build-map.mjs`, which is only needed after changing the map edges in `mapViews.ts` of a tree.
 
 ### Adding people
 

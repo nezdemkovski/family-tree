@@ -2,6 +2,7 @@ import { MapView } from '../../lib/geo'
 import { Side, type MapData, type MapLabelData, type PlaceData, type RouteData } from '../../tree/types'
 import { Family, PersonId, PlaceId, SourceId, type Ids } from './ids'
 import { mapCells } from './mapCells'
+import { mapViews } from './mapViews'
 
 const places: PlaceData<Ids>[] = [
   {
@@ -307,6 +308,7 @@ export const map: MapData<Ids> = {
   places,
   routes,
   labels,
+  views: mapViews,
   homeland: { id: PlaceId.Homeland, lat: 48.45, lon: 33.5, family: Family.Skrynytsia },
   first: { [MapView.Home]: PlaceId.Verblyuzhka, [MapView.Far]: PlaceId.Saryagash },
   centre: { [MapView.Home]: PlaceId.Verblyuzhka, [MapView.Far]: PlaceId.Homeland },
