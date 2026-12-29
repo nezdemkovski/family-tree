@@ -7,7 +7,7 @@ export function Ask() {
   const [message, setMessage] = useState('')
 
   const copy = async () => {
-    const left = questions.filter((_, i) => !done.includes(i))
+    const left = questions.filter((q) => !done.includes(q))
     try {
       await navigator.clipboard.writeText(left.map((q, i) => `${i + 1}. ${q}`).join('\n'))
       setMessage('Скопировано')
@@ -29,8 +29,8 @@ export function Ask() {
               <input
                 id={`q${i}`}
                 type="checkbox"
-                checked={done.includes(i)}
-                onChange={() => toggle(i)}
+                checked={done.includes(q)}
+                onChange={() => toggle(q)}
                 className="peer size-6 accent-red"
               />
               <span className="peer-checked:text-soft peer-checked:line-through">{q}</span>
