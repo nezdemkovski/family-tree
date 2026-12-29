@@ -297,6 +297,18 @@ export const scans: ScanData<Ids>[] = [
     people: [PersonId.Nikolay, PersonId.KonstantinShipka],
   },
   {
+    file: ScanId.Aleksandra1908,
+    year: '1908',
+    title: { ru: 'Рождение Александры Шипки', en: 'Birth of Aleksandra Shipka' },
+    caption: {
+      ru: `Запись № 55: Александра родилась 30 июля, крещена 3 августа 1908 года. Отец, крестьянин деревни Шведовки [Феодор Константинов Шипка](${PersonId.Fyodor}), мать Параскева Евфимиева. Крёстный Спиридон Желтенко из деревни Марьевки.`,
+      en: `Entry no. 55: Aleksandra was born on 30 July and baptised on 3 August 1908. The father is [Feodor Konstantinov Shipka](${PersonId.Fyodor}), a peasant of the village of Shvedovka, the mother is Paraskeva Evfimieva. The godfather is Spiridon Zheltenko from the village of Maryevka.`,
+    },
+    source: SourceId.Birth1908Aleksandra,
+    family: Family.Shipko,
+    people: [PersonId.Fyodor],
+  },
+  {
     file: ScanId.Marriage1909,
     year: '1909',
     title: { ru: 'Свадьба Константина и Агриппины', en: 'Marriage of Konstantin and Agrippina' },
@@ -319,6 +331,18 @@ export const scans: ScanData<Ids>[] = [
     source: SourceId.Birth1909Ekaterina,
     family: Family.Shentyabin,
     people: [PersonId.AnnaErmolaevna, PersonId.Ekaterina1909, PersonId.Konstantin, PersonId.Agrippina],
+  },
+  {
+    file: ScanId.Evdokia1910,
+    year: '1910',
+    title: { ru: 'Рождение Евдокии Шипки', en: 'Birth of Evdokia Shipka' },
+    caption: {
+      ru: `Запись № 38: Евдокия родилась 7 июня, крещена 13 июня 1910 года. Отец снова назван крестьянином деревни Шведовки: [Феодор Константинов Шипка](${PersonId.Fyodor}). Крёстный тоже Спиридон Желтенко.`,
+      en: `Entry no. 38: Evdokia was born on 7 June and baptised on 13 June 1910. The father is again called a peasant of the village of Shvedovka: [Feodor Konstantinov Shipka](${PersonId.Fyodor}). The godfather is Spiridon Zheltenko once more.`,
+    },
+    source: SourceId.Birth1910Evdokia,
+    family: Family.Shipko,
+    people: [PersonId.Fyodor],
   },
   {
     file: ScanId.Nadezhda1911,

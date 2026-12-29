@@ -146,11 +146,16 @@ export const evidence: EvidenceData<Ids>[] = [
     parents: [PersonId.KonstantinShipka],
     child: PersonId.Fyodor,
     reason: {
-      ru: `Назван Феодором Константиновым Шипкой в записях 1912 и 1917 годов. Во второй крёстный его сына [Феодот Константинов Шипка](${PersonId.Fedot}) из той же волости.`,
-      en: `Named as Feodor Konstantinov Shipka in the records of 1912 and 1917. In the second, his son’s godfather is [Feodot Konstantinov Shipka](${PersonId.Fedot}) of the same volost.`,
+      ru: `Назван Феодором Константиновым Шипкой в четырёх записях. В 1908 и 1910 годах он крестьянин деревни Шведовки, как и [Николай](${PersonId.Nikolay}). В 1917 году крёстный его сына [Феодот Константинов Шипка](${PersonId.Fedot}).`,
+      en: `Named as Feodor Konstantinov Shipka in four records. In 1908 and 1910 he is a peasant of the village of Shvedovka, like [Nikolay](${PersonId.Nikolay}). In 1917 his son’s godfather is [Feodot Konstantinov Shipka](${PersonId.Fedot}).`,
     },
-    status: Status.Document,
-    sources: [SourceId.Birth1912Fyodor, SourceId.Birth1917Grigory],
+    status: Status.Confirmed,
+    sources: [
+      SourceId.Birth1908Aleksandra,
+      SourceId.Birth1910Evdokia,
+      SourceId.Birth1917Grigory,
+      SourceId.Birth1916Klavdia,
+    ],
   },
   {
     kind: ClaimKind.Parents,

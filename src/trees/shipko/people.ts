@@ -79,10 +79,16 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Male,
     family: Family.Shipko,
     text: {
-      ru: 'Крестьянин Келебердянской волости. С женой Параскевой Евфимьевной крестил в Крыму пятерых детей с 1908 по 1917 год. В 1917 году крёстным был его брат Федот.',
-      en: 'A peasant of Keleberda volost. He and his wife Paraskeva Evfimyevna had five children baptised in Crimea between 1908 and 1917. In 1917 the godfather was his brother Fedot.',
+      ru: 'Крестьянин деревни Шведовки Келебердянской волости. С женой Параскевой Евфимьевной крестил в Крыму четверых детей: Александру (1908), Евдокию (1910), Фёдора (1912) и Григория (1917). В 1917 году крёстным был его брат Федот.',
+      en: 'A peasant of the village of Shvedovka, Keleberda volost. He and his wife Paraskeva Evfimyevna had four children baptised in Crimea: Aleksandra (1908), Evdokia (1910), Fyodor (1912) and Grigory (1917). In 1917 the godfather was his brother Fedot.',
     },
-    sources: [SourceId.IndexShipka, SourceId.Birth1912Fyodor, SourceId.Birth1917Grigory],
+    sources: [
+      SourceId.IndexShipka,
+      SourceId.Birth1908Aleksandra,
+      SourceId.Birth1910Evdokia,
+      SourceId.Birth1912Fyodor,
+      SourceId.Birth1917Grigory,
+    ],
   },
   [PersonId.Daniil]: {
     name: { ru: 'Даниил Константинович Шипка', en: 'Daniil Konstantinovich Shipka' },

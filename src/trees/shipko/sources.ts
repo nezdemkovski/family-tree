@@ -159,6 +159,20 @@ export const sources: Record<SourceId, SourceData> = {
       { href: 'https://pamyat-naroda.ru/heroes/podvig-chelovek_nagrazhdenie29668055/', label: 'pamyat-naroda.ru' },
     ],
   },
+  [SourceId.Birth1908Aleksandra]: {
+    text: {
+      ru: 'Метрическая запись о рождении Александры Шипки, 30 июля 1908 года, № 55. Государственный архив Республики Крым, плёнка FamilySearch 007801119, часть 3, кадр 185.',
+      en: 'Birth record of Aleksandra Shipka, 30 July 1908, no. 55. State Archives of the Republic of Crimea, FamilySearch film 007801119, item 3, frame 185.',
+    },
+    links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9F-GGPM', label: 'familysearch.org' }],
+  },
+  [SourceId.Birth1910Evdokia]: {
+    text: {
+      ru: 'Метрическая запись о рождении Евдокии Шипки, 7 июня 1910 года, № 38. Государственный архив Республики Крым, плёнка FamilySearch 007801097, часть 3, кадр 33.',
+      en: 'Birth record of Evdokia Shipka, 7 June 1910, no. 38. State Archives of the Republic of Crimea, FamilySearch film 007801097, item 3, frame 33.',
+    },
+    links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9F-R9P6-5', label: 'familysearch.org' }],
+  },
   [SourceId.Birth1912Fyodor]: {
     text: {
       ru: `Метрическая запись о рождении [Фёдора Шипки](${PersonId.FyodorFyodorovich}), 1 июля 1912 года, № 55. Государственный архив Республики Крым, плёнка FamilySearch 007801138, часть 5, кадр 113.`,
