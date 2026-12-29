@@ -89,8 +89,8 @@ export const searches: SearchData[] = [
   },
   {
     where: {
-      ru: '«Память народа» и Книга Памяти Крыма, 29 декабря 2026 года',
-      en: 'Memory of the People and the Crimean Book of Memory, 29 December 2026',
+      ru: '«Память народа» и Книга Памяти Крыма',
+      en: 'Memory of the People and the Crimean Book of Memory',
     },
     what: {
       ru: `[Георгий](${PersonId.Georgy}), [Дмитрий](${PersonId.Dmitry}) и [Фёдор Фёдорович](${PersonId.FyodorFyodorovich}) Шипко`,
@@ -104,11 +104,12 @@ export const searches: SearchData[] = [
       ru: 'В Книге Памяти есть Аким Николаевич Шипко, 1918 года рождения, из Ленинского района, и Иван Фёдорович Шипко из Маяк-Салынского. Их родство не проверено',
       en: 'The Book of Memory also lists Akim Nikolaevich Shipko, born in 1918, of Leninsky district, and Ivan Fyodorovich Shipko of Mayak-Salyn district. Their kinship has not been checked',
     },
+    date: '2026-12-29',
   },
   {
     where: {
-      ru: 'FamilySearch, указатель крымских метрик, 29 декабря 2026 года',
-      en: 'FamilySearch, index of Crimean parish registers, 29 December 2026',
+      ru: 'FamilySearch, указатель крымских метрик',
+      en: 'FamilySearch, index of Crimean parish registers',
     },
     what: {
       ru: `Смерть [Корнилия Ковалеридзе](${PersonId.Kornily}), рождение [Фёдора Фёдоровича](${PersonId.FyodorFyodorovich})`,
@@ -119,5 +120,6 @@ export const searches: SearchData[] = [
       en: 'Both dates are in the index: 7 March 1889 and 1 July 1912',
     },
     left: { ru: 'Сами записи на снимках не прочитаны', en: 'The records themselves have not been read on the scans' },
+    date: '2026-12-29',
   },
 ]

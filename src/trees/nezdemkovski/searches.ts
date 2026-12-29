@@ -510,4 +510,24 @@ export const searches: SearchData[] = [
     link: 'https://orynai.kz/search',
     date: '2026-12-29',
   },
+  {
+    where: {
+      ru: 'FamilySearch, указатель метрик, все страны',
+      en: 'FamilySearch, index of parish registers, all countries',
+    },
+    what: {
+      ru: `Рождение [Александра Павловича Яковлева](${PersonId.AleksandrPavlovich}) в 1899 году и [Варвары Сергеевны Мельниковой](${PersonId.Varvara}) в 1900 году, начало первой страницы выдачи`,
+      en: `The births of [Aleksandr Pavlovich Yakovlev](${PersonId.AleksandrPavlovich}) in 1899 and [Varvara Sergeevna Melnikova](${PersonId.Varvara}) in 1900, the top of the first page of results`,
+    },
+    result: {
+      ru: 'Записей с этими датами нет. Тёзки 1899 года родились в Тверской губернии в другие дни',
+      en: 'No entries with these dates. The namesakes of 1899 were born in Tver province on other days',
+    },
+    left: {
+      ru: 'Остальная выдача и книги без указателя. Искать надёжнее, когда станет известна губерния',
+      en: 'The rest of the results and the registers that are not indexed. The search will be more reliable once the province is known',
+    },
+    link: 'https://www.familysearch.org/en/search/record/results?q.givenName=Александр&q.surname=Яковлев&q.fatherGivenName=Павел&q.birthLikeDate.from=1899&q.birthLikeDate.to=1899',
+    date: '2026-12-29',
+  },
 ]
