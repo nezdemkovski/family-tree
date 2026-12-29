@@ -213,6 +213,42 @@ export const scans: ScanData<Ids>[] = [
     people: [PersonId.Nikolay, PersonId.Lidia, PersonId.KonstantinShipka],
   },
   {
+    file: ScanId.Anna1894,
+    year: '1894',
+    title: { ru: 'Свадьба Анны и Василия Лавриненко', en: 'Marriage of Anna and Vasily Lavrinenko' },
+    caption: {
+      ru: `Январь, запись № 1. Крестьянин села Харитоновки Прилукского уезда Василий Антонов Лавриненко и [Анна](${PersonId.AnnaErmolaevna}), дочь мелитопольского мещанина [Ермолая Антонова Шентябина](${PersonId.Ermolay}). Обоим по 21 году, брак у обоих первый.`,
+      en: `January, record no. 1. Vasily Antonov Lavrinenko, a peasant of the village of Kharitonovka, Priluki district, and [Anna](${PersonId.AnnaErmolaevna}), daughter of [Ermolay Antonov Shentyabin](${PersonId.Ermolay}), a townsman of Melitopol. Both are 21, and it is the first marriage for both.`,
+    },
+    source: SourceId.Marriage1894Anna,
+    family: Family.Shentyabin,
+    people: [PersonId.AnnaErmolaevna, PersonId.Ermolay],
+  },
+  {
+    file: ScanId.Kosma1894,
+    year: '1894',
+    title: { ru: 'Рождение Косьмы Шибки', en: 'Birth of Kosma Shibka' },
+    caption: {
+      ru: `Запись № 120: Косьма родился 1 ноября, крещён 2 ноября 1894 года. Отец, запасной рядовой из деревни Шведовки [Николай Константинов Шибка](${PersonId.Nikolay}), мать [Лидия Иоаннова](${PersonId.Lidia}). Крёстный Александр Пахоменко из Орловской губернии.`,
+      en: `Entry no. 120: Kosma was born on 1 November and baptised on 2 November 1894. The father is [Nikolay Konstantinov Shibka](${PersonId.Nikolay}), a private in the reserve from the village of Shvedovka, the mother is [Lidia Ioannova](${PersonId.Lidia}). The godfather is Aleksandr Pakhomenko of Oryol province.`,
+    },
+    source: SourceId.Birth1894Kosma,
+    family: Family.Shipko,
+    people: [PersonId.Nikolay, PersonId.Lidia],
+  },
+  {
+    file: ScanId.KosmaDeath1894,
+    year: '1894',
+    title: { ru: 'Смерть Косьмы Шибки', en: 'Death of Kosma Shibka' },
+    caption: {
+      ru: `Запись № 73: Косьма, сын [Николая Шибки](${PersonId.Nikolay}), умер 27 ноября 1894 года в возрасте одного месяца. Похоронен на Петровском кладбище.`,
+      en: `Entry no. 73: Kosma, son of [Nikolay Shibka](${PersonId.Nikolay}), died on 27 November 1894 aged one month. He was buried in the Petrovskoye cemetery.`,
+    },
+    source: SourceId.Death1894Kosma,
+    family: Family.Shipko,
+    people: [PersonId.Nikolay],
+  },
+  {
     file: ScanId.Anna1896,
     year: '1896',
     title: { ru: 'Рождение дочери Анны', en: 'Birth of their daughter Anna' },
@@ -223,6 +259,18 @@ export const scans: ScanData<Ids>[] = [
     source: SourceId.Birth1896Anna,
     family: Family.Shentyabin,
     people: [PersonId.PyotrAvdeev, PersonId.AnnaAvdeeva],
+  },
+  {
+    file: ScanId.Mariamna1896,
+    year: '1896',
+    title: { ru: 'Рождение Мариамны Шибки', en: 'Birth of Mariamna Shibka' },
+    caption: {
+      ru: `Запись № 20: Мариамна родилась 15 февраля, крещена 18 февраля 1896 года. Родители [Николай Константинов Шибка](${PersonId.Nikolay}) и [Лидия Иоаннова](${PersonId.Lidia}). Крёстные Александр Пахоменко и Людмила Иоаннова Давида из Хорольского уезда, вероятно, сестра Лидии.`,
+      en: `Entry no. 20: Mariamna was born on 15 February and baptised on 18 February 1896. The parents are [Nikolay Konstantinov Shibka](${PersonId.Nikolay}) and [Lidia Ioannova](${PersonId.Lidia}). The godparents are Aleksandr Pakhomenko and Lyudmila Ioannova Davida of Khorol district, probably Lidia’s sister.`,
+    },
+    source: SourceId.Birth1896Mariamna,
+    family: Family.Shipko,
+    people: [PersonId.Nikolay, PersonId.Lidia],
   },
   {
     file: ScanId.Georgy1897,
@@ -249,6 +297,30 @@ export const scans: ScanData<Ids>[] = [
     people: [PersonId.PyotrAvdeev, PersonId.AnnaAvdeeva],
   },
   {
+    file: ScanId.Aleksandra1900,
+    year: '1900',
+    title: { ru: 'Рождение Александры Шибки', en: 'Birth of Aleksandra Shibka' },
+    caption: {
+      ru: `Запись № 38: Александра родилась 11 марта, крещена 13 марта 1900 года. Родители [Николай Константинов Шибка](${PersonId.Nikolay}), крестьянин села Келеберды, и [Лидия Иоаннова](${PersonId.Lidia}).`,
+      en: `Entry no. 38: Aleksandra was born on 11 March and baptised on 13 March 1900. The parents are [Nikolay Konstantinov Shibka](${PersonId.Nikolay}), a peasant of the village of Keleberda, and [Lidia Ioannova](${PersonId.Lidia}).`,
+    },
+    source: SourceId.Birth1900Aleksandra,
+    family: Family.Shipko,
+    people: [PersonId.Nikolay, PersonId.Lidia],
+  },
+  {
+    file: ScanId.AleksandraDeath1900,
+    year: '1900',
+    title: { ru: 'Смерть Александры Шибки', en: 'Death of Aleksandra Shibka' },
+    caption: {
+      ru: `Запись № 17: Александра, дочь [Николая Шибки](${PersonId.Nikolay}), умерла 21 апреля 1900 года в возрасте одного месяца. Похоронена на кладбище деревни Кипчак.`,
+      en: `Entry no. 17: Aleksandra, daughter of [Nikolay Shibka](${PersonId.Nikolay}), died on 21 April 1900 aged one month. She was buried in the cemetery of the village of Kipchak.`,
+    },
+    source: SourceId.Death1900Aleksandra,
+    family: Family.Shipko,
+    people: [PersonId.Nikolay],
+  },
+  {
     file: ScanId.Emelyan1902,
     year: '1902',
     title: { ru: 'Рождение Емельяна', en: 'Birth of Emelyan' },
@@ -271,6 +343,30 @@ export const scans: ScanData<Ids>[] = [
     source: SourceId.Birth1902Dmitry,
     family: Family.Shipko,
     people: [PersonId.Dmitry, PersonId.Fedot, PersonId.Daniil],
+  },
+  {
+    file: ScanId.Andrey1904,
+    year: '1904',
+    title: { ru: 'Рождение Андрея Николаевича', en: 'Birth of Andrey Nikolaevich' },
+    caption: {
+      ru: `Запись № 104: [Андрей](${PersonId.AndreyNikolaevich}) родился 16 августа, крещён 22 августа 1904 года. Родители [Николай Константинов Шибка](${PersonId.Nikolay}), крестьянин деревни Шведовки, и [Лидия Иоаннова](${PersonId.Lidia}). Крёстный Александр Пахоменко.`,
+      en: `Entry no. 104: [Andrey](${PersonId.AndreyNikolaevich}) was born on 16 August and baptised on 22 August 1904. The parents are [Nikolay Konstantinov Shibka](${PersonId.Nikolay}), a peasant of the village of Shvedovka, and [Lidia Ioannova](${PersonId.Lidia}). The godfather is Aleksandr Pakhomenko.`,
+    },
+    source: SourceId.Birth1904AndreyNikolaevich,
+    family: Family.Shipko,
+    people: [PersonId.AndreyNikolaevich, PersonId.Nikolay, PersonId.Lidia],
+  },
+  {
+    file: ScanId.AndreyFedotovich1904,
+    year: '1904',
+    title: { ru: 'Рождение Андрея Федотовича', en: 'Birth of Andrey Fedotovich' },
+    caption: {
+      ru: `Запись № 95: [Андрей](${PersonId.AndreyFedotovich}) родился 14 ноября, крещён 21 ноября 1904 года. Отец, крестьянин села Шведовки [Феодот Константинов Шипка](${PersonId.Fedot}), мать Гликерия Диомидова.`,
+      en: `Entry no. 95: [Andrey](${PersonId.AndreyFedotovich}) was born on 14 November and baptised on 21 November 1904. The father is [Feodot Konstantinov Shipka](${PersonId.Fedot}), a peasant of the village of Shvedovka, the mother is Glikeria Diomidova.`,
+    },
+    source: SourceId.Birth1904AndreyFedotovich,
+    family: Family.Shipko,
+    people: [PersonId.AndreyFedotovich, PersonId.Fedot],
   },
   {
     file: ScanId.Lidia1905,
@@ -309,6 +405,30 @@ export const scans: ScanData<Ids>[] = [
     people: [PersonId.Fyodor],
   },
   {
+    file: ScanId.Evfrosinia1908,
+    year: '1908',
+    title: { ru: 'Рождение Евфросинии Шибки', en: 'Birth of Evfrosinia Shibka' },
+    caption: {
+      ru: `Запись № 11: Евфросиния родилась 13 февраля, крещена 16 февраля 1908 года. Отец [Николай Константинов Шибка](${PersonId.Nikolay}), мать здесь записана Анастасией Иоанновой.`,
+      en: `Entry no. 11: Evfrosinia was born on 13 February and baptised on 16 February 1908. The father is [Nikolay Konstantinov Shibka](${PersonId.Nikolay}). The mother is recorded here as Anastasia Ioannova.`,
+    },
+    source: SourceId.Birth1908Evfrosinia,
+    family: Family.Shipko,
+    people: [PersonId.Nikolay],
+  },
+  {
+    file: ScanId.EvfrosiniaDeath1908,
+    year: '1908',
+    title: { ru: 'Смерть Евфросинии Шибки', en: 'Death of Evfrosinia Shibka' },
+    caption: {
+      ru: `Запись № 31: Евфросиния, дочь [Николая Шибки](${PersonId.Nikolay}), умерла 2 октября 1908 года, не дожив до года.`,
+      en: `Entry no. 31: Evfrosinia, daughter of [Nikolay Shibka](${PersonId.Nikolay}), died on 2 October 1908, before her first birthday.`,
+    },
+    source: SourceId.Death1908Evfrosinia,
+    family: Family.Shipko,
+    people: [PersonId.Nikolay],
+  },
+  {
     file: ScanId.Marriage1909,
     year: '1909',
     title: { ru: 'Свадьба Константина и Агриппины', en: 'Marriage of Konstantin and Agrippina' },
@@ -333,6 +453,18 @@ export const scans: ScanData<Ids>[] = [
     people: [PersonId.AnnaErmolaevna, PersonId.Ekaterina1909, PersonId.Konstantin, PersonId.Agrippina],
   },
   {
+    file: ScanId.Marfa1909,
+    year: '1909',
+    title: { ru: 'Рождение Марфы Шипки', en: 'Birth of Marfa Shipka' },
+    caption: {
+      ru: `Запись № 54: Марфа родилась 4 июля, крещена 12 июля 1909 года. Родители [Николай Константинов Шипка](${PersonId.Nikolay}) из деревни Шведовки и Анастасия Михайлова. Крёстная Анна Лукьянова, жена [Петра Шипки](${PersonId.Pyotr}) из той же деревни.`,
+      en: `Entry no. 54: Marfa was born on 4 July and baptised on 12 July 1909. The parents are [Nikolay Konstantinov Shipka](${PersonId.Nikolay}) of the village of Shvedovka and Anastasia Mikhailova. The godmother is Anna Lukyanova, the wife of [Pyotr Shipka](${PersonId.Pyotr}) of the same village.`,
+    },
+    source: SourceId.Birth1909Marfa,
+    family: Family.Shipko,
+    people: [PersonId.Nikolay, PersonId.Pyotr],
+  },
+  {
     file: ScanId.Evdokia1910,
     year: '1910',
     title: { ru: 'Рождение Евдокии Шипки', en: 'Birth of Evdokia Shipka' },
@@ -355,6 +487,30 @@ export const scans: ScanData<Ids>[] = [
     source: SourceId.Birth1911Nadezhda,
     family: Family.Shentyabin,
     people: [PersonId.Nadezhda, PersonId.Konstantin, PersonId.Agrippina, PersonId.FyodorErmolaevich],
+  },
+  {
+    file: ScanId.Aleksandr1911,
+    year: '1911',
+    title: { ru: 'Рождение Александра Шибки', en: 'Birth of Aleksandr Shibka' },
+    caption: {
+      ru: `Запись № 59: Александр родился 30 августа, крещён 11 сентября 1911 года. Родители [Николай Константинов Шибка](${PersonId.Nikolay}) и Анастасия Михайлова. Крёстная Мария Яковлева, жена [Василия Шибки](${PersonId.Vasily}) из того же села Шведовки.`,
+      en: `Entry no. 59: Aleksandr was born on 30 August and baptised on 11 September 1911. The parents are [Nikolay Konstantinov Shibka](${PersonId.Nikolay}) and Anastasia Mikhailova. The godmother is Maria Yakovleva, the wife of [Vasily Shibka](${PersonId.Vasily}) of the same village of Shvedovka.`,
+    },
+    source: SourceId.Birth1911Aleksandr,
+    family: Family.Shipko,
+    people: [PersonId.Nikolay, PersonId.Vasily],
+  },
+  {
+    file: ScanId.AleksandrDeath1911,
+    year: '1911',
+    title: { ru: 'Смерть Александра Шибки', en: 'Death of Aleksandr Shibka' },
+    caption: {
+      ru: `Запись № 48: Александр, сын [Николая Шибки](${PersonId.Nikolay}), умер 27 сентября 1911 года в возрасте одного месяца. Похоронен на кладбище деревни Кенегез.`,
+      en: `Entry no. 48: Aleksandr, son of [Nikolay Shibka](${PersonId.Nikolay}), died on 27 September 1911 aged one month. He was buried in the cemetery of the village of Kenegez.`,
+    },
+    source: SourceId.Death1911Aleksandr,
+    family: Family.Shipko,
+    people: [PersonId.Nikolay],
   },
   {
     file: ScanId.Maria1912,
@@ -468,6 +624,18 @@ export const scans: ScanData<Ids>[] = [
     people: [],
   },
   {
+    file: ScanId.AndreyLosses1941,
+    year: '1941',
+    title: { ru: 'Андрей Шипко в списке пропавших', en: 'Andrey Shipko in the list of the missing' },
+    caption: {
+      ru: `Строка № 16: [Андрей Николаевич Шипко](${PersonId.AndreyNikolaevich}), 1904 года рождения, родом со станции Семь Колодезей. Призван в Керчи 27 октября 1941 года, считается пропавшим без вести с того же месяца. Жена Евгения Демьяновна.`,
+      en: `Line no. 16: [Andrey Nikolaevich Shipko](${PersonId.AndreyNikolaevich}), born in 1904 at Sem Kolodezei station. Called up in Kerch on 27 October 1941 and presumed missing since that month. His wife was Evgenia Demyanovna.`,
+    },
+    source: SourceId.AndreyLosses,
+    family: Family.Shipko,
+    people: [PersonId.AndreyNikolaevich],
+  },
+  {
     file: ScanId.Dmitry1942,
     year: '1942',
     title: { ru: 'Список бывших военнопленных', en: 'List of former prisoners of war' },
@@ -562,6 +730,18 @@ export const scans: ScanData<Ids>[] = [
     source: SourceId.IvanAward1945,
     family: Family.Shipko,
     people: [],
+  },
+  {
+    file: ScanId.AndreyAward1945,
+    year: '1945',
+    title: { ru: 'Андрей Шибко, орден Славы', en: 'Andrey Shibko, Order of Glory' },
+    caption: {
+      ru: `Наградной лист от 25 января 1945 года: младший сержант [Андрей Федотович Шибко](${PersonId.AndreyFedotovich}), пулемётчик 1133-го полка. 15 января при прорыве с плацдарма на Висле он вёл огонь под сильным обстрелом.`,
+      en: `Award sheet of 25 January 1945: Junior Sergeant [Andrey Fedotovich Shibko](${PersonId.AndreyFedotovich}), a machine gunner of the 1133rd Regiment. On 15 January, during the breakout from the Vistula bridgehead, he kept firing under heavy fire.`,
+    },
+    source: SourceId.AndreyAward1945,
+    family: Family.Shipko,
+    people: [PersonId.AndreyFedotovich],
   },
   {
     file: ScanId.IvanFyodorovich,

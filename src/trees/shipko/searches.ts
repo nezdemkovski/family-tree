@@ -147,12 +147,12 @@ export const searches: SearchData[] = [
       en: `The family of [Nikolay Konstantinovich](${PersonId.Nikolay})`,
     },
     result: {
-      ru: `На снимках прочитаны два его брака: 12 ноября 1893 года с Лидией Иоанновой Давидой (плёнка 007800989, кадр 621) и 14 мая 1906 года, второй, с Анастасией Максимовой Пузырёвой (плёнка 007801056, кадр 106). Между ними, в ноябре 1905 года, умерла Лидия Иоаннова Шибко, 31 года, вероятно, [его первая жена](${PersonId.Lidia}) (плёнка 007801051, кадр 9). В указателе под Шибка есть ещё шестеро детей Николая`,
-      en: `Two marriages of his were read on the scans: on 12 November 1893 to Lidia Ioannova Davida (film 007800989, frame 621) and on 14 May 1906, his second, to Anastasia Maximova Puzyreva (film 007801056, frame 106). Between them, in November 1905, Lidia Ioannova Shibko died aged 31, probably [his first wife](${PersonId.Lidia}) (film 007801051, frame 9). Under Shibka the index has six more children of Nikolay`,
+      ru: `На снимках прочитаны два его брака: 12 ноября 1893 года с Лидией Иоанновой Давидой (плёнка 007800989, кадр 621) и 14 мая 1906 года, второй, с Анастасией Максимовой Пузырёвой (плёнка 007801056, кадр 106). Между ними, в ноябре 1905 года, умерла Лидия Иоаннова Шибко, 31 года, вероятно, [его первая жена](${PersonId.Lidia}) (плёнка 007801051, кадр 9). Прочитаны записи о детях: Косьма, 1894, Мариамна, 1896, Александра, 1900, Андрей, 1904, Евфросиния, 1908, Марфа, 1909, и Александр, 1911. Четверо из них умерли в первый год: Косьма, Александра, Евфросиния и Александр. Плёнки и кадры указаны в источниках`,
+      en: `Two marriages of his were read on the scans: on 12 November 1893 to Lidia Ioannova Davida (film 007800989, frame 621) and on 14 May 1906, his second, to Anastasia Maximova Puzyreva (film 007801056, frame 106). Between them, in November 1905, Lidia Ioannova Shibko died aged 31, probably [his first wife](${PersonId.Lidia}) (film 007801051, frame 9). The records of the children were read: Kosma, 1894, Mariamna, 1896, Aleksandra, 1900, Andrey, 1904, Evfrosinia, 1908, Marfa, 1909, and Aleksandr, 1911. Four of them died in their first year: Kosma, Aleksandra, Evfrosinia and Aleksandr. The films and frames are given in the sources`,
     },
     left: {
-      ru: 'Записи о детях на снимках не прочитаны. В 1909, 1911 и 1916 годах Анастасия записана Михайловной, а при браке Максимовной',
-      en: 'The records of the children have not been read on the scans. In 1909, 1911 and 1916 Anastasia is recorded as Mikhailovna, but at her marriage as Maximovna',
+      ru: 'Дальнейшая судьба Мариамны и Марфы неизвестна. Анастасия записана Максимовной при браке, Ивановной в 1908 году и Михайловной в 1909, 1911 и 1916 годах',
+      en: 'What became of Mariamna and Marfa is unknown. Anastasia is recorded as Maximovna at her marriage, as Ioannovna in 1908 and as Mikhailovna in 1909, 1911 and 1916',
     },
     date: '2026-12-29',
   },
@@ -166,12 +166,31 @@ export const searches: SearchData[] = [
       en: 'Godparents, witnesses and the exact spelling of names in the records of the Shipko, Shentyabin and Avdeev families',
     },
     result: {
-      ru: `В браке 1871 года (плёнка 007801255, кадр 31) отчество [Якова Авдеева](${OutsiderId.YakovAvdeev}) читается как Еверистиев, а не Евфимов, как в указателе. В 1909 году (плёнка 007801126, кадр 148) крёстной [Екатерины](${PersonId.Ekaterina1909}) была Анна Ермолаева, жена Лавриненко, вероятно, [сестра Константина](${PersonId.AnnaErmolaevna}). Поручителем на свадьбе [Константина](${PersonId.Konstantin}) был Василий Антониев Лавриненко (кадр 154). На той же странице, в браке № 8 Глеба Никифорова и Зиновии Петровой Поповой, поручитель Андрей Петров Авдеев из Шейх-Эли, возможно, брат [Агриппины](${PersonId.Agrippina})`,
-      en: `In the marriage of 1871 (film 007801255, frame 31) the patronymic of [Yakov Avdeev](${OutsiderId.YakovAvdeev}) reads Everistiev, not Evfimov as in the index. In 1909 (film 007801126, frame 148) the godmother of [Ekaterina](${PersonId.Ekaterina1909}) was Anna Ermolaeva, the wife of Lavrinenko, probably [Konstantin’s sister](${PersonId.AnnaErmolaevna}). A witness at the wedding of [Konstantin](${PersonId.Konstantin}) was Vasily Antoniev Lavrinenko (frame 154). On the same page, in marriage no. 8 of Gleb Nikiforov and Zinovia Petrova Popova, a witness is Andrey Petrov Avdeev of Sheikh-Eli, possibly a brother of [Agrippina](${PersonId.Agrippina})`,
+      ru: `В браке 1871 года (плёнка 007801255, кадр 31) отчество [Якова Авдеева](${OutsiderId.YakovAvdeev}) читается как Еверистиев, а не Евфимов, как в указателе. В 1909 году (плёнка 007801126, кадр 148) крёстной [Екатерины](${PersonId.Ekaterina1909}) была Анна Ермолаева, жена Лавриненко, вероятно, [сестра Константина](${PersonId.AnnaErmolaevna}). Поручителем на свадьбе [Константина](${PersonId.Konstantin}) был Василий Антониев Лавриненко (кадр 154). На той же странице, в браке № 8 Глеба Никифорова и Зиновии Петровой Поповой, поручитель Андрей Петров Авдеев из Шейх-Эли, возможно, брат [Агриппины](${PersonId.Agrippina}). Найден и брак [Анны](${PersonId.AnnaErmolaevna}) с Василием Лавриненко, январь 1894 года (плёнка 007800994, часть 2, кадр 38, № 1). Число на снимке похоже на 9, в указателе 2. Рождения Андрея Петровича Авдеева в указателе нет`,
+      en: `In the marriage of 1871 (film 007801255, frame 31) the patronymic of [Yakov Avdeev](${OutsiderId.YakovAvdeev}) reads Everistiev, not Evfimov as in the index. In 1909 (film 007801126, frame 148) the godmother of [Ekaterina](${PersonId.Ekaterina1909}) was Anna Ermolaeva, the wife of Lavrinenko, probably [Konstantin’s sister](${PersonId.AnnaErmolaevna}). A witness at the wedding of [Konstantin](${PersonId.Konstantin}) was Vasily Antoniev Lavrinenko (frame 154). On the same page, in marriage no. 8 of Gleb Nikiforov and Zinovia Petrova Popova, a witness is Andrey Petrov Avdeev of Sheikh-Eli, possibly a brother of [Agrippina](${PersonId.Agrippina}). The marriage of [Anna](${PersonId.AnnaErmolaevna}) to Vasily Lavrinenko, January 1894, was found too (film 007800994, item 2, frame 38, no. 1). The day looks like 9 on the scan, while the index has 2. The index has no birth of Andrey Petrovich Avdeev`,
     },
     left: {
-      ru: 'Брак Анны Ермолаевны с Лавриненко, рождение Андрея Петровича Авдеева и рождение Зиновии Поповой не искали',
-      en: 'The marriage of Anna Ermolaevna to Lavrinenko and the births of Andrey Petrovich Avdeev and Zinovia Popova have not been looked for',
+      ru: 'По указателю, Зиновия, дочь Петра Григорьева Попова и Марии Корнилиевой, родилась 1 ноября 1887 года (3Q9M-CS9F-PQRZ-4). Эта запись и записи о пятерых детях Лавриненко на снимках не прочитаны',
+      en: 'According to the index, Zinovia, daughter of Pyotr Grigoryev Popov and Maria Kornilieva, was born on 1 November 1887 (3Q9M-CS9F-PQRZ-4). This record and those of the five Lavrinenko children have not been read on the scans',
+    },
+    date: '2026-12-29',
+  },
+  {
+    where: {
+      ru: '«Память народа», фамилии Шипко и Шибко, Крымская АССР',
+      en: 'Memory of the People, surnames Shipko and Shibko, Crimean ASSR',
+    },
+    what: {
+      ru: `Сыновья и внуки [Константина Шипки](${PersonId.KonstantinShipka}) в военных документах`,
+      en: `Sons and grandsons of [Konstantin Shipka](${PersonId.KonstantinShipka}) in military documents`,
+    },
+    result: {
+      ru: `Найдены [Андрей Николаевич](${PersonId.AndreyNikolaevich}), 1904 года рождения (ЦАМО, ф. 58, оп. 18004, д. 449, № 16), и [Андрей Федотович](${PersonId.AndreyFedotovich}), 1904 года рождения (ф. 33, оп. 686196, д. 2283). О [Григории Фёдоровиче](${OutsiderId.GrigoryFyodorovich}) Шибко, 1917 года рождения, есть госпитальные карточки 1944 года: призван в Коми АССР, 708-й полк, ранен, в июле уволен по болезни. Ким Николаевич Шибко, 1918 года рождения, из Керчи, погиб в морской пехоте в сентябре 1941 года (ф. 1787, оп. 2, д. 66, № 21). Близкий родственник назван Шибко Никола…, конец строки обрезан. Родство не доказано`,
+      en: `[Andrey Nikolaevich](${PersonId.AndreyNikolaevich}), born in 1904 (TsAMO, fond 58, inv. 18004, file 449, no. 16), and [Andrey Fedotovich](${PersonId.AndreyFedotovich}), born in 1904 (fond 33, inv. 686196, file 2283), were found. [Grigory Fyodorovich](${OutsiderId.GrigoryFyodorovich}) Shibko, born in 1917, has hospital cards of 1944: called up in the Komi ASSR, 708th Regiment, wounded, discharged for health reasons in July. Kim Nikolaevich Shibko of Kerch, born in 1918, was killed in the naval infantry in September 1941 (fond 1787, inv. 2, file 66, no. 21). The next of kin is given as Shibko Nikola…, the end of the line is cut off. The kinship is not proved`,
+    },
+    left: {
+      ru: 'Снимки госпитальных карточек Григория закрыты. Документы Анатолия Григорьевича, 1925 года рождения, и Виталия Георгиевича, 1924 года рождения, на снимках не прочитаны',
+      en: 'The scans of Grigory’s hospital cards are closed. The documents of Anatoly Grigoryevich, born in 1925, and Vitaly Georgievich, born in 1924, have not been read on the scans',
     },
     date: '2026-12-29',
   },

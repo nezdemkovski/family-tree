@@ -159,6 +159,118 @@ export const sources: Record<SourceId, SourceData> = {
       { href: 'https://pamyat-naroda.ru/heroes/podvig-chelovek_nagrazhdenie29668055/', label: 'pamyat-naroda.ru' },
     ],
   },
+  [SourceId.Birth1894Kosma]: {
+    text: {
+      ru: `Метрическая запись о рождении Косьмы Шибки, 1 ноября 1894 года, № 120. Государственный архив Республики Крым, плёнка FamilySearch 007800994, часть 4, кадр 145.`,
+      en: `Birth record of Kosma Shibka, 1 November 1894, no. 120. State Archives of the Republic of Crimea, FamilySearch film 007800994, item 4, frame 145.`,
+    },
+    links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9F-RSYJ-X', label: 'familysearch.org' }],
+  },
+  [SourceId.Death1894Kosma]: {
+    text: {
+      ru: `Метрическая запись о смерти Косьмы Шибки, 27 ноября 1894 года, № 73. Государственный архив Республики Крым, плёнка FamilySearch 007800994, часть 4, кадр 197.`,
+      en: `Death record of Kosma Shibka, 27 November 1894, no. 73. State Archives of the Republic of Crimea, FamilySearch film 007800994, item 4, frame 197.`,
+    },
+    links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9F-R3MQ-3', label: 'familysearch.org' }],
+  },
+  [SourceId.Birth1896Mariamna]: {
+    text: {
+      ru: `Метрическая запись о рождении Мариамны Шибки, 15 февраля 1896 года, № 20. Государственный архив Республики Крым, плёнка FamilySearch 007801003, часть 1, кадр 117.`,
+      en: `Birth record of Mariamna Shibka, 15 February 1896, no. 20. State Archives of the Republic of Crimea, FamilySearch film 007801003, item 1, frame 117.`,
+    },
+    links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9F-F7SD-Z', label: 'familysearch.org' }],
+  },
+  [SourceId.Birth1900Aleksandra]: {
+    text: {
+      ru: `Метрическая запись о рождении Александры Шибки, 11 марта 1900 года, № 38. Государственный архив Республики Крым, плёнка FamilySearch 007801032, часть 3, кадр 94.`,
+      en: `Birth record of Aleksandra Shibka, 11 March 1900, no. 38. State Archives of the Republic of Crimea, FamilySearch film 007801032, item 3, frame 94.`,
+    },
+    links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9F-R3GC', label: 'familysearch.org' }],
+  },
+  [SourceId.Death1900Aleksandra]: {
+    text: {
+      ru: `Метрическая запись о смерти Александры Шибки, 21 апреля 1900 года, № 17. Государственный архив Республики Крым, плёнка FamilySearch 007801032, часть 3, кадр 170.`,
+      en: `Death record of Aleksandra Shibka, 21 April 1900, no. 17. State Archives of the Republic of Crimea, FamilySearch film 007801032, item 3, frame 170.`,
+    },
+    links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9F-R3FJ', label: 'familysearch.org' }],
+  },
+  [SourceId.Birth1904AndreyNikolaevich]: {
+    text: {
+      ru: `Метрическая запись о рождении [Андрея Шибки](${PersonId.AndreyNikolaevich}), 16 августа 1904 года, № 104. Государственный архив Республики Крым, плёнка FamilySearch 007801063, часть 4, кадр 329.`,
+      en: `Birth record of [Andrey Shibka](${PersonId.AndreyNikolaevich}), 16 August 1904, no. 104. State Archives of the Republic of Crimea, FamilySearch film 007801063, item 4, frame 329.`,
+    },
+    links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9F-59XK-P', label: 'familysearch.org' }],
+  },
+  [SourceId.Birth1904AndreyFedotovich]: {
+    text: {
+      ru: `Метрическая запись о рождении [Андрея Шипки](${PersonId.AndreyFedotovich}), 14 ноября 1904 года, № 95. Государственный архив Республики Крым, плёнка FamilySearch 007801063, часть 4, кадр 234.`,
+      en: `Birth record of [Andrey Shipka](${PersonId.AndreyFedotovich}), 14 November 1904, no. 95. State Archives of the Republic of Crimea, FamilySearch film 007801063, item 4, frame 234.`,
+    },
+    links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9F-59FC-S', label: 'familysearch.org' }],
+  },
+  [SourceId.Birth1908Evfrosinia]: {
+    text: {
+      ru: `Метрическая запись о рождении Евфросинии Шибки, 13 февраля 1908 года, № 11. Государственный архив Республики Крым, плёнка FamilySearch 007801123, часть 3, кадр 8.`,
+      en: `Birth record of Evfrosinia Shibka, 13 February 1908, no. 11. State Archives of the Republic of Crimea, FamilySearch film 007801123, item 3, frame 8.`,
+    },
+    links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9F-R341-F', label: 'familysearch.org' }],
+  },
+  [SourceId.Death1908Evfrosinia]: {
+    text: {
+      ru: `Метрическая запись о смерти Евфросинии Шибки, 2 октября 1908 года, № 31. Государственный архив Республики Крым, плёнка FamilySearch 007801123, часть 3, кадр 65.`,
+      en: `Death record of Evfrosinia Shibka, 2 October 1908, no. 31. State Archives of the Republic of Crimea, FamilySearch film 007801123, item 3, frame 65.`,
+    },
+    links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9F-R3ZN-T', label: 'familysearch.org' }],
+  },
+  [SourceId.Birth1909Marfa]: {
+    text: {
+      ru: `Метрическая запись о рождении Марфы Шипки, 4 июля 1909 года, № 54. Государственный архив Республики Крым, плёнка FamilySearch 007801126, часть 1, кадр 31.`,
+      en: `Birth record of Marfa Shipka, 4 July 1909, no. 54. State Archives of the Republic of Crimea, FamilySearch film 007801126, item 1, frame 31.`,
+    },
+    links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9F-G9N6-S', label: 'familysearch.org' }],
+  },
+  [SourceId.Birth1911Aleksandr]: {
+    text: {
+      ru: `Метрическая запись о рождении Александра Шибки, 30 августа 1911 года, № 59. Государственный архив Республики Крым, плёнка FamilySearch 007801115, часть 4, кадр 122.`,
+      en: `Birth record of Aleksandr Shibka, 30 August 1911, no. 59. State Archives of the Republic of Crimea, FamilySearch film 007801115, item 4, frame 122.`,
+    },
+    links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9F-PSSW-4', label: 'familysearch.org' }],
+  },
+  [SourceId.Death1911Aleksandr]: {
+    text: {
+      ru: `Метрическая запись о смерти Александра Шибки, 27 сентября 1911 года, № 48. Государственный архив Республики Крым, плёнка FamilySearch 007801115, часть 4, кадр 164.`,
+      en: `Death record of Aleksandr Shibka, 27 September 1911, no. 48. State Archives of the Republic of Crimea, FamilySearch film 007801115, item 4, frame 164.`,
+    },
+    links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9F-PS74-T', label: 'familysearch.org' }],
+  },
+  [SourceId.Marriage1894Anna]: {
+    text: {
+      ru: `Метрическая запись о браке [Анны Шентябиной](${PersonId.AnnaErmolaevna}) и Василия Лавриненко, январь 1894 года, № 1. Государственный архив Республики Крым, плёнка FamilySearch 007800994, часть 2, кадр 38.`,
+      en: `Marriage record of [Anna Shentyabina](${PersonId.AnnaErmolaevna}) and Vasily Lavrinenko, January 1894, no. 1. State Archives of the Republic of Crimea, FamilySearch film 007800994, item 2, frame 38.`,
+    },
+    links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9F-RSBR-8', label: 'familysearch.org' }],
+  },
+  [SourceId.AndreyLosses]: {
+    text: {
+      ru: `Именной список Керченского горвоенкомата о военнослужащих, с которыми потеряна связь: [Шипко Андрей Николаевич](${PersonId.AndreyNikolaevich}), № 16. ЦАМО, ф. 58, оп. 18004, д. 449.`,
+      en: `List of the Kerch city military office of servicemen with whom contact was lost: [Andrey Nikolaevich Shipko](${PersonId.AndreyNikolaevich}), no. 16. TsAMO, fond 58, inv. 18004, file 449.`,
+    },
+    links: [
+      {
+        href: 'https://pamyat-naroda.ru/heroes/memorial-chelovek_dopolnitelnoe_donesenie58226540/',
+        label: 'pamyat-naroda.ru',
+      },
+    ],
+  },
+  [SourceId.AndreyAward1945]: {
+    text: {
+      ru: `Наградной лист к ордену Славы III степени, 25 января 1945 года: [Шибко Андрей Федотович](${PersonId.AndreyFedotovich}). ЦАМО, ф. 33, оп. 686196, д. 2283.`,
+      en: `Award sheet for the Order of Glory, 3rd class, 25 January 1945: [Andrey Fedotovich Shibko](${PersonId.AndreyFedotovich}). TsAMO, fond 33, inv. 686196, file 2283.`,
+    },
+    links: [
+      { href: 'https://pamyat-naroda.ru/heroes/podvig-chelovek_nagrazhdenie24177521/', label: 'pamyat-naroda.ru' },
+    ],
+  },
   [SourceId.Birth1908Aleksandra]: {
     text: {
       ru: 'Метрическая запись о рождении Александры Шипки, 30 июля 1908 года, № 55. Государственный архив Республики Крым, плёнка FamilySearch 007801119, часть 3, кадр 185.',

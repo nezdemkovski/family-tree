@@ -173,11 +173,11 @@ export const evidence: EvidenceData<Ids>[] = [
     parents: [PersonId.KonstantinShipka],
     child: PersonId.Vasily,
     reason: {
-      ru: `Назван [Василием Константиновым Шипкой](${PersonId.Vasily}) в записи 1897 года, где он крёстный у сына [Петра](${PersonId.Pyotr}).`,
-      en: `Named as [Vasily Konstantinov Shipka](${PersonId.Vasily}) in the record of 1897, where he is godfather to [Pyotr](${PersonId.Pyotr})’s son.`,
+      ru: `Назван [Василием Константиновым Шипкой](${PersonId.Vasily}) в записи 1897 года, где он крёстный у сына [Петра](${PersonId.Pyotr}). В 1911 году Василий Шибка назван крестьянином села Шведовки, как и [Николай](${PersonId.Nikolay}), но без отчества.`,
+      en: `Named as [Vasily Konstantinov Shipka](${PersonId.Vasily}) in the record of 1897, where he is godfather to [Pyotr](${PersonId.Pyotr})’s son. In 1911 Vasily Shibka is called a peasant of the village of Shvedovka, like [Nikolay](${PersonId.Nikolay}), but without a patronymic.`,
     },
     status: Status.Document,
-    sources: [SourceId.Birth1897Georgy, SourceId.IndexShipka],
+    sources: [SourceId.Birth1897Georgy, SourceId.Birth1911Aleksandr, SourceId.IndexShipka],
   },
   {
     kind: ClaimKind.Parents,
@@ -200,6 +200,28 @@ export const evidence: EvidenceData<Ids>[] = [
     },
     status: Status.Confirmed,
     sources: [SourceId.Birth1902Dmitry, SourceId.CrimeaMemoryBook],
+  },
+  {
+    kind: ClaimKind.Parents,
+    parents: [PersonId.Nikolay, PersonId.Lidia],
+    child: PersonId.AndreyNikolaevich,
+    reason: {
+      ru: `В метрике 1904 года родители названы. С человеком из списка военкомата совпадают имя, отчество, год и место, Семь Колодезей.`,
+      en: `The record of 1904 names the parents. The first name, patronymic, year and place, Sem Kolodezei, agree with the man in the military office list.`,
+    },
+    status: Status.Likely,
+    sources: [SourceId.Birth1904AndreyNikolaevich, SourceId.AndreyLosses],
+  },
+  {
+    kind: ClaimKind.Parents,
+    parents: [PersonId.Fedot],
+    child: PersonId.AndreyFedotovich,
+    reason: {
+      ru: `Имя, редкое отчество, год и район совпадают в метрике и в военных документах.`,
+      en: `The first name, the rare patronymic, the year and the district agree in the parish record and in the military documents.`,
+    },
+    status: Status.Confirmed,
+    sources: [SourceId.Birth1904AndreyFedotovich, SourceId.AndreyAward1945],
   },
   {
     kind: ClaimKind.Parents,

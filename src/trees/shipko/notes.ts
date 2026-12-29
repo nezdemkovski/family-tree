@@ -157,8 +157,8 @@ export const doubts: DoubtData<Ids>[] = [
   {
     title: { ru: 'Шипко или Шибко.', en: 'Shipko or Shibko.' },
     text: {
-      ru: `В метриках фамилия написана «Шипка», а в записях о детях [Николая](${PersonId.Nikolay}), по указателю, и «Шибка». В военных документах [Емельяна](${PersonId.Emelyan}) стоит «Шибко». Имя, отчество, год рождения и район совпадают. Так же, «Шибко», в 1942 году записан, вероятно, и [Дмитрий](${PersonId.Dmitry}). По рассказам семьи, раньше фамилия встречалась и в этом виде.`,
-      en: `Parish registers spell the surname “Шипка” (Shipka) and, according to the index, also “Шибка” (Shibka) in records of [Nikolay](${PersonId.Nikolay})’s children. [Emelyan](${PersonId.Emelyan})’s military documents have “Шибко” (Shibko). The first name, patronymic, year of birth and district agree. [Dmitry](${PersonId.Dmitry}) was probably recorded as Shibko too, in 1942. According to family accounts, the surname used to occur in this form as well.`,
+      ru: `В метриках фамилия написана «Шипка», а в записях о детях [Николая](${PersonId.Nikolay}) чаще «Шибка». В военных документах [Емельяна](${PersonId.Emelyan}) и [Андрея Федотовича](${PersonId.AndreyFedotovich}) стоит «Шибко». Имя, отчество, год рождения и район совпадают. Так же, «Шибко», в 1942 году записан, вероятно, и [Дмитрий](${PersonId.Dmitry}). По рассказам семьи, раньше фамилия встречалась и в этом виде.`,
+      en: `Parish registers spell the surname “Шипка” (Shipka) and, in most records of [Nikolay](${PersonId.Nikolay})’s children, “Шибка” (Shibka). The military documents of [Emelyan](${PersonId.Emelyan}) and [Andrey Fedotovich](${PersonId.AndreyFedotovich}) have “Шибко” (Shibko). The first name, patronymic, year of birth and district agree. [Dmitry](${PersonId.Dmitry}) was probably recorded as Shibko too, in 1942. According to family accounts, the surname used to occur in this form as well.`,
     },
     sources: [
       SourceId.Birth1902Emelyan,

@@ -20,8 +20,8 @@ export const outsiders: Record<OutsiderId, OutsiderData> = {
   [OutsiderId.GrigoryFyodorovich]: {
     name: { ru: 'Григорий Фёдорович Шипка', en: 'Grigory Fyodorovich Shipka' },
     text: {
-      ru: 'Сын Фёдора Константиновича, родился 4 апреля 1917 года.',
-      en: 'Son of Fyodor Konstantinovich, born on 4 April 1917.',
+      ru: 'Сын Фёдора Константиновича, родился 4 апреля 1917 года. Возможно, это Григорий Фёдорович Шибко 1917 года рождения, раненный в 1944 году: он служил в 708-м полку и в июле был уволен по болезни.',
+      en: 'Son of Fyodor Konstantinovich, born on 4 April 1917. He may be the Grigory Fyodorovich Shibko, born in 1917, who was wounded in 1944: he served in the 708th Regiment and was discharged for health reasons in July.',
     },
   },
   [OutsiderId.PyotrPopov]: {
