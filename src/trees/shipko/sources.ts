@@ -124,6 +124,112 @@ export const sources: Record<SourceId, SourceData> = {
     },
     links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9F-53LR-T', label: 'familysearch.org' }],
   },
+  [SourceId.Birth1863Lyubov]: {
+    text: {
+      ru: 'Метрическая запись о рождении Любови, дочери Ивана Авдеева, 6 марта 1863 года. Государственный архив Республики Крым, плёнка FamilySearch 007801254, кадр 379.',
+      en: 'Birth record of Lyubov, daughter of Ivan Avdeev, 6 March 1863. State Archives of the Republic of Crimea, FamilySearch film 007801254, frame 379.',
+    },
+    links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9F-G3NP-Z', label: 'familysearch.org' }],
+  },
+  [SourceId.Marriage1871Yakov]: {
+    text: {
+      ru: 'Метрическая запись о браке Якова Авдеева и Ирины Соколовской, 7 ноября 1871 года. Государственный архив Республики Крым, плёнка FamilySearch 007801255, кадр 31.',
+      en: 'Marriage record of Yakov Avdeev and Irina Sokolovskaya, 7 November 1871. State Archives of the Republic of Crimea, FamilySearch film 007801255, frame 31.',
+    },
+    links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9F-P7PV-N', label: 'familysearch.org' }],
+  },
+  [SourceId.Birth1878Konstantin]: {
+    text: {
+      ru: 'Метрическая запись о рождении Константина, сына Ивана Авдеева, 7 августа 1878 года. Государственный архив Республики Крым, плёнка FamilySearch 007800915, кадр 963.',
+      en: 'Birth record of Konstantin, son of Ivan Avdeev, 7 August 1878. State Archives of the Republic of Crimea, FamilySearch film 007800915, frame 963.',
+    },
+    links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9F-2131', label: 'familysearch.org' }],
+  },
+  [SourceId.Marriage1878Pyotr]: {
+    text: {
+      ru: 'Метрическая запись о браке Петра Авдеева и Елены Черноморцевой, 5 ноября 1878 года. Государственный архив Республики Крым, плёнка FamilySearch 007800916, кадр 198.',
+      en: 'Marriage record of Pyotr Avdeev and Elena Chernomortseva, 5 November 1878. State Archives of the Republic of Crimea, FamilySearch film 007800916, frame 198.',
+    },
+    links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9F-LSTN-H', label: 'familysearch.org' }],
+  },
+  [SourceId.Birth1879Ioann]: {
+    text: {
+      ru: 'Метрическая запись о рождении Иоанна, сына Петра и Елены Авдеевых, 9 сентября 1879 года. Государственный архив Республики Крым, плёнка FamilySearch 007800900, кадр 123.',
+      en: 'Birth record of Ioann, son of Pyotr and Elena Avdeev, 9 September 1879. State Archives of the Republic of Crimea, FamilySearch film 007800900, frame 123.',
+    },
+    links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9F-G4GR-T', label: 'familysearch.org' }],
+  },
+  [SourceId.Marriage1881Maria]: {
+    text: {
+      ru: 'Метрическая запись о браке Петра Попова и Марии Ковалеридзе, 26 апреля 1881 года. Государственный архив Республики Крым, плёнка FamilySearch 007800917, кадр 934.',
+      en: 'Marriage record of Pyotr Popov and Maria Kovaleridze, 26 April 1881. State Archives of the Republic of Crimea, FamilySearch film 007800917, frame 934.',
+    },
+    links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9F-5QG6-3', label: 'familysearch.org' }],
+  },
+  [SourceId.Birth1881Lyubov]: {
+    text: {
+      ru: 'Метрическая запись о рождении Любови, дочери Петра и Анны Авдеевых, 16 сентября 1881 года. Государственный архив Республики Крым, плёнка FamilySearch 007800917, кадр 917.',
+      en: 'Birth record of Lyubov, daughter of Pyotr and Anna Avdeev, 16 September 1881. State Archives of the Republic of Crimea, FamilySearch film 007800917, frame 917.',
+    },
+    links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9F-5QG4-R', label: 'familysearch.org' }],
+  },
+  [SourceId.Birth1888Georgy]: {
+    text: {
+      ru: 'Метрическая запись о рождении Георгия Ковалеридзе, 27 сентября 1888 года. Государственный архив Республики Крым, плёнка FamilySearch 007800969, кадр 8.',
+      en: 'Birth record of Georgy Kovaleridze, 27 September 1888. State Archives of the Republic of Crimea, FamilySearch film 007800969, frame 8.',
+    },
+    links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9N-ZSWS-Q', label: 'familysearch.org' }],
+  },
+  [SourceId.Birth1896Anna]: {
+    text: {
+      ru: 'Метрическая запись о рождении Анны, дочери Петра и Анны Авдеевых, 5 июля 1896 года. Государственный архив Республики Крым, плёнка FamilySearch 007801003, кадр 137.',
+      en: 'Birth record of Anna, daughter of Pyotr and Anna Avdeev, 5 July 1896. State Archives of the Republic of Crimea, FamilySearch film 007801003, frame 137.',
+    },
+    links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9F-F7SH-5', label: 'familysearch.org' }],
+  },
+  [SourceId.Deaths1899]: {
+    text: {
+      ru: 'Метрические записи о смерти сыновей Петра Авдеева, февраль 1899 года. Государственный архив Республики Крым, плёнка FamilySearch 007801028, кадр 533.',
+      en: 'Death records of the sons of Pyotr Avdeev, February 1899. State Archives of the Republic of Crimea, FamilySearch film 007801028, frame 533.',
+    },
+    links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9F-F3PF-Z', label: 'familysearch.org' }],
+  },
+  [SourceId.IndexAvdeev]: {
+    text: {
+      ru: 'Указатель крымских метрик FamilySearch: дети Петра и Анны Авдеевых.',
+      en: 'FamilySearch index of Crimean parish registers: children of Pyotr and Anna Avdeev.',
+    },
+    links: [
+      {
+        href: 'https://www.familysearch.org/en/search/record/results?f.collectionId=3743680&q.surname=%D0%90%D0%B2%D0%B4%D0%B5%D0%B5%D0%B2&q.motherGivenName=%D0%90%D0%BD%D0%BD%D0%B0+%D0%9A%D0%BE%D1%80%D0%BD%D0%B8%D0%BB%D0%B8%D0%B5%D0%B2%D0%B0',
+        label: 'familysearch.org',
+      },
+    ],
+  },
+  [SourceId.IndexKovaleridze]: {
+    text: {
+      ru: 'Указатель метрик FamilySearch, фамилии Ковалеридзе и Кавалеридзе.',
+      en: 'FamilySearch index of parish registers, surnames Kovaleridze and Kavaleridze.',
+    },
+    links: [
+      {
+        href: 'https://www.familysearch.org/en/search/record/results?q.surname=%D0%9A%D0%BE%D0%B2%D0%B0%D0%BB%D0%B5%D1%80%D0%B8%D0%B4%D0%B7%D0%B5',
+        label: 'familysearch.org',
+      },
+    ],
+  },
+  [SourceId.SculptorKavaleridze]: {
+    text: {
+      ru: 'Википедия: Иван Кавалеридзе, скульптор и режиссёр.',
+      en: 'Wikipedia (in Ukrainian): Ivan Kavaleridze, sculptor and film director.',
+    },
+    links: [
+      {
+        href: 'https://uk.wikipedia.org/wiki/%D0%9A%D0%B0%D0%B2%D0%B0%D0%BB%D0%B5%D1%80%D1%96%D0%B4%D0%B7%D0%B5_%D0%86%D0%B2%D0%B0%D0%BD_%D0%9F%D0%B5%D1%82%D1%80%D0%BE%D0%B2%D0%B8%D1%87',
+        label: 'uk.wikipedia.org',
+      },
+    ],
+  },
   [SourceId.Marriage1909]: {
     text: {
       ru: 'Метрическая запись о браке Константина Шентяпина и Агриппины Авдеевой, 18 января 1909 года. Государственный архив Республики Крым, плёнка FamilySearch 007801126, кадр 154.',

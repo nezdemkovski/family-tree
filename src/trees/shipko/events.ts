@@ -4,6 +4,24 @@ import { Family, PersonId, type Ids } from './ids'
 // Births and deaths of people on the tree are added from `life` in people.ts.
 export const events: FamilyEventData<Ids>[] = [
   {
+    date: '1881-04-26',
+    text: {
+      ru: 'Мария Ковалеридзе обвенчалась с Петром Поповым, поручителем был Пётр Авдеев',
+      en: 'Maria Kovaleridze married Pyotr Popov, with Pyotr Avdeev as a witness',
+    },
+    family: Family.Shentyabin,
+    people: [PersonId.MariaPopova, PersonId.PyotrAvdeev],
+  },
+  {
+    date: '1899-02',
+    text: {
+      ru: 'В Шейх-Эли от кори умерли трое сыновей Петра и Анны Авдеевых',
+      en: 'Three sons of Pyotr and Anna Avdeev died of measles in Sheikh-Eli',
+    },
+    family: Family.Shentyabin,
+    people: [PersonId.PyotrAvdeev, PersonId.AnnaAvdeeva],
+  },
+  {
     date: '1909-01-18',
     text: {
       ru: 'Константин Шентябин обвенчался с Агриппиной Авдеевой',

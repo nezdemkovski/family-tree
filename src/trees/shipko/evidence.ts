@@ -332,11 +332,42 @@ export const evidence: EvidenceData<Ids>[] = [
     parents: [PersonId.PyotrAvdeev, PersonId.AnnaAvdeeva],
     child: PersonId.Agrippina,
     reason: {
-      ru: 'Родители названы в записи о рождении 1890 года. Имя, отчество и возраст совпадают с записью о браке 1909 года.',
-      en: 'The parents are named in the birth record of 1890. The first name, patronymic and age agree with the marriage record of 1909.',
+      ru: 'Родители названы в записи о рождении 1890 года. Имя, отчество и возраст совпадают с записью о браке 1909 года. В 1896 году Пётр с женой Анной записан в той же деревне Шейх-Эли.',
+      en: 'The parents are named in the birth record of 1890. The first name, patronymic and age agree with the marriage record of 1909. In 1896 Pyotr and his wife Anna were recorded in the same village of Sheikh-Eli.',
     },
     status: Status.Confirmed,
-    sources: [SourceId.Birth1890Agrippina, SourceId.Marriage1909],
+    sources: [SourceId.Birth1890Agrippina, SourceId.Marriage1909, SourceId.Birth1896Anna],
+  },
+  {
+    kind: ClaimKind.Parents,
+    parents: [PersonId.Kornily],
+    child: PersonId.MariaPopova,
+    reason: {
+      ru: 'Совпадают редкая фамилия, отчество и деревня Новопетровка. Запись о рождении Марии предстоит найти.',
+      en: 'The rare surname, the patronymic and the village of Novopetrovka agree. The record of Maria’s birth has yet to be found.',
+    },
+    status: Status.Likely,
+    sources: [SourceId.Marriage1881Maria, SourceId.Birth1888Georgy],
+  },
+  {
+    kind: ClaimKind.Parents,
+    parents: [PersonId.Kornily],
+    child: PersonId.AnnaAvdeeva,
+    reason: {
+      ru: 'Пётр Авдеев был поручителем на свадьбе Марии Корнилиевны Ковалеридзе, а она крестила его дочь. Редкое отчество и приход те же. Девичья фамилия Анны нигде не названа, а в приходе жил и Корнилий Зяблов.',
+      en: 'Pyotr Avdeev was a witness at the wedding of Maria Kornilievna Kovaleridze, and she was godmother to his daughter. The rare patronymic and the parish are the same. No record gives Anna’s maiden name, and a Kornily Zyablov also lived in the parish.',
+    },
+    status: Status.Hypothesis,
+    sources: [SourceId.Marriage1881Maria, SourceId.Birth1881Lyubov, SourceId.IndexKovaleridze],
+  },
+  {
+    title: { ru: 'Иван Евфимович Авдеев ↔ Пётр', en: 'Ivan Evfimovich Avdeev ↔ Pyotr' },
+    reason: {
+      ru: 'Совпадают фамилия, отчество и село Салы. В 1863 году Иван записан переселенцем из Курской губернии. Возможно, отец Петра, но у Ивана мог быть и другой сын Пётр.',
+      en: 'The surname, the patronymic and the village of Saly agree. In 1863 Ivan was recorded as a settler from Kursk province. Possibly Pyotr’s father, but Ivan may have had a different son named Pyotr.',
+    },
+    status: Status.Hypothesis,
+    sources: [SourceId.Birth1863Lyubov, SourceId.Birth1878Konstantin, SourceId.Birth1881Lyubov],
   },
   {
     title: { ru: 'Алексей Живжир (1912) ↔ Мария', en: 'Aleksey Zhivzhir (1912) ↔ Maria' },

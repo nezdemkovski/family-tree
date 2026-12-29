@@ -15,6 +15,30 @@ export const scans: ScanData<Ids>[] = [
     people: [PersonId.AnnaErmolaevna, PersonId.Ermolay, PersonId.Evfrosinia, PersonId.AntonShentyapin],
   },
   {
+    file: ScanId.Maria1881,
+    year: '1881',
+    title: { ru: 'Свадьба Марии Ковалеридзе', en: 'Marriage of Maria Kovaleridze' },
+    caption: {
+      ru: '26 апреля. Невеста: крестьянка-собственница Полтавской губернии, Роменского уезда, села Ново-Петровского Мария Корнилиева Ковалеридзе, 16 лет.',
+      en: '26 April. The bride is Maria Kornilieva Kovaleridze, a peasant proprietor of the village of Novo-Petrovskoye, Romny district, Poltava province, aged 16.',
+    },
+    source: SourceId.Marriage1881Maria,
+    family: Family.Shentyabin,
+    people: [PersonId.MariaPopova, PersonId.Kornily],
+  },
+  {
+    file: ScanId.Pyotr1881,
+    year: '1881',
+    title: { ru: 'Пётр Авдеев, поручитель на свадьбе', en: 'Pyotr Avdeev, witness at the wedding' },
+    caption: {
+      ru: 'Поручители по жениху: «Села Салов государственный крестьянин Пётр Иоаннов Авдеев» и мелитопольский мещанин Василий Самсонов.',
+      en: 'The groom’s witnesses are “Села Салов государственный крестьянин Пётр Иоаннов Авдеев” (Pyotr Ioannov Avdeev, a state peasant of the village of Saly) and Vasily Samsonov, a townsman of Melitopol.',
+    },
+    source: SourceId.Marriage1881Maria,
+    family: Family.Shentyabin,
+    people: [PersonId.PyotrAvdeev, PersonId.MariaPopova],
+  },
+  {
     file: ScanId.Emelyan1902,
     year: '1902',
     title: { ru: 'Рождение Емельяна', en: 'Birth of Emelyan' },

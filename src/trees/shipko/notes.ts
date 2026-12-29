@@ -12,6 +12,10 @@ export const questions: Both[] = [
     en: 'When and where was Tamara Konstantinovna born? Was her mother’s name Agrippina Avdeeva?',
   },
   {
+    ru: 'Известна ли в семье фамилия Кавалеридзе или рассказ о переезде предков из Курской губернии?',
+    en: 'Does the family know the surname Kavaleridze, or a story of ancestors who moved from Kursk province?',
+  },
+  {
     ru: 'Известны ли в семье братья и сёстры Тамары: Екатерина, Надежда, Мария, Александр, Николай и Василий?',
     en: 'Does the family know of Tamara’s brothers and sisters: Ekaterina, Nadezhda, Maria, Aleksandr, Nikolay and Vasily?',
   },
@@ -54,6 +58,13 @@ export const todos: TodoData[] = [
     },
   },
   {
+    title: { ru: 'Государственный архив Республики Крым', en: 'State Archives of the Republic of Crimea' },
+    text: {
+      ru: 'Метрические книги села Петровское Феодосийского уезда за 1879 и 1880 годы, фонд 142. В них может быть запись о браке Петра Авдеева с девичьей фамилией Анны. На FamilySearch эти годы не найдены.',
+      en: 'Parish registers of the village of Petrovskoye, Feodosia district, for 1879 and 1880, fond 142. They may hold the marriage record of Pyotr Avdeev with Anna’s maiden name. These years have not been found on FamilySearch.',
+    },
+  },
+  {
     title: { ru: 'ЗАГС', en: 'Civil registry' },
     text: {
       ru: 'Записи о смерти Тамары (1994) и Леонида (около 2006, Смоленская область). В них обычно указаны год и место рождения.',
@@ -78,6 +89,30 @@ export const doubts: DoubtData<Ids>[] = [
       en: 'There was also a Konstantin Antonovich Shintyabin, born in 1910, of Dzhankoi district. He could be Tamara’s father if she was born around 1930 or later. The year of her birth will settle this.',
     },
     sources: [SourceId.KonstantinAntonovich],
+  },
+  {
+    title: { ru: 'Два Петра Авдеевых.', en: 'Two men named Pyotr Avdeev.' },
+    text: {
+      ru: 'В 1878 году Пётр Иванович Авдеев из той же Салынской волости, 18 лет, женился на Елене Черноморцевой, а в 1879 году у них родился сын. Дальше этой пары в указателе нет, а с 1881 года в нём появляются дети Петра и Анны. Это мог быть первый брак того же человека или его тёзка.',
+      en: 'In 1878 a Pyotr Ivanovich Avdeev of the same Saly volost, aged 18, married Elena Chernomortseva, and in 1879 they had a son. The couple then disappears from the index, and from 1881 it lists the children of Pyotr and Anna. This could be an earlier marriage of the same man, or a namesake.',
+    },
+    sources: [SourceId.Marriage1878Pyotr, SourceId.Birth1879Ioann, SourceId.Birth1881Lyubov],
+  },
+  {
+    title: { ru: 'Откуда пришли Авдеевы.', en: 'Where the Avdeevs came from.' },
+    text: {
+      ru: 'Иван Евфимович Авдеев из Салов в 1863 году записан переселенцем из Курской губернии. Яков Евфимович, вероятно, его брат, в 1871 году записан крестьянином Корочанского уезда. Родство обоих с Петром предстоит доказать.',
+      en: 'Ivan Evfimovich Avdeev of Saly was recorded in 1863 as a settler from Kursk province. Yakov Evfimovich, probably his brother, was recorded in 1871 as a peasant of Korocha district. The kinship of both with Pyotr has yet to be proved.',
+    },
+    sources: [SourceId.Birth1863Lyubov, SourceId.Birth1878Konstantin, SourceId.Marriage1871Yakov],
+  },
+  {
+    title: { ru: 'Скульптор Кавалеридзе.', en: 'The sculptor Kavaleridze.' },
+    text: {
+      ru: 'Иван Кавалеридзе родился в 1887 году на хуторе Ладанском, нынешней Новопетровке, и крещён в Перекоповке. Корнилий записан крестьянином Новопетровки Перекоповской волости. Фамилия и место совпадают, родство не проверено.',
+      en: 'Ivan Kavaleridze was born in 1887 in the hamlet of Ladansky, now Novopetrivka, and baptised in Perekopivka. Kornily was recorded as a peasant of Novopetrovka, Perekopovka volost. The surname and the place agree, but the kinship has not been checked.',
+    },
+    sources: [SourceId.SculptorKavaleridze, SourceId.Birth1888Georgy],
   },
   {
     title: { ru: 'Ранение Емельяна.', en: 'Emelyan’s wound.' },
@@ -112,6 +147,14 @@ export const searches: SearchData[] = [
     result: {
       ru: 'Записей нет. Книги 1920-х годов и часть сёл не проиндексированы',
       en: 'No entries. The books of the 1920s and some of the villages are not indexed',
+    },
+  },
+  {
+    where: { ru: 'FamilySearch, крымские метрики 1878–1881 годов', en: 'FamilySearch, Crimean parish registers of 1878–1881' },
+    what: { ru: 'Брак Петра Авдеева и Анны Корнилиевны', en: 'The marriage of Pyotr Avdeev and Anna Kornilievna' },
+    result: {
+      ru: 'Записи нет в указателе и в книге Петровского за январь–апрель 1881 года. Книг этого села за 1879 и 1880 годы среди просмотренных плёнок нет',
+      en: 'No entry in the index or in the Petrovskoye register for January–April 1881. The films checked do not include the registers of that village for 1879 and 1880',
     },
   },
   {
