@@ -88,6 +88,13 @@ export const todos: TodoData[] = [
     },
   },
   {
+    title: { ru: 'ЗАГС Алматы', en: 'Civil registry of Almaty' },
+    text: {
+      ru: 'Записи о рождении Александра Яковлева в 1958 году и о браке его родителей. В них могут быть возраст и место рождения Валентины Степановны, урождённой Есиной. В свидетельстве сына она записана украинкой, поэтому её семья могла приехать из Украины.',
+      en: 'The records of Aleksandr Yakovlev’s birth in 1958 and of his parents’ marriage. They may give the age and place of birth of Valentina Stepanovna, née Esina. Her son’s certificate records her as Ukrainian, so her family may have come from Ukraine.',
+    },
+  },
+  {
     title: { ru: 'Автор страницы Василия', en: 'The author of Vasily’s page' },
     text: {
       ru: 'ведёт женщина по фамилии Скриница. Связаться с ней можно через сайт.',

@@ -465,8 +465,8 @@ export const sources: Record<SourceId, SourceData> = {
   },
   [SourceId.AleksandrBirth1958]: {
     text: {
-      ru: 'Свидетельство о рождении Александра Яковлева, Алма-Ата, 1958 год. Семейный архив.',
-      en: 'Birth certificate of Aleksandr Yakovlev, Alma-Ata (now Almaty), 1958. Family archive.',
+      ru: 'Свидетельство о рождении Александра Яковлева, Алма-Ата, 1958 год, повторное, выдано в 1966 году. Семейный архив.',
+      en: 'Birth certificate of Aleksandr Yakovlev, Alma-Ata (now Almaty), 1958, a duplicate issued in 1966. Family archive.',
     },
     links: [],
   },

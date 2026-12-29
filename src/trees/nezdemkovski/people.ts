@@ -338,12 +338,15 @@ export const people: Record<PersonId, PersonData<Ids>> = {
   },
   [PersonId.Valentina]: {
     name: { ru: 'Валентина Степановна Яковлева', en: 'Valentina Stepanovna Yakovleva' },
-    born: { ru: '', en: '' },
+    born: { ru: 'Есина', en: 'Esina' },
     life: {},
     sex: Sex.Female,
     family: Family.Yakovlev,
-    text: { ru: 'Девичья фамилия и годы жизни уточняются.', en: 'Her maiden name and dates are being clarified.' },
-    sources: [SourceId.AleksandrBirth1958],
+    text: {
+      ru: 'В свидетельстве о рождении сына записана как Яковлева, украинка. Девичья фамилия Есина известна со слов Натальи Яковлевой. Предположительно умерла в Алматы, документа об этом пока нет. Годы жизни уточняются.',
+      en: 'Her son’s birth certificate gives her surname as Yakovleva and records her as Ukrainian. Her maiden name, Esina, is known from Natalya Yakovleva’s account. She is thought to have died in Almaty, but no document confirms this yet. Her dates are being clarified.',
+    },
+    sources: [SourceId.AleksandrBirth1958, SourceId.NatalyaAccount],
   },
   [PersonId.Aleksandr]: {
     name: { ru: 'Александр Яковлев', en: 'Aleksandr Yakovlev' },
