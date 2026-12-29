@@ -1,0 +1,91 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Golos Text Variable', system-ui, sans-serif;
+  --font-display: 'Prata', Georgia, serif;
+
+  /* linen and thread: light theme first, dark theme second */
+  --color-linen: light-dark(#ffffff, #171314);
+  --color-ink: light-dark(#1c1719, #f4eeec);
+  --color-soft: light-dark(#5e5457, #b9adad);
+  --color-line: light-dark(#ddd5d3, #3b3234);
+  --color-weave: light-dark(#f1ecea, #211b1d);
+  --color-red: light-dark(#b5122e, #ff6b7c);
+  --color-blue: light-dark(#1f3f9a, #8fadff);
+  --color-black: light-dark(#1c1719, #f4eeec);
+
+  /* solid fields that carry white text */
+  --color-field-red: light-dark(#a80f2a, #7d0c21);
+  --color-field-blue: light-dark(#1b3788, #152a66);
+  --color-field-black: light-dark(#1c1719, #0c090a);
+  --color-sun: #ffd54a;
+
+  --animate-sew: sew 1.5s ease-out both;
+  @keyframes sew {
+    from {
+      clip-path: inset(100% 0 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 50px;
+  }
+  body {
+    @apply overflow-x-clip bg-linen font-sans text-base leading-[1.55] text-ink;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-normal leading-[1.08] text-balance;
+  }
+  button {
+    @apply cursor-pointer;
+  }
+  :focus-visible {
+    @apply outline-3 outline-offset-2 outline-red;
+  }
+  dialog {
+    @apply m-0 max-h-none max-w-none border-0 p-0 text-ink;
+  }
+  dialog::backdrop {
+    background: #0b0708b8;
+  }
+}
+
+/* page gutters and content width */
+@utility gutter {
+  padding-inline: max(5vw, 16px);
+}
+@utility band {
+  @apply gutter;
+  padding-block: clamp(40px, 6vw, 80px);
+}
+@utility content {
+  @apply mx-auto max-w-[1240px];
+}
+@utility heading {
+  font-size: clamp(30px, 4vw, 44px);
+}
+
+/* Aida cloth: the grid step equals one stitch */
+@utility aida {
+  background-image:
+    linear-gradient(var(--color-weave) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-weave) 1px, transparent 1px);
+  background-size: 7px 7px;
+}
+
+/* embroidered border of a rushnyk (ritual towel) */
+@utility rushnyk {
+  --thread: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='42' viewBox='0 0 24 12'%3E%3Cpath d='M0 0h24v1H0zM0 11h24v1H0zM6 2h1v1h1v1h1v1h1v1h-1v1h-1v1h-1v1h-1v1H6v-1H5V9H4V8H3V7H2V6h1V5h1V4h1V3h1zM6 5v1H5v1h1v1h1V7h1V6H7V5zM18 3h1v1h-1zM18 8h1v1h-1zM15 5h1v2h-1zM21 5h1v2h-1zM17 5h3v2h-3z' fill-rule='evenodd'/%3E%3C/svg%3E");
+  height: 42px;
+  background: var(--color-red);
+  mask: var(--thread) repeat-x center / 84px 42px;
+}
