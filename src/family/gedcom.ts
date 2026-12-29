@@ -21,7 +21,7 @@ function groundsFor(parent: PersonId, child: PersonId): string | undefined {
 /** Our tree as a GEDCOM file in the language of the page. */
 export const familyGedcom = () =>
   toGedcom<PersonId>({
-    program: 'nezdemkovski-family-tree',
+    program: 'family-tree',
     language: lang === Lang.Ru ? GedcomLanguage.Russian : GedcomLanguage.English,
     submitter: getPerson(rootId).name,
     people: personIds.map((id) => {

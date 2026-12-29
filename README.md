@@ -4,7 +4,7 @@ My family, told through documents. The tree grows from me. So far it holds my mo
 
 The page looks like a rushnyk, a Ukrainian embroidered towel. Every line, flower and coastline is drawn in cross-stitch. The page comes in Russian, the default, and in English.
 
-**[Open the site in English](https://nezdemkovski.github.io/nezdemkovski-family-tree/en/)** · [На русском](https://nezdemkovski.github.io/nezdemkovski-family-tree/)
+**[Open the site in English](https://nezdemkovski.github.io/family-tree/en/)** · [На русском](https://nezdemkovski.github.io/family-tree/)
 
 ![The cross-stitched family tree](docs/tree.jpg)
 
