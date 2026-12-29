@@ -3,6 +3,7 @@ import { familyFilters, type FamilyFilter } from '../data/labels'
 import { scans } from '../data/scans'
 import { scanAlt, scanTitle, scanUrl } from '../lib/scans'
 import { Chips, SectionHead } from './ui'
+import { ui } from '../i18n/ui'
 
 const all = scans.map((scan, index) => ({ scan, index }))
 
@@ -32,11 +33,8 @@ export function Scans({ onScan }: { onScan: (index: number) => void }) {
   return (
     <section id="scans" className="band">
       <div className="content">
-        <SectionHead title="Фотографии и документы">
-          Нажмите на изображение, чтобы открыть его, и ещё раз, чтобы увеличить. Для многих записей доступна вся
-          страница книги. Листать можно стрелками.
-        </SectionHead>
-        <Chips label="Документы семьи" options={familyFilters} value={family} onChange={setFamily} />
+        <SectionHead title={ui.scans.title}>{ui.scans.intro}</SectionHead>
+        <Chips label={ui.scans.filter} options={familyFilters} value={family} onChange={setFamily} />
         {photos.length > 0 && (
           <div className="mt-6 grid grid-cols-2 items-start gap-x-4 gap-y-[30px] min-[601px]:grid-cols-3 min-[601px]:gap-x-8 min-[1000px]:grid-cols-5">
             {photos.map(tile)}

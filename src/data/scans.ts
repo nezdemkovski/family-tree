@@ -1,11 +1,15 @@
-import type { Scan } from './types'
+import { localize } from '../i18n'
+import type { Scan, ScanData } from './types'
 
-export const scans: Scan[] = [
+export const scans: Scan[] = localize<ScanData[]>([
   {
     file: '1794-gavrilo-mariya-leta',
     year: '1794',
-    title: 'Свадьба Гаврилы и Марии',
-    caption: '23 мая, брак № 18: вдовец Гаврило Скриниченко и Мария, дочь Ивана Леты.',
+    title: { ru: 'Свадьба Гаврилы и Марии', en: 'Marriage of Gavrilo and Maria' },
+    caption: {
+      ru: '23 мая, брак № 18: вдовец Гаврило Скриниченко и Мария, дочь Ивана Леты.',
+      en: '23 May, marriage no. 18: the widower Gavrilo Skrynychenko and Maria, daughter of Ivan Leta.',
+    },
     source: 30,
     family: 'skrynytsia',
     people: ['gavrilo', 'leta'],
@@ -13,8 +17,11 @@ export const scans: Scan[] = [
   {
     file: '1796-evdokiya-gavrilo-mariya',
     year: '1796',
-    title: 'Крещение дочери Евдокии',
-    caption: '31 января, № 12: Евдокия, дочь Гаврилы и Марии.',
+    title: { ru: 'Крещение дочери Евдокии', en: 'Baptism of their daughter Evdokia' },
+    caption: {
+      ru: '31 января, № 12: Евдокия, дочь Гаврилы и Марии.',
+      en: '31 January, no. 12: Evdokia, daughter of Gavrilo and Maria.',
+    },
     source: 36,
     family: 'skrynytsia',
     people: ['gavrilo', 'leta'],
@@ -22,8 +29,11 @@ export const scans: Scan[] = [
   {
     file: '1799-anna-gavrilo-letin-zyat',
     year: '1799',
-    title: 'Крещение дочери Анны',
-    caption: '6 июля, № 52. Гаврило назван зятем Леты: «Гаврійла Скриника, онъ же и Летинъ зять, и жены его Маріи».',
+    title: { ru: 'Крещение дочери Анны', en: 'Baptism of their daughter Anna' },
+    caption: {
+      ru: '6 июля, № 52. Гаврило назван зятем Леты: «Гаврійла Скриника, онъ же и Летинъ зять, и жены его Маріи».',
+      en: '6 July, no. 52. Gavrilo is named as Leta’s son-in-law: “Гаврійла Скриника, онъ же и Летинъ зять, и жены его Маріи” (of Gavriil Skrynyk, who is also Leta’s son-in-law, and of his wife Maria).',
+    },
     source: 36,
     family: 'skrynytsia',
     people: ['gavrilo', 'leta'],
@@ -31,9 +41,11 @@ export const scans: Scan[] = [
   {
     file: '1802-ivan-rozhdenie',
     year: '1802',
-    title: 'Крещение Ивана',
-    caption:
-      '8 мая, № 29: «младенца Іоана отъ родителей законныхъ Гавріила Скрипнечинка и жены его Маріи, села Верблюжки».',
+    title: { ru: 'Крещение Ивана', en: 'Baptism of Ivan' },
+    caption: {
+      ru: '8 мая, № 29: «младенца Іоана отъ родителей законныхъ Гавріила Скрипнечинка и жены его Маріи, села Верблюжки».',
+      en: '8 May, no. 29: “младенца Іоана отъ родителей законныхъ Гавріила Скрипнечинка и жены его Маріи, села Верблюжки” (the infant Ioan, of lawful parents Gavriil Skrypnechynko and his wife Maria, of the village of Verbliuzhka).',
+    },
     source: 35,
     family: 'skrynytsia',
     people: ['ivan', 'gavrilo', 'leta'],
@@ -41,8 +53,11 @@ export const scans: Scan[] = [
   {
     file: '1821-ivan-pelageya-pilipas',
     year: '1821',
-    title: 'Свадьба Ивана и Пелагеи',
-    caption: 'Брак № 11: Иван «Скрынычен[ко]» и Пелагея, дочь «Матфея Пилипася».',
+    title: { ru: 'Свадьба Ивана и Пелагеи', en: 'Marriage of Ivan and Pelageya' },
+    caption: {
+      ru: 'Брак № 11: Иван «Скрынычен[ко]» и Пелагея, дочь «Матфея Пилипася».',
+      en: 'Marriage no. 11: Ivan “Скрынычен[ко]” (Skrynychen[ko]) and Pelageya, daughter of “Матфея Пилипася” (Matfey Pilipas).',
+    },
     source: 26,
     family: 'skrynytsia',
     people: ['ivan', 'pelageya', 'matvey'],
@@ -50,9 +65,11 @@ export const scans: Scan[] = [
   {
     file: '1826-feodosiya-sestra-ivana',
     year: '1826',
-    title: 'Свадьба Феодосии, сестры Ивана',
-    caption:
-      '29 января, брак № 10: Феодосия выходит замуж за Онуфрия Безродного. В записи сказано, что она сестра Ивана.',
+    title: { ru: 'Свадьба Феодосии, сестры Ивана', en: 'Marriage of Feodosia, Ivan’s sister' },
+    caption: {
+      ru: '29 января, брак № 10: Феодосия выходит замуж за Онуфрия Безродного. В записи сказано, что она сестра Ивана.',
+      en: '29 January, marriage no. 10: Feodosia marries Onufry Bezrodny. The record states that she is Ivan’s sister.',
+    },
     source: 27,
     family: 'skrynytsia',
     people: ['feodosia', 'ivan'],
@@ -60,9 +77,11 @@ export const scans: Scan[] = [
   {
     file: '1833-lyubov-skripnichenko',
     year: '1833',
-    title: 'Рождение Любови',
-    caption:
-      '17 сентября, № 33: дочь Ивана Гавриловича и Пелагеи Матвеевны. Крёстная — дочь Матвея Андреевича Пилипаса.',
+    title: { ru: 'Рождение Любови', en: 'Birth of Lyubov' },
+    caption: {
+      ru: '17 сентября, № 33: дочь Ивана Гавриловича и Пелагеи Матвеевны. Крёстная — дочь Матвея Андреевича Пилипаса.',
+      en: '17 September, no. 33: daughter of Ivan Gavrilovich and Pelageya Matveevna. The godmother is a daughter of Matvey Andreevich Pilipas.',
+    },
     source: 28,
     family: 'skrynytsia',
     people: ['ivan', 'pelageya', 'matvey'],
@@ -70,9 +89,11 @@ export const scans: Scan[] = [
   {
     file: '1842-iradion-skrinichenko',
     year: '1842',
-    title: 'Рождение Иродиона',
-    caption:
-      '8 апреля, № 22: Иродион, сын Ивана Гавриловича Скриниченко и Пелагеи Матвеевны. Возможно, это Родион Иванович.',
+    title: { ru: 'Рождение Иродиона', en: 'Birth of Irodion' },
+    caption: {
+      ru: '8 апреля, № 22: Иродион, сын Ивана Гавриловича Скриниченко и Пелагеи Матвеевны. Возможно, это Родион Иванович.',
+      en: '8 April, no. 22: Irodion, son of Ivan Gavrilovich Skrynychenko and Pelageya Matveevna. This is possibly Rodion Ivanovich.',
+    },
     source: 21,
     family: 'skrynytsia',
     people: ['rodion', 'ivan', 'pelageya'],
@@ -80,9 +101,11 @@ export const scans: Scan[] = [
   {
     file: '1864-pelageya-smert',
     year: '1864',
-    title: 'Смерть Пелагеи',
-    caption:
-      '3 июля, № 12: «Верблюжскаго поселянина Іоанна Гаврилова Скринныци жена Пелагія Матѳеева», 60 лет. Раньше её мужа писали Скриниченко.',
+    title: { ru: 'Смерть Пелагеи', en: 'Death of Pelageya' },
+    caption: {
+      ru: '3 июля, № 12: «Верблюжскаго поселянина Іоанна Гаврилова Скринныци жена Пелагія Матѳеева», 60 лет. Раньше её мужа писали Скриниченко.',
+      en: '3 July, no. 12: “Верблюжскаго поселянина Іоанна Гаврилова Скринныци жена Пелагія Матѳеева” (Pelagia Matfeeva, wife of the Verbliuzhka villager Ioann Gavrilov Skrynnytsia), aged 60. Her husband had earlier been recorded as Skrynychenko.',
+    },
     source: 37,
     family: 'skrynytsia',
     people: ['pelageya', 'ivan'],
@@ -90,8 +113,11 @@ export const scans: Scan[] = [
   {
     file: '1891-iulianiya-zhena-radiona',
     year: '1891',
-    title: 'Иулиания стала крёстной',
-    caption: '2 января: «Радіона Скриница жена Іуліанія Кириллова».',
+    title: { ru: 'Иулиания стала крёстной', en: 'Iuliania as godmother' },
+    caption: {
+      ru: '2 января: «Радіона Скриница жена Іуліанія Кириллова».',
+      en: '2 January: “Радіона Скриница жена Іуліанія Кириллова” (Iuliania Kirillova, wife of Radion Skrynytsia).',
+    },
     source: 9,
     family: 'skrynytsia',
     people: ['iuliania', 'rodion'],
@@ -99,8 +125,11 @@ export const scans: Scan[] = [
   {
     file: '1893-poruchitel-rodion-ioannov',
     year: '1893',
-    title: 'Родион поручитель на свадьбе',
-    caption: '24 октября, брак № 14, справа: «Родіонъ Іоанновъ Скриница».',
+    title: { ru: 'Родион поручитель на свадьбе', en: 'Rodion as a marriage witness' },
+    caption: {
+      ru: '24 октября, брак № 14, справа: «Родіонъ Іоанновъ Скриница».',
+      en: '24 October, marriage no. 14, on the right: “Родіонъ Іоанновъ Скриница” (Rodion Ioannov Skrynytsia).',
+    },
     source: 20,
     family: 'skrynytsia',
     people: ['rodion'],
@@ -108,8 +137,11 @@ export const scans: Scan[] = [
   {
     file: '1895-maxim-rodionov',
     year: '1895',
-    title: 'Рождение Евдокии, дочери Максима',
-    caption: '6 июля, нижняя запись № 53: Евдокия, дочь Максима Родионовича Скриницы.',
+    title: { ru: 'Рождение Евдокии, дочери Максима', en: 'Birth of Evdokia, daughter of Maksim' },
+    caption: {
+      ru: '6 июля, нижняя запись № 53: Евдокия, дочь Максима Родионовича Скриницы.',
+      en: '6 July, lower entry, no. 53: Evdokia, daughter of Maksim Rodionovich Skrynytsia.',
+    },
     source: 10,
     family: 'skrynytsia',
     people: ['maxim'],
@@ -117,8 +149,11 @@ export const scans: Scan[] = [
   {
     file: '1906-iulianiya-smert',
     year: '1906',
-    title: 'Смерть Иулиании',
-    caption: '10 октября, № 48: «крестьянина села Верблюжки Радіона Іоаннова Скриницы жена Іуліанія Кириллова».',
+    title: { ru: 'Смерть Иулиании', en: 'Death of Iuliania' },
+    caption: {
+      ru: '10 октября, № 48: «крестьянина села Верблюжки Радіона Іоаннова Скриницы жена Іуліанія Кириллова».',
+      en: '10 October, no. 48: “крестьянина села Верблюжки Радіона Іоаннова Скриницы жена Іуліанія Кириллова” (Iuliania Kirillova, wife of Radion Ioannov Skrynytsia, a peasant of the village of Verbliuzhka).',
+    },
     source: 18,
     family: 'skrynytsia',
     people: ['iuliania', 'rodion'],
@@ -126,8 +161,11 @@ export const scans: Scan[] = [
   {
     file: '1908-marriage-pavel-paraskeva-act2',
     year: '1908',
-    title: 'Свадьба Павла и Параскевы',
-    caption: '16 января, брак № 2: «Павелъ Родіоновъ Скриница», 19 лет, и «Параскева Тимофеева Литвинова», 20 лет.',
+    title: { ru: 'Свадьба Павла и Параскевы', en: 'Marriage of Pavel and Paraskeva' },
+    caption: {
+      ru: '16 января, брак № 2: «Павелъ Родіоновъ Скриница», 19 лет, и «Параскева Тимофеева Литвинова», 20 лет.',
+      en: '16 January, marriage no. 2: “Павелъ Родіоновъ Скриница” (Pavel Rodionov Skrynytsia), aged 19, and “Параскева Тимофеева Литвинова” (Paraskeva Timofeeva Litvinova), aged 20.',
+    },
     source: 1,
     family: 'skrynytsia',
     people: ['pavel', 'paraskeva', 'rodion', 'timofey'],
@@ -135,8 +173,11 @@ export const scans: Scan[] = [
   {
     file: '1908-maria-skrinitsa-act84',
     year: '1908',
-    title: 'Рождение Марии',
-    caption: '16 ноября, № 84: Мария, дочь Павла и Параскевы. Крёстная — Акилина Родионовна.',
+    title: { ru: 'Рождение Марии', en: 'Birth of Maria' },
+    caption: {
+      ru: '16 ноября, № 84: Мария, дочь Павла и Параскевы. Крёстная — Акилина Родионовна.',
+      en: '16 November, no. 84: Maria, daughter of Pavel and Paraskeva. The godmother is Akilina Rodionovna.',
+    },
     source: 2,
     family: 'skrynytsia',
     people: ['maria', 'pavel', 'paraskeva', 'akilina'],
@@ -144,8 +185,11 @@ export const scans: Scan[] = [
   {
     file: '1910-rodion-smert',
     year: '1910',
-    title: 'Смерть Родиона',
-    caption: '24 июня, № 33: «Родіонъ Іоанновъ Скриница», 71 год.',
+    title: { ru: 'Смерть Родиона', en: 'Death of Rodion' },
+    caption: {
+      ru: '24 июня, № 33: «Родіонъ Іоанновъ Скриница», 71 год.',
+      en: '24 June, no. 33: “Родіонъ Іоанновъ Скриница” (Rodion Ioannov Skrynytsia), aged 71.',
+    },
     source: 19,
     family: 'skrynytsia',
     people: ['rodion'],
@@ -153,9 +197,11 @@ export const scans: Scan[] = [
   {
     file: '1912-pavel-soldier-paraskeva',
     year: '1912',
-    title: 'Павел служит в армии',
-    caption:
-      'Март. Крёстной стала его жена: «состоящаго на военной службѣ рядового Павла Скриницы жена Параскева Тимоѳеева».',
+    title: { ru: 'Павел служит в армии', en: 'Pavel in military service' },
+    caption: {
+      ru: 'Март. Крёстной стала его жена: «состоящаго на военной службѣ рядового Павла Скриницы жена Параскева Тимоѳеева».',
+      en: 'March. His wife became a godmother: “состоящаго на военной службѣ рядового Павла Скриницы жена Параскева Тимоѳеева” (Paraskeva Timofeeva, wife of Private Pavel Skrynytsia, who is in military service).',
+    },
     source: 4,
     family: 'skrynytsia',
     people: ['pavel', 'paraskeva'],
@@ -163,9 +209,11 @@ export const scans: Scan[] = [
   {
     file: '1915-yakov-gospital',
     year: '1915',
-    title: 'Яков в госпитале',
-    caption:
-      '4 октября: «Нездѣмковскій Яковъ Андреевичъ», 20 лет, рядовой 8-го Сибирского стрелкового запасного батальона, хутор Исаевка, брюшной тиф.',
+    title: { ru: 'Яков в госпитале', en: 'Yakov in hospital' },
+    caption: {
+      ru: '4 октября: «Нездѣмковскій Яковъ Андреевичъ», 20 лет, рядовой 8-го Сибирского стрелкового запасного батальона, хутор Исаевка, брюшной тиф.',
+      en: '4 October: “Нездѣмковскій Яковъ Андреевичъ” (Nezdemkovski Yakov Andreevich), aged 20, private in the 8th Siberian Reserve Rifle Battalion, hamlet of Isaivka, typhoid fever.',
+    },
     source: 14,
     family: 'nezdemkovski',
     people: ['yakov'],
@@ -173,9 +221,11 @@ export const scans: Scan[] = [
   {
     file: '1923-soloshino-silrada-isaivka',
     year: '1923',
-    title: 'Сёла Солошинского сельсовета',
-    caption:
-      'В один сельсовет входили Солошино, Григоро-Бригадировка, Николаевка, Марьяновка и хутор Исаевка. Внизу число избирателей.',
+    title: { ru: 'Сёла Солошинского сельсовета', en: 'Villages of the Soloshyne village council' },
+    caption: {
+      ru: 'В один сельсовет входили Солошино, Григоро-Бригадировка, Николаевка, Марьяновка и хутор Исаевка. Внизу число избирателей.',
+      en: 'A single village council covered Soloshyne, Hryhoro-Bryhadyrivka, Mykolaivka, Marianivka and the hamlet of Isaivka. The number of voters is given at the bottom.',
+    },
     source: 50,
     family: 'nezdemkovski',
     people: ['yakov', 'vasst'],
@@ -183,8 +233,11 @@ export const scans: Scan[] = [
   {
     file: '1923-vasily-stepanovich-serooky',
     year: '1923',
-    title: 'Василия Степановича лишили прав',
-    caption: '21 октября, предпоследняя строка: «Сероокій Василий Степанов», 53 года, бывший торговец.',
+    title: { ru: 'Василия Степановича лишили прав', en: 'Vasily Stepanovich deprived of voting rights' },
+    caption: {
+      ru: '21 октября, предпоследняя строка: «Сероокій Василий Степанов», 53 года, бывший торговец.',
+      en: '21 October, second line from the bottom: “Сероокій Василий Степанов” (Serooki Vasily Stepanov), aged 53, former trader.',
+    },
     source: 50,
     family: 'serooki',
     people: ['vasst'],
@@ -192,9 +245,11 @@ export const scans: Scan[] = [
   {
     file: '1927-priska-maksymivna',
     year: '1927',
-    title: 'Права вернули Василию Степановичу',
-    caption:
-      'В бумаге есть и его жена, Пріська Максимовна: «Гр-ну Сіроокому В.С. повернуто виборче право, а його дружині Сіроокій Прісці Максимовні…»',
+    title: { ru: 'Права вернули Василию Степановичу', en: 'Voting rights restored to Vasily Stepanovich' },
+    caption: {
+      ru: 'В бумаге есть и его жена, Пріська Максимовна: «Гр-ну Сіроокому В.С. повернуто виборче право, а його дружині Сіроокій Прісці Максимовні…»',
+      en: 'The document also mentions his wife, Priska Maksimovna: “Гр-ну Сіроокому В.С. повернуто виборче право, а його дружині Сіроокій Прісці Максимовні…” (Voting rights have been restored to Citizen V. S. Sirooki, while to his wife, Priska Maksimovna Sirooka…)',
+    },
     source: 52,
     family: 'serooki',
     people: ['efros', 'vasst'],
@@ -202,8 +257,11 @@ export const scans: Scan[] = [
   {
     file: '1929-serooky-prava',
     year: '1929',
-    title: 'Права вернули отцу и сыну',
-    caption: '26 августа: Григорию и Василию Степановичу вернули избирательные права по решению от 23 августа.',
+    title: { ru: 'Права вернули отцу и сыну', en: 'Voting rights restored to father and son' },
+    caption: {
+      ru: '26 августа: Григорию и Василию Степановичу вернули избирательные права по решению от 23 августа.',
+      en: '26 August: voting rights were restored to Grigory and Vasily Stepanovich under a decision of 23 August.',
+    },
     source: 53,
     family: 'serooki',
     people: ['vasst', 'grigory'],
@@ -211,8 +269,11 @@ export const scans: Scan[] = [
   {
     file: '1930-gritsko-serooky-batko',
     year: '1930',
-    title: 'Григория с женой лишили прав',
-    caption: '21 мая. Прав лишили Грицька Васильевича и его жену Александру, «як жили на утриманні свого батька».',
+    title: { ru: 'Григория с женой лишили прав', en: 'Grigory and his wife deprived of voting rights' },
+    caption: {
+      ru: '21 мая. Прав лишили Грицька Васильевича и его жену Александру, «як жили на утриманні свого батька».',
+      en: '21 May. Hrytsko Vasilievich and his wife Aleksandra were deprived of voting rights, “як жили на утриманні свого батька” (as having lived on their father’s support).',
+    },
     source: 54,
     family: 'serooki',
     people: ['grigory', 'vasst'],
@@ -220,8 +281,11 @@ export const scans: Scan[] = [
   {
     file: '1930-vasily-stepanovich-kramar',
     year: '1930',
-    title: 'Василий Степанович в протоколе сельсовета',
-    caption: '17 мая. В протоколе он «бувший великий крамарь, експортник, мавший універсальну лавку та хлібну ссипку».',
+    title: { ru: 'Василий Степанович в протоколе сельсовета', en: 'Vasily Stepanovich in the village council minutes' },
+    caption: {
+      ru: '17 мая. В протоколе он «бувший великий крамарь, експортник, мавший універсальну лавку та хлібну ссипку».',
+      en: '17 May. The minutes describe him as “бувший великий крамарь, експортник, мавший універсальну лавку та хлібну ссипку” (a former big merchant and exporter who had a general store and a grain purchasing business).',
+    },
     source: 54,
     family: 'serooki',
     people: ['vasst'],
@@ -229,8 +293,11 @@ export const scans: Scan[] = [
   {
     file: '1944-grigory-serooky',
     year: '1944',
-    title: 'Григорий пропал без вести',
-    caption: '№ 75, выделенная строка: Сероокий Григорий Васильевич, 1906 год, мать Ефросинья Максимовна, Кривой Рог.',
+    title: { ru: 'Григорий пропал без вести', en: 'Grigory went missing in action' },
+    caption: {
+      ru: '№ 75, выделенная строка: Сероокий Григорий Васильевич, 1906 год, мать Ефросинья Максимовна, Кривой Рог.',
+      en: 'No. 75, highlighted line: Grigory Vasilievich Serooki, born 1906, mother Efrosinya Maksimovna, Kryvyi Rih.',
+    },
     source: 44,
     family: 'serooki',
     people: ['grigory', 'efros'],
@@ -238,9 +305,11 @@ export const scans: Scan[] = [
   {
     file: '1945-vasily-soloshino',
     year: '1945',
-    title: 'Василий Яковлевич в списке освобождённых',
-    caption:
-      '№ 93, длинная строка показана в два ряда: «Нездымковский Василий Яковлевич», «с. Солошано», «угнан немцами 17.03.42», «мать: Наталия Васильевна».',
+    title: { ru: 'Василий Яковлевич в списке освобождённых', en: 'Vasily Yakovlevich in the list of liberated people' },
+    caption: {
+      ru: '№ 93, длинная строка показана в два ряда: «Нездымковский Василий Яковлевич», «с. Солошано», «угнан немцами 17.03.42», «мать: Наталия Васильевна».',
+      en: 'No. 93, a long line shown in two rows: “Нездымковский Василий Яковлевич” (Nezdymkovski Vasily Yakovlevich), “с. Солошано” (village of Soloshano), “угнан немцами 17.03.42” (taken by the Germans on 17 March 1942), “мать: Наталия Васильевна” (mother: Natalia Vasilievna).',
+    },
     source: 40,
     family: 'nezdemkovski',
     people: ['vasily', 'natalya'],
@@ -248,9 +317,11 @@ export const scans: Scan[] = [
   {
     file: '1945-medal-nezdamkovsky',
     year: '1945',
-    title: 'Медаль «За победу над Германией»',
-    caption:
-      '№ 100: «Нездамковский Василий Яковлевич». Вероятно, это Василий Яковлевич, хотя в списке указан другой номер дивизии.',
+    title: { ru: 'Медаль «За победу над Германией»', en: 'Medal “For the Victory over Germany”' },
+    caption: {
+      ru: '№ 100: «Нездамковский Василий Яковлевич». Вероятно, это Василий Яковлевич, хотя в списке указан другой номер дивизии.',
+      en: 'No. 100: “Нездамковский Василий Яковлевич” (Nezdamkovski Vasily Yakovlevich). This is probably Vasily Yakovlevich, although the list gives a different division number.',
+    },
     source: 42,
     family: 'nezdemkovski',
     people: ['vasily'],
@@ -258,8 +329,11 @@ export const scans: Scan[] = [
   {
     file: 'vasily-pavlovich',
     kind: 'portrait',
-    title: 'Василий Павлович Скриница',
-    caption: 'Майор, брат Клавдии. По этой фотографии его узнала Наталья Яковлева, дочь Клавдии.',
+    title: { ru: 'Василий Павлович Скриница', en: 'Vasily Pavlovich Skrynytsia' },
+    caption: {
+      ru: 'Майор, брат Клавдии. По этой фотографии его узнала Наталья Яковлева, дочь Клавдии.',
+      en: 'Major, brother of Klavdia. Natalya Yakovleva, Klavdia’s daughter, recognised him from this photograph.',
+    },
     source: 12,
     family: 'skrynytsia',
     people: ['vasp'],
@@ -267,8 +341,11 @@ export const scans: Scan[] = [
   {
     file: 'konstantin-pavlovich',
     kind: 'portrait',
-    title: 'Константин Павлович Скриница',
-    caption: 'Вероятно, брат Клавдии. На петлице эмблема авиации.',
+    title: { ru: 'Константин Павлович Скриница', en: 'Konstantin Pavlovich Skrynytsia' },
+    caption: {
+      ru: 'Вероятно, брат Клавдии. На петлице эмблема авиации.',
+      en: 'Probably a brother of Klavdia. The collar tab bears an aviation emblem.',
+    },
     source: 13,
     family: 'skrynytsia',
     people: ['konst'],
@@ -277,8 +354,11 @@ export const scans: Scan[] = [
     file: '2011-klavdia-pamyatnik',
     kind: 'photo',
     year: '2011',
-    title: 'Памятник Клавдии',
-    caption: '3 августа. На табличке: 16 февраля 1922 – 16 февраля 1994.',
+    title: { ru: 'Памятник Клавдии', en: 'Klavdia’s gravestone' },
+    caption: {
+      ru: '3 августа. На табличке: 16 февраля 1922 – 16 февраля 1994.',
+      en: '3 August. The plaque reads: 16 February 1922 – 16 February 1994.',
+    },
     source: 7,
     family: 'skrynytsia',
     people: ['klavdia'],
@@ -287,8 +367,11 @@ export const scans: Scan[] = [
     file: '2011-vasily-pamyatnik',
     kind: 'photo',
     year: '2011',
-    title: 'Памятник Василию',
-    caption: '3 августа. На табличке: 20 февраля 1919 – 28 февраля 2003.',
+    title: { ru: 'Памятник Василию', en: 'Vasily’s gravestone' },
+    caption: {
+      ru: '3 августа. На табличке: 20 февраля 1919 – 28 февраля 2003.',
+      en: '3 August. The plaque reads: 20 February 1919 – 28 February 2003.',
+    },
     source: 7,
     family: 'nezdemkovski',
     people: ['vasily'],
@@ -297,10 +380,13 @@ export const scans: Scan[] = [
     file: '2011-vladimir-pamyatnik',
     kind: 'photo',
     year: '2011',
-    title: 'Памятник Владимиру',
-    caption: '3 августа. На табличке: 6 июня 1931 – 16 января 1961.',
+    title: { ru: 'Памятник Владимиру', en: 'Vladimir’s gravestone' },
+    caption: {
+      ru: '3 августа. На табличке: 6 июня 1931 – 16 января 1961.',
+      en: '3 August. The plaque reads: 6 June 1931 – 16 January 1961.',
+    },
     source: 7,
     family: 'nezdemkovski',
     people: ['vladimir'],
   },
-]
+])

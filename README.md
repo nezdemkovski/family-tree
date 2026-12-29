@@ -2,9 +2,9 @@
 
 My family, told through documents. The tree grows from me. So far it holds my mother's side: the Skrynytsia, Nezdemkovski and Serooki families from central Ukraine, back to a wedding in 1794. My father's side comes next.
 
-The page looks like a rushnyk, a Ukrainian embroidered towel. Every line, flower and coastline is drawn in cross-stitch. The interface and the texts are in Russian, for the family who reads them.
+The page looks like a rushnyk, a Ukrainian embroidered towel. Every line, flower and coastline is drawn in cross-stitch. The page comes in Russian, the default, and in English.
 
-**[Open the site](https://nezdemkovski.github.io/nezdemkovski-family-tree/)**
+**[Open the site in English](https://nezdemkovski.github.io/nezdemkovski-family-tree/en/)** · [На русском](https://nezdemkovski.github.io/nezdemkovski-family-tree/)
 
 ![The cross-stitched family tree](docs/tree.jpg)
 
@@ -26,7 +26,7 @@ You need [Bun](https://bun.sh).
 
 ```bash
 bun install
-bun dev        # development server
+bun dev        # development server, English at /en/
 bun run build  # static site in dist/
 bun run lint
 ```
@@ -39,7 +39,7 @@ Built with React, TypeScript, Vite and Tailwind CSS 4.
 
 ## Editing the content
 
-All content lives in `src/data`, apart from the markup.
+All content lives in `src/data`, apart from the markup. Every text is a pair, `{ ru: '…', en: '…' }`, and the build fails if one language is missing. The words of the interface are in `src/i18n/ui.ts`.
 
 | File | What it holds |
 | --- | --- |

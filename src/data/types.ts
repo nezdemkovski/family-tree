@@ -1,3 +1,4 @@
+import type { Both, Localized } from '../i18n'
 import type { families } from './labels'
 import type { people } from './people'
 
@@ -5,48 +6,59 @@ export type PersonId = keyof typeof people
 export type Family = keyof typeof families
 export type Status = 'ok' | 'doc' | 'fam' | 'maybe' | 'hyp' | 'open'
 
-export type Person = {
-  name: string
-  years?: string
+export type PersonData = {
+  name: Both
+  years?: Both
   family: Family
   x: number
   generation: number
   status: Status
   small?: boolean
-  role: string
-  text: string
+  role?: Both
+  text: Both
   sources: number[]
 }
 
 export type Union = { parents: PersonId[]; children: PersonId[] }
-export type Scan = {
+export type ScanData = {
   file: string
   /** portrait is a face, photo is any other picture; no kind means a document */
   kind?: 'portrait' | 'photo'
   year?: string
-  title: string
-  caption: string
+  title: Both
+  caption: Both
   source: number
   family: Family
   people: PersonId[]
 }
-export type FamilyEvent = {
+export type FamilyEventData = {
   year: string
-  date: string
-  text: string
+  date: Both
+  text: Both
   family: Family
   people: PersonId[]
 }
-export type Relation = { title: string; reason: string; status: Status; sources: number[] }
-export type Story = {
+export type RelationData = { title: Both; reason: Both; status: Status; sources: number[] }
+export type StoryData = {
   family: Family
-  title: string
-  lead: string
-  steps: { year: string; text: string }[]
+  title: Both
+  lead: Both
+  steps: { year: string; text: Both }[]
   scan: string
 }
 export type Link = { href: string; label: string }
-export type Source = { text: string; links: Link[] }
-export type Todo = { title: string; text: string; link?: Link }
-export type Doubt = { title: string; text: string; sources: number[] }
-export type Search = { where: string; what: string; result: string }
+export type SourceData = { text: Both; links: Link[] }
+export type TodoData = { title: Both; text: Both; link?: { href: string; label: Both } }
+export type DoubtData = { title: Both; text: Both; sources: number[] }
+export type SearchData = { where: Both; what: Both; result: Both }
+
+// what the components see: one language
+export type Person = Localized<PersonData>
+export type Scan = Localized<ScanData>
+export type FamilyEvent = Localized<FamilyEventData>
+export type Relation = Localized<RelationData>
+export type Story = Localized<StoryData>
+export type Source = Localized<SourceData>
+export type Todo = Localized<TodoData>
+export type Doubt = Localized<DoubtData>
+export type Search = Localized<SearchData>

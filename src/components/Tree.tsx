@@ -5,13 +5,15 @@ import type { Family, PersonId } from '../data/types'
 import { CELL, columnOf, embroidery, flowers, patternPath, ROW, TREE_HEIGHT, TREE_WIDTH } from '../lib/embroidery'
 import { faceUrl } from '../lib/scans'
 import { Chips } from './ui'
+import { lang } from '../i18n'
+import { ui } from '../i18n/ui'
 
 const legend = [
-  { pattern: flowers.sure, label: 'подтверждено' },
-  { pattern: flowers.likely, label: 'вероятно' },
-  { pattern: flowers.guess, label: 'предположение' },
+  { pattern: flowers.sure, label: ui.tree.sure },
+  { pattern: flowers.likely, label: ui.tree.likely },
+  { pattern: flowers.guess, label: ui.tree.guess },
 ]
-const byName = personIds.toSorted((a, b) => getPerson(a).name.localeCompare(getPerson(b).name, 'ru'))
+const byName = personIds.toSorted((a, b) => getPerson(a).name.localeCompare(getPerson(b).name, lang))
 
 export function Tree({ onPerson }: { onPerson: (id: PersonId) => void }) {
   const [family, setFamily] = useState<FamilyFilter>('all')
@@ -31,12 +33,9 @@ export function Tree({ onPerson }: { onPerson: (id: PersonId) => void }) {
         id="tree"
         className="gutter grid items-end gap-x-12 gap-y-5 pt-[clamp(24px,4vw,44px)] pb-[22px] min-[821px]:grid-cols-[1.25fr_1fr]"
       >
-        <h1 className="text-[clamp(34px,5vw,52px)]">Семейное древо Нездемковских</h1>
+        <h1 className="text-[clamp(34px,5vw,52px)]">{ui.tree.title}</h1>
         <div>
-          <p className="max-w-[56ch]">
-            Родословная составлена по архивным документам с 1794 года. Сейчас представлена материнская линия: Скриницы,
-            Нездемковские и Сероокие. Нажмите на цветок, чтобы открыть биографию, документы и источники.
-          </p>
+          <p className="max-w-[56ch]">{ui.tree.intro}</p>
           <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-soft">
             {legend.map(({ pattern, label }) => (
               <span key={label} className="flex items-center gap-[7px]">
@@ -51,15 +50,15 @@ export function Tree({ onPerson }: { onPerson: (id: PersonId) => void }) {
       </header>
 
       <div className="gutter flex flex-wrap items-center gap-3 pb-4">
-        <Chips label="Показать семью" options={familyFilters} value={family} onChange={setFamily} />
+        <Chips label={ui.tree.filter} options={familyFilters} value={family} onChange={setFamily} />
         <select
           id="find"
-          aria-label="Найти человека"
+          aria-label={ui.tree.find}
           value=""
           onChange={(e) => e.target.value && onPerson(e.target.value as PersonId)}
           className="min-h-11 max-w-full rounded-[3px] border-[1.5px] border-line bg-linen px-3 py-2"
         >
-          <option value="">Найти человека</option>
+          <option value="">{ui.tree.find}</option>
           {byName.map((id) => (
             <option key={id} value={id}>
               {[getPerson(id).name, getPerson(id).years].filter(Boolean).join(', ')}
@@ -72,7 +71,7 @@ export function Tree({ onPerson }: { onPerson: (id: PersonId) => void }) {
         ref={cloth}
         tabIndex={0}
         role="region"
-        aria-label="Семейное древо, прокручивается вбок"
+        aria-label={ui.tree.label}
         className="aida overflow-x-auto border-y border-line"
       >
         <div className="relative mx-auto mt-3.5" style={{ width: TREE_WIDTH, height: TREE_HEIGHT }}>
@@ -97,7 +96,7 @@ export function Tree({ onPerson }: { onPerson: (id: PersonId) => void }) {
                 type="button"
                 onClick={() => onPerson(id)}
                 style={{ left: (columnOf(p) + 0.5) * CELL, top: p.generation * ROW * CELL }}
-                className={`group absolute -translate-x-1/2 rounded-md pt-[66px] text-center leading-[1.22] transition-opacity duration-250 ${p.generation >= getPerson(rootId).generation - 1 ? 'w-[136px] text-base' : `w-[104px] text-[13px] ${dim(p.family)}`}`}
+                className={`group absolute -translate-x-1/2 rounded-md pt-[66px] text-center leading-[1.22] transition-opacity duration-250 ${p.generation >= getPerson(rootId).generation - 1 ? 'w-[160px] text-base' : `w-[104px] text-[13px] ${dim(p.family)}`}`}
               >
                 {face && (
                   <img
@@ -106,8 +105,9 @@ export function Tree({ onPerson }: { onPerson: (id: PersonId) => void }) {
                     className={`absolute top-1 left-1/2 h-[58px] w-[50px] -translate-x-1/2 border-2 object-cover ${families[p.family].border}`}
                   />
                 )}
-                <b className="block bg-linen font-semibold underline-offset-3 group-hover:underline group-hover:decoration-2">
-                  {p.name}
+                <b className="block bg-linen whitespace-pre-line font-semibold underline-offset-3 group-hover:underline group-hover:decoration-2">
+                  {/* neighbours of small flowers are close: one word per line */}
+                  {p.small ? p.name.replaceAll(' ', '\n') : p.name}
                 </b>
                 {p.years && <span className="block bg-linen text-soft">{p.years}</span>}
               </button>

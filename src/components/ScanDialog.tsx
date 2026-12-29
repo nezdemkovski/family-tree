@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { scans } from '../data/scans'
 import { pageUrl, scanAlt, scanTitle, scanUrl } from '../lib/scans'
 import { sourceByNumber, SourceText } from './ui'
+import { ui } from '../i18n/ui'
 
 type Props = { index: number; onChange: (index: number) => void; onClose: () => void }
 
@@ -33,28 +34,28 @@ export function ScanDialog({ index, onChange, onClose }: Props) {
   return (
     <dialog
       ref={ref}
-      aria-label="Скан документа"
+      aria-label={ui.scans.dialog}
       onCancel={onClose}
       onKeyDown={onKeyDown}
       className="fixed inset-0 h-dvh w-screen grid-rows-[auto_minmax(0,1fr)_auto] bg-[#0f0b0c] text-white open:grid"
     >
       <div className="flex flex-wrap items-center gap-1.5 px-3 py-1.5">
         <button type="button" className={button} onClick={() => go(-1)}>
-          Назад
+          {ui.scans.previous}
         </button>
         <button type="button" className={button} onClick={() => go(1)}>
-          Вперёд
+          {ui.scans.next}
         </button>
         <button type="button" className={button} onClick={() => setZoomed(!zoomed)}>
-          {zoomed ? 'Уменьшить' : 'Приблизить'}
+          {zoomed ? ui.scans.zoomOut : ui.scans.zoomIn}
         </button>
         {page && (
           <button type="button" className={button} onClick={() => setWhole(!whole)}>
-            {whole ? 'Только запись' : 'Вся страница'}
+            {whole ? ui.scans.entryOnly : ui.scans.wholePage}
           </button>
         )}
         <button type="button" className={`${button} sm:ml-auto`} onClick={onClose}>
-          Закрыть
+          {ui.person.close}
         </button>
       </div>
       <div

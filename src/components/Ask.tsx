@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { questions, todos } from '../data/notes'
 import { useStoredList } from '../lib/useStoredList'
+import { ui } from '../i18n/ui'
 
 export function Ask() {
   const [done, toggle] = useStoredList('ask')
@@ -10,9 +11,9 @@ export function Ask() {
     const left = questions.filter((q) => !done.includes(q))
     try {
       await navigator.clipboard.writeText(left.map((q, i) => `${i + 1}. ${q}`).join('\n'))
-      setMessage('Скопировано')
+      setMessage(ui.ask.copied)
     } catch {
-      setMessage('Не удалось скопировать, выделите текст вручную')
+      setMessage(ui.ask.copyFailed)
     }
   }
 
@@ -20,10 +21,8 @@ export function Ask() {
     <section id="ask" className="band">
       <div className="content grid gap-x-16 gap-y-9 min-[821px]:grid-cols-[1.2fr_1fr]">
         <div>
-          <h2 className="heading">Вопросы для уточнения</h2>
-          <p className="mt-3.5 mb-[18px] text-soft">
-            Сведения, которые могли сохраниться в семье. Отметки хранятся только в этом браузере.
-          </p>
+          <h2 className="heading">{ui.ask.title}</h2>
+          <p className="mt-3.5 mb-[18px] text-soft">{ui.ask.intro}</p>
           {questions.map((q, i) => (
             <label key={q} className="grid cursor-pointer grid-cols-[28px_1fr] gap-3 border-t border-line py-3.5">
               <input
@@ -41,12 +40,12 @@ export function Ask() {
             onClick={copy}
             className="mt-[18px] mr-3 min-h-12 rounded-[3px] bg-field-red px-[22px] py-3 font-semibold text-white"
           >
-            Скопировать вопросы
+            {ui.ask.copy}
           </button>
           <span role="status">{message}</span>
         </div>
         <div>
-          <h3 className="text-[22px] leading-tight">Документы, которые предстоит запросить</h3>
+          <h3 className="text-[22px] leading-tight">{ui.ask.todos}</h3>
           <ul className="mt-[18px]">
             {todos.map((t) => (
               <li key={t.title} className="border-t border-line py-3.5">

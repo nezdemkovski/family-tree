@@ -7,6 +7,7 @@ import type { PersonId } from '../data/types'
 import { kinOf } from '../lib/kin'
 import { scanAlt, scanUrl } from '../lib/scans'
 import { sourceByNumber, SourceText, Tag } from './ui'
+import { ui } from '../i18n/ui'
 
 function Part({ title, children }: { title?: string; children: ReactNode }) {
   return (
@@ -57,7 +58,7 @@ export function PersonDialog({ id, onPerson, onScan, onClose }: Props) {
           onClick={onClose}
           className="ml-auto block min-h-11 min-w-11 text-[15px] font-semibold underline underline-offset-4 outline-white!"
         >
-          Закрыть
+          {ui.person.close}
         </button>
         <h2 id="person-name" className="mt-2 text-[32px]">
           {p.name}
@@ -69,7 +70,7 @@ export function PersonDialog({ id, onPerson, onScan, onClose }: Props) {
           <button
             type="button"
             onClick={() => onScan(portrait.index)}
-            aria-label="Открыть фотографию"
+            aria-label={ui.person.openPhoto}
             className="mb-5 block"
           >
             <img src={scanUrl(portrait.file)} alt={scanAlt(portrait)} className="max-h-[420px] max-w-full" />
@@ -83,7 +84,7 @@ export function PersonDialog({ id, onPerson, onScan, onClose }: Props) {
         <p>{p.text}</p>
       </Part>
       {kin.length > 0 && (
-        <Part title="Родственники">
+        <Part title={ui.person.relatives}>
           <div className="flex flex-wrap gap-2">
             {kin.map((k) => (
               <button
@@ -100,7 +101,7 @@ export function PersonDialog({ id, onPerson, onScan, onClose }: Props) {
         </Part>
       )}
       {life.length > 0 && (
-        <Part title="Хронология">
+        <Part title={ui.person.timeline}>
           <ul>
             {life.map((e) => (
               <li key={e.year + e.text} className="py-[7px]">
@@ -111,7 +112,7 @@ export function PersonDialog({ id, onPerson, onScan, onClose }: Props) {
         </Part>
       )}
       {papers.length > 0 && (
-        <Part title="Документы и фотографии">
+        <Part title={ui.person.papers}>
           <div className="grid gap-[18px]">
             {papers.map((s) => (
               <button key={s.file} type="button" onClick={() => onScan(s.index)} className="text-start">
@@ -130,7 +131,7 @@ export function PersonDialog({ id, onPerson, onScan, onClose }: Props) {
         </Part>
       )}
       {p.sources.length > 0 && (
-        <Part title="Источники">
+        <Part title={ui.sources}>
           <ul>
             {p.sources.map((n) => (
               <li key={n} className="py-[7px]">

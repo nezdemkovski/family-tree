@@ -7,10 +7,11 @@ import type { Family, PersonId } from '../data/types'
 import { buds, flowers, patternPath } from '../lib/embroidery'
 import { MAP_CELL, MAP_COLS, MAP_ROWS, toCell, type MapView } from '../lib/geo'
 import { Chips, Refs, SectionHead } from './ui'
+import { ui } from '../i18n/ui'
 
 const WIDTH = MAP_COLS * MAP_CELL
 const HEIGHT = MAP_ROWS * MAP_CELL
-const viewNames: Record<MapView, string> = { home: 'Родные места', far: 'Все места' }
+const viewNames: Record<MapView, string> = { home: ui.map.home, far: ui.map.far }
 const sides = {
   left: 'right-full mr-1 text-end',
   right: 'left-full ml-1 text-start',
@@ -75,11 +76,8 @@ export function FamilyMap({ onPerson }: { onPerson: (id: PersonId) => void }) {
     <section id="map" className="pt-[clamp(40px,6vw,80px)]">
       <div className="gutter pb-5">
         <div className="content">
-          <SectionHead title="География семьи">
-            Нажмите на цветок, чтобы узнать, как место связано с семьёй. Линии условные: они соединяют места, где жили и
-            служили члены семьи. Границы и названия стран современные.
-          </SectionHead>
-          <Chips label="Какая карта" options={viewNames} value={view} onChange={setView} />
+          <SectionHead title={ui.map.title}>{ui.map.intro}</SectionHead>
+          <Chips label={ui.map.filter} options={viewNames} value={view} onChange={setView} />
         </div>
       </div>
 
@@ -87,7 +85,7 @@ export function FamilyMap({ onPerson }: { onPerson: (id: PersonId) => void }) {
         ref={cloth}
         tabIndex={0}
         role="region"
-        aria-label="Карта, прокручивается вбок"
+        aria-label={ui.map.label}
         className="overflow-x-auto border-y border-line bg-linen"
       >
         <div
@@ -153,7 +151,7 @@ export function FamilyMap({ onPerson }: { onPerson: (id: PersonId) => void }) {
               <span
                 className={`absolute bg-linen px-1 text-sm leading-tight font-semibold whitespace-nowrap underline underline-offset-3 ${sides.top}`}
               >
-                Родные места
+                {ui.map.home}
               </span>
             </button>
           )}
@@ -219,7 +217,7 @@ function PlaceInfo({ place, onPerson }: { place: Place; onPerson: (id: PersonId)
           rel="noreferrer"
           className="mt-2 inline-block underline underline-offset-3"
         >
-          Открыть на карте OpenStreetMap
+          {ui.map.openStreetMap}
         </a>
       </div>
       <div>

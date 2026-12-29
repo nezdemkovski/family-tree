@@ -3,8 +3,9 @@ import { relations } from '../data/relations'
 import type { Status } from '../data/types'
 import { Row, Table } from './Table'
 import { Chips, Refs, SectionHead, Tag } from './ui'
+import { ui } from '../i18n/ui'
 
-const filters = { all: 'Все связи', sure: 'Подтверждено', likely: 'Вероятно', open: 'Открытые вопросы' }
+const filters = { all: ui.proof.all, sure: ui.proof.sure, likely: ui.proof.likely, open: ui.proof.open }
 type Filter = keyof typeof filters
 const groups: Record<Exclude<Filter, 'all'>, Status[]> = {
   sure: ['ok', 'doc'],
@@ -17,12 +18,9 @@ export function Proof() {
   return (
     <section id="proof" className="band">
       <div className="content">
-        <SectionHead title="Доказательства родства">
-          «Подтверждено»: совпадают несколько независимых источников. «Документ»: родство прямо указано в одном
-          источнике. «Вероятно»: вывод сделан по косвенным признакам.
-        </SectionHead>
-        <Chips label="Степень надёжности" options={filters} value={filter} onChange={setFilter} />
-        <Table heads={['Связь', 'Основание', 'Надёжность']}>
+        <SectionHead title={ui.proof.title}>{ui.proof.intro}</SectionHead>
+        <Chips label={ui.proof.filter} options={filters} value={filter} onChange={setFilter} />
+        <Table heads={[ui.proof.link, ui.proof.reason, ui.proof.certainty]}>
           {relations
             .filter((r) => filter === 'all' || groups[filter].includes(r.status))
             .map((r) => (

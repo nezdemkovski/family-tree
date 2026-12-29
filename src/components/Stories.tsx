@@ -1,7 +1,8 @@
 import { families } from '../data/labels'
 import { scans } from '../data/scans'
 import { stories } from '../data/stories'
-import { scanIndex, scanUrl } from '../lib/scans'
+import { scanAlt, scanIndex, scanUrl } from '../lib/scans'
+import { ui } from '../i18n/ui'
 
 export function Stories({ onScan }: { onScan: (index: number) => void }) {
   return (
@@ -19,10 +20,10 @@ export function Stories({ onScan }: { onScan: (index: number) => void }) {
                   <button
                     type="button"
                     onClick={() => onScan(index)}
-                    aria-label={`Открыть скан: ${scan.title}`}
+                    aria-label={`${ui.stories.openScan} ${scan.title}`}
                     className="block w-full"
                   >
-                    <img src={scanUrl(scan.file)} alt={`${scan.title}, ${scan.year} год`} className="w-full" />
+                    <img src={scanUrl(scan.file)} alt={scanAlt(scan)} className="w-full" />
                   </button>
                   <figcaption className="mt-2 text-sm opacity-90">
                     {scan.year}. {scan.caption}

@@ -1,111 +1,208 @@
-import type { Doubt, Search, Todo } from './types'
+import { localize, type Both } from '../i18n'
+import type { Doubt, DoubtData, Search, SearchData, Todo, TodoData } from './types'
 
-export const questions: string[] = [
-  'Чьи родители жили в Кривом Роге: Василия (Яков и Наталья Нездемковские) или Клавдии (Павел и Параскева Скриницы)? В какие годы и где они похоронены?',
-  'Известны ли в семье Василий Степанович Сероокий, торговец, и его жена Ефросинья (Пріська) Максимовна?',
-  'Что известно о семье сына Василия Скриницы? Сохранились ли фотографии, письма, анкеты?',
-  'Кто жил в Белгороде-Днестровском: Василий Скриница или его сын?',
-  'Упоминалась ли в семье Параскева (Прасковья) Литвинова?',
-  'Когда и откуда Василий и Клавдия приехали в Сарыагач?',
-  'Сохранились ли их свидетельства о рождении, браке и смерти, военный билет?',
-]
+export const questions: string[] = localize<Both[]>([
+  {
+    ru: 'Чьи родители жили в Кривом Роге: Василия (Яков и Наталья Нездемковские) или Клавдии (Павел и Параскева Скриницы)? В какие годы и где они похоронены?',
+    en: 'Whose parents lived in Kryvyi Rih: Vasily’s (Yakov and Natalya Nezdemkovski) or Klavdia’s (Pavel and Paraskeva Skrynytsia)? In which years, and where are they buried?',
+  },
+  {
+    ru: 'Известны ли в семье Василий Степанович Сероокий, торговец, и его жена Ефросинья (Пріська) Максимовна?',
+    en: 'Does the family know of Vasily Stepanovich Serooki, a trader, and his wife Efrosinya (Priska) Maksimovna?',
+  },
+  {
+    ru: 'Что известно о семье сына Василия Скриницы? Сохранились ли фотографии, письма, анкеты?',
+    en: 'What is known about the family of Vasily Skrynytsia’s son? Have any photographs, letters or personal record forms survived?',
+  },
+  {
+    ru: 'Кто жил в Белгороде-Днестровском: Василий Скриница или его сын?',
+    en: 'Who lived in Bilhorod-Dnistrovskyi: Vasily Skrynytsia or his son?',
+  },
+  {
+    ru: 'Упоминалась ли в семье Параскева (Прасковья) Литвинова?',
+    en: 'Was Paraskeva (Praskovya) Litvinova ever mentioned in the family?',
+  },
+  {
+    ru: 'Когда и откуда Василий и Клавдия приехали в Сарыагач?',
+    en: 'When did Vasily and Klavdia come to Saryagach, and from where?',
+  },
+  {
+    ru: 'Сохранились ли их свидетельства о рождении, браке и смерти, военный билет?',
+    en: 'Have their birth, marriage and death certificates or his military service book survived?',
+  },
+])
 
-export const todos: Todo[] = [
+export const todos: Todo[] = localize<TodoData[]>([
   {
-    title: 'Госархив Полтавской области',
-    text: 'Фильтрационное дело Василия Яковлевича, 1919 года рождения. В анкетах там обычно указывали родителей. Там же книги Солошинского сельсовета за 1939–1959 годы, фонд Р-5237.',
-  },
-  {
-    title: 'Военкомат, где Василий стоял на учёте',
-    text: 'В учётной карточке должны быть место рождения, родители и откуда его призвали.',
-  },
-  {
-    title: 'Госархив Кировоградской области',
-    text: 'Запись о рождении Клавдии 16 февраля 1922 года покажет, кто её родители. Ревизские сказки Верблюжки могут подтвердить связь Ивана и Родиона.',
-  },
-  { title: 'ЦАМО', text: 'Личные дела Василия и Константина Скриниц. В анкетах там указаны родители.' },
-  {
-    title: 'Автор страницы Василия',
-    text: 'ведёт женщина по фамилии Скриница. Связаться с ней можно через сайт.',
-    link: {
-      href: 'https://www.moypolk.ru/soldier/skrinica-vasiliy-pavlovich-1',
-      label: 'Страницу на «Бессмертном полку»',
+    title: { ru: 'Госархив Полтавской области', en: 'State Archives of Poltava Region' },
+    text: {
+      ru: 'Фильтрационное дело Василия Яковлевича, 1919 года рождения. В анкетах там обычно указывали родителей. Там же книги Солошинского сельсовета за 1939–1959 годы, фонд Р-5237.',
+      en: 'The filtration (screening) file of Vasily Yakovlevich, born in 1919. The questionnaires in such files usually named the parents. The same archive holds the books of the Soloshyne village council for 1939–1959, fond R-5237.',
     },
   },
-]
-
-export const doubts: Doubt[] = [
   {
-    title: 'Кривой Рог.',
-    text: 'По рассказам матери, там жили дед и бабушка, вероятно, её собственные. Если это Нездемковские, версия о Серооких получит подтверждение: оттуда Ефросинья Максимовна разыскивала сына. В Кривом Роге был призван и Василий Скриница, поэтому речь может идти о Павле и Параскеве.',
+    title: {
+      ru: 'Военкомат, где Василий стоял на учёте',
+      en: 'The military registration office where Vasily was registered',
+    },
+    text: {
+      ru: 'В учётной карточке должны быть место рождения, родители и откуда его призвали.',
+      en: 'His registration card should give his place of birth, his parents and the place from which he was called up.',
+    },
+  },
+  {
+    title: { ru: 'Госархив Кировоградской области', en: 'State Archives of Kirovohrad Region' },
+    text: {
+      ru: 'Запись о рождении Клавдии 16 февраля 1922 года покажет, кто её родители. Ревизские сказки Верблюжки могут подтвердить связь Ивана и Родиона.',
+      en: 'The record of Klavdia’s birth on 16 February 1922 will show who her parents were. The census revision lists for Verbliuzhka may confirm the link between Ivan and Rodion.',
+    },
+  },
+  {
+    title: { ru: 'ЦАМО', en: 'Central Archives of the Russian Ministry of Defence (TsAMO)' },
+    text: {
+      ru: 'Личные дела Василия и Константина Скриниц. В анкетах там указаны родители.',
+      en: 'The personal files of Vasily and Konstantin Skrynytsia. The questionnaires in them name the parents.',
+    },
+  },
+  {
+    title: { ru: 'Автор страницы Василия', en: 'The author of Vasily’s page' },
+    text: {
+      ru: 'ведёт женщина по фамилии Скриница. Связаться с ней можно через сайт.',
+      en: 'is maintained by a woman with the surname Skrynytsia. She can be contacted through the website.',
+    },
+    link: {
+      href: 'https://www.moypolk.ru/soldier/skrinica-vasiliy-pavlovich-1',
+      label: { ru: 'Страницу на «Бессмертном полку»', en: 'The page on the Immortal Regiment website' },
+    },
+  },
+])
+
+export const doubts: Doubt[] = localize<DoubtData[]>([
+  {
+    title: { ru: 'Кривой Рог.', en: 'Kryvyi Rih.' },
+    text: {
+      ru: 'По рассказам матери, там жили дед и бабушка, вероятно, её собственные. Если это Нездемковские, версия о Серооких получит подтверждение: оттуда Ефросинья Максимовна разыскивала сына. В Кривом Роге был призван и Василий Скриница, поэтому речь может идти о Павле и Параскеве.',
+      en: 'According to Natalya Yakovleva’s account, a grandfather and grandmother lived there, probably her own. If they were the Nezdemkovski grandparents, the Serooki theory gains support: it was from there that Efrosinya Maksimovna searched for her son. Vasily Skrynytsia was also called up in Kryvyi Rih, so the account may refer to Pavel and Paraskeva.',
+    },
     sources: [8, 12, 44],
   },
   {
-    title: 'Плен или угон.',
-    text: 'На сайте «Память народа» у Василия Яковлевича написано «попал в плен», а в самом списке стоит «угнан немцами».',
+    title: { ru: 'Плен или угон.', en: 'Captivity or forced labour.' },
+    text: {
+      ru: 'На сайте «Память народа» у Василия Яковлевича написано «попал в плен», а в самом списке стоит «угнан немцами».',
+      en: 'The Memory of the People database says of Vasily Yakovlevich “попал в плен” (taken prisoner), while the list itself says “угнан немцами” (taken away by the Germans).',
+    },
     sources: [40],
   },
   {
-    title: 'Где родился Василий Яковлевич.',
-    text: 'В картотеке 1985 года — Сарыагач, в списке 1945 года — Солошино. Список надёжнее: он составлен на 40 лет раньше, и мать в нём названа верно. Солошино упоминается и в рассказах матери. Год рождения 1919, но в семейном дереве 1918.',
+    title: { ru: 'Где родился Василий Яковлевич.', en: 'Where Vasily Yakovlevich was born.' },
+    text: {
+      ru: 'В картотеке 1985 года — Сарыагач, в списке 1945 года — Солошино. Список надёжнее: он составлен на 40 лет раньше, и мать в нём названа верно. Солошино упоминается и в рассказах матери. Год рождения 1919, но в семейном дереве 1918.',
+      en: 'The 1985 card index gives Saryagach, the 1945 list Soloshyne. The list is more reliable: it was drawn up 40 years earlier and names his mother correctly. Soloshyne is also mentioned in Natalya Yakovleva’s account. The year of birth is 1919, but 1918 in the family tree.',
+    },
     sources: [7, 8, 17, 40],
   },
   {
-    title: 'Медаль «За победу над Германией».',
-    text: 'Её получил «Нездамковский» из 203-й дивизии, а в списке 1945 года дивизия названа 223-й.',
+    title: { ru: 'Медаль «За победу над Германией».', en: 'Medal “For the Victory over Germany”.' },
+    text: {
+      ru: 'Её получил «Нездамковский» из 203-й дивизии, а в списке 1945 года дивизия названа 223-й.',
+      en: 'It was awarded to “Нездамковский” (Nezdamkovski) of the 203rd Division, while the 1945 list gives the division as the 223rd.',
+    },
     sources: [40, 42],
   },
   {
-    title: 'Где родился Василий Скриница.',
-    text: 'Карточка называет Верблюжку, страница «Бессмертного полка» — Кривой Рог. В метрике Верблюжки за 1912 год его нет.',
+    title: { ru: 'Где родился Василий Скриница.', en: 'Where Vasily Skrynytsia was born.' },
+    text: {
+      ru: 'Карточка называет Верблюжку, страница «Бессмертного полка» — Кривой Рог. В метрике Верблюжки за 1912 год его нет.',
+      en: 'The officer’s card names Verbliuzhka, the Immortal Regiment page Kryvyi Rih. He does not appear in the Verbliuzhka parish register for 1912.',
+    },
     sources: [11, 12],
   },
   {
-    title: 'Возраст Родиона.',
-    text: 'В 1910 году ему записали 71 год, а Иродиону 1842 года рождения было бы 68. Возраст пожилых людей часто записывали приблизительно.',
+    title: { ru: 'Возраст Родиона.', en: 'Rodion’s age.' },
+    text: {
+      ru: 'В 1910 году ему записали 71 год, а Иродиону 1842 года рождения было бы 68. Возраст пожилых людей часто записывали приблизительно.',
+      en: 'In 1910 his age was recorded as 71, while Irodion, born in 1842, would have been 68. The ages of elderly people were often recorded approximately.',
+    },
     sources: [19, 21],
   },
   {
-    title: 'Другая семья Скриниц.',
-    text: 'В Верблюжке жил ещё Парфений Степанович с женой Марфой. Отчество другое, вероятно, это отдельная ветвь.',
+    title: { ru: 'Другая семья Скриниц.', en: 'Another Skrynytsia family.' },
+    text: {
+      ru: 'В Верблюжке жил ещё Парфений Степанович с женой Марфой. Отчество другое, вероятно, это отдельная ветвь.',
+      en: 'Parfeny Stepanovich and his wife Marfa also lived in Verbliuzhka. The patronymic is different, and this is probably a separate branch.',
+    },
     sources: [16],
   },
-]
+])
 
-export const searches: Search[] = [
+export const searches: Search[] = localize<SearchData[]>([
   {
-    where: 'Книги Верблюжки 1889–1916',
-    what: 'Рождение Павла, другие дети Родиона и Павла',
-    result: 'Книг за 1865–1888, 1911, 1915 и 1917 годы онлайн не нашлось, часть остальных прочитана не полностью',
+    where: { ru: 'Книги Верблюжки 1889–1916', en: 'Verbliuzhka registers, 1889–1916' },
+    what: {
+      ru: 'Рождение Павла, другие дети Родиона и Павла',
+      en: 'Birth of Pavel, other children of Rodion and Pavel',
+    },
+    result: {
+      ru: 'Книг за 1865–1888, 1911, 1915 и 1917 годы онлайн не нашлось, часть остальных прочитана не полностью',
+      en: 'No registers for 1865–1888, 1911, 1915 and 1917 were found online, and some of the others have not been read in full',
+    },
   },
   {
-    where: 'Книги Верблюжки 1780–1835',
-    what: 'Смерть Гаврилы, рождение Феодосии',
-    result: 'Не нашлись. Книги сохранились за часть лет, несколько страниц выцвели',
+    where: { ru: 'Книги Верблюжки 1780–1835', en: 'Verbliuzhka registers, 1780–1835' },
+    what: { ru: 'Смерть Гаврилы, рождение Феодосии', en: 'Death of Gavrilo, birth of Feodosia' },
+    result: {
+      ru: 'Не нашлись. Книги сохранились за часть лет, несколько страниц выцвели',
+      en: 'Not found. The registers survive for only some of the years, and several pages have faded',
+    },
   },
   {
-    where: 'Метрики Солошина, Озёр и Григоро-Бригадировки',
-    what: 'Рождения Якова, Натальи Васильевны и Василия',
-    result: 'Церковных книг в сети нет, записи ЗАГС сохранились с 1935 года',
+    where: {
+      ru: 'Метрики Солошина, Озёр и Григоро-Бригадировки',
+      en: 'Parish registers of Soloshyne, Ozera and Hryhoro-Bryhadyrivka',
+    },
+    what: { ru: 'Рождения Якова, Натальи Васильевны и Василия', en: 'Births of Yakov, Natalya Vasilievna and Vasily' },
+    result: {
+      ru: 'Церковных книг в сети нет, записи ЗАГС сохранились с 1935 года',
+      en: 'There are no church registers online, and civil registry records survive from 1935 onwards',
+    },
   },
   {
-    where: 'Акты об ущербе 1944 года, 20 сельсоветов',
-    what: 'Дворы Нездемковских',
-    result: 'Среди хозяев их нет. Солошино прочитали дважды',
+    where: { ru: 'Акты об ущербе 1944 года, 20 сельсоветов', en: 'War damage reports of 1944, 20 village councils' },
+    what: { ru: 'Дворы Нездемковских', en: 'Nezdemkovski households' },
+    result: {
+      ru: 'Среди хозяев их нет. Солошино прочитали дважды',
+      en: 'They are not among the householders. The Soloshyne reports were read twice',
+    },
   },
   {
-    where: 'Списки лишённых прав и протоколы 1920–1930',
-    what: 'Нездемковские',
-    result: 'Не нашлись. Часть протоколов проверили только машинным распознаванием',
+    where: {
+      ru: 'Списки лишённых прав и протоколы 1920–1930',
+      en: 'Minutes and lists of people deprived of voting rights, 1920–1930',
+    },
+    what: { ru: 'Нездемковские', en: 'The Nezdemkovski family' },
+    result: {
+      ru: 'Не нашлись. Часть протоколов проверили только машинным распознаванием',
+      en: 'Not found. Some of the minutes were checked only by machine text recognition',
+    },
   },
   {
-    where: 'Арользен и дрезденская база пленных',
-    what: 'Василий Яковлевич',
-    result: 'Проверили почти 99 тысяч записей, его там нет. В сеть выложена только часть архива',
+    where: {
+      ru: 'Арользен и дрезденская база пленных',
+      en: 'The Arolsen Archives and the Dresden prisoner-of-war database',
+    },
+    what: { ru: 'Василий Яковлевич', en: 'Vasily Yakovlevich' },
+    result: {
+      ru: 'Проверили почти 99 тысяч записей, его там нет. В сеть выложена только часть архива',
+      en: 'Almost 99,000 records were checked, and he is not among them. Only part of the archive is available online',
+    },
   },
   {
-    where: 'Книга памяти жертв голодомора',
-    what: 'Солошино и Григоро-Бригадировка',
-    result: 'Сайты с книгой были недоступны, поиск предстоит повторить',
+    where: { ru: 'Книга памяти жертв голодомора', en: 'Holodomor Victims Memorial Book' },
+    what: { ru: 'Солошино и Григоро-Бригадировка', en: 'Soloshyne and Hryhoro-Bryhadyrivka' },
+    result: {
+      ru: 'Сайты с книгой были недоступны, поиск предстоит повторить',
+      en: 'The websites hosting the book were unavailable, and the search has yet to be repeated',
+    },
   },
-]
+])
