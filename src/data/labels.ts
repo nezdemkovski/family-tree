@@ -27,6 +27,13 @@ export const families = localize({
     stroke: 'stroke-black',
     border: 'border-black',
   },
+  yakovlev: {
+    name: { ru: 'Яковлевы', en: 'Yakovlev' },
+    text: 'text-green',
+    field: 'bg-field-green',
+    stroke: 'stroke-green',
+    border: 'border-green',
+  },
 } satisfies Record<string, FamilyStyle>)
 
 export const familyIds = Object.keys(families) as Family[]
@@ -41,7 +48,11 @@ export const statusNames: Record<Status, string> = localize({
 })
 
 export type FamilyFilter = Family | 'all'
-export const familyFilters = {
-  all: localize({ ru: 'Все', en: 'All' }),
-  ...Object.fromEntries(familyIds.map((id) => [id, families[id].name])),
-} as Record<FamilyFilter, string>
+/** Filter buttons for the families that occur in a list. */
+export function familyFilters(items: { family: Family }[]) {
+  const present = familyIds.filter((id) => items.some((item) => item.family === id))
+  return {
+    all: localize({ ru: 'Все', en: 'All' }),
+    ...Object.fromEntries(present.map((id) => [id, families[id].name])),
+  } as Record<FamilyFilter, string>
+}

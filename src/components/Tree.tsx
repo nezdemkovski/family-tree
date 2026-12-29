@@ -8,6 +8,7 @@ import { Chips } from './ui'
 import { lang } from '../i18n'
 import { ui } from '../i18n/ui'
 
+const filters = familyFilters(personIds.map(getPerson))
 const legend = [
   { pattern: flowers.sure, label: ui.tree.sure },
   { pattern: flowers.likely, label: ui.tree.likely },
@@ -50,7 +51,7 @@ export function Tree({ onPerson }: { onPerson: (id: PersonId) => void }) {
       </header>
 
       <div className="gutter flex flex-wrap items-center gap-3 pb-4">
-        <Chips label={ui.tree.filter} options={familyFilters} value={family} onChange={setFamily} />
+        <Chips label={ui.tree.filter} options={filters} value={family} onChange={setFamily} />
         <select
           id="find"
           aria-label={ui.tree.find}

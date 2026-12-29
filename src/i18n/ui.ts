@@ -16,14 +16,14 @@ export const ui = localize({
     sources: { ru: 'Источники', en: 'Sources' },
   },
   footer: {
-    ru: 'Исследование продолжается: отдельные записи могли быть пропущены и на просмотренных страницах. О ныне живущих родственниках указаны только имя и родство. По состоянию на 29 декабря 2026 года.',
-    en: 'The research continues: single entries may have been missed even on the pages already examined. For living relatives, only the name and relationship are given. As of 29 December 2026.',
+    ru: 'Исследование продолжается: отдельные записи могли быть пропущены и на просмотренных страницах. О ныне живущих родственниках указаны только имя, год рождения и родство. По состоянию на 29 декабря 2026 года.',
+    en: 'The research continues: single entries may have been missed even on the pages already examined. For living relatives, only the name, year of birth and relationship are given. As of 29 December 2026.',
   },
   tree: {
     title: { ru: 'Семейное древо Нездемковских', en: 'The Nezdemkovski Family Tree' },
     intro: {
-      ru: 'Родословная составлена по архивным документам с 1794 года. Сейчас представлена материнская линия: Скриницы, Нездемковские и Сероокие. Нажмите на цветок, чтобы открыть биографию, документы и источники.',
-      en: 'A genealogy based on archive records dating back to 1794. It currently covers the maternal line: the Skrynytsia, Nezdemkovski and Serooki families. Select a flower to open a biography with its documents and sources.',
+      ru: 'Родословная составлена по архивным документам с 1794 года. Подробнее всего представлена материнская линия: Скриницы, Нездемковские и Сероокие. Нажмите на цветок, чтобы открыть биографию, документы и источники.',
+      en: 'A genealogy based on archive records dating back to 1794. The maternal line is covered in most detail: the Skrynytsia, Nezdemkovski and Serooki families. Select a flower to open a biography with its documents and sources.',
     },
     sure: { ru: 'подтверждено', en: 'confirmed' },
     likely: { ru: 'вероятно', en: 'likely' },

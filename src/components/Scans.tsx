@@ -5,6 +5,7 @@ import { scanAlt, scanTitle, scanUrl } from '../lib/scans'
 import { Chips, SectionHead } from './ui'
 import { ui } from '../i18n/ui'
 
+const filters = familyFilters(scans)
 const all = scans.map((scan, index) => ({ scan, index }))
 
 export function Scans({ onScan }: { onScan: (index: number) => void }) {
@@ -34,7 +35,7 @@ export function Scans({ onScan }: { onScan: (index: number) => void }) {
     <section id="scans" className="band">
       <div className="content">
         <SectionHead title={ui.scans.title}>{ui.scans.intro}</SectionHead>
-        <Chips label={ui.scans.filter} options={familyFilters} value={family} onChange={setFamily} />
+        <Chips label={ui.scans.filter} options={filters} value={family} onChange={setFamily} />
         {photos.length > 0 && (
           <div className="mt-6 grid grid-cols-2 items-start gap-x-4 gap-y-[30px] min-[601px]:grid-cols-3 min-[601px]:gap-x-8 min-[1000px]:grid-cols-5">
             {photos.map(tile)}

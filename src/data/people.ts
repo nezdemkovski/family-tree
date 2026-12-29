@@ -395,8 +395,22 @@ export const people = {
     text: { ru: 'Известна со слов матери.', en: 'Known from Natalya Yakovleva’s account.' },
     sources: [8],
   },
+  papa: {
+    name: { ru: 'Александр Яковлев', en: 'Aleksandr Yakovlev' },
+    years: { ru: 'р. 1958', en: 'b. 1958' },
+    family: 'yakovlev',
+    x: 40,
+    generation: 5,
+    status: 'ok',
+    text: {
+      ru: 'Отцовская линия родословной будет дополнена.',
+      en: 'The paternal line of the genealogy is to be extended.',
+    },
+    sources: [],
+  },
   mama: {
     name: { ru: 'Наталья Яковлева (Нездемковская)', en: 'Natalya Yakovleva (née\u00a0Nezdemkovski)' },
+    years: { ru: 'р. 1962', en: 'b. 1962' },
     family: 'nezdemkovski',
     x: 66,
     generation: 5,
@@ -411,7 +425,7 @@ export const people = {
     name: { ru: 'Юрий Нездемковский', en: 'Yuri Nezdemkovski' },
     years: { ru: 'р. 27.11.1989', en: 'b. 27 November 1989' },
     family: 'nezdemkovski',
-    x: 66,
+    x: 53,
     generation: 6,
     status: 'ok',
     text: {
@@ -429,7 +443,7 @@ const localized: Record<PersonId, Person> = localize<Record<PersonId, PersonData
 export const getPerson = (id: PersonId): Person => localized[id]
 
 export const unions: Union[] = [
-  { parents: ['mama'], children: ['me'] },
+  { parents: ['papa', 'mama'], children: ['me'] },
   { parents: ['vasily', 'klavdia'], children: ['mama'] },
   { parents: ['yakov', 'natalya'], children: ['vasily', 'vladimir'] },
   { parents: ['vasst', 'efros'], children: ['natalya', 'grigory'] },

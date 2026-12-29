@@ -67,7 +67,7 @@ The embroidery is generated in `src/lib/embroidery.ts`. The sea, rivers and bord
 
 1. Add each new family to `families` in `src/data/labels.ts`, and its colours to `src/index.css`.
 2. Add the people to `people.ts`. Take `x` from the free columns to the left or right of the existing tree. Negative numbers work too: the cloth grows to fit.
-3. Add the father to the union that leads to `me`: `{ parents: ['papa', 'mama'], children: ['me'] }`.
+3. Link them in `unions`. The father, `papa`, is already there and waits for his parents.
 4. Add a story to `stories.ts`, and dates, places and scans as they turn up.
 
 The filters, the map and the person cards pick up a new family on their own.
@@ -86,4 +86,4 @@ The search goes on: a single entry could have been missed on the pages we have l
 
 Records come from the state archives of the Kirovohrad, Odesa and Poltava regions, FamilySearch, and the Russian military archives and memorial sites. Each one is cited on the page. Scans and photographs belong to their archives and owners and are shown here for family research. Map data is from [Natural Earth](https://www.naturalearthdata.com), in the public domain.
 
-For living relatives, only a name or a relationship is given.
+For living relatives, only the name, year of birth and relationship are given.

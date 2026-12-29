@@ -13,11 +13,13 @@
   --color-red: light-dark(#b5122e, #ff6b7c);
   --color-blue: light-dark(#1f3f9a, #8fadff);
   --color-black: light-dark(#1c1719, #f4eeec);
+  --color-green: light-dark(#1f6b3a, #7fd39a);
 
   /* solid fields that carry white text */
   --color-field-red: light-dark(#a80f2a, #7d0c21);
   --color-field-blue: light-dark(#1b3788, #152a66);
   --color-field-black: light-dark(#1c1719, #0c090a);
+  --color-field-green: light-dark(#1a5a31, #0f3d20);
   --color-sun: #ffd54a;
 
   --animate-sew: sew 1.5s ease-out both;
