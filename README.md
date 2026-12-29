@@ -4,6 +4,8 @@ The family of my mother's parents, told through documents: the Skrynytsia, Nezde
 
 The page looks like a rushnyk, a Ukrainian embroidered towel. Every line, flower and coastline is drawn in cross-stitch. The interface and the texts are in Russian, for the family who reads them.
 
+**[Open the site](https://nezdemkovski.github.io/nezdemkovski-family-tree/)**
+
 ![The cross-stitched family tree](docs/tree.jpg)
 
 ## What is on the page
@@ -30,6 +32,8 @@ bun run lint
 ```
 
 `dist/` is plain static files with relative paths, so it works on any hosting, at a domain root or in a subfolder. The page asks search engines not to index it.
+
+Every push to `master` is built and published to GitHub Pages by `.github/workflows/pages.yml`.
 
 Built with React, TypeScript, Vite and Tailwind CSS 4.
 
