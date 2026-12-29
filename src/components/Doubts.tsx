@@ -17,12 +17,43 @@ export function Doubts() {
             </li>
           ))}
         </ul>
-        <h2 className="heading mt-16">{ui.doubts.searches}</h2>
-        <Table heads={[ui.doubts.where, ui.doubts.what, ui.doubts.result]}>
-          {searches.map((s) => (
-            <Row key={s.where + s.what} cells={[s.where, s.what, s.result]} />
-          ))}
-        </Table>
+        <details className="group mt-16">
+          <summary className="flex cursor-pointer list-none items-center gap-4 [&::-webkit-details-marker]:hidden">
+            <h2 className="heading">{ui.doubts.searches}</h2>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 12 8"
+              className="w-5 shrink-0 fill-none stroke-current stroke-[1.6] group-open:rotate-180"
+            >
+              <path d="M1 1.5l5 5 5-5" />
+            </svg>
+          </summary>
+          <Table heads={[ui.doubts.where, ui.doubts.what, ui.doubts.result]}>
+            {searches.map((s) => (
+              <Row
+                key={s.where + s.what}
+                cells={[
+                  s.link ? (
+                    <a href={s.link} target="_blank" rel="noreferrer" className="underline underline-offset-3">
+                      {s.where}
+                    </a>
+                  ) : (
+                    s.where
+                  ),
+                  s.what,
+                  <>
+                    {s.result}
+                    {s.left && (
+                      <p className="mt-1.5 text-soft">
+                        <b>{ui.doubts.left}</b> {s.left}
+                      </p>
+                    )}
+                  </>,
+                ]}
+              />
+            ))}
+          </Table>
+        </details>
       </div>
     </section>
   )

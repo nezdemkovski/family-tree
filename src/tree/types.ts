@@ -65,7 +65,17 @@ export type Link = { href: string; label: string }
 export type SourceData = { text: Both; links: Link[] }
 export type TodoData = { title: Both; text: Both; link?: { href: string; label: Both } }
 export type DoubtData<I extends Ids = Ids> = { title: Both; text: Both; sources: I['source'][] }
-export type SearchData = { where: Both; what: Both; result: Both }
+/** One search. Pages are those of the scan. The repository is public: nothing about living people. */
+export type SearchData = {
+  where: Both
+  what: Both
+  result: Both
+  /** what is still unread; nothing means there is no point in repeating the search */
+  left?: Both
+  link?: string
+  /** the day of the search, in EDTF */
+  date?: string
+}
 
 export enum Side {
   Left = 'left',

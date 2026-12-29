@@ -1,5 +1,5 @@
 import type { Both } from '../../i18n'
-import type { DoubtData, SearchData, TodoData } from '../../tree/types'
+import type { DoubtData, TodoData } from '../../tree/types'
 import { SourceId, type Ids } from './ids'
 
 export const questions: Both[] = [
@@ -163,87 +163,5 @@ export const doubts: DoubtData<Ids>[] = [
       en: 'Parfeny Stepanovich and his wife Marfa also lived in Verbliuzhka. The patronymic is different, and this is probably a separate branch.',
     },
     sources: [SourceId.ParfenyChildren],
-  },
-]
-
-export const searches: SearchData[] = [
-  {
-    where: { ru: 'Книги Верблюжки 1889–1916', en: 'Verbliuzhka registers, 1889–1916' },
-    what: {
-      ru: 'Рождение Павла, другие дети Родиона и Павла',
-      en: 'Birth of Pavel, other children of Rodion and Pavel',
-    },
-    result: {
-      ru: 'Книг за 1865–1888, 1911, 1915 и 1917 годы онлайн не нашлось, часть остальных прочитана не полностью',
-      en: 'No registers for 1865–1888, 1911, 1915 and 1917 were found online, and some of the others have not been read in full',
-    },
-  },
-  {
-    where: { ru: 'Книги Верблюжки 1780–1835', en: 'Verbliuzhka registers, 1780–1835' },
-    what: { ru: 'Смерть Гаврилы, рождение Феодосии', en: 'Death of Gavrilo, birth of Feodosia' },
-    result: {
-      ru: 'Не нашлись. Книги сохранились за часть лет, несколько страниц выцвели',
-      en: 'Not found. The registers survive for only some of the years, and several pages have faded',
-    },
-  },
-  {
-    where: {
-      ru: 'Метрики Солошина, Озёр и Григоро-Бригадировки',
-      en: 'Parish registers of Soloshyne, Ozera and Hryhoro-Bryhadyrivka',
-    },
-    what: { ru: 'Рождения Якова, Натальи Васильевны и Василия', en: 'Births of Yakov, Natalya Vasilievna and Vasily' },
-    result: {
-      ru: 'Церковных книг в сети нет, записи ЗАГС сохранились с 1935 года',
-      en: 'There are no church registers online, and civil registry records survive from 1935 onwards',
-    },
-  },
-  {
-    where: { ru: 'Акты об ущербе 1944 года, 20 сельсоветов', en: 'War damage reports of 1944, 20 village councils' },
-    what: { ru: 'Дворы Нездемковских', en: 'Nezdemkovski households' },
-    result: {
-      ru: 'Среди хозяев их нет. Солошино прочитали дважды',
-      en: 'They are not among the householders. The Soloshyne reports were read twice',
-    },
-  },
-  {
-    where: {
-      ru: 'Списки лишённых прав и протоколы 1920–1930',
-      en: 'Minutes and lists of people deprived of voting rights, 1920–1930',
-    },
-    what: { ru: 'Нездемковские', en: 'The Nezdemkovski family' },
-    result: {
-      ru: 'Не нашлись. Часть протоколов проверили только машинным распознаванием',
-      en: 'Not found. Some of the minutes were checked only by machine text recognition',
-    },
-  },
-  {
-    where: {
-      ru: 'Арользен и дрезденская база пленных',
-      en: 'The Arolsen Archives and the Dresden prisoner-of-war database',
-    },
-    what: { ru: 'Василий Яковлевич', en: 'Vasily Yakovlevich' },
-    result: {
-      ru: 'Проверили почти 99 тысяч записей, его там нет. В сеть выложена только часть архива',
-      en: 'Almost 99,000 records were checked, and he is not among them. Only part of the archive is available online',
-    },
-  },
-  {
-    where: { ru: 'Книга памяти жертв голодомора', en: 'Holodomor Victims Memorial Book' },
-    what: { ru: 'Солошино и Григоро-Бригадировка', en: 'Soloshyne and Hryhoro-Bryhadyrivka' },
-    result: {
-      ru: 'Сайты с книгой были недоступны, поиск предстоит повторить',
-      en: 'The websites hosting the book were unavailable, and the search has yet to be repeated',
-    },
-  },
-  {
-    where: {
-      ru: 'Омские книги памяти: репрессированные и фронтовики, 32 района и город',
-      en: 'Omsk memorial books: victims of repression and soldiers, 32 districts and the city',
-    },
-    what: { ru: 'Александр Павлович Яковлев', en: 'Aleksandr Pavlovich Yakovlev' },
-    result: {
-      ru: 'Не нашёлся. Книги составлены не полностью, искали по тексту',
-      en: 'Not found. The books are incomplete, and only their text was searched',
-    },
   },
 ]

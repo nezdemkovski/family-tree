@@ -1,5 +1,5 @@
 import type { Both } from '../../i18n'
-import type { DoubtData, SearchData, TodoData } from '../../tree/types'
+import type { DoubtData, TodoData } from '../../tree/types'
 import { SourceId, type Ids } from './ids'
 
 export const questions: Both[] = [
@@ -169,64 +169,5 @@ export const doubts: DoubtData<Ids>[] = [
       en: 'According to family accounts, the village is near Gomel, in Dubrovsky district. In documents the Zaryankins lived in Bel, Dubrovno district, Vitebsk region. The address of the cemetery or a photograph of the grave will settle this.',
     },
     sources: [SourceId.FamilyAccount, SourceId.ArsenLosses],
-  },
-]
-
-export const searches: SearchData[] = [
-  {
-    where: { ru: 'FamilySearch, крымские метрики', en: 'FamilySearch, Crimean parish registers' },
-    what: { ru: 'Леонид Шипко, Тамара Шинтябина', en: 'Leonid Shipko, Tamara Shintyabina' },
-    result: {
-      ru: 'Записей нет. Книги 1920-х годов и часть сёл не проиндексированы',
-      en: 'No entries. The books of the 1920s and some of the villages are not indexed',
-    },
-  },
-  {
-    where: { ru: 'FamilySearch, крымские метрики 1878–1881 годов', en: 'FamilySearch, Crimean parish registers of 1878–1881' },
-    what: { ru: 'Брак Петра Авдеева и Анны Корнилиевны', en: 'The marriage of Pyotr Avdeev and Anna Kornilievna' },
-    result: {
-      ru: 'Записи нет в указателе и в книге Петровского за январь–апрель 1881 года. Книг этого села за 1879 и 1880 годы среди просмотренных плёнок нет',
-      en: 'No entry in the index or in the Petrovskoye register for January–April 1881. The films checked do not include the registers of that village for 1879 and 1880',
-    },
-  },
-  {
-    where: { ru: 'FamilySearch, запорожские и крымские метрики', en: 'FamilySearch, Zaporizhzhia and Crimean parish registers' },
-    what: { ru: 'Антон Шентяпин, рождение и брак Ермолая', en: 'Anton Shentyapin, the birth and marriage of Ermolay' },
-    result: {
-      ru: 'Записей нет в указателе. Книги Мелитополя с 1827 года отсняты, но фамилия могла быть записана иначе',
-      en: 'No entries in the index. The registers of Melitopol from 1827 have been filmed, but the surname could have been recorded differently',
-    },
-  },
-  {
-    where: { ru: '«Память народа»', en: 'Memory of the People database' },
-    what: { ru: 'Леонид Емельянович Шипко или Шибко', en: 'Leonid Emelyanovich Shipko or Shibko' },
-    result: {
-      ru: 'Записей нет. Возможно, по возрасту он не подлежал призыву',
-      en: 'No entries. He may have been too young to be called up',
-    },
-  },
-  {
-    where: { ru: '«Память народа»', en: 'Memory of the People' },
-    what: { ru: 'Мария Живжир или Лебедева', en: 'Maria Zhivzhir or Lebedeva' },
-    result: {
-      ru: 'Записей нет. Вольнонаёмных и работников тыла там часто нет',
-      en: 'No entries. Civilian staff and workers on the home front are often absent there',
-    },
-  },
-  {
-    where: { ru: 'Указатель метрик Краснодарского архива', en: 'Index of parish registers of the Krasnodar archives' },
-    what: { ru: 'Живжиры', en: 'The Zhivzhir family' },
-    result: {
-      ru: 'Записей нет. В указателе около 11 тысяч записей',
-      en: 'No entries. The index holds about 11,000 records',
-    },
-  },
-  {
-    where: { ru: 'Открытый список болгарских политэмигрантов', en: 'Open list of Bulgarian political emigrants' },
-    what: { ru: 'Егор (Георги) Тодоров', en: 'Egor (Georgi) Todorov' },
-    result: {
-      ru: 'Подходящей записи нет. Для запроса в болгарский архив нужны отчество или год рождения',
-      en: 'No matching entry. A request to the Bulgarian archives needs a patronymic or a year of birth',
-    },
   },
 ]

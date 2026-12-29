@@ -114,6 +114,7 @@ export const ui = localize({
     where: { ru: 'Источник', en: 'Source' },
     what: { ru: 'Предмет поиска', en: 'Searched for' },
     result: { ru: 'Результат', en: 'Result' },
+    left: { ru: 'Осталось.', en: 'Still to do.' },
   },
   sources: { ru: 'Источники', en: 'Sources' },
   download: { ru: 'Скачать древо в формате GEDCOM', en: 'Download the tree as GEDCOM' },

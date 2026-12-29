@@ -1,0 +1,500 @@
+import type { SearchData } from '../../tree/types'
+
+const scan = (name: string) =>
+  `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(`ДАПО_Р-9126-20-${name}.pdf`)}`
+
+/** Where we have looked. Read it before a new search and add to it afterwards, see AGENTS.md. */
+export const searches: SearchData[] = [
+  {
+    where: {
+      ru: 'Рождения 1935, Полтавский архив, ф. Р-9126, оп. 20, д. 1',
+      en: 'Births, 1935, Poltava archives, fond R-9126, series 20, file 1',
+    },
+    what: {
+      ru: 'Нездемковские и Сероокие. Солошино, с. 135–141, четыре акта за январь. Озёры, с. 97–107. Григоро-Бригадировка, с. 7–11',
+      en: 'The Nezdemkovski and Serooki families. Soloshyne, pp. 135–141, four records for January. Ozera, pp. 97–107. Hryhoro-Bryhadyrivka, pp. 7–11',
+    },
+    result: {
+      ru: 'Не нашлись',
+      en: 'Not found',
+    },
+    left: {
+      ru: 'Остальные сельсоветы и обороты, где записаны заявители',
+      en: 'The other village councils, and the reverse sides, which name the informants',
+    },
+    link: scan('1_Книга_реєстрації_актових_записів_про_народження_(1935)'),
+    date: '2026-12-29',
+  },
+  {
+    where: {
+      ru: 'Рождения 1938, Полтавский архив, ф. Р-9126, оп. 20, д. 8',
+      en: 'Births, 1938, Poltava archives, fond R-9126, series 20, file 8',
+    },
+    what: {
+      ru: 'Нездемковские и Сероокие. Солошино, с. 308–380, 37 актов из номеров 1–62',
+      en: 'The Nezdemkovski and Serooki families. Soloshyne, pp. 308–380, 37 records numbered between 1 and 62',
+    },
+    result: {
+      ru: 'Не нашлись. Акт 40 на с. 352, неразборчивый в алфавите, оказался записью о Миколе Нескоромном',
+      en: 'Not found. Record 40 on p. 352, illegible in the index, turned out to be that of Mykola Neskoromnyi',
+    },
+    left: {
+      ru: 'Остальные сельсоветы и обороты, где записаны заявители. Около 25 актов Солошина в книге отсутствуют',
+      en: 'The other village councils, and the reverse sides, which name the informants. About 25 Soloshyne records are missing from the register',
+    },
+    link: scan('8_Книга_реєстрації_актових_записів_про_народження_(1938)'),
+    date: '2026-12-29',
+  },
+  {
+    where: {
+      ru: 'Алфавит к актам 1935–1938, Полтавский архив, ф. Р-9126, оп. 20, д. 9',
+      en: 'Index to the records, 1935–1938, Poltava archives, fond R-9126, series 20, file 9',
+    },
+    what: {
+      ru: 'Нездемковские. Буква Н, с. 30–31',
+      en: 'The Nezdemkovski family. The letter N, pp. 30–31',
+    },
+    result: {
+      ru: 'Не нашлись',
+      en: 'Not found',
+    },
+    left: {
+      ru: 'Буква С, Сероокие не проверены',
+      en: 'The letter S: the Serooki family has not been checked',
+    },
+    link: scan('9_Алфавітна_книга_(1935-1938)'),
+    date: '2026-12-29',
+  },
+  {
+    where: {
+      ru: 'Рождения 1941–1943, Полтавский архив, ф. Р-9126, оп. 20, д. 22',
+      en: 'Births, 1941–1943, Poltava archives, fond R-9126, series 20, file 22',
+    },
+    what: {
+      ru: 'Нездемковские и Сероокие. Вся книга, по Солошину один акт, с. 4',
+      en: 'The Nezdemkovski and Serooki families. The whole register, with one Soloshyne record, p. 4',
+    },
+    result: {
+      ru: 'Не нашлись',
+      en: 'Not found',
+    },
+    link: scan('22_Книга_реєстрації_актових_записів_про_народження_(1941-1943)'),
+    date: '2026-12-29',
+  },
+  {
+    where: {
+      ru: 'Алфавит к актам 1941–1943, Полтавский архив, ф. Р-9126, оп. 20, д. 23',
+      en: 'Index to the records, 1941–1943, Poltava archives, fond R-9126, series 20, file 23',
+    },
+    what: {
+      ru: 'Нездемковские. Буква Н, с. 19, в основном сёла около Кобеляк',
+      en: 'The Nezdemkovski family. The letter N, p. 19, mostly villages near Kobeliaky',
+    },
+    result: {
+      ru: 'Не нашлись',
+      en: 'Not found',
+    },
+    left: {
+      ru: 'Буква С, Сероокие не проверены',
+      en: 'The letter S: the Serooki family has not been checked',
+    },
+    link: scan('23_Алфавітна_книга_(1941-1943)'),
+    date: '2026-12-29',
+  },
+  {
+    where: {
+      ru: 'Алфавит к актам 1937–1943, Полтавский архив, ф. Р-9126, оп. 20, д. 25',
+      en: 'Index to the records, 1937–1943, Poltava archives, fond R-9126, series 20, file 25',
+    },
+    what: {
+      ru: 'Нездемковские. Буква Н, с. 17, в основном сёла около Кобеляк',
+      en: 'The Nezdemkovski family. The letter N, p. 17, mostly villages near Kobeliaky',
+    },
+    result: {
+      ru: 'Не нашлись',
+      en: 'Not found',
+    },
+    left: {
+      ru: 'Буква С, Сероокие не проверены',
+      en: 'The letter S: the Serooki family has not been checked',
+    },
+    link: scan('25_Алфавітна_книга_(1937-1943)'),
+    date: '2026-12-29',
+  },
+  {
+    where: {
+      ru: 'Рождения 1941–1944, Полтавский архив, ф. Р-9126, оп. 20, д. 28',
+      en: 'Births, 1941–1944, Poltava archives, fond R-9126, series 20, file 28',
+    },
+    what: {
+      ru: 'Нездемковские и Сероокие. Солошино, с. 191–198, акты 1–8 за 1943 год. Озёры, с. 54–72. Григоро-Бригадировка, с. 38–44',
+      en: 'The Nezdemkovski and Serooki families. Soloshyne, pp. 191–198, records 1–8 of 1943. Ozera, pp. 54–72. Hryhoro-Bryhadyrivka, pp. 38–44',
+    },
+    result: {
+      ru: 'Не нашлись',
+      en: 'Not found',
+    },
+    left: {
+      ru: 'Остальные сельсоветы',
+      en: 'The other village councils',
+    },
+    link: scan('28_Книга_реєстрації_актових_записів_про_народження_(1941-1944)'),
+    date: '2026-12-29',
+  },
+  {
+    where: {
+      ru: 'Рождения 1943–1944, Полтавский архив, ф. Р-9126, оп. 20, д. 31',
+      en: 'Births, 1943–1944, Poltava archives, fond R-9126, series 20, file 31',
+    },
+    what: {
+      ru: 'Нездемковские и Сероокие. Солошино, с. 246–292, акты 1 и 9–52',
+      en: 'The Nezdemkovski and Serooki families. Soloshyne, pp. 246–292, records 1 and 9–52',
+    },
+    result: {
+      ru: 'Не нашлись',
+      en: 'Not found',
+    },
+    left: {
+      ru: 'Остальные сельсоветы',
+      en: 'The other village councils',
+    },
+    link: scan('31_Книга_реєстрації_актових_записів_про_народження_(1943-1944)'),
+    date: '2026-12-29',
+  },
+  {
+    where: {
+      ru: 'Смерти 1939–1944, Полтавский архив, ф. Р-9126, оп. 20, д. 39',
+      en: 'Deaths, 1939–1944, Poltava archives, fond R-9126, series 20, file 39',
+    },
+    what: {
+      ru: 'Нездемковские и Сероокие. Лицевые стороны всей книги. Солошино, примерно с. 206–227, в основном октябрь–декабрь 1943 года',
+      en: 'The Nezdemkovski and Serooki families. The front sides of the whole register. Soloshyne, about pp. 206–227, mostly October–December 1943',
+    },
+    result: {
+      ru: 'Не нашлись',
+      en: 'Not found',
+    },
+    left: {
+      ru: 'Обороты. Страницы 82–118 тёмные, фамилии прочитаны неуверенно',
+      en: 'The reverse sides. Pages 82–118 are dark, and the surnames on them were hard to read',
+    },
+    link: scan('39_Книга_реєстрації_актових_записів_про_смерть_(1939-1944)'),
+    date: '2026-12-29',
+  },
+  {
+    where: {
+      ru: 'Смерти 1943–1944, Полтавский архив, ф. Р-9126, оп. 20, д. 40',
+      en: 'Deaths, 1943–1944, Poltava archives, fond R-9126, series 20, file 40',
+    },
+    what: {
+      ru: 'Нездемковские и Сероокие. Солошино, с. 338–377, акты 14–45',
+      en: 'The Nezdemkovski and Serooki families. Soloshyne, pp. 338–377, records 14–45',
+    },
+    result: {
+      ru: 'Не нашлись',
+      en: 'Not found',
+    },
+    left: {
+      ru: 'Остальные сельсоветы и обороты, где записаны заявители',
+      en: 'The other village councils, and the reverse sides, which name the informants',
+    },
+    link: scan('40_Книга_реєстрації_актових_записів_про_смерть_(1943-1944)'),
+    date: '2026-12-29',
+  },
+  {
+    where: {
+      ru: 'Браки и разводы 1937–1944, Полтавский архив, ф. Р-9126, оп. 20, д. 47',
+      en: 'Marriages and divorces, 1937–1944, Poltava archives, fond R-9126, series 20, file 47',
+    },
+    what: {
+      ru: 'Нездемковские и Сероокие. Супруги во всей книге. Солошино, с. 82–87, три брака',
+      en: 'The Nezdemkovski and Serooki families. The spouses in the whole register. Soloshyne, pp. 82–87, three marriages',
+    },
+    result: {
+      ru: 'Не нашлись',
+      en: 'Not found',
+    },
+    link: scan('47_Книга_реєстрації_актових_записів_про_шлюб_і_про_розлучення_Сокільський_лісовий..._(1937-1944)'),
+    date: '2026-12-29',
+  },
+  {
+    where: {
+      ru: 'Картотека Первой мировой войны',
+      en: 'First World War card index',
+    },
+    what: {
+      ru: 'Нездемковские и Сероокие, все 1638 карточек Озерской волости',
+      en: 'The Nezdemkovski and Serooki families, all 1,638 cards of Ozera volost',
+    },
+    result: {
+      ru: 'Только те, кто уже учтён: Яков Нездемковский и трое Сирооких',
+      en: 'Only those already recorded: Yakov Nezdemkovski and three of the Serooki family',
+    },
+    left: {
+      ru: 'Другие волости. Примерно в 600 карточках село не указано',
+      en: 'Other volosts. About 600 cards do not name the village',
+    },
+    link: 'https://gwar.mil.ru',
+    date: '2026-12-29',
+  },
+  {
+    where: {
+      ru: '«Память народа»',
+      en: 'Memory of the People database',
+    },
+    what: {
+      ru: 'Нездемковский, точное написание',
+      en: 'Nezdemkovski, exact spelling',
+    },
+    result: {
+      ru: 'Только Василий, два документа, оба учтены',
+      en: 'Only Vasily, with two documents, both already recorded',
+    },
+    left: {
+      ru: 'Написания Нездымковский, Нездамковский',
+      en: 'The spellings Nezdymkovski and Nezdamkovski',
+    },
+    link: 'https://pamyat-naroda.ru',
+    date: '2026-12-29',
+  },
+  {
+    where: {
+      ru: 'Электронный каталог Полтавского архива',
+      en: 'Online catalogue of the Poltava archives',
+    },
+    what: {
+      ru: 'Нездемковские',
+      en: 'The Nezdemkovski family',
+    },
+    result: {
+      ru: 'Не нашлись. Поиск идёт по заголовкам дел, а не по именам внутри',
+      en: 'Not found. The search covers file titles, not the names inside',
+    },
+    link: 'https://e-resource.poltava.archives.gov.ua',
+    date: '2026-12-29',
+  },
+  {
+    where: {
+      ru: 'Списки угнанных в Германию и вернувшихся, Полтавский архив, ф. Р-3891',
+      en: 'Lists of people deported to Germany and of those who returned, Poltava archives, fond R-3891',
+    },
+    what: {
+      ru: 'Нездемковские и Сероокие, Кишеньковский район',
+      en: 'The Nezdemkovski and Serooki families, Kyshenky district',
+    },
+    result: {
+      ru: 'Списки есть в описи, сканов не видно',
+      en: 'The lists are in the inventory, but no scans were seen',
+    },
+    left: {
+      ru: 'Сами списки не читали',
+      en: 'The lists themselves have not been read',
+    },
+    link: 'https://e-resource.poltava.archives.gov.ua/inventories/5296/',
+    date: '2026-12-29',
+  },
+  {
+    where: {
+      ru: 'Книги Солошинского сельсовета 1943–1959, Полтавский архив, ф. Р-5237',
+      en: 'Books of the Soloshyne village council, 1943–1959, Poltava archives, fond R-5237',
+    },
+    what: {
+      ru: 'Нездемковские и Сероокие',
+      en: 'The Nezdemkovski and Serooki families',
+    },
+    result: {
+      ru: 'Книги есть в описи',
+      en: 'The books are in the inventory',
+    },
+    left: {
+      ru: 'Сами книги не читали',
+      en: 'The books themselves have not been read',
+    },
+    date: '2026-12-29',
+  },
+  {
+    where: {
+      ru: 'Страница о приходе на histpol.pl.ua',
+      en: 'A page about the parish on histpol.pl.ua',
+    },
+    what: {
+      ru: 'Сведения о приходе Солошина',
+      en: 'Information about the parish of Soloshyne',
+    },
+    result: {
+      ru: 'Страница открылась пустой',
+      en: 'The page came up empty',
+    },
+    left: {
+      ru: 'Открыть её ещё раз',
+      en: 'Open it again',
+    },
+    date: '2026-12-29',
+  },
+  {
+    where: { ru: 'Книги Верблюжки 1889–1916', en: 'Verbliuzhka registers, 1889–1916' },
+    what: {
+      ru: 'Рождение Павла, другие дети Родиона и Павла',
+      en: 'Birth of Pavel, other children of Rodion and Pavel',
+    },
+    result: { ru: 'Не нашлись', en: 'Not found' },
+    left: {
+      ru: 'Часть книг прочитана не полностью. Книг за 1865–1888, 1911, 1915 и 1917 годы в сети не нашлось',
+      en: 'Some of the registers have not been read in full. None for 1865–1888, 1911, 1915 and 1917 were found online',
+    },
+  },
+  {
+    where: { ru: 'Книги Верблюжки 1780–1835', en: 'Verbliuzhka registers, 1780–1835' },
+    what: { ru: 'Смерть Гаврилы, рождение Феодосии', en: 'Death of Gavrilo, birth of Feodosia' },
+    result: { ru: 'Не нашлись', en: 'Not found' },
+    left: {
+      ru: 'Несколько выцветших страниц. Книги сохранились за часть лет',
+      en: 'Several faded pages. The registers survive for only some of the years',
+    },
+  },
+  {
+    where: {
+      ru: 'Метрики Солошина, Озёр и Григоро-Бригадировки',
+      en: 'Parish registers of Soloshyne, Ozera and Hryhoro-Bryhadyrivka',
+    },
+    what: { ru: 'Рождения Якова, Натальи Васильевны и Василия', en: 'Births of Yakov, Natalya Vasilievna and Vasily' },
+    result: { ru: 'Церковных книг в сети нет', en: 'There are no church registers online' },
+    left: {
+      ru: 'Вернуться, если появятся сканы',
+      en: 'Return if scans appear',
+    },
+  },
+  {
+    where: { ru: 'Акты об ущербе 1944 года, 20 сельсоветов', en: 'War damage reports of 1944, 20 village councils' },
+    what: { ru: 'Дворы Нездемковских', en: 'Nezdemkovski households' },
+    result: {
+      ru: 'Среди хозяев их нет. Солошино прочитали дважды',
+      en: 'They are not among the householders. The Soloshyne reports were read twice',
+    },
+  },
+  {
+    where: {
+      ru: 'Списки лишённых прав и протоколы 1920–1930',
+      en: 'Minutes and lists of people deprived of voting rights, 1920–1930',
+    },
+    what: { ru: 'Нездемковские', en: 'The Nezdemkovski family' },
+    result: { ru: 'Не нашлись', en: 'Not found' },
+    left: {
+      ru: 'Протоколы, которые проверило только машинное распознавание',
+      en: 'The minutes checked only by machine text recognition',
+    },
+  },
+  {
+    where: {
+      ru: 'Арользен и дрезденская база пленных',
+      en: 'The Arolsen Archives and the Dresden prisoner-of-war database',
+    },
+    what: { ru: 'Василий Яковлевич', en: 'Vasily Yakovlevich' },
+    result: { ru: 'Проверили почти 99 тысяч записей, его там нет', en: 'Almost 99,000 records were checked, and he is not among them' },
+    left: {
+      ru: 'В сеть выложена только часть архива',
+      en: 'Only part of the archive is available online',
+    },
+  },
+  {
+    where: { ru: 'Книга памяти жертв голодомора', en: 'Holodomor Victims Memorial Book' },
+    what: { ru: 'Солошино и Григоро-Бригадировка', en: 'Soloshyne and Hryhoro-Bryhadyrivka' },
+    result: { ru: 'Сайты с книгой были недоступны', en: 'The websites hosting the book were unavailable' },
+    left: {
+      ru: 'Весь поиск',
+      en: 'The whole search',
+    },
+  },
+  {
+    where: {
+      ru: 'Омские книги памяти: репрессированные и фронтовики, 32 района и город',
+      en: 'Omsk memorial books: victims of repression and soldiers, 32 districts and the city',
+    },
+    what: { ru: 'Александр Павлович Яковлев', en: 'Aleksandr Pavlovich Yakovlev' },
+    result: { ru: 'Не нашёлся, искали по тексту', en: 'Not found, only the text was searched' },
+    left: {
+      ru: 'Книги составлены не полностью',
+      en: 'The books are incomplete',
+    },
+  },
+  {
+    where: {
+      ru: '«Память народа»',
+      en: 'Memory of the People database',
+    },
+    what: {
+      ru: 'Степан Есин, отец Валентины Степановны, все 7 страниц выдачи',
+      en: 'Stepan Esin, father of Valentina Stepanovna, all 7 pages of results',
+    },
+    result: {
+      ru: 'Надёжного кандидата нет, уроженцев Украины среди записей с местом рождения нет',
+      en: 'No reliable candidate, and nobody born in Ukraine among the entries that give a birthplace',
+    },
+    left: {
+      ru: 'Карточки не открывали, написание «Єсін» не проверено',
+      en: 'The cards were not opened, and the spelling “Yesin” in Ukrainian was not checked',
+    },
+    link: 'https://pamyat-naroda.ru/heroes/?last_name=Есин&first_name=Степан',
+    date: '2026-12-29',
+  },
+  {
+    where: {
+      ru: 'Открытый список',
+      en: 'The Open List of victims of repression',
+    },
+    what: {
+      ru: 'Степан Есин, первые 100 из 325 записей на «Есин»',
+      en: 'Stepan Esin, the first 100 of 325 entries for “Esin”',
+    },
+    result: {
+      ru: 'Один Степан, из Рязанской области, связи не видно',
+      en: 'One Stepan, from Ryazan region, with no visible connection',
+    },
+    left: {
+      ru: 'Остальные 225 записей',
+      en: 'The other 225 entries',
+    },
+    link: 'https://ru.openlist.wiki',
+    date: '2026-12-29',
+  },
+  {
+    where: {
+      ru: 'Могилы на Pomnim.kz',
+      en: 'Graves on Pomnim.kz',
+    },
+    what: {
+      ru: 'Николай Александрович Яковлев, Алматы',
+      en: 'Nikolai Aleksandrovich Yakovlev, Almaty',
+    },
+    result: {
+      ru: 'Среди 13 просмотренных захоронений могилы нет. На сайте их всего 15',
+      en: 'No grave among the 13 burials viewed. The site has only 15',
+    },
+    left: {
+      ru: 'Вернуться, если база вырастет',
+      en: 'Return if the database grows',
+    },
+    link: 'https://pomnim.kz/search',
+    date: '2026-12-29',
+  },
+  {
+    where: {
+      ru: 'Кладбища Алматы на Orynai',
+      en: 'Almaty cemeteries on Orynai',
+    },
+    what: {
+      ru: 'Николай Александрович Яковлев',
+      en: 'Nikolai Aleksandrovich Yakovlev',
+    },
+    result: {
+      ru: 'Поиска по имени не нашли, есть только форма заявки',
+      en: 'No search by name was found, only a request form',
+    },
+    left: {
+      ru: 'Заявку не отправляли',
+      en: 'No request has been sent',
+    },
+    link: 'https://orynai.kz/search',
+    date: '2026-12-29',
+  },
+]

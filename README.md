@@ -59,7 +59,8 @@ Each tree has a folder in `src/trees` with its content, apart from the markup. O
 | `map.ts` | Places and routes on the map |
 | `scans.ts` | Photos and scans |
 | `evidence.ts` | Why each family link is believed, and how certain it is |
-| `notes.ts` | Questions, doubts and unsuccessful searches |
+| `notes.ts` | Questions and doubts |
+| `searches.ts` | Where we have searched, what turned up and what is left. Check it before a new search |
 | `sources.ts` | Sources, each under a permanent name |
 
 Everything is referred to through enums, such as `PersonId.Ivan` or `SourceId.Reg1908Marriage2`, so a typo fails the build. The number of a source on the page is worked out from the order in `sources.ts`. `tests/enums.test.ts` keeps plain strings out of types and comparisons.
