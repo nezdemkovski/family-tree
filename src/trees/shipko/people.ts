@@ -495,8 +495,8 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Male,
     family: Family.Lebedev,
     text: {
-      ru: 'Известен по отчеству и девичьей фамилии дочери. Большинство Живжиров в метриках происходят из села Бересняги под Каневом.',
-      en: 'Known from his daughter’s patronymic and maiden name. Most of the Zhivzhirs in parish registers come from the village of Beresnyagi near Kanev.',
+      ru: `Известен по отчеству и девичьей фамилии дочерей. По рассказу семьи, в семье родилось 13 детей, но большинство умерли маленькими. Выросли трое: [Мария](${PersonId.Maria}), [Прасковья](${PersonId.Praskovya}) и брат, который уехал в Петербург, его имя забыто. У Марии был дядя [Трофим](${OutsiderId.Trofim}) из Краснодара. Большинство Живжиров в метриках происходят из села Бересняги под Каневом.`,
+      en: `Known from his daughters’ patronymic and maiden name. According to the family, there were 13 children, but most died young. Three grew up: [Maria](${PersonId.Maria}), [Praskovya](${PersonId.Praskovya}) and a brother who moved to St Petersburg and whose name is forgotten. Maria had an uncle, [Trofim](${OutsiderId.Trofim}), in Krasnodar. Most of the Zhivzhirs in parish registers come from the village of Beresnyagi near Kanev.`,
     },
     sources: [SourceId.FamilyAccount, SourceId.IndexZhivzhir],
   },
@@ -625,16 +625,50 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     },
     sources: [SourceId.FamilyAccount],
   },
-  [PersonId.FyodorZaryankin]: {
-    name: { ru: 'Фёдор Зарянкин', en: 'Fyodor Zaryankin' },
-    short: { ru: 'Фёдор Зарянкин', en: 'Fyodor Zaryankin' },
+  [PersonId.ArsentyZaryankin]: {
+    name: { ru: 'Арсентий Зарянкин', en: 'Arsenty Zaryankin' },
     life: {},
     sex: Sex.Male,
     family: Family.Zaryankin,
     text: {
-      ru: 'По данным семьи, похоронен в деревне Бель, там же похоронен его отец. В документах Зарянкины часто встречаются в Бели Дубровенского района Витебской области.',
-      en: 'According to the family, he is buried in the village of Bel, where his father is buried too. In documents the Zaryankins often appear in Bel, Dubrovno district, Vitebsk region.',
+      ru: `Известен по отчеству [Евгения](${PersonId.EvgenyZaryankin}). Возможно, это [Арсен Ипатович Зарянкин](${OutsiderId.ArsenIpatovich}) из деревни Бель, 1895 года рождения, но родство не доказано.`,
+      en: `Known from the patronymic of [Evgeny](${PersonId.EvgenyZaryankin}). He may be [Arsen Ipatovich Zaryankin](${OutsiderId.ArsenIpatovich}) of the village of Bel, born in 1895, but the kinship is not proven.`,
     },
+    sources: [SourceId.FamilyAccount, SourceId.ArsenLosses],
+  },
+  [PersonId.EvgenyZaryankin]: {
+    name: { ru: 'Евгений Арсентьевич Зарянкин', en: 'Evgeny Arsentyevich Zaryankin' },
+    life: {},
+    sex: Sex.Male,
+    family: Family.Zaryankin,
+    text: {
+      ru: `Отец [Фёдора](${PersonId.FyodorZaryankin}), муж [Софьи](${PersonId.SofyaZaryankina}). По данным семьи, похоронен в деревне Бель. Дату рождения предстоит найти.`,
+      en: `Father of [Fyodor](${PersonId.FyodorZaryankin}), husband of [Sofya](${PersonId.SofyaZaryankina}). According to the family, he is buried in the village of Bel. His date of birth has yet to be found.`,
+    },
+    sources: [SourceId.FamilyAccount],
+  },
+  [PersonId.SofyaZaryankina]: {
+    name: { ru: 'Софья Зарянкина', en: 'Sofya Zaryankina' },
+    life: {},
+    sex: Sex.Female,
+    family: Family.Zaryankin,
+    text: {
+      ru: `Жена [Евгения](${PersonId.EvgenyZaryankin}). Отчество и девичью фамилию предстоит найти.`,
+      en: `Wife of [Evgeny](${PersonId.EvgenyZaryankin}). Her patronymic and maiden name have yet to be found.`,
+    },
+    sources: [SourceId.FamilyAccount],
+  },
+  [PersonId.FyodorZaryankin]: {
+    name: { ru: 'Фёдор Евгеньевич Зарянкин', en: 'Fyodor Evgenyevich Zaryankin' },
+    short: { ru: 'Фёдор Зарянкин', en: 'Fyodor Zaryankin' },
+    life: { birth: '1952/1954' },
+    sex: Sex.Male,
+    family: Family.Zaryankin,
+    text: {
+      ru: `Сын [Евгения](${PersonId.EvgenyZaryankin}) и [Софьи](${PersonId.SofyaZaryankina}). По данным семьи, родился в Белоруссии, вероятно, в августе 1952, 1953 или 1954 года. Похоронен в деревне Бель, там же похоронен его отец. В документах Зарянкины часто встречаются в Бели Дубровенского района Витебской области.`,
+      en: `Son of [Evgeny](${PersonId.EvgenyZaryankin}) and [Sofya](${PersonId.SofyaZaryankina}). According to the family, he was born in Belarus, probably in August of 1952, 1953 or 1954. He is buried in the village of Bel, where his father is buried too. In documents the Zaryankins often appear in Bel, Dubrovno district, Vitebsk region.`,
+    },
+    lifeSources: { [LifeEventKind.Birth]: [SourceId.FamilyAccount] },
     sources: [SourceId.FamilyAccount, SourceId.ArsenLosses, SourceId.BelRadzima],
   },
   [PersonId.Elena]: {
@@ -701,6 +735,8 @@ export const unions: Union<PersonId>[] = [
   { parents: [PersonId.Andrey, PersonId.Natalya], children: [PersonId.Ekaterina] },
   { parents: [PersonId.Anatoly, PersonId.Alla], children: [PersonId.Andrey] },
   { parents: [PersonId.FyodorZaryankin, PersonId.Elena], children: [PersonId.Natalya] },
+  { parents: [PersonId.EvgenyZaryankin, PersonId.SofyaZaryankina], children: [PersonId.FyodorZaryankin] },
+  { parents: [PersonId.ArsentyZaryankin], children: [PersonId.EvgenyZaryankin] },
   {
     parents: [PersonId.Leonid, PersonId.Tamara],
     children: [PersonId.EvgenyLeonidovich, PersonId.Anatoly, PersonId.LyudmilaLeonidovna],

@@ -20,12 +20,12 @@ export const questions: Both[] = [
     en: `Does the family know of [Tamara](${PersonId.Tamara})’s brothers and sisters: [Ekaterina](${PersonId.Ekaterina1909}), [Nadezhda](${PersonId.Nadezhda}), [Maria](${PersonId.Maria1912}), [Aleksandr](${PersonId.Aleksandr}), [Nikolay](${PersonId.Nikolay1915}) and Vasily?`,
   },
   {
-    ru: `Как звали отца [Фёдора Зарянкина](${PersonId.FyodorZaryankin})? Сохранились ли фотографии могил в деревне Бель?`,
-    en: `What was the name of [Fyodor Zaryankin](${PersonId.FyodorZaryankin})’s father? Are there any photographs of the graves in the village of Bel?`,
+    ru: `Когда родились [Фёдор](${PersonId.FyodorZaryankin}) и [Евгений](${PersonId.EvgenyZaryankin}) Зарянкины? Какими были отчество и девичья фамилия [Софьи](${PersonId.SofyaZaryankina})? Погиб ли отец Евгения на войне? Сохранились ли фотографии могил в деревне Бель?`,
+    en: `When were [Fyodor](${PersonId.FyodorZaryankin}) and [Evgeny](${PersonId.EvgenyZaryankin}) Zaryankin born? What were [Sofya](${PersonId.SofyaZaryankina})’s patronymic and maiden name? Was Evgeny’s father killed in the war? Are there any photographs of the graves in the village of Bel?`,
   },
   {
-    ru: `Был ли у [Марии Живжир](${PersonId.Maria}) старший брат [Алексей](${OutsiderId.AlekseyZhivzhir})? Как звали её мать?`,
-    en: `Did [Maria Zhivzhir](${PersonId.Maria}) have an elder brother, [Aleksey](${OutsiderId.AlekseyZhivzhir})? What was her mother’s name?`,
+    ru: `Как звали брата [Марии Живжир](${PersonId.Maria}), который уехал в Петербург? Не [Алексей](${OutsiderId.AlekseyZhivzhir}) ли это? Как звали их мать? По чьей линии был дядя [Трофим](${OutsiderId.Trofim}) из Краснодара?`,
+    en: `What was the name of [Maria Zhivzhir](${PersonId.Maria})’s brother who moved to St Petersburg? Could he be [Aleksey](${OutsiderId.AlekseyZhivzhir})? What was their mother’s name? On which side was uncle [Trofim](${OutsiderId.Trofim}) of Krasnodar?`,
   },
   {
     ru: `Какими были отчество, год и место рождения [Дмитрия Лебедева](${PersonId.DmitryLebedev})? Где и когда он женился на [Марии](${PersonId.Maria}) и сохранилось ли свидетельство о браке или разводе?`,

@@ -87,6 +87,28 @@ export const evidence: EvidenceData<Ids>[] = [
   },
   {
     kind: ClaimKind.Parents,
+    parents: [PersonId.EvgenyZaryankin, PersonId.SofyaZaryankina],
+    child: PersonId.FyodorZaryankin,
+    reason: {
+      ru: `По рассказу семьи, отчество [Фёдора](${PersonId.FyodorZaryankin}) согласуется. [Софья](${PersonId.SofyaZaryankina}) названа женой его отца.`,
+      en: `From the family account. [Fyodor](${PersonId.FyodorZaryankin})’s patronymic agrees with it. [Sofya](${PersonId.SofyaZaryankina}) is named as his father’s wife.`,
+    },
+    status: Status.Family,
+    sources: [SourceId.FamilyAccount],
+  },
+  {
+    kind: ClaimKind.Parents,
+    parents: [PersonId.ArsentyZaryankin],
+    child: PersonId.EvgenyZaryankin,
+    reason: {
+      ru: `Имя отца взято из отчества [Евгения](${PersonId.EvgenyZaryankin}), которое назвала семья.`,
+      en: `The father’s first name is taken from [Evgeny](${PersonId.EvgenyZaryankin})’s patronymic, given by the family.`,
+    },
+    status: Status.Family,
+    sources: [SourceId.FamilyAccount],
+  },
+  {
+    kind: ClaimKind.Parents,
     parents: [PersonId.DmitryLebedev, PersonId.Maria],
     child: PersonId.Elena,
     reason: {
@@ -494,10 +516,22 @@ export const evidence: EvidenceData<Ids>[] = [
       en: `[Aleksey Zhivzhir](${OutsiderId.AlekseyZhivzhir}) (1912) ↔ [Maria](${PersonId.Maria})`,
     },
     reason: {
-      ru: 'Редкая фамилия, то же отчество Ефремович и тот же район Кубани. Возможно, старший брат.',
-      en: 'A rare surname, the same patronymic Efremovich and the same district of the Kuban region. Possibly an elder brother.',
+      ru: 'Редкая фамилия, то же отчество Ефремович и тот же район Кубани. Возможно, старший брат, тот самый, что уехал в Петербург.',
+      en: 'A rare surname, the same patronymic Efremovich and the same district of the Kuban region. Possibly an elder brother, the one who moved to St Petersburg.',
     },
     status: Status.Hypothesis,
     sources: [SourceId.AlekseyZhivzhir],
+  },
+  {
+    title: {
+      ru: `[Арсен Ипатович Зарянкин](${OutsiderId.ArsenIpatovich}) (1895) ↔ [Арсентий](${PersonId.ArsentyZaryankin})`,
+      en: `[Arsen Ipatovich Zaryankin](${OutsiderId.ArsenIpatovich}) (1895) ↔ [Arsenty](${PersonId.ArsentyZaryankin})`,
+    },
+    reason: {
+      ru: `Фамилия, имя и деревня Бель совпадают, по возрасту он мог быть отцом [Евгения](${PersonId.EvgenyZaryankin}). Но в Бели жило много Зарянкиных, а документа о семье пока нет.`,
+      en: `The surname, the first name and the village of Bel agree, and by age he could be the father of [Evgeny](${PersonId.EvgenyZaryankin}). But many Zaryankins lived in Bel, and no document about the family has been found yet.`,
+    },
+    status: Status.Hypothesis,
+    sources: [SourceId.ArsenLosses, SourceId.FamilyAccount],
   },
 ]
