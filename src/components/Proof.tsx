@@ -1,6 +1,7 @@
 import { Status } from 'family-engine'
 import { useState } from 'react'
 import { Section, ui } from '../i18n/ui'
+import { firstMentions } from '../lib/personLinks'
 import { useTree } from '../tree/tree'
 import { LinkedText } from './LinkedText'
 import { Row, Table } from './Table'
@@ -27,6 +28,7 @@ const groups: Record<Exclude<Filter, Filter.All>, Status[]> = {
 export function Proof() {
   const { relations } = useTree()
   const [filter, setFilter] = useState<Filter>(Filter.All)
+  const first = firstMentions()
   return (
     <section id={Section.Proof} className="band">
       <div className="content">
@@ -39,9 +41,9 @@ export function Proof() {
               <Row
                 key={r.title}
                 cells={[
-                  <LinkedText text={r.title} />,
+                  <LinkedText text={first(r.title)} />,
                   <>
-                    <LinkedText text={r.reason} />
+                    <LinkedText text={first(r.reason)} />
                     <Refs ids={r.sources} />
                   </>,
                   <Tag status={r.status} />,

@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Section, ui } from '../i18n/ui'
 import { buds, flowers, patternPath } from '../lib/embroidery'
 import { MAP_CELL, MAP_COLS, MAP_ROWS, MapView, toCell, type MapEdges } from '../lib/geo'
+import { firstMentions } from '../lib/personLinks'
 import { useTree, type FamilyTree } from '../tree/tree'
 import { Side, type Place } from '../tree/types'
 import { LinkedText } from './LinkedText'
@@ -228,7 +229,7 @@ function PlaceInfo({ place }: { place: Place }) {
       </div>
       <div>
         <p>
-          <LinkedText text={place.text} />
+          <LinkedText text={firstMentions()(place.text)} />
           <Refs ids={place.sources} />
         </p>
         <div className="mt-4 flex flex-wrap gap-2">

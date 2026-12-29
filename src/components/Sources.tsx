@@ -1,4 +1,5 @@
 import { Section, ui } from '../i18n/ui'
+import { firstMentions } from '../lib/personLinks'
 import { useTree, type FamilyTree } from '../tree/tree'
 import { SourceList, SourceText } from './ui'
 
@@ -15,6 +16,7 @@ async function download(tree: FamilyTree) {
 export function Sources() {
   const tree = useTree()
   const { sources, sourceIds } = tree
+  const first = firstMentions()
   return (
     <section id={Section.Sources} className="band">
       <div className="content">
@@ -26,7 +28,7 @@ export function Sources() {
               id={`${SourceList.Page}-${id}`}
               className="break-inside-avoid py-1.5 pl-1 target:bg-sun target:text-[#1c1719]"
             >
-              <SourceText source={sources[id]} />
+              <SourceText text={first(sources[id].text)} links={sources[id].links} />
             </li>
           ))}
         </ol>

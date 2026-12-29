@@ -20,3 +20,17 @@ export function piecesOf(text: string): Piece[] {
 
 /** The same text without links, for places that cannot show them. */
 export const withoutLinks = (text: string) => text.replace(link, '$1')
+
+/**
+ * Keeps the link only where a person is named for the first time. Make one for a part of the page
+ * in each render, and pass the texts in the order in which they are read.
+ */
+export function firstMentions() {
+  const seen = new Set<string>()
+  return (text: string) =>
+    text.replace(link, (whole, name: string, person: string) => {
+      if (seen.has(person)) return name
+      seen.add(person)
+      return whole
+    })
+}

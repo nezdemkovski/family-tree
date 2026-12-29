@@ -39,11 +39,11 @@ export function Refs({ ids, list = SourceList.Page }: { ids: string[]; list?: So
   ))
 }
 
-export function SourceText({ source }: { source: Source }) {
+export function SourceText({ text, links }: Source) {
   return (
     <>
-      <LinkedText text={source.text} />
-      {source.links.map((l) => (
+      <LinkedText text={text} />
+      {links.map((l) => (
         <a
           key={l.href}
           href={l.href}

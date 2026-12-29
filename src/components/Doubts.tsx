@@ -1,4 +1,5 @@
 import { Section, ui } from '../i18n/ui'
+import { firstMentions } from '../lib/personLinks'
 import { useTree } from '../tree/tree'
 import { LinkedText } from './LinkedText'
 import { Row, Table } from './Table'
@@ -6,6 +7,9 @@ import { Refs } from './ui'
 
 export function Doubts() {
   const { doubts, searches } = useTree()
+  const first = firstMentions()
+  // folded under a heading of its own
+  const firstInSearches = firstMentions()
   return (
     <section id={Section.Doubts} className="band">
       <div className="content">
@@ -14,9 +18,9 @@ export function Doubts() {
           {doubts.map((d) => (
             <li key={d.title} className="break-inside-avoid border-t border-line py-[13px]">
               <b>
-                <LinkedText text={d.title} />
+                <LinkedText text={first(d.title)} />
               </b>{' '}
-              <LinkedText text={d.text} />
+              <LinkedText text={first(d.text)} />
               <Refs ids={d.sources} />
             </li>
           ))}
@@ -44,12 +48,12 @@ export function Doubts() {
                   ) : (
                     s.where
                   ),
-                  <LinkedText text={s.what} />,
+                  <LinkedText text={firstInSearches(s.what)} />,
                   <>
-                    <LinkedText text={s.result} />
+                    <LinkedText text={firstInSearches(s.result)} />
                     {s.left && (
                       <p className="mt-1.5 text-soft">
-                        <b>{ui.doubts.left}</b> <LinkedText text={s.left} />
+                        <b>{ui.doubts.left}</b> <LinkedText text={firstInSearches(s.left)} />
                       </p>
                     )}
                   </>,

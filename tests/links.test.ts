@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { piecesOf, withoutLinks } from '../src/lib/personLinks'
+import { firstMentions, piecesOf, withoutLinks } from '../src/lib/personLinks'
 import { createTree } from '../src/tree/tree'
 import { gedcomOf } from '../src/tree/gedcom'
 import { trees } from './trees'
@@ -17,6 +17,15 @@ test('a text is cut at its links', () => {
 })
 test('brackets of a record are not a link', () => {
   expect(piecesOf('«Скрынычен[ко]» (Skrynychen[ko])')).toEqual([{ text: '«Скрынычен[ко]» (Skrynychen[ko])' }])
+})
+
+test('only the first mention of a person is a link', () => {
+  const first = firstMentions()
+  expect(first('[Иван](ivan) и [Пелагея](pelageya), сын [Ивана](ivan)')).toBe(
+    '[Иван](ivan) и [Пелагея](pelageya), сын Ивана',
+  )
+  expect(first('[Родион](rodion), сын [Пелагеи](pelageya)')).toBe('[Родион](rodion), сын Пелагеи')
+  expect(firstMentions()('[Иван](ivan)')).toBe('[Иван](ivan)')
 })
 
 /** These are shown as plain text: in headings, buttons, labels of pictures and on the map. */

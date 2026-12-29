@@ -1,10 +1,12 @@
 import { Section, ui } from '../i18n/ui'
+import { firstMentions } from '../lib/personLinks'
 import { scanAlt } from '../lib/scans'
 import { useTree } from '../tree/tree'
 import { LinkedText } from './LinkedText'
 
 export function Stories({ onScan }: { onScan: (index: number) => void }) {
   const { families, scans, stories, scanUrl } = useTree()
+  const first = firstMentions()
   return (
     <div id={Section.Stories}>
       {stories.map((story) => {
@@ -16,7 +18,7 @@ export function Stories({ onScan }: { onScan: (index: number) => void }) {
               <div>
                 <h2 className="heading">{story.title}</h2>
                 <p className="mt-[18px] text-[clamp(20px,2.3vw,27px)] leading-[1.35]">
-                  <LinkedText text={story.lead} />
+                  <LinkedText text={first(story.lead)} />
                 </p>
                 <figure className="mt-7">
                   <button
@@ -28,7 +30,7 @@ export function Stories({ onScan }: { onScan: (index: number) => void }) {
                     <img src={scanUrl(scan.file)} alt={scanAlt(scan)} className="w-full" />
                   </button>
                   <figcaption className="mt-2 text-sm opacity-90">
-                    {scan.year}. <LinkedText text={scan.caption} />
+                    {scan.year}. <LinkedText text={first(scan.caption)} />
                   </figcaption>
                 </figure>
               </div>
@@ -40,7 +42,7 @@ export function Stories({ onScan }: { onScan: (index: number) => void }) {
                   >
                     <b className="font-display text-[21px] leading-tight font-normal">{step.year}</b>
                     <span>
-                      <LinkedText text={step.text} />
+                      <LinkedText text={first(step.text)} />
                     </span>
                   </li>
                 ))}

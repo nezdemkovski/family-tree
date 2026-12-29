@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Section, ui } from '../i18n/ui'
-import { withoutLinks } from '../lib/personLinks'
+import { firstMentions, withoutLinks } from '../lib/personLinks'
 import { useStoredList } from '../lib/useStoredList'
 import { useTree } from '../tree/tree'
 import { LinkedText } from './LinkedText'
@@ -23,6 +23,7 @@ export function Ask() {
     }
   }
 
+  const first = firstMentions()
   return (
     <section id={Section.Ask} className="band">
       <div className="content grid gap-x-16 gap-y-9 min-[821px]:grid-cols-[1.2fr_1fr]">
@@ -43,7 +44,7 @@ export function Ask() {
                 className="peer size-6 accent-red"
               />
               <span className="peer-checked:text-soft peer-checked:line-through">
-                <LinkedText text={q.text} />
+                <LinkedText text={first(q.text)} />
               </span>
             </label>
           ))}
@@ -67,7 +68,7 @@ export function Ask() {
                     {t.link.label}
                   </a>
                 )}{' '}
-                <LinkedText text={t.text} />
+                <LinkedText text={first(t.text)} />
               </li>
             ))}
           </ul>

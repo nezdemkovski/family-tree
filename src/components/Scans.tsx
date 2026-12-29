@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Section, ui } from '../i18n/ui'
 import { AnyFamily, familyFilters } from '../lib/filters'
+import { firstMentions } from '../lib/personLinks'
 import { scanAlt, scanTitle } from '../lib/scans'
 import { useTree } from '../tree/tree'
 import { LinkedText } from './LinkedText'
@@ -16,6 +17,7 @@ export function Scans({ onScan }: { onScan: (index: number) => void }) {
   const photos = shown.filter(({ scan }) => scan.kind)
   const papers = shown.filter(({ scan }) => !scan.kind)
 
+  const first = firstMentions()
   const tile = ({ scan, index }: (typeof all)[number]) => (
     <div key={scan.file}>
       <button type="button" onClick={() => onScan(index)} className="group block w-full text-start">
@@ -32,7 +34,7 @@ export function Scans({ onScan }: { onScan: (index: number) => void }) {
         <b className="mt-3 block font-display text-xl leading-tight font-normal">{scanTitle(scan)}</b>
       </button>
       <p className="text-[15px] text-soft">
-        <LinkedText text={scan.caption} />
+        <LinkedText text={first(scan.caption)} />
       </p>
     </div>
   )

@@ -1,5 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { ui } from '../i18n/ui'
+import { firstMentions } from '../lib/personLinks'
 import { scanAlt } from '../lib/scans'
 import { useTree } from '../tree/tree'
 import { ScanKind } from '../tree/types'
@@ -53,6 +54,7 @@ export function PersonDialog({ id, onScan, onClose }: Props) {
   const portrait = own.find((s) => s.kind === ScanKind.Portrait)
   const papers = own.filter((s) => s !== portrait)
 
+  const first = firstMentions()
   return (
     <dialog
       ref={ref}
@@ -96,7 +98,7 @@ export function PersonDialog({ id, onScan, onClose }: Props) {
           </p>
         )}
         <p>
-          <LinkedText text={p.text} except={id} />
+          <LinkedText text={first(p.text)} except={id} />
         </p>
       </Part>
       {kin.length > 0 && (
@@ -120,7 +122,7 @@ export function PersonDialog({ id, onScan, onClose }: Props) {
               <li key={e.year + e.text} className="grid grid-cols-[54px_1fr] gap-x-3 py-3">
                 <b className={`font-display text-xl leading-[1.2] font-normal ${families[p.family].text}`}>{e.year}</b>
                 <span>
-                  <LinkedText text={e.text} except={id} />
+                  <LinkedText text={first(e.text)} except={id} />
                   <Refs ids={e.sources} list={SourceList.Card} />
                   {e.day && <small className="block text-sm text-soft">{e.day}</small>}
                 </span>
@@ -143,7 +145,7 @@ export function PersonDialog({ id, onScan, onClose }: Props) {
                 </button>
                 <figcaption className="mt-1.5 text-sm text-soft">
                   {s.year && `${s.year}. `}
-                  <LinkedText text={s.caption} except={id} />
+                  <LinkedText text={first(s.caption)} except={id} />
                 </figcaption>
               </figure>
             ))}
@@ -159,7 +161,7 @@ export function PersonDialog({ id, onScan, onClose }: Props) {
                 id={`${SourceList.Card}-${n}`}
                 className="scroll-mt-14 py-3 target:bg-sun target:text-[#1c1719]"
               >
-                [{sourceIds.indexOf(n) + 1}] <SourceText source={sources[n]} />
+                [{sourceIds.indexOf(n) + 1}] <SourceText text={first(sources[n].text)} links={sources[n].links} />
               </li>
             ))}
           </ul>

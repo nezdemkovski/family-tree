@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { ui } from '../i18n/ui'
 import { scanAlt, scanTitle } from '../lib/scans'
+import { firstMentions } from '../lib/personLinks'
 import { useTree } from '../tree/tree'
 import { LinkedText } from './LinkedText'
 import { SourceText } from './ui'
@@ -38,6 +39,7 @@ export function ScanDialog({ index, onChange, onClose }: Props) {
   const button =
     'min-h-11 grow rounded-[3px] border-[1.5px] border-white/40 px-[9px] py-2 text-sm font-semibold sm:grow-0 sm:px-3.5 sm:text-base'
 
+  const first = firstMentions()
   return (
     <dialog
       ref={ref}
@@ -82,9 +84,9 @@ export function ScanDialog({ index, onChange, onClose }: Props) {
         />
       </div>
       <p className="max-w-[90ch] px-[18px] pt-3.5 pb-5">
-        <b>{scanTitle(scan)}.</b> <LinkedText text={scan.caption} />
+        <b>{scanTitle(scan)}.</b> <LinkedText text={first(scan.caption)} />
         <br />
-        <SourceText source={sources[scan.source]} />
+        <SourceText text={first(sources[scan.source].text)} links={sources[scan.source].links} />
       </p>
     </dialog>
   )
