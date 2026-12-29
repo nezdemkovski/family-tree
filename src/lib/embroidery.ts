@@ -13,7 +13,7 @@ const RIGHT = Math.max(...everyone.map((p) => p.x)) + 7
 
 /** The cloth grows with the people on it, so another side of the family can go left or right. */
 export const TREE_WIDTH = (RIGHT - LEFT) * CELL
-export const TREE_HEIGHT = (root.generation * ROW + 28) * CELL
+export const TREE_HEIGHT = (root.generation * ROW + 31) * CELL
 /** Column of a person on the cloth, in stitches. */
 export const columnOf = (p: Person) => p.x - LEFT
 
@@ -112,7 +112,7 @@ function embroider() {
     const size = pattern.length
     sewPattern(blooms[p.family], pattern, columnOf(p) - (size >> 1), p.generation * ROW + 9 - size)
   }
-  sewPattern(blooms[root.family], vase, columnOf(root) - 7, root.generation * ROW + 17)
+  sewPattern(blooms[root.family], vase, columnOf(root) - 7, root.generation * ROW + 20)
 
   for (const { parents, children } of unions) {
     const branchY = getPerson(parents[0]).generation * ROW + 21

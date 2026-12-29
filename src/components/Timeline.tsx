@@ -8,10 +8,8 @@ export function Timeline() {
   return (
     <section id="years" className="band">
       <div className="content">
-        <SectionHead title="Двести с лишним лет по датам">
-          Даты до февраля 1918 года по старому стилю. Для 1908 года прибавляй 13 дней.
-        </SectionHead>
-        <Chips label="Чьи события" options={familyFilters} value={family} onChange={setFamily} />
+        <SectionHead title="Хронология">Даты до февраля 1918 года приведены по старому стилю.</SectionHead>
+        <Chips label="События семьи" options={familyFilters} value={family} onChange={setFamily} />
         <ul className="mt-[22px] gap-x-14 min-[821px]:columns-2">
           {events
             .filter((e) => family === 'all' || e.family === family)

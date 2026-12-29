@@ -7,7 +7,7 @@ export type Status = 'ok' | 'doc' | 'fam' | 'maybe' | 'hyp' | 'open'
 
 export type Person = {
   name: string
-  years: string
+  years?: string
   family: Family
   x: number
   generation: number

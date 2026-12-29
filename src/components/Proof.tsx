@@ -17,12 +17,12 @@ export function Proof() {
   return (
     <section id="proof" className="band">
       <div className="content">
-        <SectionHead title="На чём держится каждая связь">
-          «Подтверждено»: сходятся несколько независимых источников. «Документ»: прямо написано в одном. «Вероятно»:
-          хорошая версия, собранная по косвенным признакам.
+        <SectionHead title="Доказательства родства">
+          «Подтверждено»: совпадают несколько независимых источников. «Документ»: родство прямо указано в одном
+          источнике. «Вероятно»: вывод сделан по косвенным признакам.
         </SectionHead>
-        <Chips label="Надёжность" options={filters} value={filter} onChange={setFilter} />
-        <Table heads={['Связь', 'Почему так думаем', 'Надёжность']}>
+        <Chips label="Степень надёжности" options={filters} value={filter} onChange={setFilter} />
+        <Table heads={['Связь', 'Основание', 'Надёжность']}>
           {relations
             .filter((r) => filter === 'all' || groups[filter].includes(r.status))
             .map((r) => (

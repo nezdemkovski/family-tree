@@ -7,7 +7,7 @@ import { faceUrl } from '../lib/scans'
 import { Chips } from './ui'
 
 const legend = [
-  { pattern: flowers.sure, label: 'известно точно' },
+  { pattern: flowers.sure, label: 'подтверждено' },
   { pattern: flowers.likely, label: 'вероятно' },
   { pattern: flowers.guess, label: 'предположение' },
 ]
@@ -31,11 +31,11 @@ export function Tree({ onPerson }: { onPerson: (id: PersonId) => void }) {
         id="tree"
         className="gutter grid items-end gap-x-12 gap-y-5 pt-[clamp(24px,4vw,44px)] pb-[22px] min-[821px]:grid-cols-[1.25fr_1fr]"
       >
-        <h1 className="text-[clamp(34px,5vw,52px)]">Моя семья</h1>
+        <h1 className="text-[clamp(34px,5vw,52px)]">Семейное древо Нездемковских</h1>
         <div>
           <p className="max-w-[56ch]">
-            Дерево растёт от меня вверх. Сейчас на нём мамина сторона: Скриницы, Нездемковские и Сероокие, по документам
-            с 1794 года. Нажми на цветок: откроются человек, его сканы и то, на чём держится связь.
+            Родословная составлена по архивным документам с 1794 года. Сейчас представлена материнская линия: Скриницы,
+            Нездемковские и Сероокие. Нажмите на цветок, чтобы открыть биографию, документы и источники.
           </p>
           <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-soft">
             {legend.map(({ pattern, label }) => (
@@ -62,7 +62,7 @@ export function Tree({ onPerson }: { onPerson: (id: PersonId) => void }) {
           <option value="">Найти человека</option>
           {byName.map((id) => (
             <option key={id} value={id}>
-              {getPerson(id).name}, {getPerson(id).years}
+              {[getPerson(id).name, getPerson(id).years].filter(Boolean).join(', ')}
             </option>
           ))}
         </select>
@@ -72,7 +72,7 @@ export function Tree({ onPerson }: { onPerson: (id: PersonId) => void }) {
         ref={cloth}
         tabIndex={0}
         role="region"
-        aria-label="Семейное дерево, прокручивается вбок"
+        aria-label="Семейное древо, прокручивается вбок"
         className="aida overflow-x-auto border-y border-line"
       >
         <div className="relative mx-auto mt-3.5" style={{ width: TREE_WIDTH, height: TREE_HEIGHT }}>
@@ -97,7 +97,7 @@ export function Tree({ onPerson }: { onPerson: (id: PersonId) => void }) {
                 type="button"
                 onClick={() => onPerson(id)}
                 style={{ left: (columnOf(p) + 0.5) * CELL, top: p.generation * ROW * CELL }}
-                className={`group absolute w-[104px] -translate-x-1/2 rounded-md pt-[66px] text-center leading-[1.22] transition-opacity duration-250 ${p.generation >= getPerson(rootId).generation - 1 ? 'text-base' : `text-[13px] ${dim(p.family)}`}`}
+                className={`group absolute -translate-x-1/2 rounded-md pt-[66px] text-center leading-[1.22] transition-opacity duration-250 ${p.generation >= getPerson(rootId).generation - 1 ? 'w-[136px] text-base' : `w-[104px] text-[13px] ${dim(p.family)}`}`}
               >
                 {face && (
                   <img
@@ -109,7 +109,7 @@ export function Tree({ onPerson }: { onPerson: (id: PersonId) => void }) {
                 <b className="block bg-linen font-semibold underline-offset-3 group-hover:underline group-hover:decoration-2">
                   {p.name}
                 </b>
-                <span className="block bg-linen text-soft">{p.years}</span>
+                {p.years && <span className="block bg-linen text-soft">{p.years}</span>}
               </button>
             )
           })}

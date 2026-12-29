@@ -12,7 +12,7 @@ export function Ask() {
       await navigator.clipboard.writeText(left.map((q, i) => `${i + 1}. ${q}`).join('\n'))
       setMessage('Скопировано')
     } catch {
-      setMessage('Не вышло скопировать, выдели текст вручную')
+      setMessage('Не удалось скопировать, выделите текст вручную')
     }
   }
 
@@ -20,9 +20,9 @@ export function Ask() {
     <section id="ask" className="band">
       <div className="content grid gap-x-16 gap-y-9 min-[821px]:grid-cols-[1.2fr_1fr]">
         <div>
-          <h2 className="heading">Что спросить у мамы</h2>
+          <h2 className="heading">Вопросы для уточнения</h2>
           <p className="mt-3.5 mb-[18px] text-soft">
-            Первый вопрос сейчас важнее всех архивов. Отметки хранятся только в этом браузере.
+            Сведения, которые могли сохраниться в семье. Отметки хранятся только в этом браузере.
           </p>
           {questions.map((q, i) => (
             <label key={q} className="grid cursor-pointer grid-cols-[28px_1fr] gap-3 border-t border-line py-3.5">
@@ -46,7 +46,7 @@ export function Ask() {
           <span role="status">{message}</span>
         </div>
         <div>
-          <h3 className="text-[22px] leading-tight">Какие документы могут решить спорное</h3>
+          <h3 className="text-[22px] leading-tight">Документы, которые предстоит запросить</h3>
           <ul className="mt-[18px]">
             {todos.map((t) => (
               <li key={t.title} className="border-t border-line py-3.5">

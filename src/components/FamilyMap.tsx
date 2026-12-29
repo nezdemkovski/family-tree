@@ -10,7 +10,7 @@ import { Chips, Refs, SectionHead } from './ui'
 
 const WIDTH = MAP_COLS * MAP_CELL
 const HEIGHT = MAP_ROWS * MAP_CELL
-const viewNames: Record<MapView, string> = { home: 'Родные места', far: 'Весь путь' }
+const viewNames: Record<MapView, string> = { home: 'Родные места', far: 'Все места' }
 const sides = {
   left: 'right-full mr-1 text-end',
   right: 'left-full ml-1 text-start',
@@ -75,9 +75,9 @@ export function FamilyMap({ onPerson }: { onPerson: (id: PersonId) => void }) {
     <section id="map" className="pt-[clamp(40px,6vw,80px)]">
       <div className="gutter pb-5">
         <div className="content">
-          <SectionHead title="Где всё это было">
-            Нажми на цветок, чтобы узнать, что связывает место с семьёй. Стежки между местами показывают, кто откуда и
-            куда попал, сама линия условная. Границы и названия стран современные.
+          <SectionHead title="География семьи">
+            Нажмите на цветок, чтобы узнать, как место связано с семьёй. Линии условные: они соединяют места, где жили и
+            служили члены семьи. Границы и названия стран современные.
           </SectionHead>
           <Chips label="Какая карта" options={viewNames} value={view} onChange={setView} />
         </div>
@@ -219,7 +219,7 @@ function PlaceInfo({ place, onPerson }: { place: Place; onPerson: (id: PersonId)
           rel="noreferrer"
           className="mt-2 inline-block underline underline-offset-3"
         >
-          Открыть на обычной карте
+          Открыть на карте OpenStreetMap
         </a>
       </div>
       <div>

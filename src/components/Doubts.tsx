@@ -6,7 +6,7 @@ export function Doubts() {
   return (
     <section id="doubts" className="band">
       <div className="content">
-        <h2 className="heading">Где источники спорят</h2>
+        <h2 className="heading">Расхождения в источниках</h2>
         <ul className="mt-[22px] gap-x-14 min-[821px]:columns-2">
           {doubts.map((d) => (
             <li key={d.title} className="break-inside-avoid border-t border-line py-[13px]">
@@ -15,8 +15,8 @@ export function Doubts() {
             </li>
           ))}
         </ul>
-        <h2 className="heading mt-16">Где уже искали</h2>
-        <Table heads={['Где', 'Кого или что', 'Чем кончилось']}>
+        <h2 className="heading mt-16">Результаты поисков</h2>
+        <Table heads={['Источник', 'Предмет поиска', 'Результат']}>
           {searches.map((s) => (
             <Row key={s.where} cells={[s.where, s.what, s.result]} />
           ))}

@@ -62,11 +62,16 @@ export function PersonDialog({ id, onPerson, onScan, onClose }: Props) {
         <h2 id="person-name" className="mt-2 text-[32px]">
           {p.name}
         </h2>
-        <p className="mt-1.5">{[p.years, p.role].filter(Boolean).join(' · ')}</p>
+        {(p.years || p.role) && <p className="mt-1.5">{[p.years, p.role].filter(Boolean).join(' · ')}</p>}
       </header>
       <Part>
         {portrait && (
-          <button type="button" onClick={() => onScan(portrait.index)} aria-label="Открыть фото" className="mb-5 block">
+          <button
+            type="button"
+            onClick={() => onScan(portrait.index)}
+            aria-label="Открыть фотографию"
+            className="mb-5 block"
+          >
             <img src={scanUrl(portrait.file)} alt={scanAlt(portrait)} className="max-h-[420px] max-w-full" />
           </button>
         )}
@@ -78,7 +83,7 @@ export function PersonDialog({ id, onPerson, onScan, onClose }: Props) {
         <p>{p.text}</p>
       </Part>
       {kin.length > 0 && (
-        <Part title="Родня">
+        <Part title="Родственники">
           <div className="flex flex-wrap gap-2">
             {kin.map((k) => (
               <button
@@ -95,7 +100,7 @@ export function PersonDialog({ id, onPerson, onScan, onClose }: Props) {
         </Part>
       )}
       {life.length > 0 && (
-        <Part title="По годам">
+        <Part title="Хронология">
           <ul>
             {life.map((e) => (
               <li key={e.year + e.text} className="py-[7px]">
@@ -106,7 +111,7 @@ export function PersonDialog({ id, onPerson, onScan, onClose }: Props) {
         </Part>
       )}
       {papers.length > 0 && (
-        <Part title="Сканы и фото">
+        <Part title="Документы и фотографии">
           <div className="grid gap-[18px]">
             {papers.map((s) => (
               <button key={s.file} type="button" onClick={() => onScan(s.index)} className="text-start">

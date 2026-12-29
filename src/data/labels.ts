@@ -27,7 +27,7 @@ export const familyIds = Object.keys(families) as Family[]
 export const statusNames: Record<Status, string> = {
   ok: 'Подтверждено',
   doc: 'Документ',
-  fam: 'Со слов мамы',
+  fam: 'Со слов матери',
   maybe: 'Вероятно',
   hyp: 'Предположение',
   open: 'Открытый вопрос',

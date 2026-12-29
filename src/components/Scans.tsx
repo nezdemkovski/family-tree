@@ -32,11 +32,11 @@ export function Scans({ onScan }: { onScan: (index: number) => void }) {
   return (
     <section id="scans" className="band">
       <div className="content">
-        <SectionHead title="Лица и записи">
-          Нажми, чтобы открыть целиком, потом ещё раз, чтобы приблизить. У многих записей можно посмотреть и всю
-          страницу книги. Стрелки листают.
+        <SectionHead title="Фотографии и документы">
+          Нажмите на изображение, чтобы открыть его, и ещё раз, чтобы увеличить. Для многих записей доступна вся
+          страница книги. Листать можно стрелками.
         </SectionHead>
-        <Chips label="Чьи сканы" options={familyFilters} value={family} onChange={setFamily} />
+        <Chips label="Документы семьи" options={familyFilters} value={family} onChange={setFamily} />
         {photos.length > 0 && (
           <div className="mt-6 grid grid-cols-2 items-start gap-x-4 gap-y-[30px] min-[601px]:grid-cols-3 min-[601px]:gap-x-8 min-[1000px]:grid-cols-5">
             {photos.map(tile)}

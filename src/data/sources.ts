@@ -30,7 +30,7 @@ export const sources: Source[] = [
     text: 'Таблички на памятниках Клавдии Павловны, Василия Яковлевича и Владимира Яковлевича, семейные фото 3 августа 2011 года.',
     links: [],
   },
-  { text: 'Рассказы мамы в пересказе, 2026 год.', links: [] },
+  { text: 'Рассказы Натальи Яковлевой, 2026 год.', links: [] },
   {
     text: '1891, рождение № 3 (муж.). Спр. 18, кадр 5.',
     links: [{ href: 'http://archium.krop.archives.gov.ua/file-viewer/507', label: 'archium.krop.archives.gov.ua' }],

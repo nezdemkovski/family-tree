@@ -56,7 +56,7 @@ export const events: FamilyEvent[] = [
   {
     year: '1842',
     date: '8 апреля',
-    text: 'Родился Иродион, возможно наш Родион',
+    text: 'Родился Иродион, возможно, Родион Иванович',
     family: 'skrynytsia',
     people: ['rodion', 'ivan', 'pelageya'],
   },
@@ -173,7 +173,7 @@ export const events: FamilyEvent[] = [
   {
     year: '1942',
     date: '17 марта',
-    text: 'Василия Нездемковского немцы угнали на работы',
+    text: 'Василий Нездемковский угнан немцами на принудительные работы',
     family: 'nezdemkovski',
     people: ['vasily'],
   },
