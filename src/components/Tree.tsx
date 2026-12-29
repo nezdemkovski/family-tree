@@ -15,8 +15,8 @@ import {
   TREE_WIDTH,
 } from '../lib/embroidery'
 import { faceUrl } from '../lib/scans'
-import { Chips, Select } from './ui'
-import { lang } from '../i18n'
+import { PersonSelect } from './PersonSelect'
+import { Chips } from './ui'
 import { ui } from '../i18n/ui'
 
 const filters = familyFilters(personIds.map(getPerson))
@@ -27,7 +27,6 @@ const legend = [
   { pattern: flowers.likely, label: ui.tree.likely },
   { pattern: flowers.guess, label: ui.tree.guess },
 ]
-const byName = personIds.toSorted((a, b) => getPerson(a).name.localeCompare(getPerson(b).name, lang))
 
 export function Tree({ onPerson }: { onPerson: (id: PersonId) => void }) {
   const [family, setFamily] = useState<FamilyFilter>('all')
@@ -65,20 +64,13 @@ export function Tree({ onPerson }: { onPerson: (id: PersonId) => void }) {
 
       <div className="gutter flex flex-wrap items-center gap-3 pb-4">
         <Chips label={ui.tree.filter} options={filters} value={family} onChange={setFamily} />
-        <Select
+        <PersonSelect
           id="find"
           aria-label={ui.tree.find}
-          value=""
-          onChange={(e) => e.target.value && onPerson(e.target.value as PersonId)}
+          placeholder={ui.tree.find}
+          onPerson={onPerson}
           className="max-w-full min-w-[260px]"
-        >
-          <option value="">{ui.tree.find}</option>
-          {byName.map((id) => (
-            <option key={id} value={id}>
-              {getPerson(id).name}, {lifeOf(id)}
-            </option>
-          ))}
-        </Select>
+        />
       </div>
 
       <div

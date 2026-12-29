@@ -1,14 +1,14 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import { families } from '../data/labels'
-import { getPerson, personIds, rootId } from '../data/people'
+import { getPerson, rootId } from '../data/people'
 import { scans } from '../data/scans'
 import { sources } from '../data/sources'
 import type { PersonId } from '../data/types'
-import { closeKin, events, family, isClosest, kinshipOf, lifeOf, statusOf } from '../family'
+import { closeKin, events, isClosest, kinshipOf, lifeOf, statusOf } from '../family'
 import { scanAlt, scanUrl } from '../lib/scans'
-import { PersonMark } from './PersonMark'
-import { Select, SourceText, Tag } from './ui'
-import { lang } from '../i18n'
+import { Kinship } from './Kinship'
+import { PersonRow } from './PersonRow'
+import { SourceText, Tag } from './ui'
 import { ui } from '../i18n/ui'
 
 function Part({ title, children }: { title?: string; children: ReactNode }) {
@@ -17,73 +17,6 @@ function Part({ title, children }: { title?: string; children: ReactNode }) {
       {title && <h3 className="mb-3.5 text-[22px] leading-tight">{title}</h3>}
       {children}
     </section>
-  )
-}
-
-const byName = personIds.toSorted((a, b) => getPerson(a).name.localeCompare(getPerson(b).name, lang))
-
-/** Someone else in the card: their mark from the tree, their name and one more line. */
-function PersonRow({ id, note, onPerson }: { id: PersonId; note?: string; onPerson: (id: PersonId) => void }) {
-  return (
-    <button
-      type="button"
-      onClick={() => onPerson(id)}
-      className="group relative grid w-full grid-cols-[40px_1fr] items-center gap-x-3.5 py-2 text-start sm:grid-cols-[40px_1fr_auto]"
-    >
-      <PersonMark id={id} />
-      <span className="min-w-0 leading-snug">
-        <span className="block font-medium underline-offset-3 group-hover:underline">{getPerson(id).name}</span>
-        <span className="block text-sm text-soft">
-          {note && <span className="sm:hidden">{note} · </span>}
-          {lifeOf(id)}
-        </span>
-      </span>
-      {note && <span className="max-w-[170px] text-end text-sm text-soft max-sm:hidden">{note}</span>}
-    </button>
-  )
-}
-
-const Thread = ({ to, className }: { to: PersonId; className: string }) => (
-  <span
-    aria-hidden="true"
-    className={`thread absolute left-[17.5px] ${families[getPerson(to).family].text} ${className}`}
-  />
-)
-
-/** What this person is to anyone else on the tree, and the thread of people between them. */
-function Kinship({ id, onPerson }: { id: PersonId; onPerson: (id: PersonId) => void }) {
-  const [other, setOther] = useState<PersonId>(id === rootId ? family.parentsOf(rootId)[0] : rootId)
-  const kinship = kinshipOf(id, other)
-  return (
-    <Part title={ui.person.kinship}>
-      <label className="block text-sm text-soft">
-        {ui.person.kinshipWith}
-        <Select value={other} onChange={(e) => setOther(e.target.value as PersonId)} className="mt-1.5">
-          {byName
-            .filter((p) => p !== id)
-            .map((p) => (
-              <option key={p} value={p}>
-                {getPerson(p).name}, {lifeOf(p)}
-              </option>
-            ))}
-        </Select>
-      </label>
-      <p aria-live="polite" className="mt-4 font-display text-[26px] leading-tight first-letter:uppercase">
-        {kinship?.label ?? ui.person.noKinship}
-      </p>
-      {kinship && (
-        <ol className="mt-2">
-          {kinship.path.map((step, i, path) => (
-            <li key={step} className="relative">
-              {/* half of the thread above each flower and half below, whatever the height of the row */}
-              {i > 0 && <Thread to={step} className="top-0 bottom-1/2" />}
-              {i < path.length - 1 && <Thread to={path[i + 1]} className="top-1/2 bottom-0" />}
-              <PersonRow id={step} onPerson={onPerson} />
-            </li>
-          ))}
-        </ol>
-      )}
-    </Part>
   )
 }
 
@@ -168,7 +101,9 @@ export function PersonDialog({ id, onPerson, onScan, onClose }: Props) {
           </ul>
         </Part>
       )}
-      <Kinship key={id} id={id} onPerson={onPerson} />
+      <Part title={ui.person.kinship}>
+        <Kinship key={id} id={id} onPerson={onPerson} />
+      </Part>
       {life.length > 0 && (
         <Part title={ui.person.timeline}>
           <ul className="-my-1 divide-y divide-line">

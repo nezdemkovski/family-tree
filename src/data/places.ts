@@ -214,7 +214,7 @@ type RouteData = {
   stops: Stop[]
   bend: number
 }
-export type Route = Localized<RouteData>
+type Route = Localized<RouteData>
 
 export const routes: Route[] = localize<RouteData[]>([
   {
