@@ -1,4 +1,4 @@
-import { Sex, type Union } from 'family-engine'
+import { LifeEventKind, Sex, type Union } from 'family-engine'
 import { Page } from '../../lib/pages'
 import type { PersonData } from '../../tree/types'
 import { Family, PersonId, SourceId, type Ids } from './ids'
@@ -103,6 +103,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
       ru: 'До войны жил в деревне Коп-Кипчак на Керченском полуострове. Призван в июне 1941 года, служил телефонистом в артиллерии и дошёл до Берлина. Награждён двумя медалями «За отвагу» и медалью «За боевые заслуги». В военных документах записан как Шибко.',
       en: 'Before the war he lived in the village of Kop-Kipchak on the Kerch Peninsula. Called up in June 1941, he served as a telephone operator in the artillery and reached Berlin. He was awarded two Medals “For Courage” and the Medal “For Battle Merit”. Military documents spell his surname Shibko.',
     },
+    lifeSources: { [LifeEventKind.Birth]: [SourceId.Birth1902Emelyan] },
     sources: [
       SourceId.Birth1902Emelyan,
       SourceId.Order1943,
@@ -120,6 +121,10 @@ export const people: Record<PersonId, PersonData<Ids>> = {
       ru: 'Родился в деревне Карангит, жил в селе Ленинское. Призван в октябре 1941 года, пропал без вести в апреле 1944 года. Жена Домна Фёдоровна.',
       en: 'Born in the village of Karangit, lived in the village of Leninskoye. Called up in October 1941 and went missing in April 1944. His wife was Domna Fyodorovna.',
     },
+    lifeSources: {
+      [LifeEventKind.Birth]: [SourceId.Birth1897Georgy],
+      [LifeEventKind.Missing]: [SourceId.GeorgyLosses, SourceId.CrimeaMemoryBook],
+    },
     sources: [SourceId.Birth1897Georgy, SourceId.GeorgyLosses, SourceId.CrimeaMemoryBook],
   },
   [PersonId.Dmitry]: {
@@ -130,6 +135,10 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     text: {
       ru: 'Родился в Карангите, жил в селе Ленинское. Пропал без вести в июле 1944 года.',
       en: 'Born in Karangit, lived in the village of Leninskoye. Went missing in July 1944.',
+    },
+    lifeSources: {
+      [LifeEventKind.Birth]: [SourceId.Birth1902Dmitry],
+      [LifeEventKind.Missing]: [SourceId.CrimeaMemoryBook],
     },
     sources: [SourceId.Birth1902Dmitry, SourceId.CrimeaMemoryBook],
   },
@@ -142,6 +151,10 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     text: {
       ru: 'Родился в деревне Каялы-Сарт. Лейтенант, пропал без вести в августе 1941 года.',
       en: 'Born in the village of Kayaly-Sart. A lieutenant who went missing in August 1941.',
+    },
+    lifeSources: {
+      [LifeEventKind.Birth]: [SourceId.CrimeaMemoryBook, SourceId.IndexShipka],
+      [LifeEventKind.Missing]: [SourceId.CrimeaMemoryBook],
     },
     sources: [SourceId.IndexShipka, SourceId.CrimeaMemoryBook],
   },
@@ -230,6 +243,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
       ru: `Крестьянин деревни Новопетровка Роменского уезда Полтавской губернии, жил с семьёй в Крыму. Возможно, отец [Анны Авдеевой](${PersonId.AnnaAvdeeva}). Фамилию записывали и как Кавалеридзе.`,
       en: `A peasant of the village of Novopetrovka, Romny district, Poltava province, who lived in Crimea with his family. Possibly the father of [Anna Avdeeva](${PersonId.AnnaAvdeeva}). The surname was also recorded as Kavaleridze.`,
     },
+    lifeSources: { [LifeEventKind.Death]: [SourceId.IndexKovaleridze] },
     sources: [SourceId.Birth1888Georgy, SourceId.Marriage1881Maria, SourceId.IndexKovaleridze],
   },
   [PersonId.MariaPopova]: {
@@ -254,6 +268,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
       ru: `Мелитопольский мещанин. В 1909 году женился на [Агриппине Авдеевой](${PersonId.Agrippina}). Крёстные двоих их детей жили в Семи Колодезях, нынешнем Ленино.`,
       en: `A townsman of Melitopol. In 1909 he married [Agrippina Avdeeva](${PersonId.Agrippina}). The godparents of two of their children lived in Sem Kolodezei, now Lenino.`,
     },
+    lifeSources: { [LifeEventKind.Birth]: [SourceId.Birth1881Konstantin] },
     sources: [
       SourceId.Birth1881Konstantin,
       SourceId.Marriage1909,
@@ -271,6 +286,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
       ru: `Крестьянка деревни Шейх-Эли. Обвенчалась с [Константином](${PersonId.Konstantin}) 18 января 1909 года, в 18 лет. С 1909 по 1915 год у них родились пятеро детей.`,
       en: `A peasant of the village of Sheikh-Eli. She married [Konstantin](${PersonId.Konstantin}) on 18 January 1909, aged 18. Five children were born to them between 1909 and 1915.`,
     },
+    lifeSources: { [LifeEventKind.Birth]: [SourceId.Birth1890Agrippina] },
     sources: [SourceId.Birth1890Agrippina, SourceId.Marriage1909],
   },
   [PersonId.AnnaErmolaevna]: {
@@ -283,6 +299,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
       ru: `Запись о её рождении самая ранняя из прочитанных о семье: в ней [Ермолай](${PersonId.Ermolay}) назван купеческим сыном.`,
       en: `The record of her birth is the earliest one read so far about the family. It calls [Ermolay](${PersonId.Ermolay}) a merchant’s son.`,
     },
+    lifeSources: { [LifeEventKind.Birth]: [SourceId.Birth1873Anna] },
     sources: [SourceId.Birth1873Anna],
   },
   [PersonId.GeorgyErmolaevich]: {
@@ -306,6 +323,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
       ru: `По указателю метрик, 31 января 1911 года женился на Матроне Кучирявенко. В том же году стал крёстным [Надежды](${PersonId.Nadezhda}), дочери [Константина](${PersonId.Konstantin}).`,
       en: `According to the index of parish registers, he married Matrona Kuchiryavenko on 31 January 1911. In the same year he was godfather to [Nadezhda](${PersonId.Nadezhda}), daughter of [Konstantin](${PersonId.Konstantin}).`,
     },
+    lifeSources: { [LifeEventKind.Birth]: [SourceId.IndexShentyapin] },
     sources: [SourceId.IndexShentyapin, SourceId.Birth1911Nadezhda],
   },
   [PersonId.Tamara]: {
@@ -317,6 +335,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
       ru: 'По данным семьи, умерла в 1994 году. Её девичью фамилию в семье произносят и как Шинтябина. Год и место рождения предстоит найти.',
       en: 'According to the family, she died in 1994. The family also pronounces her maiden name Shintyabina. The year and place of her birth have yet to be found.',
     },
+    lifeSources: { [LifeEventKind.Death]: [SourceId.FamilyAccount] },
     sources: [SourceId.FamilyAccount],
   },
   [PersonId.Ekaterina1909]: {
@@ -328,6 +347,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
       ru: `Старшая дочь [Константина](${PersonId.Konstantin}) и [Агриппины](${PersonId.Agrippina}). Крёстным был Фридрих Рапп из Семи Колодезей.`,
       en: `The eldest daughter of [Konstantin](${PersonId.Konstantin}) and [Agrippina](${PersonId.Agrippina}). Her godfather was Friedrich Rapp of Sem Kolodezei.`,
     },
+    lifeSources: { [LifeEventKind.Birth]: [SourceId.Birth1909Ekaterina] },
     sources: [SourceId.Birth1909Ekaterina],
   },
   [PersonId.Nadezhda]: {
@@ -339,6 +359,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
       ru: `Дочь [Константина](${PersonId.Konstantin}) и [Агриппины](${PersonId.Agrippina}). Крёстным был брат отца, [Фёдор Ермолаевич](${PersonId.FyodorErmolaevich}).`,
       en: `Daughter of [Konstantin](${PersonId.Konstantin}) and [Agrippina](${PersonId.Agrippina}). Her godfather was her father’s brother, [Fyodor Ermolaevich](${PersonId.FyodorErmolaevich}).`,
     },
+    lifeSources: { [LifeEventKind.Birth]: [SourceId.Birth1911Nadezhda] },
     sources: [SourceId.Birth1911Nadezhda],
   },
   [PersonId.Maria1912]: {
@@ -350,6 +371,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
       ru: `Дочь [Константина](${PersonId.Konstantin}) и [Агриппины](${PersonId.Agrippina}). Крёстной была сестра матери, Евфросиния Авдеева.`,
       en: `Daughter of [Konstantin](${PersonId.Konstantin}) and [Agrippina](${PersonId.Agrippina}). Her godmother was her mother’s sister, Evfrosinia Avdeeva.`,
     },
+    lifeSources: { [LifeEventKind.Birth]: [SourceId.Birth1912Maria] },
     sources: [SourceId.Birth1912Maria],
   },
   [PersonId.Aleksandr]: {
@@ -361,6 +383,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
       ru: `Сын [Константина](${PersonId.Konstantin}) и [Агриппины](${PersonId.Agrippina}). В Книге Памяти Крыма есть Александр Константинович Шентябин, 1914 года рождения, из Семи Колодезей, пропавший без вести. Вероятно, это он.`,
       en: `Son of [Konstantin](${PersonId.Konstantin}) and [Agrippina](${PersonId.Agrippina}). The Crimean Book of Memory lists Aleksandr Konstantinovich Shentyabin, born in 1914 in Sem Kolodezei, as missing in action. This is probably him.`,
     },
+    lifeSources: { [LifeEventKind.Birth]: [SourceId.Birth1913Aleksandr] },
     sources: [SourceId.Birth1913Aleksandr, SourceId.CrimeaMemoryBook],
   },
   [PersonId.Nikolay1915]: {
@@ -372,6 +395,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
       ru: `Сын [Константина](${PersonId.Konstantin}) и [Агриппины](${PersonId.Agrippina}). По рассказам семьи, у [Тамары](${PersonId.Tamara}) был брат Николай.`,
       en: `Son of [Konstantin](${PersonId.Konstantin}) and [Agrippina](${PersonId.Agrippina}). According to family accounts, [Tamara](${PersonId.Tamara}) had a brother named Nikolay.`,
     },
+    lifeSources: { [LifeEventKind.Birth]: [SourceId.Birth1915Nikolay] },
     sources: [SourceId.Birth1915Nikolay, SourceId.FamilyAccount],
   },
 
@@ -409,6 +433,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
       ru: 'По данным семьи, родом из Гулькевичей или Кропоткина на Кубани.',
       en: 'According to the family, she came from Gulkevichi or Kropotkin in the Kuban region.',
     },
+    lifeSources: { [LifeEventKind.Birth]: [SourceId.FamilyAccount] },
     sources: [SourceId.FamilyAccount],
   },
 

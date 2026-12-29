@@ -1,6 +1,6 @@
 import { Section, ui } from '../i18n/ui'
 import { useTree, type FamilyTree } from '../tree/tree'
-import { SourceText } from './ui'
+import { SourceList, SourceText } from './ui'
 
 async function download(tree: FamilyTree) {
   const { gedcomOf } = await import('../tree/gedcom')
@@ -23,7 +23,7 @@ export function Sources() {
           {sourceIds.map((id) => (
             <li
               key={id}
-              id={`source-${id}`}
+              id={`${SourceList.Page}-${id}`}
               className="break-inside-avoid py-1.5 pl-1 target:bg-sun target:text-[#1c1719]"
             >
               <SourceText source={sources[id]} />

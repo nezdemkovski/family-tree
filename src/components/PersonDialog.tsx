@@ -6,7 +6,7 @@ import { ScanKind } from '../tree/types'
 import { Kinship } from './Kinship'
 import { LinkedText } from './LinkedText'
 import { PersonRow } from './PersonRow'
-import { SourceText, Tag } from './ui'
+import { Refs, SourceList, SourceText, Tag } from './ui'
 
 function Part({ title, children }: { title?: string; children: ReactNode }) {
   return (
@@ -23,7 +23,8 @@ type Props = {
   onClose: () => void
 }
 export function PersonDialog({ id, onScan, onClose }: Props) {
-  const { root, families, family, people, events, scans, sources, scanUrl, isClosest, kinshipOf, lifeOf } = useTree()
+  const { root, families, family, people, events, scans, sources, sourceIds, scanUrl, isClosest, kinshipOf, lifeOf } =
+    useTree()
   const ref = useRef<HTMLDialogElement>(null)
   useEffect(() => {
     const dialog = ref.current
@@ -39,6 +40,7 @@ export function PersonDialog({ id, onScan, onClose }: Props) {
   const kin = family.closeKinOf(id)
   const role = isClosest(id) ? null : kinshipOf(id, root)?.label
   const life = events.filter((e) => e.people.includes(id))
+  const from = [...new Set([...p.sources, ...life.flatMap((e) => e.sources)])]
   const own = scans.map((s, index) => ({ ...s, index })).filter((s) => s.people.includes(id))
   const portrait = own.find((s) => s.kind === ScanKind.Portrait)
   const papers = own.filter((s) => s !== portrait)
@@ -111,6 +113,7 @@ export function PersonDialog({ id, onScan, onClose }: Props) {
                 <b className={`font-display text-xl leading-[1.2] font-normal ${families[p.family].text}`}>{e.year}</b>
                 <span>
                   <LinkedText text={e.text} except={id} />
+                  <Refs ids={e.sources} list={SourceList.Card} />
                   {e.day && <small className="block text-sm text-soft">{e.day}</small>}
                 </span>
               </li>
@@ -139,12 +142,16 @@ export function PersonDialog({ id, onScan, onClose }: Props) {
           </div>
         </Part>
       )}
-      {p.sources.length > 0 && (
+      {from.length > 0 && (
         <Part title={ui.sources}>
           <ul className="-my-1 divide-y divide-line text-[15px]">
-            {p.sources.map((n) => (
-              <li key={n} className="py-3">
-                <SourceText source={sources[n]} />
+            {from.map((n) => (
+              <li
+                key={n}
+                id={`${SourceList.Card}-${n}`}
+                className="scroll-mt-14 py-3 target:bg-sun target:text-[#1c1719]"
+              >
+                [{sourceIds.indexOf(n) + 1}] <SourceText source={sources[n]} />
               </li>
             ))}
           </ul>

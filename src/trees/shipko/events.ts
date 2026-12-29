@@ -1,5 +1,5 @@
 import type { FamilyEventData } from '../../tree/types'
-import { Family, PersonId, type Ids } from './ids'
+import { Family, PersonId, SourceId, type Ids } from './ids'
 
 // Births and deaths of people on the tree are added from `life` in people.ts.
 export const events: FamilyEventData<Ids>[] = [
@@ -11,6 +11,7 @@ export const events: FamilyEventData<Ids>[] = [
     },
     family: Family.Shentyabin,
     people: [PersonId.MariaPopova, PersonId.PyotrAvdeev],
+    sources: [SourceId.Marriage1881Maria],
   },
   {
     date: '1899-02',
@@ -20,6 +21,7 @@ export const events: FamilyEventData<Ids>[] = [
     },
     family: Family.Shentyabin,
     people: [PersonId.PyotrAvdeev, PersonId.AnnaAvdeeva],
+    sources: [SourceId.Deaths1899],
   },
   {
     date: '1909-01-18',
@@ -29,6 +31,7 @@ export const events: FamilyEventData<Ids>[] = [
     },
     family: Family.Shentyabin,
     people: [PersonId.Konstantin, PersonId.Agrippina],
+    sources: [SourceId.Marriage1909],
   },
   {
     date: '1941-06',
@@ -38,6 +41,7 @@ export const events: FamilyEventData<Ids>[] = [
     },
     family: Family.Shipko,
     people: [PersonId.Emelyan],
+    sources: [SourceId.Award1945, SourceId.EmelyanRoadOfMemory],
   },
   {
     date: '1941-10',
@@ -47,6 +51,7 @@ export const events: FamilyEventData<Ids>[] = [
     },
     family: Family.Shipko,
     people: [PersonId.Georgy],
+    sources: [SourceId.GeorgyLosses, SourceId.CrimeaMemoryBook],
   },
   {
     date: '1943-07-17',
@@ -56,6 +61,7 @@ export const events: FamilyEventData<Ids>[] = [
     },
     family: Family.Shipko,
     people: [PersonId.Emelyan],
+    sources: [SourceId.Order1943],
   },
   {
     date: '1944-08',
@@ -65,6 +71,7 @@ export const events: FamilyEventData<Ids>[] = [
     },
     family: Family.Shipko,
     people: [PersonId.Emelyan],
+    sources: [SourceId.Award1944],
   },
   {
     date: '1945-04',
@@ -74,5 +81,6 @@ export const events: FamilyEventData<Ids>[] = [
     },
     family: Family.Shipko,
     people: [PersonId.Emelyan],
+    sources: [SourceId.Award1945],
   },
 ]

@@ -48,6 +48,18 @@ describe.each(trees)('the facts of %s make sense', (_, data) => {
         if (end) expect(dateRange(date)[0], `${date} ${id}`).toBeLessThanOrEqual(dateRange(end)[1])
       }
   })
+  test('every event on the timeline has a source', () => {
+    for (const { year, text, people: who, sources } of createTree(data).events) {
+      // of the living without documents only the name and the year are given
+      if (who.every((id) => !people[id].sources.length)) continue
+      expect(sources, `${year} ${text}`).not.toEqual([])
+    }
+  })
+  test('dates of life rest on sources of the same person', () => {
+    for (const id of personIds)
+      for (const source of Object.values(people[id].lifeSources ?? {}).flat())
+        expect(people[id].sources, id).toContain(source)
+  })
   test('evidence speaks of links that are on the tree', () => {
     for (const e of evidence) {
       if (e.kind === ClaimKind.Parents)

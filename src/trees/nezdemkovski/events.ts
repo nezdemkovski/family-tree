@@ -1,5 +1,5 @@
 import type { FamilyEventData } from '../../tree/types'
-import { Family, PersonId, type Ids } from './ids'
+import { Family, PersonId, SourceId, type Ids } from './ids'
 
 // Births and deaths of people on the tree are added from `life` in people.ts. An event marked with
 // `birthOf` or `deathOf` says more and takes the place of the automatic one.
@@ -12,18 +12,21 @@ export const events: FamilyEventData<Ids>[] = [
     },
     family: Family.Skrynytsia,
     people: [PersonId.Gavrilo, PersonId.Leta],
+    sources: [SourceId.Reg1794Marriage18],
   },
   {
     date: '1796-01-31',
     text: { ru: 'Крестили их дочь Евдокию', en: 'Their daughter Evdokia was baptised' },
     family: Family.Skrynytsia,
     people: [PersonId.Gavrilo, PersonId.Leta],
+    sources: [SourceId.Reg1799Baptism52],
   },
   {
     date: '1799-07-06',
     text: { ru: 'Крестили их дочь Анну', en: 'Their daughter Anna was baptised' },
     family: Family.Skrynytsia,
     people: [PersonId.Gavrilo, PersonId.Leta],
+    sources: [SourceId.Reg1799Baptism52],
   },
   {
     date: '1802-05-08',
@@ -31,6 +34,7 @@ export const events: FamilyEventData<Ids>[] = [
     text: { ru: `Крестили их сына [Ивана](${PersonId.Ivan})`, en: `Their son [Ivan](${PersonId.Ivan}) was baptised` },
     family: Family.Skrynytsia,
     people: [PersonId.Ivan, PersonId.Gavrilo, PersonId.Leta],
+    sources: [SourceId.Reg1802Baptism29],
   },
   {
     date: '1808-05-17',
@@ -40,6 +44,7 @@ export const events: FamilyEventData<Ids>[] = [
     },
     family: Family.Skrynytsia,
     people: [PersonId.Gavrilo],
+    sources: [SourceId.Reg1808Godfather],
   },
   {
     date: '1821-02-06?',
@@ -49,6 +54,7 @@ export const events: FamilyEventData<Ids>[] = [
     },
     family: Family.Skrynytsia,
     people: [PersonId.Ivan, PersonId.Pelageya],
+    sources: [SourceId.Reg1821Marriage11],
   },
   {
     date: '1826-01-29',
@@ -58,6 +64,7 @@ export const events: FamilyEventData<Ids>[] = [
     },
     family: Family.Skrynytsia,
     people: [PersonId.Feodosia],
+    sources: [SourceId.Reg1826Marriage10],
   },
   {
     date: '1829-07-25',
@@ -67,18 +74,21 @@ export const events: FamilyEventData<Ids>[] = [
     },
     family: Family.Skrynytsia,
     people: [PersonId.Ivan, PersonId.Pelageya],
+    sources: [SourceId.IvanChildren],
   },
   {
     date: '1833-09-17',
     text: { ru: 'Родилась их дочь Любовь', en: 'Their daughter Lyubov was born' },
     family: Family.Skrynytsia,
     people: [PersonId.Ivan, PersonId.Pelageya],
+    sources: [SourceId.IvanChildren],
   },
   {
     date: '1836-01-20',
     text: { ru: 'Родилась дочь Ксения', en: 'Their daughter Ksenia was born' },
     family: Family.Skrynytsia,
     people: [PersonId.Ivan, PersonId.Pelageya],
+    sources: [SourceId.Reg1836Birth3],
   },
   {
     date: '1842-04-08',
@@ -88,6 +98,7 @@ export const events: FamilyEventData<Ids>[] = [
     },
     family: Family.Skrynytsia,
     people: [PersonId.Rodion, PersonId.Ivan, PersonId.Pelageya],
+    sources: [SourceId.Reg1842Birth22],
   },
   {
     date: '1851-11-04',
@@ -97,6 +108,7 @@ export const events: FamilyEventData<Ids>[] = [
     },
     family: Family.Skrynytsia,
     people: [PersonId.Dionisiy],
+    sources: [SourceId.Reg1851Marriage],
   },
   {
     date: '1864-07-03',
@@ -107,6 +119,7 @@ export const events: FamilyEventData<Ids>[] = [
     },
     family: Family.Skrynytsia,
     people: [PersonId.Pelageya, PersonId.Ivan],
+    sources: [SourceId.Reg1864Death12],
   },
   {
     date: '1889-10-20',
@@ -116,6 +129,7 @@ export const events: FamilyEventData<Ids>[] = [
     },
     family: Family.Skrynytsia,
     people: [PersonId.Rodion],
+    sources: [SourceId.RodionWitness, SourceId.Reg1889DeathSofia],
   },
   {
     date: '1895-07-06',
@@ -125,6 +139,7 @@ export const events: FamilyEventData<Ids>[] = [
     },
     family: Family.Skrynytsia,
     people: [PersonId.Maxim],
+    sources: [SourceId.Reg1895Birth53],
   },
   {
     date: '1905-10-26',
@@ -134,6 +149,7 @@ export const events: FamilyEventData<Ids>[] = [
     },
     family: Family.Skrynytsia,
     people: [PersonId.Akilina],
+    sources: [SourceId.Reg1905Marriage42],
   },
   {
     date: '1908-01-16',
@@ -143,6 +159,7 @@ export const events: FamilyEventData<Ids>[] = [
     },
     family: Family.Skrynytsia,
     people: [PersonId.Pavel, PersonId.Paraskeva],
+    sources: [SourceId.Reg1908Marriage2],
   },
   {
     date: '1908-11-16',
@@ -153,6 +170,7 @@ export const events: FamilyEventData<Ids>[] = [
     },
     family: Family.Skrynytsia,
     people: [PersonId.Maria, PersonId.Pavel, PersonId.Paraskeva],
+    sources: [SourceId.Reg1908Birth84],
   },
   {
     date: '1912-03',
@@ -162,6 +180,7 @@ export const events: FamilyEventData<Ids>[] = [
     },
     family: Family.Skrynytsia,
     people: [PersonId.Pavel, PersonId.Paraskeva],
+    sources: [SourceId.Reg1912Birth21],
   },
   {
     date: '1915-10-04',
@@ -171,6 +190,7 @@ export const events: FamilyEventData<Ids>[] = [
     },
     family: Family.Nezdemkovski,
     people: [PersonId.Yakov],
+    sources: [SourceId.YakovHospital1915],
   },
   {
     date: '1919-02-20',
@@ -181,6 +201,7 @@ export const events: FamilyEventData<Ids>[] = [
     },
     family: Family.Nezdemkovski,
     people: [PersonId.Vasily],
+    sources: [SourceId.Gravestones, SourceId.Repatriated1945],
   },
   {
     date: '1923-10-21',
@@ -190,6 +211,7 @@ export const events: FamilyEventData<Ids>[] = [
     },
     family: Family.Serooki,
     people: [PersonId.VasilyStepanovich],
+    sources: [SourceId.SoloshyneCouncil1923],
   },
   {
     date: '1927-05-31',
@@ -199,6 +221,7 @@ export const events: FamilyEventData<Ids>[] = [
     },
     family: Family.Serooki,
     people: [PersonId.VasilyStepanovich, PersonId.Efrosinya],
+    sources: [SourceId.Rights1927],
   },
   {
     date: '1930-09-11',
@@ -208,6 +231,7 @@ export const events: FamilyEventData<Ids>[] = [
     },
     family: Family.Serooki,
     people: [PersonId.VasilyStepanovich, PersonId.Grigory],
+    sources: [SourceId.Rights1930],
   },
   {
     date: '1941-06-22',
@@ -217,6 +241,7 @@ export const events: FamilyEventData<Ids>[] = [
     },
     family: Family.Skrynytsia,
     people: [PersonId.VasilyPavlovich],
+    sources: [SourceId.VasilyPavlovichImmortalRegiment],
   },
   {
     date: '1942-03-17',
@@ -226,6 +251,7 @@ export const events: FamilyEventData<Ids>[] = [
     },
     family: Family.Nezdemkovski,
     people: [PersonId.Vasily],
+    sources: [SourceId.Repatriated1945],
   },
   {
     date: '1944-06',
@@ -236,6 +262,7 @@ export const events: FamilyEventData<Ids>[] = [
     },
     family: Family.Serooki,
     people: [PersonId.Grigory, PersonId.Efrosinya],
+    sources: [SourceId.GrigoryLosses],
   },
   {
     date: '1945-04-07',
@@ -245,6 +272,7 @@ export const events: FamilyEventData<Ids>[] = [
     },
     family: Family.Nezdemkovski,
     people: [PersonId.Vasily],
+    sources: [SourceId.Repatriated1945],
   },
   {
     date: '1985-04-06',
@@ -254,5 +282,6 @@ export const events: FamilyEventData<Ids>[] = [
     },
     family: Family.Nezdemkovski,
     people: [PersonId.Vasily],
+    sources: [SourceId.VasilyJubilee1985],
   },
 ]

@@ -24,11 +24,16 @@ export function Tag({ status }: { status: Status }) {
   )
 }
 
-/** Source numbers linking to the list at the end of the page. */
-export function Refs({ ids }: { ids: string[] }) {
+/** Where a list of sources stands: at the end of the page or in the card of a person. */
+export enum SourceList {
+  Page = 'source',
+  Card = 'card-source',
+}
+/** Source numbers linking to a list of sources. */
+export function Refs({ ids, list = SourceList.Page }: { ids: string[]; list?: SourceList }) {
   const { sourceIds } = useTree()
   return ids.map((id) => (
-    <a key={id} href={`#source-${id}`} className="ml-1 underline underline-offset-3">
+    <a key={id} href={`#${list}-${id}`} className="ml-1 underline underline-offset-3">
       [{sourceIds.indexOf(id) + 1}]
     </a>
   ))

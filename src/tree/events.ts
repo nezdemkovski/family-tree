@@ -14,15 +14,22 @@ export function eventsOf({ people, events = [] }: TreeData): FamilyEvent[] {
   const added = Object.entries(people).flatMap(([id, person]) =>
     (person.page === undefined ? lifeEvents({ ...person, name: linked(id, person.name) }) : [])
       .filter((e) => !isTold(id, e))
-      .map(({ date, text }) => ({ date, text, family: person.family, people: [id] })),
+      .map(({ kind, date, text }) => ({
+        date,
+        text,
+        family: person.family,
+        people: [id],
+        sources: person.lifeSources?.[kind] ?? [],
+      })),
   )
   return [...events, ...added]
     .toSorted((a, b) => byDate(a.date, b.date))
-    .map(({ date, text, family, people }) => ({
+    .map(({ date, text, family, people, sources }) => ({
       year: localize(yearLabel(date)),
       day: localize(dayLabel(date)),
       text: localize(text),
       family,
       people,
+      sources,
     }))
 }

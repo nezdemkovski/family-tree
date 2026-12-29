@@ -1,4 +1,4 @@
-import { Sex, type Union } from 'family-engine'
+import { LifeEventKind, Sex, type Union } from 'family-engine'
 import { Page } from '../../lib/pages'
 import type { PersonData } from '../../tree/types'
 import { Family, PersonId, SourceId, type Ids } from './ids'
@@ -92,6 +92,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
       ru: 'Крестьянин из Верблюжки. Пять раз был поручителем на чужих свадьбах. Умер 24 июня 1910 года, по записи ему был 71 год. Отчество Иванович стоит в семи записях.',
       en: 'A peasant from Verbliuzhka. He was a marriage witness at other people’s weddings five times. He died on 24 June 1910, aged 71 according to the record. The patronymic Ivanovich appears in seven records.',
     },
+    lifeSources: { [LifeEventKind.Death]: [SourceId.Reg1910Death33] },
     sources: [SourceId.Reg1906Death48, SourceId.Reg1910Death33, SourceId.RodionWitness],
   },
   [PersonId.Iuliania]: {
@@ -103,6 +104,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
       ru: `Умерла 10 октября 1906 года. Вероятно, мать [Павла](${PersonId.Pavel}), хотя могла быть и второй женой [Родиона](${PersonId.Rodion}).`,
       en: `Died on 10 October 1906. Probably the mother of [Pavel](${PersonId.Pavel}), although she may have been [Rodion](${PersonId.Rodion})’s second wife.`,
     },
+    lifeSources: { [LifeEventKind.Death]: [SourceId.Reg1906Death48] },
     sources: [SourceId.Reg1891Birth3, SourceId.Reg1906Death48, SourceId.Reg1890Birth37],
   },
   [PersonId.Timofey]: {
@@ -178,6 +180,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
       ru: 'В 1930 году его с женой Александрой лишили прав за то, что жили на содержании отца-торговца. В марте 1944-го призван в Кривом Роге, в июне пропал без вести.',
       en: 'In 1930 he and his wife Aleksandra were deprived of voting rights because they were supported by his father, a trader. In March 1944 he was called up in Kryvyi Rih, and in June he went missing in action.',
     },
+    lifeSources: { [LifeEventKind.Birth]: [SourceId.GrigoryLosses] },
     sources: [SourceId.GrigoryLosses, SourceId.Rights1929, SourceId.Rights1930],
   },
   [PersonId.Akilina]: {
@@ -234,6 +237,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
       ru: `Похоронен в Сарыагаче. Вероятно, брат [Василия](${PersonId.Vasily}): та же редкая фамилия, то же отчество и похожие таблички на памятниках.`,
       en: `Buried in Saryagach (modern Saryagash). Probably [Vasily](${PersonId.Vasily})’s brother: the same rare surname, the same patronymic and similar plaques on the gravestones.`,
     },
+    lifeSources: { [LifeEventKind.Birth]: [SourceId.Gravestones], [LifeEventKind.Death]: [SourceId.Gravestones] },
     sources: [SourceId.Gravestones],
   },
   [PersonId.Vasily]: {
@@ -245,6 +249,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
       ru: 'Родом из Солошина на Полтавщине. 17 марта 1942 года угнан немцами на принудительные работы. 7 апреля 1945 года освобождён в Австрии и зачислен рядовым. После войны жил в Сарыагаче. В 1985 году награждён орденом Отечественной войны II степени.',
       en: 'Came from Soloshyne in the Poltava region. On 17 March 1942 he was taken by the Germans for forced labour. On 7 April 1945 he was liberated in Austria and enlisted as a private. After the war he lived in Saryagach (modern Saryagash). In 1985 he was awarded the Order of the Patriotic War, 2nd Class.',
     },
+    lifeSources: { [LifeEventKind.Death]: [SourceId.Gravestones] },
     sources: [SourceId.Gravestones, SourceId.VasilyJubilee1985, SourceId.Repatriated1945],
   },
   [PersonId.Maria]: {
@@ -268,6 +273,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
       ru: 'Родом из Верблюжки, жила в Сарыагаче. Запись о её рождении в 1922 году предстоит найти.',
       en: 'Came from Verbliuzhka and lived in Saryagach (modern Saryagash). The record of her birth in 1922 has yet to be found.',
     },
+    lifeSources: { [LifeEventKind.Birth]: [SourceId.Gravestones], [LifeEventKind.Death]: [SourceId.Gravestones] },
     sources: [SourceId.Gravestones, SourceId.NatalyaAccount],
   },
   [PersonId.VasilyPavlovich]: {
@@ -280,6 +286,10 @@ export const people: Record<PersonId, PersonData<Ids>> = {
       ru: `Майор интендантской службы. По данным «Бессмертного полка», призван в Кривом Роге 22 июня 1941 года, прошёл Одессу, Сталинград и Прагу. [Наталья Яковлева](${PersonId.NatalyaYakovleva}), дочь [Клавдии](${PersonId.Klavdia}), знала его сына, своего двоюродного брата.`,
       en: `A major in the quartermaster service. According to the Immortal Regiment website, he was called up in Kryvyi Rih on 22 June 1941, and his service took him through Odesa, Stalingrad and Prague. [Natalya Yakovleva](${PersonId.NatalyaYakovleva}), [Klavdia](${PersonId.Klavdia})’s daughter, knew his son, her cousin.`,
     },
+    lifeSources: {
+      [LifeEventKind.Birth]: [SourceId.VasilyPavlovichOfficerCard, SourceId.VasilyPavlovichImmortalRegiment],
+      [LifeEventKind.Death]: [SourceId.VasilyPavlovichImmortalRegiment],
+    },
     sources: [SourceId.NatalyaAccount, SourceId.VasilyPavlovichOfficerCard, SourceId.VasilyPavlovichImmortalRegiment],
   },
   [PersonId.Konstantin]: {
@@ -291,6 +301,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
       ru: 'Лётчик, лейтенант. Погиб на войне. В его карточке стоит дата гибели 14 июня 1943 года, а в рассказе там же назван 1942-й.',
       en: 'A pilot with the rank of lieutenant. He was killed in the war. His record card gives the date of death as 14 June 1943, while the narrative in the same source gives 1942.',
     },
+    lifeSources: { [LifeEventKind.Birth]: [SourceId.KonstantinRoadOfMemory] },
     sources: [SourceId.NatalyaAccount, SourceId.KonstantinRoadOfMemory],
   },
   [PersonId.Ekaterina]: {
@@ -317,6 +328,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
       ru: 'Самый ранний известный предок в роду Яковлевых. По данным семьи, родился 18 августа 1899 года. В 1931 году семья жила в деревне Ракитинка под Омском. Деревню основали в 1922 году, поэтому место его рождения предстоит установить.',
       en: 'The earliest known ancestor in the Yakovlev family. According to the family, he was born on 18 August 1899. In 1931 the family lived in the village of Rakitinka near Omsk. The village was founded in 1922, so his place of birth remains to be established.',
     },
+    lifeSources: { [LifeEventKind.Birth]: [SourceId.OmskApplication2017] },
     sources: [SourceId.OmskApplication2017, SourceId.Rakitinka],
   },
   [PersonId.Varvara]: {
@@ -329,6 +341,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
       ru: 'По данным семьи, родилась 16 декабря 1900 года, девичья фамилия Мельникова. Место её рождения предстоит установить.',
       en: 'According to the family, she was born on 16 December 1900, and her maiden name was Melnikova. Her place of birth remains to be established.',
     },
+    lifeSources: { [LifeEventKind.Birth]: [SourceId.OmskApplication2017] },
     sources: [SourceId.OmskApplication2017],
   },
   [PersonId.Nikolai]: {
@@ -342,6 +355,10 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     text: {
       ru: 'По данным семьи, родился 18 июля 1931 года в деревне Ракитинка Пушкинского сельсовета, под Омском. К 1958 году жил в Алма-Ате. Умер там 6 октября 1982 года, ему был 51 год.',
       en: 'According to the family, he was born on 18 July 1931 in the village of Rakitinka, Pushkino village council, near Omsk. By 1958 he was living in Alma-Ata (now Almaty). He died there on 6 October 1982, aged 51.',
+    },
+    lifeSources: {
+      [LifeEventKind.Birth]: [SourceId.OmskApplication2017],
+      [LifeEventKind.Death]: [SourceId.NikolaiDeath1982],
     },
     sources: [SourceId.OmskApplication2017, SourceId.NikolaiDeath1982, SourceId.AleksandrBirth1958],
   },
@@ -367,6 +384,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
       ru: `Сын [Николая Александровича](${PersonId.Nikolai}) и [Валентины Степановны Яковлевых](${PersonId.Valentina}).`,
       en: `Son of [Nikolai Aleksandrovich Yakovlev](${PersonId.Nikolai}) and [Valentina Stepanovna Yakovleva](${PersonId.Valentina}).`,
     },
+    lifeSources: { [LifeEventKind.Birth]: [SourceId.AleksandrBirth1958] },
     sources: [SourceId.AleksandrBirth1958],
   },
   [PersonId.NatalyaYakovleva]: {
@@ -379,6 +397,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
       ru: `С её рассказов началось исследование: Верблюжка, лётчик, брат [Клавдии](${PersonId.Klavdia}), фамилия Сироока и Кривой Рог.`,
       en: `The research began with her accounts: Verbliuzhka, [Klavdia](${PersonId.Klavdia})’s brother who was a pilot, the surname Sirooka and Kryvyi Rih.`,
     },
+    lifeSources: { [LifeEventKind.Birth]: [SourceId.NatalyaAccount] },
     sources: [SourceId.NatalyaAccount],
   },
   [PersonId.Yuri]: {

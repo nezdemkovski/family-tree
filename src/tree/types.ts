@@ -1,4 +1,4 @@
-import type { Claim, Life, Sex, Status, Union } from 'family-engine'
+import type { Claim, Life, LifeEventKind, Sex, Status, Union } from 'family-engine'
 import type { Both, Localized } from '../i18n'
 import type { Colour } from '../lib/colours'
 import type { MapEdges, MapView } from '../lib/geo'
@@ -21,6 +21,8 @@ export type PersonData<I extends Ids = Ids> = {
   family: I['family']
   text: Both
   sources: I['source'][]
+  /** which of the sources give the dates of birth and death */
+  lifeSources?: Partial<Record<LifeEventKind, I['source'][]>>
   /** the page of their own tree, which opens in place of the card */
   page?: Page
 }
@@ -48,6 +50,7 @@ export type FamilyEventData<I extends Ids = Ids> = {
   text: Both
   family: I['family']
   people: I['person'][]
+  sources: I['source'][]
   birthOf?: I['person']
   deathOf?: I['person']
 }
@@ -164,6 +167,7 @@ export type FamilyEvent = {
   text: string
   family: string
   people: string[]
+  sources: string[]
 }
 export type Relation = { title: string; reason: string; status: Status; sources: string[] }
 export type Source = Localized<SourceData>

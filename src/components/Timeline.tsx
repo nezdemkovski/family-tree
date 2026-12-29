@@ -3,7 +3,7 @@ import { Section, ui } from '../i18n/ui'
 import { AnyFamily, familyFilters } from '../lib/filters'
 import { useTree } from '../tree/tree'
 import { LinkedText } from './LinkedText'
-import { Chips, SectionHead } from './ui'
+import { Chips, Refs, SectionHead } from './ui'
 
 export function Timeline() {
   const { families, events } = useTree()
@@ -31,6 +31,7 @@ export function Timeline() {
                 </strong>
                 <div>
                   <LinkedText text={e.text} />
+                  <Refs ids={e.sources} />
                   {e.day && <small className="block text-sm text-soft">{e.day}</small>}
                 </div>
               </li>

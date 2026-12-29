@@ -53,7 +53,7 @@ Each tree has a folder in `src/trees` with its content, apart from the markup. O
 | --- | --- |
 | `ids.ts` | Permanent names of people, sources, scans, places and families |
 | `people.ts` | People, and who is whose parent (`unions`) |
-| `events.ts` | Events told in full; births and deaths come from `people.ts` |
+| `events.ts` | Events told in full, each with its sources; births and deaths come from `people.ts`, their sources from `lifeSources` |
 | `stories.ts` | Family stories |
 | `index.ts` | The title of the page, the root, and the families with their names and colours |
 | `map.ts` | Places and routes on the map |
