@@ -158,7 +158,13 @@ export type TreeData<I extends Ids = Ids> = {
 // what the components see: one language
 export type Person = Localized<PersonData>
 export type Scan = Localized<ScanData>
-export type FamilyEvent = { year: string; day: string; text: string; family: string; people: string[] }
+export type FamilyEvent = {
+  year: string
+  day: string
+  text: string
+  family: string
+  people: string[]
+}
 export type Relation = { title: string; reason: string; status: Status; sources: string[] }
 export type Source = Localized<SourceData>
 export type Place = Localized<PlaceData>

@@ -1,5 +1,5 @@
 import type { SourceData } from '../../tree/types'
-import { SourceId } from './ids'
+import { PersonId, SourceId } from './ids'
 
 // The number shown on the page is the place in this list. «Там же» refers to the entry above it.
 export const sources: Record<SourceId, SourceData> = {
@@ -41,13 +41,16 @@ export const sources: Record<SourceId, SourceData> = {
   },
   [SourceId.Gravestones]: {
     text: {
-      ru: 'Таблички на памятниках Клавдии Павловны, Василия Яковлевича и Владимира Яковлевича, семейные фото 3 августа 2011 года.',
-      en: 'Plaques on the gravestones of Klavdia Pavlovna, Vasily Yakovlevich and Vladimir Yakovlevich, family photographs of 3 August 2011.',
+      ru: `Таблички на памятниках [Клавдии Павловны](${PersonId.Klavdia}), [Василия Яковлевича](${PersonId.Vasily}) и [Владимира Яковлевича](${PersonId.Vladimir}), семейные фото 3 августа 2011 года.`,
+      en: `Plaques on the gravestones of [Klavdia Pavlovna](${PersonId.Klavdia}), [Vasily Yakovlevich](${PersonId.Vasily}) and [Vladimir Yakovlevich](${PersonId.Vladimir}), family photographs of 3 August 2011.`,
     },
     links: [],
   },
   [SourceId.NatalyaAccount]: {
-    text: { ru: 'Рассказы Натальи Яковлевой, 2026 год.', en: 'Natalya Yakovleva’s account, 2026.' },
+    text: {
+      ru: `Рассказы [Натальи Яковлевой](${PersonId.NatalyaYakovleva}), 2026 год.`,
+      en: `[Natalya Yakovleva](${PersonId.NatalyaYakovleva})’s account, 2026.`,
+    },
     links: [],
   },
   [SourceId.Reg1891Birth3]: {
@@ -62,27 +65,30 @@ export const sources: Record<SourceId, SourceData> = {
     links: [{ href: 'http://archium.krop.archives.gov.ua/file-viewer/510', label: 'archium.krop.archives.gov.ua' }],
   },
   [SourceId.VasilyPavlovichOfficerCard]: {
-    text: { ru: 'Скрыница Василий Павлович, офицерская карточка.', en: 'Vasily Pavlovich Skrynytsia, officer’s card.' },
+    text: {
+      ru: `Скрыница [Василий Павлович](${PersonId.VasilyPavlovich}), офицерская карточка.`,
+      en: `[Vasily Pavlovich Skrynytsia](${PersonId.VasilyPavlovich}), officer’s card.`,
+    },
     links: [{ href: 'https://poisk.re/person/officers/8159221', label: 'poisk.re' }],
   },
   [SourceId.VasilyPavlovichImmortalRegiment]: {
     text: {
-      ru: 'Скриница Василий Павлович, «Бессмертный полк».',
-      en: 'Vasily Pavlovich Skrynytsia, the Immortal Regiment website.',
+      ru: `[Скриница Василий Павлович](${PersonId.VasilyPavlovich}), «Бессмертный полк».`,
+      en: `[Vasily Pavlovich Skrynytsia](${PersonId.VasilyPavlovich}), the Immortal Regiment website.`,
     },
     links: [{ href: 'https://www.moypolk.ru/soldier/skrinica-vasiliy-pavlovich-1', label: 'moypolk.ru' }],
   },
   [SourceId.KonstantinRoadOfMemory]: {
     text: {
-      ru: 'Скриница Константин Павлович, «Дорога памяти».',
-      en: 'Konstantin Pavlovich Skrynytsia, the Road of Memory database.',
+      ru: `[Скриница Константин Павлович](${PersonId.Konstantin}), «Дорога памяти».`,
+      en: `[Konstantin Pavlovich Skrynytsia](${PersonId.Konstantin}), the Road of Memory database.`,
     },
     links: [{ href: 'https://1418museum.ru/heroes/71146656/', label: '1418museum.ru' }],
   },
   [SourceId.YakovHospital1915]: {
     text: {
-      ru: 'Нездымковский Яков Андреевич, госпитальная карточка 4 октября 1915 года. РГВИА, картотека бюро учёта потерь, ящик 2416-Н.',
-      en: 'Yakov Andreevich “Нездымковский” (Nezdymkovski), hospital card of 4 October 1915. Russian State Military Historical Archive (RGVIA), card index of the casualty records bureau, box 2416-N.',
+      ru: `Нездымковский [Яков Андреевич](${PersonId.Yakov}), госпитальная карточка 4 октября 1915 года. РГВИА, картотека бюро учёта потерь, ящик 2416-Н.`,
+      en: `[Yakov Andreevich](${PersonId.Yakov}) “Нездымковский” (Nezdymkovski), hospital card of 4 October 1915. Russian State Military Historical Archive (RGVIA), card index of the casualty records bureau, box 2416-N.`,
     },
     links: [{ href: 'https://gwar.mil.ru/heroes/chelovek_gospital22006167/', label: 'gwar.mil.ru' }],
   },
@@ -102,8 +108,8 @@ export const sources: Record<SourceId, SourceData> = {
   },
   [SourceId.VasilyJubilee1985]: {
     text: {
-      ru: 'Нездемковский Василий Яковлевич, юбилейная картотека, орден Отечественной войны II степени, 6 апреля 1985 года.',
-      en: 'Vasily Yakovlevich Nezdemkovski, jubilee award card index, Order of the Patriotic War, 2nd Class, 6 April 1985.',
+      ru: `[Нездемковский Василий Яковлевич](${PersonId.Vasily}), юбилейная картотека, орден Отечественной войны II степени, 6 апреля 1985 года.`,
+      en: `[Vasily Yakovlevich Nezdemkovski](${PersonId.Vasily}), jubilee award card index, Order of the Patriotic War, 2nd Class, 6 April 1985.`,
     },
     links: [{ href: 'https://poisk.re/awards/anniversaries/1512806958', label: 'poisk.re' }],
   },
@@ -138,15 +144,15 @@ export const sources: Record<SourceId, SourceData> = {
   },
   [SourceId.Reg1889DeathSofia]: {
     text: {
-      ru: '1889, смерть Софии, дочери Родиона. Спр. 16, кадр 76.',
-      en: '1889, death of Sofia, daughter of Rodion. File 16, frame 76.',
+      ru: `1889, смерть Софии, дочери [Родиона](${PersonId.Rodion}). Спр. 16, кадр 76.`,
+      en: `1889, death of Sofia, daughter of [Rodion](${PersonId.Rodion}). File 16, frame 76.`,
     },
     links: [{ href: 'http://archium.krop.archives.gov.ua/file-viewer/505', label: 'archium.krop.archives.gov.ua' }],
   },
   [SourceId.Reg1890Birth37]: {
     text: {
-      ru: '1890, рождение № 37 (жен.), крёстная Иулиания Кирилловна. Спр. 17, кадр 114.',
-      en: '1890, birth no. 37 (female), godmother Iuliania Kirillovna. File 17, frame 114.',
+      ru: `1890, рождение № 37 (жен.), крёстная [Иулиания Кирилловна](${PersonId.Iuliania}). Спр. 17, кадр 114.`,
+      en: `1890, birth no. 37 (female), godmother [Iuliania Kirillovna](${PersonId.Iuliania}). File 17, frame 114.`,
     },
     links: [{ href: 'http://archium.krop.archives.gov.ua/file-viewer/506', label: 'archium.krop.archives.gov.ua' }],
   },
@@ -163,22 +169,22 @@ export const sources: Record<SourceId, SourceData> = {
   },
   [SourceId.Reg1826Marriage10]: {
     text: {
-      ru: '1826, брак № 10, и рождения детей Феодосии 1832 и 1833 годов. Спр. 10, кадры 7, 59 и 84.',
-      en: '1826, marriage no. 10, and the births of Feodosia’s children in 1832 and 1833. File 10, frames 7, 59 and 84.',
+      ru: `1826, брак № 10, и рождения детей [Феодосии](${PersonId.Feodosia}) 1832 и 1833 годов. Спр. 10, кадры 7, 59 и 84.`,
+      en: `1826, marriage no. 10, and the births of [Feodosia](${PersonId.Feodosia})’s children in 1832 and 1833. File 10, frames 7, 59 and 84.`,
     },
     links: [{ href: 'http://archium.krop.archives.gov.ua/file-viewer/499', label: 'archium.krop.archives.gov.ua' }],
   },
   [SourceId.IvanChildren]: {
     text: {
-      ru: 'Дети Ивана и Пелагеи: Анна 1829 и 1831, Любовь 1833. Спр. 10, кадры 27, 147 и 82.',
-      en: 'Children of Ivan and Pelageya: Anna 1829 and 1831, Lyubov 1833. File 10, frames 27, 147 and 82.',
+      ru: `Дети [Ивана](${PersonId.Ivan}) и [Пелагеи](${PersonId.Pelageya}): Анна 1829 и 1831, Любовь 1833. Спр. 10, кадры 27, 147 и 82.`,
+      en: `Children of [Ivan](${PersonId.Ivan}) and [Pelageya](${PersonId.Pelageya}): Anna 1829 and 1831, Lyubov 1833. File 10, frames 27, 147 and 82.`,
     },
     links: [{ href: 'http://archium.krop.archives.gov.ua/file-viewer/499', label: 'archium.krop.archives.gov.ua' }],
   },
   [SourceId.PilipasGodparents]: {
     text: {
-      ru: '1834 и 1835, крёстные Феодосия Матвеевна и Матвей Андреевич Пилипас. Спр. 4, кадры 98 и 104.',
-      en: '1834 and 1835, godparents Feodosia Matveevna and Matvey Andreevich Pilipas. File 4, frames 98 and 104.',
+      ru: `1834 и 1835, крёстные Феодосия Матвеевна и [Матвей Андреевич Пилипас](${PersonId.Matvey}). Спр. 4, кадры 98 и 104.`,
+      en: `1834 and 1835, godparents Feodosia Matveevna and [Matvey Andreevich Pilipas](${PersonId.Matvey}). File 4, frames 98 and 104.`,
     },
     links: [{ href: 'http://archium.krop.archives.gov.ua/file-viewer/493', label: 'archium.krop.archives.gov.ua' }],
   },
@@ -191,8 +197,8 @@ export const sources: Record<SourceId, SourceData> = {
   },
   [SourceId.Reg1808Godfather]: {
     text: {
-      ru: '1808, крёстный Гаврило, два экземпляра записи. Спр. 2, кадры 88 и 103.',
-      en: '1808, godfather Gavrilo, two copies of the record. File 2, frames 88 and 103.',
+      ru: `1808, крёстный [Гаврило](${PersonId.Gavrilo}), два экземпляра записи. Спр. 2, кадры 88 и 103.`,
+      en: `1808, godfather [Gavrilo](${PersonId.Gavrilo}), two copies of the record. File 2, frames 88 and 103.`,
     },
     links: [{ href: 'http://archium.krop.archives.gov.ua/file-viewer/491', label: 'archium.krop.archives.gov.ua' }],
   },
@@ -252,8 +258,8 @@ export const sources: Record<SourceId, SourceData> = {
   },
   [SourceId.Reg1864Marriage22]: {
     text: {
-      ru: '1864, брак № 22, поручитель Дионисий Скрыница, спр. 1478, л. 52, кадр 38. Рождения № 45 и 46, крёстная Александра Никифоровна, л. 19 об., кадр 19.',
-      en: '1864, marriage no. 22, marriage witness Dionisy Skrynytsia, file 1478, fol. 52, frame 38. Births no. 45 and 46, godmother Aleksandra Nikiforovna, fol. 19 verso, frame 19.',
+      ru: `1864, брак № 22, поручитель [Дионисий Скрыница](${PersonId.Dionisiy}), спр. 1478, л. 52, кадр 38. Рождения № 45 и 46, крёстная Александра Никифоровна, л. 19 об., кадр 19.`,
+      en: `1864, marriage no. 22, marriage witness [Dionisy Skrynytsia](${PersonId.Dionisiy}), file 1478, fol. 52, frame 38. Births no. 45 and 46, godmother Aleksandra Nikiforovna, fol. 19 verso, frame 19.`,
     },
     links: [
       { href: 'https://www.familysearch.org/ark:/61903/3:1:3QHJ-TQLQ-17D2', label: 'familysearch.org' },
@@ -286,8 +292,8 @@ export const sources: Record<SourceId, SourceData> = {
   },
   [SourceId.Medal1945]: {
     text: {
-      ru: 'Нездамковский Василий Яковлевич, медаль «За победу над Германией», 619-й полк 203-й дивизии.',
-      en: 'Vasily Yakovlevich “Нездамковский” (Nezdamkovski), Medal “For the Victory over Germany”, 619th Regiment, 203rd Division.',
+      ru: `Нездамковский [Василий Яковлевич](${PersonId.Vasily}), медаль «За победу над Германией», 619-й полк 203-й дивизии.`,
+      en: `[Vasily Yakovlevich](${PersonId.Vasily}) “Нездамковский” (Nezdamkovski), Medal “For the Victory over Germany”, 619th Regiment, 203rd Division.`,
     },
     links: [
       { href: 'https://pamyat-naroda.ru/heroes/podvig-chelovek_nagrazhdenie1535052742/', label: 'pamyat-naroda.ru' },
@@ -307,8 +313,8 @@ export const sources: Record<SourceId, SourceData> = {
   },
   [SourceId.GrigoryLosses]: {
     text: {
-      ru: 'Сероокий Григорий Васильевич, уточнение потерь по Кривому Рогу, № 75. ЦАМО, ф. 58, оп. 977520, д. 677.',
-      en: 'Grigory Vasilievich Serooki, revised casualty records for Kryvyi Rih, no. 75. TsAMO, fond 58, inv. 977520, file 677.',
+      ru: `[Сероокий Григорий Васильевич](${PersonId.Grigory}), уточнение потерь по Кривому Рогу, № 75. ЦАМО, ф. 58, оп. 977520, д. 677.`,
+      en: `[Grigory Vasilievich Serooki](${PersonId.Grigory}), revised casualty records for Kryvyi Rih, no. 75. TsAMO, fond 58, inv. 977520, file 677.`,
     },
     links: [
       {
@@ -398,8 +404,8 @@ export const sources: Record<SourceId, SourceData> = {
   },
   [SourceId.Rights1927]: {
     text: {
-      ru: 'Переписка о правах Василия Степановича и его жены, 1927. Р-2038, оп. 4, д. 25, л. 1224–1225.',
-      en: 'Correspondence on the voting rights of Vasily Stepanovich and his wife, 1927. R-2038, inv. 4, file 25, fol. 1224–1225.',
+      ru: `Переписка о правах [Василия Степановича](${PersonId.VasilyStepanovich}) и его жены, 1927. Р-2038, оп. 4, д. 25, л. 1224–1225.`,
+      en: `Correspondence on the voting rights of [Vasily Stepanovich](${PersonId.VasilyStepanovich}) and his wife, 1927. R-2038, inv. 4, file 25, fol. 1224–1225.`,
     },
     links: [
       {
@@ -422,8 +428,8 @@ export const sources: Record<SourceId, SourceData> = {
   },
   [SourceId.Rights1930]: {
     text: {
-      ru: 'Протоколы о Василии Степановиче и Грицьке Васильевиче Сирооких, май–сентябрь 1930. Р-2038, оп. 4, д. 50, л. 43, 133–146.',
-      en: 'Minutes concerning Vasily Stepanovich and Hrytsko Vasilievich Sirooki, May–September 1930. R-2038, inv. 4, file 50, fol. 43, 133–146.',
+      ru: `Протоколы о [Василии Степановиче](${PersonId.VasilyStepanovich}) и Грицьке Васильевиче Сирооких, май–сентябрь 1930. Р-2038, оп. 4, д. 50, л. 43, 133–146.`,
+      en: `Minutes concerning [Vasily Stepanovich](${PersonId.VasilyStepanovich}) and Hrytsko Vasilievich Sirooki, May–September 1930. R-2038, inv. 4, file 50, fol. 43, 133–146.`,
     },
     links: [
       {
@@ -458,22 +464,22 @@ export const sources: Record<SourceId, SourceData> = {
   },
   [SourceId.NikolaiDeath1982]: {
     text: {
-      ru: 'Свидетельство о смерти Николая Александровича Яковлева, Алма-Ата, 1982 год. Семейный архив.',
-      en: 'Death certificate of Nikolai Aleksandrovich Yakovlev, Alma-Ata (now Almaty), 1982. Family archive.',
+      ru: `Свидетельство о смерти [Николая Александровича Яковлева](${PersonId.Nikolai}), Алма-Ата, 1982 год. Семейный архив.`,
+      en: `Death certificate of [Nikolai Aleksandrovich Yakovlev](${PersonId.Nikolai}), Alma-Ata (now Almaty), 1982. Family archive.`,
     },
     links: [],
   },
   [SourceId.AleksandrBirth1958]: {
     text: {
-      ru: 'Свидетельство о рождении Александра Яковлева, Алма-Ата, 1958 год, повторное, выдано в 1966 году. Семейный архив.',
-      en: 'Birth certificate of Aleksandr Yakovlev, Alma-Ata (now Almaty), 1958, a duplicate issued in 1966. Family archive.',
+      ru: `Свидетельство о рождении [Александра Яковлева](${PersonId.Aleksandr}), Алма-Ата, 1958 год, повторное, выдано в 1966 году. Семейный архив.`,
+      en: `Birth certificate of [Aleksandr Yakovlev](${PersonId.Aleksandr}), Alma-Ata (now Almaty), 1958, a duplicate issued in 1966. Family archive.`,
     },
     links: [],
   },
   [SourceId.OmskApplication2017]: {
     text: {
-      ru: 'Заявление о справке о рождении Николая Александровича Яковлева в Исторический архив Омской области, 4 мая 2017 года. Семейный архив.',
-      en: 'Application to the Historical Archive of Omsk Region for a certificate of the birth of Nikolai Aleksandrovich Yakovlev, 4 May 2017. Family archive.',
+      ru: `Заявление о справке о рождении [Николая Александровича Яковлева](${PersonId.Nikolai}) в Исторический архив Омской области, 4 мая 2017 года. Семейный архив.`,
+      en: `Application to the Historical Archive of Omsk Region for a certificate of the birth of [Nikolai Aleksandrovich Yakovlev](${PersonId.Nikolai}), 4 May 2017. Family archive.`,
     },
     links: [],
   },

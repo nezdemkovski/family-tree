@@ -23,8 +23,8 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Male,
     family: Family.Shipko,
     text: {
-      ru: 'Крестьянин села Шведовка, жил в Крыму. В 1902 году у него и Лидии Ивановны родился Емельян. В записи 1916 года о рождении дочери Клавдии женой названа Анастасия Михайловна.',
-      en: 'A peasant of the village of Shvedovka who lived in Crimea. Emelyan was born to him and Lidia Ivanovna in 1902. The record of the birth of his daughter Klavdia in 1916 names Anastasia Mikhailovna as his wife.',
+      ru: `Крестьянин села Шведовка, жил в Крыму. В 1902 году у него и [Лидии Ивановны](${PersonId.Lidia}) родился [Емельян](${PersonId.Emelyan}). В записи 1916 года о рождении дочери Клавдии женой названа Анастасия Михайловна.`,
+      en: `A peasant of the village of Shvedovka who lived in Crimea. [Emelyan](${PersonId.Emelyan}) was born to him and [Lidia Ivanovna](${PersonId.Lidia}) in 1902. The record of the birth of his daughter Klavdia in 1916 names Anastasia Mikhailovna as his wife.`,
     },
     sources: [SourceId.Birth1902Emelyan, SourceId.Birth1916Klavdia, SourceId.IndexShipka],
   },
@@ -34,8 +34,8 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Female,
     family: Family.Shipko,
     text: {
-      ru: 'Мать Емельяна. В метрической записи 1902 года названа Лидией Иоанновой. Девичья фамилия пока неизвестна.',
-      en: 'Mother of Emelyan. The parish record of 1902 calls her Lidia Ioannova. Her maiden name is not yet known.',
+      ru: `Мать [Емельяна](${PersonId.Emelyan}). В метрической записи 1902 года названа Лидией Иоанновой. Девичья фамилия пока неизвестна.`,
+      en: `Mother of [Emelyan](${PersonId.Emelyan}). The parish record of 1902 calls her Lidia Ioannova. Her maiden name is not yet known.`,
     },
     sources: [SourceId.Birth1902Emelyan],
   },
@@ -45,8 +45,8 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Male,
     family: Family.Shipko,
     text: {
-      ru: 'Крестьянин Келебердинской волости Кременчугского уезда. С женой Анной Лукьяновной крестил в Крыму Георгия, Марию, Феодору и Симеона.',
-      en: 'A peasant of Keleberda volost, Kremenchug district. He and his wife Anna Lukyanovna had Georgy, Maria, Feodora and Simeon baptised in Crimea.',
+      ru: `Крестьянин Келебердинской волости Кременчугского уезда. С женой Анной Лукьяновной крестил в Крыму [Георгия](${PersonId.Georgy}), Марию, Феодору и Симеона.`,
+      en: `A peasant of Keleberda volost, Kremenchug district. He and his wife Anna Lukyanovna had [Georgy](${PersonId.Georgy}), Maria, Feodora and Simeon baptised in Crimea.`,
     },
     sources: [SourceId.Birth1897Georgy, SourceId.IndexShipka],
   },
@@ -56,8 +56,8 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Male,
     family: Family.Shipko,
     text: {
-      ru: 'Отец Дмитрия, рождённого в 1902 году. По указателю метрик, у него были также Мария и Андрей.',
-      en: 'Father of Dmitry, born in 1902. According to the index of parish registers, he also had Maria and Andrey.',
+      ru: `Отец [Дмитрия](${PersonId.Dmitry}), рождённого в 1902 году. По указателю метрик, у него были также Мария и Андрей.`,
+      en: `Father of [Dmitry](${PersonId.Dmitry}), born in 1902. According to the index of parish registers, he also had Maria and Andrey.`,
     },
     sources: [SourceId.Birth1902Dmitry, SourceId.IndexShipka],
   },
@@ -78,8 +78,8 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Male,
     family: Family.Shipko,
     text: {
-      ru: 'В 1902 году стал крёстным Дмитрия, сына Федота. По указателю метрик, крестил своих детей в Крыму уже в 1890 году.',
-      en: 'In 1902 he was godfather to Dmitry, son of Fedot. According to the index of parish registers, he was having his own children baptised in Crimea as early as 1890.',
+      ru: `В 1902 году стал крёстным [Дмитрия](${PersonId.Dmitry}), сына [Федота](${PersonId.Fedot}). По указателю метрик, крестил своих детей в Крыму уже в 1890 году.`,
+      en: `In 1902 he was godfather to [Dmitry](${PersonId.Dmitry}), son of [Fedot](${PersonId.Fedot}). According to the index of parish registers, he was having his own children baptised in Crimea as early as 1890.`,
     },
     sources: [SourceId.Birth1902Dmitry, SourceId.IndexShipka],
   },
@@ -89,8 +89,8 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Male,
     family: Family.Shipko,
     text: {
-      ru: 'В 1897 году стал крёстным Георгия, сына Петра. В 1905 году крестил дочь Матрёну.',
-      en: 'In 1897 he was godfather to Georgy, son of Pyotr. In 1905 he had his daughter Matryona baptised.',
+      ru: `В 1897 году стал крёстным [Георгия](${PersonId.Georgy}), сына [Петра](${PersonId.Pyotr}). В 1905 году крестил дочь Матрёну.`,
+      en: `In 1897 he was godfather to [Georgy](${PersonId.Georgy}), son of [Pyotr](${PersonId.Pyotr}). In 1905 he had his daughter Matryona baptised.`,
     },
     sources: [SourceId.Birth1897Georgy, SourceId.IndexShipka],
   },
@@ -164,8 +164,8 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Male,
     family: Family.Shentyabin,
     text: {
-      ru: 'В 1873 году его сын Ермолай записан мелитопольским 2-й гильдии купеческим сыном. Отсюда следует, что Антон был купцом в Мелитополе.',
-      en: 'In 1873 his son Ermolay was recorded as the son of a merchant of the 2nd guild of Melitopol. It follows that Anton was a merchant in Melitopol.',
+      ru: `В 1873 году его сын [Ермолай](${PersonId.Ermolay}) записан мелитопольским 2-й гильдии купеческим сыном. Отсюда следует, что Антон был купцом в Мелитополе.`,
+      en: `In 1873 his son [Ermolay](${PersonId.Ermolay}) was recorded as the son of a merchant of the 2nd guild of Melitopol. It follows that Anton was a merchant in Melitopol.`,
     },
     sources: [SourceId.Birth1873Anna],
   },
@@ -175,8 +175,8 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Male,
     family: Family.Shentyabin,
     text: {
-      ru: 'В 1873 году записан купеческим сыном, в 1881 году мелитопольским мещанином. С женой Евфросинией крестил Анну, Константина, Георгия и Фёдора.',
-      en: 'Recorded in 1873 as a merchant’s son and in 1881 as a townsman of Melitopol. He and his wife Evfrosinia had Anna, Konstantin, Georgy and Fyodor baptised.',
+      ru: `В 1873 году записан купеческим сыном, в 1881 году мелитопольским мещанином. С женой [Евфросинией](${PersonId.Evfrosinia}) крестил [Анну](${PersonId.AnnaErmolaevna}), [Константина](${PersonId.Konstantin}), [Георгия](${PersonId.GeorgyErmolaevich}) и [Фёдора](${PersonId.FyodorErmolaevich}).`,
+      en: `Recorded in 1873 as a merchant’s son and in 1881 as a townsman of Melitopol. He and his wife [Evfrosinia](${PersonId.Evfrosinia}) had [Anna](${PersonId.AnnaErmolaevna}), [Konstantin](${PersonId.Konstantin}), [Georgy](${PersonId.GeorgyErmolaevich}) and [Fyodor](${PersonId.FyodorErmolaevich}) baptised.`,
     },
     sources: [SourceId.Birth1873Anna, SourceId.Birth1881Konstantin, SourceId.IndexShentyapin],
   },
@@ -186,8 +186,8 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Female,
     family: Family.Shentyabin,
     text: {
-      ru: 'Жена Ермолая. Названа матерью в записях о рождении Анны и Константина. Девичья фамилия пока неизвестна.',
-      en: 'Wife of Ermolay. Named as the mother in the birth records of Anna and Konstantin. Her maiden name is not yet known.',
+      ru: `Жена [Ермолая](${PersonId.Ermolay}). Названа матерью в записях о рождении [Анны](${PersonId.AnnaErmolaevna}) и [Константина](${PersonId.Konstantin}). Девичья фамилия пока неизвестна.`,
+      en: `Wife of [Ermolay](${PersonId.Ermolay}). Named as the mother in the birth records of [Anna](${PersonId.AnnaErmolaevna}) and [Konstantin](${PersonId.Konstantin}). Her maiden name is not yet known.`,
     },
     sources: [SourceId.Birth1873Anna, SourceId.Birth1881Konstantin],
   },
@@ -197,8 +197,8 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Male,
     family: Family.Shentyabin,
     text: {
-      ru: 'Государственный крестьянин села Салы, к 1896 году жил в деревне Шейх-Эли. По указателю метрик, у него и Анны с 1881 по 1901 год родились двенадцать детей. В феврале 1899 года за восемь дней от кори умерли трое сыновей: Григорий, Георгий и Иван.',
-      en: 'A state peasant of the village of Saly, who by 1896 lived in the village of Sheikh-Eli. According to the index of parish registers, he and Anna had twelve children between 1881 and 1901. In February 1899 three of their sons, Grigory, Georgy and Ivan, died of measles within eight days.',
+      ru: `Государственный крестьянин села Салы, к 1896 году жил в деревне Шейх-Эли. По указателю метрик, у него и [Анны](${PersonId.AnnaAvdeeva}) с 1881 по 1901 год родились двенадцать детей. В феврале 1899 года за восемь дней от кори умерли трое сыновей: Григорий, Георгий и Иван.`,
+      en: `A state peasant of the village of Saly, who by 1896 lived in the village of Sheikh-Eli. According to the index of parish registers, he and [Anna](${PersonId.AnnaAvdeeva}) had twelve children between 1881 and 1901. In February 1899 three of their sons, Grigory, Georgy and Ivan, died of measles within eight days.`,
     },
     sources: [
       SourceId.Birth1881Lyubov,
@@ -216,8 +216,8 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Female,
     family: Family.Shentyabin,
     text: {
-      ru: 'Мать Агриппины, названа в записи о её рождении. Возможно, урождённая Ковалеридзе. Запись о её браке предстоит найти.',
-      en: 'Mother of Agrippina, named in the record of her birth. Possibly née Kovaleridze. The record of her marriage has yet to be found.',
+      ru: `Мать [Агриппины](${PersonId.Agrippina}), названа в записи о её рождении. Возможно, урождённая Ковалеридзе. Запись о её браке предстоит найти.`,
+      en: `Mother of [Agrippina](${PersonId.Agrippina}), named in the record of her birth. Possibly née Kovaleridze. The record of her marriage has yet to be found.`,
     },
     sources: [SourceId.Birth1890Agrippina, SourceId.Birth1881Lyubov, SourceId.Birth1896Anna, SourceId.IndexAvdeev],
   },
@@ -227,8 +227,8 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Male,
     family: Family.Shentyabin,
     text: {
-      ru: 'Крестьянин деревни Новопетровка Роменского уезда Полтавской губернии, жил с семьёй в Крыму. Возможно, отец Анны Авдеевой. Фамилию записывали и как Кавалеридзе.',
-      en: 'A peasant of the village of Novopetrovka, Romny district, Poltava province, who lived in Crimea with his family. Possibly the father of Anna Avdeeva. The surname was also recorded as Kavaleridze.',
+      ru: `Крестьянин деревни Новопетровка Роменского уезда Полтавской губернии, жил с семьёй в Крыму. Возможно, отец [Анны Авдеевой](${PersonId.AnnaAvdeeva}). Фамилию записывали и как Кавалеридзе.`,
+      en: `A peasant of the village of Novopetrovka, Romny district, Poltava province, who lived in Crimea with his family. Possibly the father of [Anna Avdeeva](${PersonId.AnnaAvdeeva}). The surname was also recorded as Kavaleridze.`,
     },
     sources: [SourceId.Birth1888Georgy, SourceId.Marriage1881Maria, SourceId.IndexKovaleridze],
   },
@@ -239,8 +239,8 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Female,
     family: Family.Shentyabin,
     text: {
-      ru: 'Обвенчалась с Петром Поповым 26 апреля 1881 года, в 16 лет. Поручителем был Пётр Авдеев, а в сентябре она стала крёстной его дочери Любови. Возможно, сестра Анны Авдеевой.',
-      en: 'She married Pyotr Popov on 26 April 1881, aged 16. Pyotr Avdeev was a witness, and in September she was godmother to his daughter Lyubov. Possibly a sister of Anna Avdeeva.',
+      ru: `Обвенчалась с Петром Поповым 26 апреля 1881 года, в 16 лет. Поручителем был [Пётр Авдеев](${PersonId.PyotrAvdeev}), а в сентябре она стала крёстной его дочери Любови. Возможно, сестра [Анны Авдеевой](${PersonId.AnnaAvdeeva}).`,
+      en: `She married Pyotr Popov on 26 April 1881, aged 16. [Pyotr Avdeev](${PersonId.PyotrAvdeev}) was a witness, and in September she was godmother to his daughter Lyubov. Possibly a sister of [Anna Avdeeva](${PersonId.AnnaAvdeeva}).`,
     },
     sources: [SourceId.Marriage1881Maria, SourceId.Birth1881Lyubov],
   },
@@ -251,8 +251,8 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Male,
     family: Family.Shentyabin,
     text: {
-      ru: 'Мелитопольский мещанин. В 1909 году женился на Агриппине Авдеевой. Крёстные двоих их детей жили в Семи Колодезях, нынешнем Ленино.',
-      en: 'A townsman of Melitopol. In 1909 he married Agrippina Avdeeva. The godparents of two of their children lived in Sem Kolodezei, now Lenino.',
+      ru: `Мелитопольский мещанин. В 1909 году женился на [Агриппине Авдеевой](${PersonId.Agrippina}). Крёстные двоих их детей жили в Семи Колодезях, нынешнем Ленино.`,
+      en: `A townsman of Melitopol. In 1909 he married [Agrippina Avdeeva](${PersonId.Agrippina}). The godparents of two of their children lived in Sem Kolodezei, now Lenino.`,
     },
     sources: [
       SourceId.Birth1881Konstantin,
@@ -268,8 +268,8 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Female,
     family: Family.Shentyabin,
     text: {
-      ru: 'Крестьянка деревни Шейх-Эли. Обвенчалась с Константином 18 января 1909 года, в 18 лет. С 1909 по 1915 год у них родились пятеро детей.',
-      en: 'A peasant of the village of Sheikh-Eli. She married Konstantin on 18 January 1909, aged 18. Five children were born to them between 1909 and 1915.',
+      ru: `Крестьянка деревни Шейх-Эли. Обвенчалась с [Константином](${PersonId.Konstantin}) 18 января 1909 года, в 18 лет. С 1909 по 1915 год у них родились пятеро детей.`,
+      en: `A peasant of the village of Sheikh-Eli. She married [Konstantin](${PersonId.Konstantin}) on 18 January 1909, aged 18. Five children were born to them between 1909 and 1915.`,
     },
     sources: [SourceId.Birth1890Agrippina, SourceId.Marriage1909],
   },
@@ -280,8 +280,8 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Female,
     family: Family.Shentyabin,
     text: {
-      ru: 'Запись о её рождении самая ранняя из прочитанных о семье: в ней Ермолай назван купеческим сыном.',
-      en: 'The record of her birth is the earliest one read so far about the family. It calls Ermolay a merchant’s son.',
+      ru: `Запись о её рождении самая ранняя из прочитанных о семье: в ней [Ермолай](${PersonId.Ermolay}) назван купеческим сыном.`,
+      en: `The record of her birth is the earliest one read so far about the family. It calls [Ermolay](${PersonId.Ermolay}) a merchant’s son.`,
     },
     sources: [SourceId.Birth1873Anna],
   },
@@ -303,8 +303,8 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Male,
     family: Family.Shentyabin,
     text: {
-      ru: 'По указателю метрик, 31 января 1911 года женился на Матроне Кучирявенко. В том же году стал крёстным Надежды, дочери Константина.',
-      en: 'According to the index of parish registers, he married Matrona Kuchiryavenko on 31 January 1911. In the same year he was godfather to Nadezhda, daughter of Konstantin.',
+      ru: `По указателю метрик, 31 января 1911 года женился на Матроне Кучирявенко. В том же году стал крёстным [Надежды](${PersonId.Nadezhda}), дочери [Константина](${PersonId.Konstantin}).`,
+      en: `According to the index of parish registers, he married Matrona Kuchiryavenko on 31 January 1911. In the same year he was godfather to [Nadezhda](${PersonId.Nadezhda}), daughter of [Konstantin](${PersonId.Konstantin}).`,
     },
     sources: [SourceId.IndexShentyapin, SourceId.Birth1911Nadezhda],
   },
@@ -325,8 +325,8 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Female,
     family: Family.Shentyabin,
     text: {
-      ru: 'Старшая дочь Константина и Агриппины. Крёстным был Фридрих Рапп из Семи Колодезей.',
-      en: 'The eldest daughter of Konstantin and Agrippina. Her godfather was Friedrich Rapp of Sem Kolodezei.',
+      ru: `Старшая дочь [Константина](${PersonId.Konstantin}) и [Агриппины](${PersonId.Agrippina}). Крёстным был Фридрих Рапп из Семи Колодезей.`,
+      en: `The eldest daughter of [Konstantin](${PersonId.Konstantin}) and [Agrippina](${PersonId.Agrippina}). Her godfather was Friedrich Rapp of Sem Kolodezei.`,
     },
     sources: [SourceId.Birth1909Ekaterina],
   },
@@ -336,8 +336,8 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Female,
     family: Family.Shentyabin,
     text: {
-      ru: 'Дочь Константина и Агриппины. Крёстным был брат отца, Фёдор Ермолаевич.',
-      en: 'Daughter of Konstantin and Agrippina. Her godfather was her father’s brother, Fyodor Ermolaevich.',
+      ru: `Дочь [Константина](${PersonId.Konstantin}) и [Агриппины](${PersonId.Agrippina}). Крёстным был брат отца, [Фёдор Ермолаевич](${PersonId.FyodorErmolaevich}).`,
+      en: `Daughter of [Konstantin](${PersonId.Konstantin}) and [Agrippina](${PersonId.Agrippina}). Her godfather was her father’s brother, [Fyodor Ermolaevich](${PersonId.FyodorErmolaevich}).`,
     },
     sources: [SourceId.Birth1911Nadezhda],
   },
@@ -347,8 +347,8 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Female,
     family: Family.Shentyabin,
     text: {
-      ru: 'Дочь Константина и Агриппины. Крёстной была сестра матери, Евфросиния Авдеева.',
-      en: 'Daughter of Konstantin and Agrippina. Her godmother was her mother’s sister, Evfrosinia Avdeeva.',
+      ru: `Дочь [Константина](${PersonId.Konstantin}) и [Агриппины](${PersonId.Agrippina}). Крёстной была сестра матери, Евфросиния Авдеева.`,
+      en: `Daughter of [Konstantin](${PersonId.Konstantin}) and [Agrippina](${PersonId.Agrippina}). Her godmother was her mother’s sister, Evfrosinia Avdeeva.`,
     },
     sources: [SourceId.Birth1912Maria],
   },
@@ -358,8 +358,8 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Male,
     family: Family.Shentyabin,
     text: {
-      ru: 'Сын Константина и Агриппины. В Книге Памяти Крыма есть Александр Константинович Шентябин, 1914 года рождения, из Семи Колодезей, пропавший без вести. Вероятно, это он.',
-      en: 'Son of Konstantin and Agrippina. The Crimean Book of Memory lists Aleksandr Konstantinovich Shentyabin, born in 1914 in Sem Kolodezei, as missing in action. This is probably him.',
+      ru: `Сын [Константина](${PersonId.Konstantin}) и [Агриппины](${PersonId.Agrippina}). В Книге Памяти Крыма есть Александр Константинович Шентябин, 1914 года рождения, из Семи Колодезей, пропавший без вести. Вероятно, это он.`,
+      en: `Son of [Konstantin](${PersonId.Konstantin}) and [Agrippina](${PersonId.Agrippina}). The Crimean Book of Memory lists Aleksandr Konstantinovich Shentyabin, born in 1914 in Sem Kolodezei, as missing in action. This is probably him.`,
     },
     sources: [SourceId.Birth1913Aleksandr, SourceId.CrimeaMemoryBook],
   },
@@ -369,8 +369,8 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Male,
     family: Family.Shentyabin,
     text: {
-      ru: 'Сын Константина и Агриппины. По рассказам семьи, у Тамары был брат Николай.',
-      en: 'Son of Konstantin and Agrippina. According to family accounts, Tamara had a brother named Nikolay.',
+      ru: `Сын [Константина](${PersonId.Konstantin}) и [Агриппины](${PersonId.Agrippina}). По рассказам семьи, у [Тамары](${PersonId.Tamara}) был брат Николай.`,
+      en: `Son of [Konstantin](${PersonId.Konstantin}) and [Agrippina](${PersonId.Agrippina}). According to family accounts, [Tamara](${PersonId.Tamara}) had a brother named Nikolay.`,
     },
     sources: [SourceId.Birth1915Nikolay, SourceId.FamilyAccount],
   },
@@ -419,7 +419,10 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     mayBeLiving: true,
     sex: Sex.Male,
     family: Family.Shipko,
-    text: { ru: 'Сын Леонида и Тамары.', en: 'Son of Leonid and Tamara.' },
+    text: {
+      ru: `Сын [Леонида](${PersonId.Leonid}) и [Тамары](${PersonId.Tamara}).`,
+      en: `Son of [Leonid](${PersonId.Leonid}) and [Tamara](${PersonId.Tamara}).`,
+    },
     sources: [SourceId.FamilyAccount],
   },
   [PersonId.Alla]: {
@@ -428,7 +431,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     mayBeLiving: true,
     sex: Sex.Female,
     family: Family.Todorov,
-    text: { ru: 'Дочь Егора Тодорова.', en: 'Daughter of Egor Todorov.' },
+    text: { ru: `Дочь [Егора Тодорова](${PersonId.Egor}).`, en: `Daughter of [Egor Todorov](${PersonId.Egor}).` },
     sources: [SourceId.FamilyAccount],
   },
   [PersonId.FyodorZaryankin]: {
@@ -449,7 +452,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     mayBeLiving: true,
     sex: Sex.Female,
     family: Family.Lebedev,
-    text: { ru: 'Дочь Марии Ефремовны.', en: 'Daughter of Maria Efremovna.' },
+    text: { ru: `Дочь [Марии Ефремовны](${PersonId.Maria}).`, en: `Daughter of [Maria Efremovna](${PersonId.Maria}).` },
     sources: [SourceId.FamilyAccount],
   },
   [PersonId.Andrey]: {
@@ -458,7 +461,10 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     mayBeLiving: true,
     sex: Sex.Male,
     family: Family.Shipko,
-    text: { ru: 'Сын Анатолия и Аллы.', en: 'Son of Anatoly and Alla.' },
+    text: {
+      ru: `Сын [Анатолия](${PersonId.Anatoly}) и [Аллы](${PersonId.Alla}).`,
+      en: `Son of [Anatoly](${PersonId.Anatoly}) and [Alla](${PersonId.Alla}).`,
+    },
     sources: [SourceId.FamilyAccount],
   },
   [PersonId.Natalya]: {
@@ -467,7 +473,10 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     mayBeLiving: true,
     sex: Sex.Female,
     family: Family.Zaryankin,
-    text: { ru: 'Дочь Фёдора и Елены.', en: 'Daughter of Fyodor and Elena.' },
+    text: {
+      ru: `Дочь [Фёдора](${PersonId.FyodorZaryankin}) и [Елены](${PersonId.Elena}).`,
+      en: `Daughter of [Fyodor](${PersonId.FyodorZaryankin}) and [Elena](${PersonId.Elena}).`,
+    },
     sources: [SourceId.FamilyAccount],
   },
   [PersonId.Ekaterina]: {
@@ -476,7 +485,10 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     mayBeLiving: true,
     sex: Sex.Female,
     family: Family.Shipko,
-    text: { ru: 'Дочь Андрея и Натальи.', en: 'Daughter of Andrey and Natalya.' },
+    text: {
+      ru: `Дочь [Андрея](${PersonId.Andrey}) и [Натальи](${PersonId.Natalya}).`,
+      en: `Daughter of [Andrey](${PersonId.Andrey}) and [Natalya](${PersonId.Natalya}).`,
+    },
     sources: [],
   },
   [PersonId.Yuri]: {
@@ -484,7 +496,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     life: { birth: '1989' },
     sex: Sex.Male,
     family: Family.Nezdemkovski,
-    text: { ru: 'Муж Екатерины.', en: 'Husband of Ekaterina.' },
+    text: { ru: `Муж [Екатерины](${PersonId.Ekaterina}).`, en: `Husband of [Ekaterina](${PersonId.Ekaterina}).` },
     sources: [],
     page: Page.Nezdemkovski,
   },

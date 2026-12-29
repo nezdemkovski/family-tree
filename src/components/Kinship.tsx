@@ -15,7 +15,7 @@ function Thread({ to, className }: { to: string; className: string }) {
 }
 
 /** What this person is to anyone else on the tree, and the thread of people between them. */
-export function Kinship({ id, onPerson }: { id: string; onPerson: (id: string) => void }) {
+export function Kinship({ id }: { id: string }) {
   const { root, family, kinshipOf } = useTree()
   const [other, setOther] = useState<string>(id === root ? family.closeKinOf(root)[0] : root)
   const kinship = kinshipOf(id, other)
@@ -35,7 +35,7 @@ export function Kinship({ id, onPerson }: { id: string; onPerson: (id: string) =
               {/* half of the thread above each flower and half below, whatever the height of the row */}
               {i > 0 && <Thread to={step} className="top-0 bottom-1/2" />}
               {i < path.length - 1 && <Thread to={path[i + 1]} className="top-1/2 bottom-0" />}
-              <PersonRow id={step} onPerson={onPerson} />
+              <PersonRow id={step} />
             </li>
           ))}
         </ol>

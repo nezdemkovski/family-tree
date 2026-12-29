@@ -4,6 +4,7 @@ import { scanAlt } from '../lib/scans'
 import { useTree } from '../tree/tree'
 import { ScanKind } from '../tree/types'
 import { Kinship } from './Kinship'
+import { LinkedText } from './LinkedText'
 import { PersonRow } from './PersonRow'
 import { SourceText, Tag } from './ui'
 
@@ -18,11 +19,10 @@ function Part({ title, children }: { title?: string; children: ReactNode }) {
 
 type Props = {
   id: string
-  onPerson: (id: string) => void
   onScan: (index: number) => void
   onClose: () => void
 }
-export function PersonDialog({ id, onPerson, onScan, onClose }: Props) {
+export function PersonDialog({ id, onScan, onClose }: Props) {
   const { root, families, family, people, events, scans, sources, scanUrl, isClosest, kinshipOf, lifeOf } = useTree()
   const ref = useRef<HTMLDialogElement>(null)
   useEffect(() => {
@@ -85,21 +85,23 @@ export function PersonDialog({ id, onPerson, onScan, onClose }: Props) {
             <Tag status={status} />
           </p>
         )}
-        <p>{p.text}</p>
+        <p>
+          <LinkedText text={p.text} except={id} />
+        </p>
       </Part>
       {kin.length > 0 && (
         <Part title={ui.person.relatives}>
           <ul className="-my-1 divide-y divide-line">
             {kin.map((k) => (
               <li key={k}>
-                <PersonRow id={k} note={kinshipOf(k, id)?.label} onPerson={onPerson} />
+                <PersonRow id={k} note={kinshipOf(k, id)?.label} />
               </li>
             ))}
           </ul>
         </Part>
       )}
       <Part title={ui.person.kinship}>
-        <Kinship key={id} id={id} onPerson={onPerson} />
+        <Kinship key={id} id={id} />
       </Part>
       {life.length > 0 && (
         <Part title={ui.person.timeline}>
@@ -108,7 +110,7 @@ export function PersonDialog({ id, onPerson, onScan, onClose }: Props) {
               <li key={e.year + e.text} className="grid grid-cols-[54px_1fr] gap-x-3 py-3">
                 <b className={`font-display text-xl leading-[1.2] font-normal ${families[p.family].text}`}>{e.year}</b>
                 <span>
-                  {e.text}
+                  <LinkedText text={e.text} except={id} />
                   {e.day && <small className="block text-sm text-soft">{e.day}</small>}
                 </span>
               </li>
@@ -120,17 +122,19 @@ export function PersonDialog({ id, onPerson, onScan, onClose }: Props) {
         <Part title={ui.person.papers}>
           <div className="grid gap-[18px]">
             {papers.map((s) => (
-              <button key={s.file} type="button" onClick={() => onScan(s.index)} className="text-start">
-                <img
-                  src={scanUrl(s.file)}
-                  alt={scanAlt(s)}
-                  className={`w-full object-cover ${s.kind ? 'max-h-[340px] object-top' : 'max-h-[220px] object-left-top'}`}
-                />
-                <span className="mt-1.5 block text-sm text-soft">
+              <figure key={s.file}>
+                <button type="button" onClick={() => onScan(s.index)} className="block w-full">
+                  <img
+                    src={scanUrl(s.file)}
+                    alt={scanAlt(s)}
+                    className={`w-full object-cover ${s.kind ? 'max-h-[340px] object-top' : 'max-h-[220px] object-left-top'}`}
+                  />
+                </button>
+                <figcaption className="mt-1.5 text-sm text-soft">
                   {s.year && `${s.year}. `}
-                  {s.caption}
-                </span>
-              </button>
+                  <LinkedText text={s.caption} except={id} />
+                </figcaption>
+              </figure>
             ))}
           </div>
         </Part>

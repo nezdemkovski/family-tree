@@ -1,42 +1,48 @@
 import type { StoryData } from '../../tree/types'
-import { Family, ScanId, type Ids } from './ids'
+import { Family, PersonId, ScanId, type Ids } from './ids'
 
 export const stories: StoryData<Ids>[] = [
   {
     family: Family.Skrynytsia,
     title: { ru: 'Скриницы из Верблюжки', en: 'The Skrynytsia family of Verbliuzhka' },
     lead: {
-      ru: 'Крестьянская семья из Верблюжки: Гаврило, Иван, Родион, Павел, Клавдия. К 1864 году фамилию Скриниченко стали записывать как Скрыница, позднее Скриница.',
-      en: 'A peasant family from Verbliuzhka: Gavrilo, Ivan, Rodion, Pavel, Klavdia. By 1864 the surname Skrynychenko was being recorded as Skrynytsia, spelt “Скрыница” and later “Скриница”.',
+      ru: `Крестьянская семья из Верблюжки: [Гаврило](${PersonId.Gavrilo}), [Иван](${PersonId.Ivan}), [Родион](${PersonId.Rodion}), [Павел](${PersonId.Pavel}), [Клавдия](${PersonId.Klavdia}). К 1864 году фамилию Скриниченко стали записывать как Скрыница, позднее Скриница.`,
+      en: `A peasant family from Verbliuzhka: [Gavrilo](${PersonId.Gavrilo}), [Ivan](${PersonId.Ivan}), [Rodion](${PersonId.Rodion}), [Pavel](${PersonId.Pavel}), [Klavdia](${PersonId.Klavdia}). By 1864 the surname Skrynychenko was being recorded as Skrynytsia, spelt “Скрыница” and later “Скриница”.`,
     },
     steps: [
       {
         year: '1794',
-        text: { ru: 'Гаврило Скриниченко обвенчался с Марией Летой.', en: 'Gavrilo Skrynychenko married Maria Leta.' },
+        text: {
+          ru: `[Гаврило Скриниченко](${PersonId.Gavrilo}) обвенчался с [Марией Летой](${PersonId.Leta}).`,
+          en: `[Gavrilo Skrynychenko](${PersonId.Gavrilo}) married [Maria Leta](${PersonId.Leta}).`,
+        },
       },
       {
         year: '1821',
-        text: { ru: 'Их сын Иван женился на Пелагее Пилипас.', en: 'Their son Ivan married Pelageya Pilipas.' },
+        text: {
+          ru: `Их сын [Иван](${PersonId.Ivan}) женился на [Пелагее Пилипас](${PersonId.Pelageya}).`,
+          en: `Their son [Ivan](${PersonId.Ivan}) married [Pelageya Pilipas](${PersonId.Pelageya}).`,
+        },
       },
       {
         year: '1864',
         text: {
-          ru: 'Умерла Пелагея. Её муж записан уже под фамилией «Скринныця».',
-          en: 'Pelageya died. Her husband was by now recorded under the surname “Скринныця” (Skrynnytsia).',
+          ru: `Умерла [Пелагея](${PersonId.Pelageya}). Её муж записан уже под фамилией «Скринныця».`,
+          en: `[Pelageya](${PersonId.Pelageya}) died. Her husband was by now recorded under the surname “Скринныця” (Skrynnytsia).`,
         },
       },
       {
         year: '1908',
         text: {
-          ru: 'Павел, сын Родиона, обвенчался с Параскевой Литвиновой.',
-          en: 'Pavel, son of Rodion, married Paraskeva Litvinova.',
+          ru: `[Павел](${PersonId.Pavel}), сын [Родиона](${PersonId.Rodion}), обвенчался с [Параскевой Литвиновой](${PersonId.Paraskeva}).`,
+          en: `[Pavel](${PersonId.Pavel}), son of [Rodion](${PersonId.Rodion}), married [Paraskeva Litvinova](${PersonId.Paraskeva}).`,
         },
       },
       {
         year: '1922',
         text: {
-          ru: 'Родилась Клавдия, младшая сестра майора Василия и лётчика Константина.',
-          en: 'Klavdia was born, the younger sister of Major Vasily and the pilot Konstantin.',
+          ru: `Родилась [Клавдия](${PersonId.Klavdia}), младшая сестра майора [Василия](${PersonId.VasilyPavlovich}) и лётчика [Константина](${PersonId.Konstantin}).`,
+          en: `[Klavdia](${PersonId.Klavdia}) was born, the younger sister of Major [Vasily](${PersonId.VasilyPavlovich}) and the pilot [Konstantin](${PersonId.Konstantin}).`,
         },
       },
     ],
@@ -53,16 +59,22 @@ export const stories: StoryData<Ids>[] = [
       {
         year: '1915',
         text: {
-          ru: 'Рядовой Яков Нездемковский, 20 лет, поступил в госпиталь с брюшным тифом.',
-          en: 'Private Yakov Nezdemkovski, aged 20, was admitted to hospital with typhoid fever.',
+          ru: `Рядовой [Яков Нездемковский](${PersonId.Yakov}), 20 лет, поступил в госпиталь с брюшным тифом.`,
+          en: `Private [Yakov Nezdemkovski](${PersonId.Yakov}), aged 20, was admitted to hospital with typhoid fever.`,
         },
       },
-      { year: '1919', text: { ru: 'В Солошине родился Василий.', en: 'Vasily was born in Soloshyne.' } },
+      {
+        year: '1919',
+        text: {
+          ru: `В Солошине родился [Василий](${PersonId.Vasily}).`,
+          en: `[Vasily](${PersonId.Vasily}) was born in Soloshyne.`,
+        },
+      },
       {
         year: '1942',
         text: {
-          ru: '17 марта Василий угнан немцами на принудительные работы.',
-          en: 'On 17 March Vasily was taken by the Germans for forced labour.',
+          ru: `17 марта [Василий](${PersonId.Vasily}) угнан немцами на принудительные работы.`,
+          en: `On 17 March [Vasily](${PersonId.Vasily}) was taken by the Germans for forced labour.`,
         },
       },
       {
@@ -89,15 +101,15 @@ export const stories: StoryData<Ids>[] = [
       en: 'The Serooki family, traders from Hryhoro-Bryhadyrivka',
     },
     lead: {
-      ru: '«Бувший великий крамарь, експортник, мавший універсальну лавку та хлібну ссипку». Так сельсовет в 1930 году описал Василия Степановича, вероятного деда Василия Нездемковского.',
-      en: '“Бувший великий крамарь, експортник, мавший універсальну лавку та хлібну ссипку” (A former big merchant and exporter who had a general store and a grain purchasing business). This is how the village council described Vasily Stepanovich, the probable grandfather of Vasily Nezdemkovski, in 1930.',
+      ru: `«Бувший великий крамарь, експортник, мавший універсальну лавку та хлібну ссипку». Так сельсовет в 1930 году описал [Василия Степановича](${PersonId.VasilyStepanovich}), вероятного деда [Василия Нездемковского](${PersonId.Vasily}).`,
+      en: `“Бувший великий крамарь, експортник, мавший універсальну лавку та хлібну ссипку” (A former big merchant and exporter who had a general store and a grain purchasing business). This is how the village council described [Vasily Stepanovich](${PersonId.VasilyStepanovich}), the probable grandfather of [Vasily Nezdemkovski](${PersonId.Vasily}), in 1930.`,
     },
     steps: [
       {
         year: '1923',
         text: {
-          ru: 'Василий Степанович лишён избирательных прав, в списке назван «спекулянтом».',
-          en: 'Vasily Stepanovich was deprived of voting rights and listed as a “спекулянт” (speculator).',
+          ru: `[Василий Степанович](${PersonId.VasilyStepanovich}) лишён избирательных прав, в списке назван «спекулянтом».`,
+          en: `[Vasily Stepanovich](${PersonId.VasilyStepanovich}) was deprived of voting rights and listed as a “спекулянт” (speculator).`,
         },
       },
       {
@@ -110,15 +122,15 @@ export const stories: StoryData<Ids>[] = [
       {
         year: '1930',
         text: {
-          ru: 'Вновь лишён прав вместе с сыном Григорием.',
-          en: 'He was again deprived of voting rights, together with his son Grigory.',
+          ru: `Вновь лишён прав вместе с сыном [Григорием](${PersonId.Grigory}).`,
+          en: `He was again deprived of voting rights, together with his son [Grigory](${PersonId.Grigory}).`,
         },
       },
       {
         year: '1944',
         text: {
-          ru: 'Григорий пропал без вести. Его разыскивала мать из Кривого Рога.',
-          en: 'Grigory went missing in action. His mother searched for him from Kryvyi Rih.',
+          ru: `[Григорий](${PersonId.Grigory}) пропал без вести. Его разыскивала мать из Кривого Рога.`,
+          en: `[Grigory](${PersonId.Grigory}) went missing in action. His mother searched for him from Kryvyi Rih.`,
         },
       },
     ],

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Section, ui } from '../i18n/ui'
 import { AnyFamily, familyFilters } from '../lib/filters'
 import { useTree } from '../tree/tree'
+import { LinkedText } from './LinkedText'
 import { Chips, SectionHead } from './ui'
 
 export function Timeline() {
@@ -29,7 +30,7 @@ export function Timeline() {
                   {e.year}
                 </strong>
                 <div>
-                  {e.text}
+                  <LinkedText text={e.text} />
                   {e.day && <small className="block text-sm text-soft">{e.day}</small>}
                 </div>
               </li>

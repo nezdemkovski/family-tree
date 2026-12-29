@@ -1,4 +1,5 @@
 import type { SearchData } from '../../tree/types'
+import { PersonId } from './ids'
 
 const scan = (name: string) =>
   `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(`ДАПО_Р-9126-20-${name}.pdf`)}`
@@ -227,8 +228,8 @@ export const searches: SearchData[] = [
       en: 'The Nezdemkovski and Serooki families, all 1,638 cards of Ozera volost',
     },
     result: {
-      ru: 'Только те, кто уже учтён: Яков Нездемковский и трое Сирооких',
-      en: 'Only those already recorded: Yakov Nezdemkovski and three of the Serooki family',
+      ru: `Только те, кто уже учтён: [Яков Нездемковский](${PersonId.Yakov}) и трое Сирооких`,
+      en: `Only those already recorded: [Yakov Nezdemkovski](${PersonId.Yakov}) and three of the Serooki family`,
     },
     left: {
       ru: 'Другие волости. Примерно в 600 карточках село не указано',
@@ -247,8 +248,8 @@ export const searches: SearchData[] = [
       en: 'Nezdemkovski, exact spelling',
     },
     result: {
-      ru: 'Только Василий, два документа, оба учтены',
-      en: 'Only Vasily, with two documents, both already recorded',
+      ru: `Только [Василий](${PersonId.Vasily}), два документа, оба учтены`,
+      en: `Only [Vasily](${PersonId.Vasily}), with two documents, both already recorded`,
     },
     left: {
       ru: 'Написания Нездымковский, Нездамковский',
@@ -334,8 +335,8 @@ export const searches: SearchData[] = [
   {
     where: { ru: 'Книги Верблюжки 1889–1916', en: 'Verbliuzhka registers, 1889–1916' },
     what: {
-      ru: 'Рождение Павла, другие дети Родиона и Павла',
-      en: 'Birth of Pavel, other children of Rodion and Pavel',
+      ru: `Рождение [Павла](${PersonId.Pavel}), другие дети [Родиона](${PersonId.Rodion}) и [Павла](${PersonId.Pavel})`,
+      en: `Birth of [Pavel](${PersonId.Pavel}), other children of [Rodion](${PersonId.Rodion}) and [Pavel](${PersonId.Pavel})`,
     },
     result: { ru: 'Не нашлись', en: 'Not found' },
     left: {
@@ -345,7 +346,10 @@ export const searches: SearchData[] = [
   },
   {
     where: { ru: 'Книги Верблюжки 1780–1835', en: 'Verbliuzhka registers, 1780–1835' },
-    what: { ru: 'Смерть Гаврилы, рождение Феодосии', en: 'Death of Gavrilo, birth of Feodosia' },
+    what: {
+      ru: `Смерть [Гаврилы](${PersonId.Gavrilo}), рождение [Феодосии](${PersonId.Feodosia})`,
+      en: `Death of [Gavrilo](${PersonId.Gavrilo}), birth of [Feodosia](${PersonId.Feodosia})`,
+    },
     result: { ru: 'Не нашлись', en: 'Not found' },
     left: {
       ru: 'Несколько выцветших страниц. Книги сохранились за часть лет',
@@ -357,7 +361,10 @@ export const searches: SearchData[] = [
       ru: 'Метрики Солошина, Озёр и Григоро-Бригадировки',
       en: 'Parish registers of Soloshyne, Ozera and Hryhoro-Bryhadyrivka',
     },
-    what: { ru: 'Рождения Якова, Натальи Васильевны и Василия', en: 'Births of Yakov, Natalya Vasilievna and Vasily' },
+    what: {
+      ru: `Рождения [Якова](${PersonId.Yakov}), [Натальи Васильевны](${PersonId.Natalya}) и [Василия](${PersonId.Vasily})`,
+      en: `Births of [Yakov](${PersonId.Yakov}), [Natalya Vasilievna](${PersonId.Natalya}) and [Vasily](${PersonId.Vasily})`,
+    },
     result: { ru: 'Церковных книг в сети нет', en: 'There are no church registers online' },
     left: {
       ru: 'Вернуться, если появятся сканы',
@@ -389,8 +396,11 @@ export const searches: SearchData[] = [
       ru: 'Арользен и дрезденская база пленных',
       en: 'The Arolsen Archives and the Dresden prisoner-of-war database',
     },
-    what: { ru: 'Василий Яковлевич', en: 'Vasily Yakovlevich' },
-    result: { ru: 'Проверили почти 99 тысяч записей, его там нет', en: 'Almost 99,000 records were checked, and he is not among them' },
+    what: { ru: `[Василий Яковлевич](${PersonId.Vasily})`, en: `[Vasily Yakovlevich](${PersonId.Vasily})` },
+    result: {
+      ru: 'Проверили почти 99 тысяч записей, его там нет',
+      en: 'Almost 99,000 records were checked, and he is not among them',
+    },
     left: {
       ru: 'В сеть выложена только часть архива',
       en: 'Only part of the archive is available online',
@@ -410,7 +420,10 @@ export const searches: SearchData[] = [
       ru: 'Омские книги памяти: репрессированные и фронтовики, 32 района и город',
       en: 'Omsk memorial books: victims of repression and soldiers, 32 districts and the city',
     },
-    what: { ru: 'Александр Павлович Яковлев', en: 'Aleksandr Pavlovich Yakovlev' },
+    what: {
+      ru: `[Александр Павлович Яковлев](${PersonId.AleksandrPavlovich})`,
+      en: `[Aleksandr Pavlovich Yakovlev](${PersonId.AleksandrPavlovich})`,
+    },
     result: { ru: 'Не нашёлся, искали по тексту', en: 'Not found, only the text was searched' },
     left: {
       ru: 'Книги составлены не полностью',
@@ -423,8 +436,8 @@ export const searches: SearchData[] = [
       en: 'Memory of the People database',
     },
     what: {
-      ru: 'Степан Есин, отец Валентины Степановны, все 7 страниц выдачи',
-      en: 'Stepan Esin, father of Valentina Stepanovna, all 7 pages of results',
+      ru: `Степан Есин, отец [Валентины Степановны](${PersonId.Valentina}), все 7 страниц выдачи`,
+      en: `Stepan Esin, father of [Valentina Stepanovna](${PersonId.Valentina}), all 7 pages of results`,
     },
     result: {
       ru: 'Надёжного кандидата нет, уроженцев Украины среди записей с местом рождения нет',
@@ -463,8 +476,8 @@ export const searches: SearchData[] = [
       en: 'Graves on Pomnim.kz',
     },
     what: {
-      ru: 'Николай Александрович Яковлев, Алматы',
-      en: 'Nikolai Aleksandrovich Yakovlev, Almaty',
+      ru: `[Николай Александрович Яковлев](${PersonId.Nikolai}), Алматы`,
+      en: `[Nikolai Aleksandrovich Yakovlev](${PersonId.Nikolai}), Almaty`,
     },
     result: {
       ru: 'Среди 13 просмотренных захоронений могилы нет. На сайте их всего 15',
@@ -483,8 +496,8 @@ export const searches: SearchData[] = [
       en: 'Almaty cemeteries on Orynai',
     },
     what: {
-      ru: 'Николай Александрович Яковлев',
-      en: 'Nikolai Aleksandrovich Yakovlev',
+      ru: `[Николай Александрович Яковлев](${PersonId.Nikolai})`,
+      en: `[Nikolai Aleksandrovich Yakovlev](${PersonId.Nikolai})`,
     },
     result: {
       ru: 'Поиска по имени не нашли, есть только форма заявки',

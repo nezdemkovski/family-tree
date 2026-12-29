@@ -2,6 +2,7 @@ import { Status } from 'family-engine'
 import { useState } from 'react'
 import { Section, ui } from '../i18n/ui'
 import { useTree } from '../tree/tree'
+import { LinkedText } from './LinkedText'
 import { Row, Table } from './Table'
 import { Chips, Refs, SectionHead, Tag } from './ui'
 
@@ -38,9 +39,9 @@ export function Proof() {
               <Row
                 key={r.title}
                 cells={[
-                  r.title,
+                  <LinkedText text={r.title} />,
                   <>
-                    {r.reason}
+                    <LinkedText text={r.reason} />
                     <Refs ids={r.sources} />
                   </>,
                   <Tag status={r.status} />,

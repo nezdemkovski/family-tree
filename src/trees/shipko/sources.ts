@@ -1,5 +1,5 @@
 import type { SourceData } from '../../tree/types'
-import { SourceId } from './ids'
+import { PersonId, SourceId } from './ids'
 
 // The number shown on the page is the place in this list.
 export const sources: Record<SourceId, SourceData> = {
@@ -12,8 +12,8 @@ export const sources: Record<SourceId, SourceData> = {
   },
   [SourceId.Birth1897Georgy]: {
     text: {
-      ru: 'Метрическая запись о рождении Георгия Шипки, 20 января 1897 года. Государственный архив Республики Крым, плёнка FamilySearch 007801009, кадр 743.',
-      en: 'Birth record of Georgy Shipka, 20 January 1897. State Archives of the Republic of Crimea, FamilySearch film 007801009, frame 743.',
+      ru: `Метрическая запись о рождении [Георгия Шипки](${PersonId.Georgy}), 20 января 1897 года. Государственный архив Республики Крым, плёнка FamilySearch 007801009, кадр 743.`,
+      en: `Birth record of [Georgy Shipka](${PersonId.Georgy}), 20 January 1897. State Archives of the Republic of Crimea, FamilySearch film 007801009, frame 743.`,
     },
     links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9F-PW8B-H', label: 'familysearch.org' }],
   },
@@ -26,8 +26,8 @@ export const sources: Record<SourceId, SourceData> = {
   },
   [SourceId.Birth1902Emelyan]: {
     text: {
-      ru: 'Метрическая запись о рождении Емельяна Шипки, 6 августа 1902 года. Государственный архив Республики Крым, плёнка FamilySearch 007801046, кадр 220.',
-      en: 'Birth record of Emelyan Shipka, 6 August 1902. State Archives of the Republic of Crimea, FamilySearch film 007801046, frame 220.',
+      ru: `Метрическая запись о рождении [Емельяна Шипки](${PersonId.Emelyan}), 6 августа 1902 года. Государственный архив Республики Крым, плёнка FamilySearch 007801046, кадр 220.`,
+      en: `Birth record of [Emelyan Shipka](${PersonId.Emelyan}), 6 August 1902. State Archives of the Republic of Crimea, FamilySearch film 007801046, frame 220.`,
     },
     links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9F-PQST-C', label: 'familysearch.org' }],
   },
@@ -59,8 +59,8 @@ export const sources: Record<SourceId, SourceData> = {
   },
   [SourceId.GeorgyLosses]: {
     text: {
-      ru: 'Список Ленинского райвоенкомата о потерях: Шипко Георгий Петрович. ЦАМО, ф. 58, оп. 18004, д. 120.',
-      en: 'List of losses of the Leninsky district military office: Georgy Petrovich Shipko. Central Archives of the Ministry of Defence (TsAMO), fond 58, inv. 18004, file 120.',
+      ru: `Список Ленинского райвоенкомата о потерях: [Шипко Георгий Петрович](${PersonId.Georgy}). ЦАМО, ф. 58, оп. 18004, д. 120.`,
+      en: `List of losses of the Leninsky district military office: [Georgy Petrovich Shipko](${PersonId.Georgy}). Central Archives of the Ministry of Defence (TsAMO), fond 58, inv. 18004, file 120.`,
     },
     links: [
       {
@@ -71,8 +71,8 @@ export const sources: Record<SourceId, SourceData> = {
   },
   [SourceId.Order1943]: {
     text: {
-      ru: 'Приказ 99-го армейского пушечного артиллерийского полка № 15/н, 26 июля 1943 года: Шибко Емельян Николаевич. ЦАМО, ф. 33, оп. 717037, д. 425.',
-      en: 'Order no. 15/n of the 99th Army Gun Artillery Regiment, 26 July 1943: Emelyan Nikolaevich Shibko. TsAMO, fond 33, inv. 717037, file 425.',
+      ru: `Приказ 99-го армейского пушечного артиллерийского полка № 15/н, 26 июля 1943 года: [Шибко Емельян Николаевич](${PersonId.Emelyan}). ЦАМО, ф. 33, оп. 717037, д. 425.`,
+      en: `Order no. 15/n of the 99th Army Gun Artillery Regiment, 26 July 1943: [Emelyan Nikolaevich Shibko](${PersonId.Emelyan}). TsAMO, fond 33, inv. 717037, file 425.`,
     },
     links: [
       { href: 'https://pamyat-naroda.ru/heroes/podvig-chelovek_nagrazhdenie45581552/', label: 'pamyat-naroda.ru' },
@@ -80,8 +80,8 @@ export const sources: Record<SourceId, SourceData> = {
   },
   [SourceId.Award1944]: {
     text: {
-      ru: 'Наградной лист 43-й гвардейской пушечной артиллерийской бригады, август 1944 года: Шибко Емельян Николаевич. ЦАМО, ф. 33, оп. 690155, д. 3952.',
-      en: 'Award recommendation of the 43rd Guards Gun Artillery Brigade, August 1944: Emelyan Nikolaevich Shibko. TsAMO, fond 33, inv. 690155, file 3952.',
+      ru: `Наградной лист 43-й гвардейской пушечной артиллерийской бригады, август 1944 года: [Шибко Емельян Николаевич](${PersonId.Emelyan}). ЦАМО, ф. 33, оп. 690155, д. 3952.`,
+      en: `Award recommendation of the 43rd Guards Gun Artillery Brigade, August 1944: [Emelyan Nikolaevich Shibko](${PersonId.Emelyan}). TsAMO, fond 33, inv. 690155, file 3952.`,
     },
     links: [
       { href: 'https://pamyat-naroda.ru/heroes/podvig-chelovek_nagrazhdenie33943678/', label: 'pamyat-naroda.ru' },
@@ -89,8 +89,8 @@ export const sources: Record<SourceId, SourceData> = {
   },
   [SourceId.Award1945]: {
     text: {
-      ru: 'Наградной лист 43-й гвардейской пушечной артиллерийской бригады, 7 мая 1945 года: Шибко Емельян Николаевич. ЦАМО, ф. 33, оп. 686196, д. 6943.',
-      en: 'Award recommendation of the 43rd Guards Gun Artillery Brigade, 7 May 1945: Emelyan Nikolaevich Shibko. TsAMO, fond 33, inv. 686196, file 6943.',
+      ru: `Наградной лист 43-й гвардейской пушечной артиллерийской бригады, 7 мая 1945 года: [Шибко Емельян Николаевич](${PersonId.Emelyan}). ЦАМО, ф. 33, оп. 686196, д. 6943.`,
+      en: `Award recommendation of the 43rd Guards Gun Artillery Brigade, 7 May 1945: [Emelyan Nikolaevich Shibko](${PersonId.Emelyan}). TsAMO, fond 33, inv. 686196, file 6943.`,
     },
     links: [
       { href: 'https://pamyat-naroda.ru/heroes/podvig-chelovek_nagrazhdenie28380271/', label: 'pamyat-naroda.ru' },
@@ -98,8 +98,8 @@ export const sources: Record<SourceId, SourceData> = {
   },
   [SourceId.EmelyanRoadOfMemory]: {
     text: {
-      ru: '«Дорога памяти»: Шибко Емельян Николаевич, 1902 года рождения, деревня Коп-Кипчак.',
-      en: 'Road of Memory database: Emelyan Nikolaevich Shibko, born in 1902, village of Kop-Kipchak.',
+      ru: `«Дорога памяти»: [Шибко Емельян Николаевич](${PersonId.Emelyan}), 1902 года рождения, деревня Коп-Кипчак.`,
+      en: `Road of Memory database: [Emelyan Nikolaevich Shibko](${PersonId.Emelyan}), born in 1902, village of Kop-Kipchak.`,
     },
     links: [{ href: 'https://1418museum.ru/heroes/51681519/', label: '1418museum.ru' }],
   },
@@ -119,8 +119,8 @@ export const sources: Record<SourceId, SourceData> = {
   },
   [SourceId.Birth1873Anna]: {
     text: {
-      ru: 'Метрическая запись о рождении Анны Шентяпиной, 21 января 1873 года. Государственный архив Республики Крым, плёнка FamilySearch 007800909, кадр 645.',
-      en: 'Birth record of Anna Shentyapina, 21 January 1873. State Archives of the Republic of Crimea, FamilySearch film 007800909, frame 645.',
+      ru: `Метрическая запись о рождении [Анны Шентяпиной](${PersonId.AnnaErmolaevna}), 21 января 1873 года. Государственный архив Республики Крым, плёнка FamilySearch 007800909, кадр 645.`,
+      en: `Birth record of [Anna Shentyapina](${PersonId.AnnaErmolaevna}), 21 January 1873. State Archives of the Republic of Crimea, FamilySearch film 007800909, frame 645.`,
     },
     links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9F-LXLP', label: 'familysearch.org' }],
   },
@@ -140,15 +140,15 @@ export const sources: Record<SourceId, SourceData> = {
   },
   [SourceId.Birth1881Konstantin]: {
     text: {
-      ru: 'Метрическая запись о рождении Константина Шентябина, 19 сентября 1881 года. Государственный архив Республики Крым, плёнка FamilySearch 007800917, кадр 1057.',
-      en: 'Birth record of Konstantin Shentyabin, 19 September 1881. State Archives of the Republic of Crimea, FamilySearch film 007800917, frame 1057.',
+      ru: `Метрическая запись о рождении [Константина Шентябина](${PersonId.Konstantin}), 19 сентября 1881 года. Государственный архив Республики Крым, плёнка FamilySearch 007800917, кадр 1057.`,
+      en: `Birth record of [Konstantin Shentyabin](${PersonId.Konstantin}), 19 September 1881. State Archives of the Republic of Crimea, FamilySearch film 007800917, frame 1057.`,
     },
     links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9F-5Q59-N', label: 'familysearch.org' }],
   },
   [SourceId.Birth1890Agrippina]: {
     text: {
-      ru: 'Метрическая запись о рождении Агриппины Авдеевой, 15 июня 1890 года. Государственный архив Республики Крым, плёнка FamilySearch 007800964, кадр 163.',
-      en: 'Birth record of Agrippina Avdeeva, 15 June 1890. State Archives of the Republic of Crimea, FamilySearch film 007800964, frame 163.',
+      ru: `Метрическая запись о рождении [Агриппины Авдеевой](${PersonId.Agrippina}), 15 июня 1890 года. Государственный архив Республики Крым, плёнка FamilySearch 007800964, кадр 163.`,
+      en: `Birth record of [Agrippina Avdeeva](${PersonId.Agrippina}), 15 June 1890. State Archives of the Republic of Crimea, FamilySearch film 007800964, frame 163.`,
     },
     links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9F-53LR-T', label: 'familysearch.org' }],
   },
@@ -189,15 +189,15 @@ export const sources: Record<SourceId, SourceData> = {
   },
   [SourceId.Marriage1881Maria]: {
     text: {
-      ru: 'Метрическая запись о браке Петра Попова и Марии Ковалеридзе, 26 апреля 1881 года. Государственный архив Республики Крым, плёнка FamilySearch 007800917, кадр 934.',
-      en: 'Marriage record of Pyotr Popov and Maria Kovaleridze, 26 April 1881. State Archives of the Republic of Crimea, FamilySearch film 007800917, frame 934.',
+      ru: `Метрическая запись о браке Петра Попова и [Марии Ковалеридзе](${PersonId.MariaPopova}), 26 апреля 1881 года. Государственный архив Республики Крым, плёнка FamilySearch 007800917, кадр 934.`,
+      en: `Marriage record of Pyotr Popov and [Maria Kovaleridze](${PersonId.MariaPopova}), 26 April 1881. State Archives of the Republic of Crimea, FamilySearch film 007800917, frame 934.`,
     },
     links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9F-5QG6-3', label: 'familysearch.org' }],
   },
   [SourceId.Birth1881Lyubov]: {
     text: {
-      ru: 'Метрическая запись о рождении Любови, дочери Петра и Анны Авдеевых, 16 сентября 1881 года. Государственный архив Республики Крым, плёнка FamilySearch 007800917, кадр 917.',
-      en: 'Birth record of Lyubov, daughter of Pyotr and Anna Avdeev, 16 September 1881. State Archives of the Republic of Crimea, FamilySearch film 007800917, frame 917.',
+      ru: `Метрическая запись о рождении Любови, дочери [Петра](${PersonId.PyotrAvdeev}) и [Анны Авдеевых](${PersonId.AnnaAvdeeva}), 16 сентября 1881 года. Государственный архив Республики Крым, плёнка FamilySearch 007800917, кадр 917.`,
+      en: `Birth record of Lyubov, daughter of [Pyotr](${PersonId.PyotrAvdeev}) and [Anna Avdeev](${PersonId.AnnaAvdeeva}), 16 September 1881. State Archives of the Republic of Crimea, FamilySearch film 007800917, frame 917.`,
     },
     links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9F-5QG4-R', label: 'familysearch.org' }],
   },
@@ -210,22 +210,22 @@ export const sources: Record<SourceId, SourceData> = {
   },
   [SourceId.Birth1896Anna]: {
     text: {
-      ru: 'Метрическая запись о рождении Анны, дочери Петра и Анны Авдеевых, 5 июля 1896 года. Государственный архив Республики Крым, плёнка FamilySearch 007801003, кадр 137.',
-      en: 'Birth record of Anna, daughter of Pyotr and Anna Avdeev, 5 July 1896. State Archives of the Republic of Crimea, FamilySearch film 007801003, frame 137.',
+      ru: `Метрическая запись о рождении Анны, дочери [Петра](${PersonId.PyotrAvdeev}) и [Анны Авдеевых](${PersonId.AnnaAvdeeva}), 5 июля 1896 года. Государственный архив Республики Крым, плёнка FamilySearch 007801003, кадр 137.`,
+      en: `Birth record of Anna, daughter of [Pyotr](${PersonId.PyotrAvdeev}) and [Anna Avdeev](${PersonId.AnnaAvdeeva}), 5 July 1896. State Archives of the Republic of Crimea, FamilySearch film 007801003, frame 137.`,
     },
     links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9F-F7SH-5', label: 'familysearch.org' }],
   },
   [SourceId.Deaths1899]: {
     text: {
-      ru: 'Метрические записи о смерти сыновей Петра Авдеева, февраль 1899 года. Государственный архив Республики Крым, плёнка FamilySearch 007801028, кадр 533.',
-      en: 'Death records of the sons of Pyotr Avdeev, February 1899. State Archives of the Republic of Crimea, FamilySearch film 007801028, frame 533.',
+      ru: `Метрические записи о смерти сыновей [Петра Авдеева](${PersonId.PyotrAvdeev}), февраль 1899 года. Государственный архив Республики Крым, плёнка FamilySearch 007801028, кадр 533.`,
+      en: `Death records of the sons of [Pyotr Avdeev](${PersonId.PyotrAvdeev}), February 1899. State Archives of the Republic of Crimea, FamilySearch film 007801028, frame 533.`,
     },
     links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9F-F3PF-Z', label: 'familysearch.org' }],
   },
   [SourceId.IndexAvdeev]: {
     text: {
-      ru: 'Указатель крымских метрик FamilySearch: дети Петра и Анны Авдеевых.',
-      en: 'FamilySearch index of Crimean parish registers: children of Pyotr and Anna Avdeev.',
+      ru: `Указатель крымских метрик FamilySearch: дети [Петра](${PersonId.PyotrAvdeev}) и [Анны Авдеевых](${PersonId.AnnaAvdeeva}).`,
+      en: `FamilySearch index of Crimean parish registers: children of [Pyotr](${PersonId.PyotrAvdeev}) and [Anna Avdeev](${PersonId.AnnaAvdeeva}).`,
     },
     links: [
       {
@@ -260,15 +260,15 @@ export const sources: Record<SourceId, SourceData> = {
   },
   [SourceId.Marriage1909]: {
     text: {
-      ru: 'Метрическая запись о браке Константина Шентяпина и Агриппины Авдеевой, 18 января 1909 года. Государственный архив Республики Крым, плёнка FamilySearch 007801126, кадр 154.',
-      en: 'Marriage record of Konstantin Shentyapin and Agrippina Avdeeva, 18 January 1909. State Archives of the Republic of Crimea, FamilySearch film 007801126, frame 154.',
+      ru: `Метрическая запись о браке [Константина Шентяпина](${PersonId.Konstantin}) и [Агриппины Авдеевой](${PersonId.Agrippina}), 18 января 1909 года. Государственный архив Республики Крым, плёнка FamilySearch 007801126, кадр 154.`,
+      en: `Marriage record of [Konstantin Shentyapin](${PersonId.Konstantin}) and [Agrippina Avdeeva](${PersonId.Agrippina}), 18 January 1909. State Archives of the Republic of Crimea, FamilySearch film 007801126, frame 154.`,
     },
     links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9F-G9FG-G', label: 'familysearch.org' }],
   },
   [SourceId.Birth1909Ekaterina]: {
     text: {
-      ru: 'Метрическая запись о рождении Екатерины Шентябиной, 29 ноября 1909 года. Государственный архив Республики Крым, плёнка FamilySearch 007801126, кадр 148.',
-      en: 'Birth record of Ekaterina Shentyabina, 29 November 1909. State Archives of the Republic of Crimea, FamilySearch film 007801126, frame 148.',
+      ru: `Метрическая запись о рождении [Екатерины Шентябиной](${PersonId.Ekaterina1909}), 29 ноября 1909 года. Государственный архив Республики Крым, плёнка FamilySearch 007801126, кадр 148.`,
+      en: `Birth record of [Ekaterina Shentyabina](${PersonId.Ekaterina1909}), 29 November 1909. State Archives of the Republic of Crimea, FamilySearch film 007801126, frame 148.`,
     },
     links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9F-G9FR-T', label: 'familysearch.org' }],
   },
@@ -295,8 +295,8 @@ export const sources: Record<SourceId, SourceData> = {
   },
   [SourceId.Birth1915Nikolay]: {
     text: {
-      ru: 'Метрическая запись о рождении Николая Шентябина, 6 декабря 1915 года. Государственный архив Республики Крым, плёнка FamilySearch 007801418, кадр 679.',
-      en: 'Birth record of Nikolay Shentyabin, 6 December 1915. State Archives of the Republic of Crimea, FamilySearch film 007801418, frame 679.',
+      ru: `Метрическая запись о рождении [Николая Шентябина](${PersonId.Nikolay1915}), 6 декабря 1915 года. Государственный архив Республики Крым, плёнка FamilySearch 007801418, кадр 679.`,
+      en: `Birth record of [Nikolay Shentyabin](${PersonId.Nikolay1915}), 6 December 1915. State Archives of the Republic of Crimea, FamilySearch film 007801418, frame 679.`,
     },
     links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9N-V425', label: 'familysearch.org' }],
   },

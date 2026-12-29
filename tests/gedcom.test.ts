@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test'
 import { readGedcom } from 'family-engine/gedcom'
 import { gedcomOf } from '../src/tree/gedcom'
+import { withoutLinks } from '../src/lib/personLinks'
 import { createTree } from '../src/tree/tree'
 import { nezdemkovski } from '../src/trees/nezdemkovski'
 import { trees } from './trees'
@@ -40,7 +41,7 @@ test('nothing is lost on the way there and back', () => {
     const { married: _, ...life } = people[id].life
     expect(p.life, id).toEqual(life)
     expect(p.sex).toBe(people[id].sex)
-    expect(p.notes.at(-1), id).toBe(people[id].text)
+    expect(p.notes.at(-1), id).toBe(withoutLinks(people[id].text))
     expect(p.unclear).toEqual([])
   }
   const name = (id: string) => back.people.find((p) => p.id === id)!

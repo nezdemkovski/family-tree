@@ -3,6 +3,7 @@ import type { SelectHTMLAttributes, ReactNode } from 'react'
 import { statusNames } from '../tree/labels'
 import { useTree } from '../tree/tree'
 import type { Source } from '../tree/types'
+import { LinkedText } from './LinkedText'
 
 const tagStyles: Record<Status, string> = {
   [Status.Confirmed]: 'border-ink bg-ink text-linen',
@@ -36,7 +37,7 @@ export function Refs({ ids }: { ids: string[] }) {
 export function SourceText({ source }: { source: Source }) {
   return (
     <>
-      {source.text}
+      <LinkedText text={source.text} />
       {source.links.map((l) => (
         <a
           key={l.href}

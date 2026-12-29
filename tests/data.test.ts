@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { ClaimKind, dateRange } from 'family-engine'
+import { withoutLinks } from '../src/lib/personLinks'
 import { createTree } from '../src/tree/tree'
 import { nezdemkovski } from '../src/trees/nezdemkovski'
 import { PersonId } from '../src/trees/nezdemkovski/ids'
@@ -71,13 +72,14 @@ describe.each(trees)('the facts of %s make sense', (_, data) => {
 })
 
 test('births and deaths reach the timeline once', () => {
-  const { events, relations } = createTree(nezdemkovski)
+  const tree = createTree(nezdemkovski)
+  const events = tree.events.map((e) => ({ ...e, text: withoutLinks(e.text) }))
   expect(events.filter((e) => e.text.includes('Клавдия Павловна')).map((e) => `${e.year} ${e.text}`)).toEqual([
     '1922 Родилась Клавдия Павловна Скриница',
     '1994 Умерла Клавдия Павловна Скриница, 72 года',
   ])
   expect(events.filter((e) => e.year === '1802')).toHaveLength(1)
-  expect(relations[0].title).toBe('Василий и Клавдия → Наталья Яковлева')
+  expect(withoutLinks(tree.relations[0].title)).toBe('Василий и Клавдия → Наталья Яковлева')
 })
 
 test('a link that rests on a patronymic makes the whole line behind it only likely', () => {

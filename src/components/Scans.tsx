@@ -3,6 +3,7 @@ import { Section, ui } from '../i18n/ui'
 import { AnyFamily, familyFilters } from '../lib/filters'
 import { scanAlt, scanTitle } from '../lib/scans'
 import { useTree } from '../tree/tree'
+import { LinkedText } from './LinkedText'
 import { Chips, SectionHead } from './ui'
 
 export function Scans({ onScan }: { onScan: (index: number) => void }) {
@@ -16,20 +17,24 @@ export function Scans({ onScan }: { onScan: (index: number) => void }) {
   const papers = shown.filter(({ scan }) => !scan.kind)
 
   const tile = ({ scan, index }: (typeof all)[number]) => (
-    <button key={scan.file} type="button" onClick={() => onScan(index)} className="group block w-full text-start">
-      <span
-        className={`block overflow-hidden bg-[#d9d2c8] ${scan.kind ? 'aspect-[3/4]' : 'h-[150px] min-[821px]:h-[190px]'}`}
-      >
-        <img
-          loading="lazy"
-          src={scanUrl(scan.file)}
-          alt={scanAlt(scan)}
-          className={`size-full object-cover transition-transform duration-400 group-hover:scale-[1.03] ${scan.kind ? 'object-top' : 'object-left-top'}`}
-        />
-      </span>
-      <b className="mt-3 block font-display text-xl leading-tight font-normal">{scanTitle(scan)}</b>
-      <span className="text-[15px] text-soft">{scan.caption}</span>
-    </button>
+    <div key={scan.file}>
+      <button type="button" onClick={() => onScan(index)} className="group block w-full text-start">
+        <span
+          className={`block overflow-hidden bg-[#d9d2c8] ${scan.kind ? 'aspect-[3/4]' : 'h-[150px] min-[821px]:h-[190px]'}`}
+        >
+          <img
+            loading="lazy"
+            src={scanUrl(scan.file)}
+            alt={scanAlt(scan)}
+            className={`size-full object-cover transition-transform duration-400 group-hover:scale-[1.03] ${scan.kind ? 'object-top' : 'object-left-top'}`}
+          />
+        </span>
+        <b className="mt-3 block font-display text-xl leading-tight font-normal">{scanTitle(scan)}</b>
+      </button>
+      <p className="text-[15px] text-soft">
+        <LinkedText text={scan.caption} />
+      </p>
+    </div>
   )
 
   return (

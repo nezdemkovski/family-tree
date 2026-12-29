@@ -1,17 +1,22 @@
 import { useState } from 'react'
 import { Section, ui } from '../i18n/ui'
+import { withoutLinks } from '../lib/personLinks'
 import { useStoredList } from '../lib/useStoredList'
 import { useTree } from '../tree/tree'
+import { LinkedText } from './LinkedText'
 
 export function Ask() {
-  const { questions, todos } = useTree()
+  const tree = useTree()
+  const { todos } = tree
+  // ticks are stored under the plain question, so links can be added without losing them
+  const questions = tree.questions.map((text) => ({ text, plain: withoutLinks(text) }))
   const [done, toggle] = useStoredList(Section.Ask)
   const [message, setMessage] = useState('')
 
   const copy = async () => {
-    const left = questions.filter((q) => !done.includes(q))
+    const left = questions.filter((q) => !done.includes(q.plain))
     try {
-      await navigator.clipboard.writeText(left.map((q, i) => `${i + 1}. ${q}`).join('\n'))
+      await navigator.clipboard.writeText(left.map((q, i) => `${i + 1}. ${q.plain}`).join('\n'))
       setMessage(ui.ask.copied)
     } catch {
       setMessage(ui.ask.copyFailed)
@@ -25,15 +30,21 @@ export function Ask() {
           <h2 className="heading">{ui.ask.title}</h2>
           <p className="mt-3.5 mb-[18px] text-soft">{ui.ask.intro}</p>
           {questions.map((q, i) => (
-            <label key={q} className="grid cursor-pointer grid-cols-[28px_1fr] gap-3 border-t border-line py-3.5">
+            <label
+              key={q.plain}
+              htmlFor={`q${i}`}
+              className="grid cursor-pointer grid-cols-[28px_1fr] gap-3 border-t border-line py-3.5"
+            >
               <input
                 id={`q${i}`}
                 type="checkbox"
-                checked={done.includes(q)}
-                onChange={() => toggle(q)}
+                checked={done.includes(q.plain)}
+                onChange={() => toggle(q.plain)}
                 className="peer size-6 accent-red"
               />
-              <span className="peer-checked:text-soft peer-checked:line-through">{q}</span>
+              <span className="peer-checked:text-soft peer-checked:line-through">
+                <LinkedText text={q.text} />
+              </span>
             </label>
           ))}
           <button
@@ -56,7 +67,7 @@ export function Ask() {
                     {t.link.label}
                   </a>
                 )}{' '}
-                {t.text}
+                <LinkedText text={t.text} />
               </li>
             ))}
           </ul>

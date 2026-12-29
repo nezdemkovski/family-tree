@@ -5,6 +5,7 @@ import { buds, flowers, patternPath } from '../lib/embroidery'
 import { MAP_CELL, MAP_COLS, MAP_ROWS, MapView, toCell, type MapEdges } from '../lib/geo'
 import { useTree, type FamilyTree } from '../tree/tree'
 import { Side, type Place } from '../tree/types'
+import { LinkedText } from './LinkedText'
 import { PersonLink } from './PersonLink'
 import { Chips, Refs, SectionHead } from './ui'
 
@@ -59,7 +60,7 @@ function Stitches({ id, d, className }: { id: string; d: string; className: stri
   )
 }
 
-export function FamilyMap({ map, onPerson }: { map: FamilyMapData; onPerson: (id: string) => void }) {
+export function FamilyMap({ map }: { map: FamilyMapData }) {
   const { families } = useTree()
   const { places, routes, homeland } = map
   const [view, setView] = useState<MapView>(MapView.Home)
@@ -183,7 +184,7 @@ export function FamilyMap({ map, onPerson }: { map: FamilyMapData; onPerson: (id
       </div>
 
       <div className="gutter pt-7 pb-[clamp(40px,6vw,80px)]">
-        <PlaceInfo place={place} onPerson={onPerson} />
+        <PlaceInfo place={place} />
       </div>
     </section>
   )
@@ -207,7 +208,7 @@ function Bloom({ family, isDocumented }: { family: string; isDocumented: boolean
   )
 }
 
-function PlaceInfo({ place, onPerson }: { place: Place; onPerson: (id: string) => void }) {
+function PlaceInfo({ place }: { place: Place }) {
   const { people } = useTree()
   return (
     <div aria-live="polite" className="content grid items-start gap-x-16 gap-y-5 min-[821px]:grid-cols-[1fr_1.4fr]">
@@ -227,7 +228,7 @@ function PlaceInfo({ place, onPerson }: { place: Place; onPerson: (id: string) =
       </div>
       <div>
         <p>
-          {place.text}
+          <LinkedText text={place.text} />
           <Refs ids={place.sources} />
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
@@ -235,7 +236,6 @@ function PlaceInfo({ place, onPerson }: { place: Place; onPerson: (id: string) =
             <PersonLink
               key={id}
               id={id}
-              onPerson={onPerson}
               className="min-h-11 rounded-[3px] border-[1.5px] border-line px-3.5 py-2 text-start text-[15px]"
             >
               {people[id].name}

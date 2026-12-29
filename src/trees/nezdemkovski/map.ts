@@ -15,8 +15,8 @@ const places: PlaceData<Ids>[] = [
     family: Family.Skrynytsia,
     isDocumented: true,
     text: {
-      ru: 'Родное село Скриниц. Все метрики семьи отсюда: свадьбы, крестины и похороны с 1794 года. По рассказам матери, отсюда родом и Клавдия. С 1980 по 1988 год село называлось Погребняково.',
-      en: 'The home village of the Skrynytsia family. All the family’s parish register entries come from here: weddings, baptisms and burials from 1794 onwards. According to Natalya Yakovleva’s account, Klavdia also came from here. From 1980 to 1988 the village was called Pohrebniakove.',
+      ru: `Родное село Скриниц. Все метрики семьи отсюда: свадьбы, крестины и похороны с 1794 года. По рассказам [Натальи Яковлевой](${PersonId.NatalyaYakovleva}), отсюда родом и [Клавдия](${PersonId.Klavdia}). С 1980 по 1988 год село называлось Погребняково.`,
+      en: `The home village of the Skrynytsia family. All the family’s parish register entries come from here: weddings, baptisms and burials from 1794 onwards. According to [Natalya Yakovleva](${PersonId.NatalyaYakovleva})’s account, [Klavdia](${PersonId.Klavdia}) also came from here. From 1980 to 1988 the village was called Pohrebniakove.`,
     },
     people: [
       PersonId.Gavrilo,
@@ -42,8 +42,8 @@ const places: PlaceData<Ids>[] = [
     family: Family.Nezdemkovski,
     isDocumented: true,
     text: {
-      ru: 'В списке 1945 года Солошино названо родным селом Василия, а его отец Яков записан с хутора Исаевка. Солошино упоминается и в рассказах матери. Хутор был в солошинском приходе. Старое Солошино затопило водохранилище, и в начале 1960-х село построили заново у Исаевки. Отмечено современное село.',
-      en: 'The 1945 list names Soloshyne as Vasily’s home village, while his father Yakov is recorded as coming from the hamlet of Isaivka. Soloshyne is also mentioned in Natalya Yakovleva’s account. The hamlet belonged to the parish of Soloshyne. Old Soloshyne was flooded by a reservoir, and in the early 1960s the village was rebuilt near Isaivka. The present-day village is marked.',
+      ru: `В списке 1945 года Солошино названо родным селом [Василия](${PersonId.Vasily}), а его отец [Яков](${PersonId.Yakov}) записан с хутора Исаевка. Солошино упоминается и в рассказах [Натальи Яковлевой](${PersonId.NatalyaYakovleva}). Хутор был в солошинском приходе. Старое Солошино затопило водохранилище, и в начале 1960-х село построили заново у Исаевки. Отмечено современное село.`,
+      en: `The 1945 list names Soloshyne as [Vasily](${PersonId.Vasily})’s home village, while his father [Yakov](${PersonId.Yakov}) is recorded as coming from the hamlet of Isaivka. Soloshyne is also mentioned in [Natalya Yakovleva](${PersonId.NatalyaYakovleva})’s account. The hamlet belonged to the parish of Soloshyne. Old Soloshyne was flooded by a reservoir, and in the early 1960s the village was rebuilt near Isaivka. The present-day village is marked.`,
     },
     people: [PersonId.Yakov, PersonId.Natalya, PersonId.Vasily],
     sources: [
@@ -64,8 +64,8 @@ const places: PlaceData<Ids>[] = [
     family: Family.Serooki,
     isDocumented: true,
     text: {
-      ru: 'Село Сирооких, соседнее с Солошином. Здесь Василий Степанович держал лавку и скупал зерно, и здесь его семью лишали избирательных прав.',
-      en: 'The village of the Sirooki family, next to Soloshyne. Here Vasily Stepanovich kept a shop and bought up grain, and here his family was deprived of voting rights.',
+      ru: `Село Сирооких, соседнее с Солошином. Здесь [Василий Степанович](${PersonId.VasilyStepanovich}) держал лавку и скупал зерно, и здесь его семью лишали избирательных прав.`,
+      en: `The village of the Sirooki family, next to Soloshyne. Here [Vasily Stepanovich](${PersonId.VasilyStepanovich}) kept a shop and bought up grain, and here his family was deprived of voting rights.`,
     },
     people: [PersonId.VasilyStepanovich, PersonId.Efrosinya, PersonId.Grigory],
     sources: [SourceId.SoloshyneCouncil1923, SourceId.Rights1930],
@@ -81,8 +81,8 @@ const places: PlaceData<Ids>[] = [
     family: Family.Serooki,
     isDocumented: true,
     text: {
-      ru: 'Отсюда 22 июня 1941 года призвали Василия Скриницу, а в марте 1944-го Григория Сероокого. Здесь же Ефросинья Максимовна ждала вестей о пропавшем сыне. По рассказам матери, в Кривом Роге жили её дед и бабушка. Предстоит установить, Нездемковские или Скриницы.',
-      en: 'Vasily Skrynytsia was called up from here on 22 June 1941, and Grigory Serooki in March 1944. Here too Efrosinya Maksimovna waited for news of her missing son. According to Natalya Yakovleva’s account, her grandfather and grandmother lived in Kryvyi Rih. It remains to be established whether they were the Nezdemkovski or the Skrynytsia grandparents.',
+      ru: `Отсюда 22 июня 1941 года призвали [Василия Скриницу](${PersonId.VasilyPavlovich}), а в марте 1944-го [Григория Сероокого](${PersonId.Grigory}). Здесь же [Ефросинья Максимовна](${PersonId.Efrosinya}) ждала вестей о пропавшем сыне. По рассказам [Натальи Яковлевой](${PersonId.NatalyaYakovleva}), в Кривом Роге жили родители [Василия](${PersonId.Vasily}) или [Клавдии](${PersonId.Klavdia}). Предстоит установить, кто именно: [Яков](${PersonId.Yakov}) и [Наталья Нездемковские](${PersonId.Natalya}) или [Павел](${PersonId.Pavel}) и [Параскева Скриницы](${PersonId.Paraskeva}).`,
+      en: `[Vasily Skrynytsia](${PersonId.VasilyPavlovich}) was called up from here on 22 June 1941, and [Grigory Serooki](${PersonId.Grigory}) in March 1944. Here too [Efrosinya Maksimovna](${PersonId.Efrosinya}) waited for news of her missing son. According to [Natalya Yakovleva](${PersonId.NatalyaYakovleva})’s account, the parents of either [Vasily](${PersonId.Vasily}) or [Klavdia](${PersonId.Klavdia}) lived in Kryvyi Rih. It remains to be established which couple it was: [Yakov](${PersonId.Yakov}) and [Natalya Nezdemkovski](${PersonId.Natalya}), or [Pavel](${PersonId.Pavel}) and [Paraskeva Skrynytsia](${PersonId.Paraskeva}).`,
     },
     people: [PersonId.VasilyPavlovich, PersonId.Grigory, PersonId.Efrosinya],
     sources: [SourceId.NatalyaAccount, SourceId.VasilyPavlovichImmortalRegiment, SourceId.GrigoryLosses],
@@ -98,8 +98,8 @@ const places: PlaceData<Ids>[] = [
     family: Family.Skrynytsia,
     isDocumented: true,
     text: {
-      ru: 'По данным «Бессмертного полка», Василий Скриница участвовал в боях за Одессу.',
-      en: 'According to the Immortal Regiment website, Vasily Skrynytsia took part in the fighting for Odesa.',
+      ru: `По данным «Бессмертного полка», [Василий Скриница](${PersonId.VasilyPavlovich}) участвовал в боях за Одессу.`,
+      en: `According to the Immortal Regiment website, [Vasily Skrynytsia](${PersonId.VasilyPavlovich}) took part in the fighting for Odesa.`,
     },
     people: [PersonId.VasilyPavlovich],
     sources: [SourceId.VasilyPavlovichImmortalRegiment],
@@ -115,8 +115,8 @@ const places: PlaceData<Ids>[] = [
     family: Family.Skrynytsia,
     isDocumented: false,
     text: {
-      ru: 'Известен по рассказам матери. Здесь жил Василий Скриница или его сын.',
-      en: 'Known from Natalya Yakovleva’s account. Vasily Skrynytsia or his son lived here.',
+      ru: `Известен по рассказам [Натальи Яковлевой](${PersonId.NatalyaYakovleva}). Здесь жил [Василий Скриница](${PersonId.VasilyPavlovich}) или его сын.`,
+      en: `Known from [Natalya Yakovleva](${PersonId.NatalyaYakovleva})’s account. [Vasily Skrynytsia](${PersonId.VasilyPavlovich}) or his son lived here.`,
     },
     people: [PersonId.VasilyPavlovich],
     sources: [SourceId.NatalyaAccount],
@@ -132,8 +132,8 @@ const places: PlaceData<Ids>[] = [
     family: Family.Skrynytsia,
     isDocumented: true,
     text: {
-      ru: 'По данным «Бессмертного полка», Василий Скриница участвовал в боях за Сталинград и лечился в госпитале в Астрахани.',
-      en: 'According to the Immortal Regiment website, Vasily Skrynytsia took part in the fighting for Stalingrad and was treated in a hospital in Astrakhan.',
+      ru: `По данным «Бессмертного полка», [Василий Скриница](${PersonId.VasilyPavlovich}) участвовал в боях за Сталинград и лечился в госпитале в Астрахани.`,
+      en: `According to the Immortal Regiment website, [Vasily Skrynytsia](${PersonId.VasilyPavlovich}) took part in the fighting for Stalingrad and was treated in a hospital in Astrakhan.`,
     },
     people: [PersonId.VasilyPavlovich],
     sources: [SourceId.VasilyPavlovichImmortalRegiment],
@@ -149,8 +149,8 @@ const places: PlaceData<Ids>[] = [
     family: Family.Skrynytsia,
     isDocumented: true,
     text: {
-      ru: 'Здесь Василий Скриница закончил войну. Сейчас в Праге живёт Юрий Нездемковский.',
-      en: 'Vasily Skrynytsia ended the war here. Yuri Nezdemkovski now lives in Prague.',
+      ru: `Здесь [Василий Скриница](${PersonId.VasilyPavlovich}) закончил войну. Сейчас в Праге живёт [Юрий Нездемковский](${PersonId.Yuri}).`,
+      en: `[Vasily Skrynytsia](${PersonId.VasilyPavlovich}) ended the war here. [Yuri Nezdemkovski](${PersonId.Yuri}) now lives in Prague.`,
     },
     people: [PersonId.VasilyPavlovich, PersonId.Yuri],
     sources: [SourceId.VasilyPavlovichImmortalRegiment],
@@ -170,8 +170,8 @@ const places: PlaceData<Ids>[] = [
     family: Family.Nezdemkovski,
     isDocumented: false,
     text: {
-      ru: 'Василий Нездемковский угнан на принудительные работы 17 марта 1942 года. Освобождён в Австрии 7 апреля 1945 года и зачислен рядовым.',
-      en: 'Vasily Nezdemkovski was taken for forced labour on 17 March 1942. He was liberated in Austria on 7 April 1945 and enlisted as a private.',
+      ru: `[Василий Нездемковский](${PersonId.Vasily}) угнан на принудительные работы 17 марта 1942 года. Освобождён в Австрии 7 апреля 1945 года и зачислен рядовым.`,
+      en: `[Vasily Nezdemkovski](${PersonId.Vasily}) was taken for forced labour on 17 March 1942. He was liberated in Austria on 7 April 1945 and enlisted as a private.`,
     },
     people: [PersonId.Vasily],
     sources: [SourceId.Repatriated1945],
@@ -187,8 +187,8 @@ const places: PlaceData<Ids>[] = [
     family: Family.Nezdemkovski,
     isDocumented: true,
     text: {
-      ru: 'Здесь жили Василий и Клавдия. Здесь же похоронены они и Владимир. Год и причину переезда предстоит установить.',
-      en: 'Vasily and Klavdia lived here. They and Vladimir are also buried here. The year of the move and the reason for it remain to be established.',
+      ru: `Здесь жили [Василий](${PersonId.Vasily}) и [Клавдия](${PersonId.Klavdia}). Здесь же похоронены они и [Владимир](${PersonId.Vladimir}). Год и причину переезда предстоит установить.`,
+      en: `[Vasily](${PersonId.Vasily}) and [Klavdia](${PersonId.Klavdia}) lived here. They and [Vladimir](${PersonId.Vladimir}) are also buried here. The year of the move and the reason for it remain to be established.`,
     },
     people: [PersonId.Vasily, PersonId.Klavdia, PersonId.Vladimir],
     sources: [SourceId.Gravestones, SourceId.NatalyaAccount, SourceId.VasilyJubilee1985],
@@ -204,8 +204,8 @@ const places: PlaceData<Ids>[] = [
     family: Family.Yakovlev,
     isDocumented: false,
     text: {
-      ru: 'По данным семьи, здесь у Александра Павловича и Варвары Сергеевны Яковлевых родился сын Николай. Деревню основали в 1922 году.',
-      en: 'According to the family, Nikolai, the son of Aleksandr Pavlovich and Varvara Sergeevna Yakovlev, was born here. The village was founded in 1922.',
+      ru: `По данным семьи, здесь у [Александра Павловича](${PersonId.AleksandrPavlovich}) и [Варвары Сергеевны Яковлевых](${PersonId.Varvara}) родился сын [Николай](${PersonId.Nikolai}). Деревню основали в 1922 году.`,
+      en: `According to the family, [Nikolai](${PersonId.Nikolai}), the son of [Aleksandr Pavlovich](${PersonId.AleksandrPavlovich}) and [Varvara Sergeevna Yakovlev](${PersonId.Varvara}), was born here. The village was founded in 1922.`,
     },
     people: [PersonId.AleksandrPavlovich, PersonId.Varvara, PersonId.Nikolai],
     sources: [SourceId.OmskApplication2017, SourceId.Rakitinka],
@@ -221,8 +221,8 @@ const places: PlaceData<Ids>[] = [
     family: Family.Yakovlev,
     isDocumented: true,
     text: {
-      ru: 'Здесь жили Николай Александрович и Валентина Степановна Яковлевы. В 1958 году у них родился сын Александр. В 1982 году здесь умер Николай Александрович, а в 1989 году родился Юрий Нездемковский.',
-      en: 'Nikolai Aleksandrovich and Valentina Stepanovna Yakovlev lived here. Their son Aleksandr was born in 1958. Nikolai Aleksandrovich died here in 1982, and Yuri Nezdemkovski was born here in 1989.',
+      ru: `Здесь жили [Николай Александрович](${PersonId.Nikolai}) и [Валентина Степановна Яковлевы](${PersonId.Valentina}). В 1958 году у них родился сын [Александр](${PersonId.Aleksandr}). В 1982 году здесь умер [Николай Александрович](${PersonId.Nikolai}), а в 1989 году родился [Юрий Нездемковский](${PersonId.Yuri}).`,
+      en: `[Nikolai Aleksandrovich](${PersonId.Nikolai}) and [Valentina Stepanovna Yakovlev](${PersonId.Valentina}) lived here. Their son [Aleksandr](${PersonId.Aleksandr}) was born in 1958. [Nikolai Aleksandrovich](${PersonId.Nikolai}) died here in 1982, and [Yuri Nezdemkovski](${PersonId.Yuri}) was born here in 1989.`,
     },
     people: [PersonId.Nikolai, PersonId.Valentina, PersonId.Aleksandr, PersonId.Yuri],
     sources: [SourceId.AleksandrBirth1958, SourceId.NikolaiDeath1982],

@@ -69,6 +69,8 @@ Mark a person as `mayBeLiving` to leave their dates out without calling them unk
 
 Dates are written once, in [EDTF](https://www.loc.gov/standards/datetime/): `1912-05-08`, `1912-03`, `1870~` for about 1870, `1838/1842` for one of these years, `1821-02-06?` for probably. The labels in both languages, ages and the births and deaths on the timeline follow from them.
 
+People in the texts are links, as in a wiki: `` `Их сын [Иван](${PersonId.Ivan}) женился` ``. Pointing at a name shows who it is, and a click opens the card. Link every name of a person on the tree, in both languages, and only when it is certain that this very person is meant. Leave namesakes and people outside the tree as plain text. Titles of scans, stories and requests, names of places and everything else that `tests/links.test.ts` lists as plain cannot hold links.
+
 Images are matched by file name, inside the folder of the tree:
 
 - `images/scans/` holds the images listed in `scans.ts`, named after the value in `ScanId`.

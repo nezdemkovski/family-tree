@@ -3,12 +3,11 @@ import { PersonLink } from './PersonLink'
 import { PersonMark } from './PersonMark'
 
 /** Someone else in the card: their mark from the tree, their name and one more line. */
-export function PersonRow({ id, note, onPerson }: { id: string; note?: string; onPerson: (id: string) => void }) {
+export function PersonRow({ id, note }: { id: string; note?: string }) {
   const { people, lifeOf } = useTree()
   return (
     <PersonLink
       id={id}
-      onPerson={onPerson}
       className="group relative grid w-full grid-cols-[40px_1fr] items-center gap-x-3.5 py-2 text-start sm:grid-cols-[40px_1fr_auto]"
     >
       <PersonMark id={id} />

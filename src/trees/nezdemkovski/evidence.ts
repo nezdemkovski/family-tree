@@ -10,8 +10,8 @@ export const evidence: EvidenceData<Ids>[] = [
     parents: [PersonId.Vasily, PersonId.Klavdia],
     child: PersonId.NatalyaYakovleva,
     reason: {
-      ru: 'По рассказу самой Натальи Яковлевой. Подтвердить родство могут документы о рождении и браке.',
-      en: 'From the account of Natalya Yakovleva herself. Birth and marriage documents could confirm the relationship.',
+      ru: `По рассказу самой [Натальи Яковлевой](${PersonId.NatalyaYakovleva}). Подтвердить родство могут документы о рождении и браке.`,
+      en: `From the account of [Natalya Yakovleva](${PersonId.NatalyaYakovleva}) herself. Birth and marriage documents could confirm the relationship.`,
     },
     status: Status.Family,
     sources: [SourceId.NatalyaAccount],
@@ -32,8 +32,8 @@ export const evidence: EvidenceData<Ids>[] = [
     parents: [PersonId.AleksandrPavlovich, PersonId.Varvara],
     child: PersonId.Nikolai,
     reason: {
-      ru: 'Названы в заявлении, которое семья подала в Исторический архив Омской области в 2017 году. Отчество и возраст Николая совпадают со свидетельством о смерти. Подтвердить родителей может запись о его рождении.',
-      en: 'Named in the application the family made to the Historical Archive of Omsk Region in 2017. Nikolai’s patronymic and age agree with his death certificate. The record of his birth could confirm the parents.',
+      ru: `Названы в заявлении, которое семья подала в Исторический архив Омской области в 2017 году. Отчество и возраст [Николая](${PersonId.Nikolai}) совпадают со свидетельством о смерти. Подтвердить родителей может запись о его рождении.`,
+      en: `Named in the application the family made to the Historical Archive of Omsk Region in 2017. [Nikolai](${PersonId.Nikolai})’s patronymic and age agree with his death certificate. The record of his birth could confirm the parents.`,
     },
     status: Status.Family,
     sources: [SourceId.OmskApplication2017, SourceId.NikolaiDeath1982],
@@ -42,8 +42,8 @@ export const evidence: EvidenceData<Ids>[] = [
     kind: ClaimKind.Siblings,
     siblings: [PersonId.VasilyPavlovich, PersonId.Klavdia],
     reason: {
-      ru: 'Наталья Яковлева, дочь Клавдии, узнала его на фотографии и подтвердила, что знала его сына, своего двоюродного брата. В офицерской карточке место рождения — Верблюжка.',
-      en: 'Natalya Yakovleva, Klavdia’s daughter, recognised him in a photograph and confirmed that she had known his son, her cousin. His officer’s record card gives Verbliuzhka as the place of birth.',
+      ru: `[Наталья Яковлева](${PersonId.NatalyaYakovleva}), дочь [Клавдии](${PersonId.Klavdia}), узнала его на фотографии и подтвердила, что знала его сына, своего двоюродного брата. В офицерской карточке место рождения — Верблюжка.`,
+      en: `[Natalya Yakovleva](${PersonId.NatalyaYakovleva}), [Klavdia](${PersonId.Klavdia})’s daughter, recognised him in a photograph and confirmed that she had known his son, her cousin. His officer’s record card gives Verbliuzhka as the place of birth.`,
     },
     status: Status.Confirmed,
     sources: [SourceId.NatalyaAccount, SourceId.VasilyPavlovichOfficerCard, SourceId.VasilyPavlovichImmortalRegiment],
@@ -53,8 +53,8 @@ export const evidence: EvidenceData<Ids>[] = [
     parents: [PersonId.Pavel],
     child: PersonId.Klavdia,
     reason: {
-      ru: 'Сходятся отчество, фамилия, Верблюжка и старшая сестра Мария. Запись о рождении Клавдии в 1922 году предстоит найти.',
-      en: 'The patronymic, the surname, Verbliuzhka and the elder sister Maria all agree. The record of Klavdia’s birth in 1922 has yet to be found.',
+      ru: `Сходятся отчество, фамилия, Верблюжка и старшая сестра [Мария](${PersonId.Maria}). Запись о рождении [Клавдии](${PersonId.Klavdia}) в 1922 году предстоит найти.`,
+      en: `The patronymic, the surname, Verbliuzhka and the elder sister [Maria](${PersonId.Maria}) all agree. The record of [Klavdia](${PersonId.Klavdia})’s birth in 1922 has yet to be found.`,
     },
     status: Status.Likely,
     sources: [SourceId.Reg1908Birth84, SourceId.Gravestones, SourceId.NatalyaAccount],
@@ -64,8 +64,8 @@ export const evidence: EvidenceData<Ids>[] = [
     parents: [PersonId.Paraskeva],
     child: PersonId.Klavdia,
     reason: {
-      ru: 'Жена Павла в 1908, 1912 и 1913 годах. Осталось проверить 1922 год.',
-      en: 'Pavel’s wife in 1908, 1912 and 1913. The year 1922 remains to be checked.',
+      ru: `Жена [Павла](${PersonId.Pavel}) в 1908, 1912 и 1913 годах. Осталось проверить 1922 год.`,
+      en: `[Pavel](${PersonId.Pavel})’s wife in 1908, 1912 and 1913. The year 1922 remains to be checked.`,
     },
     status: Status.Likely,
     sources: [SourceId.Reg1908Marriage2, SourceId.Reg1908Birth84, SourceId.Reg1912Birth21, SourceId.Reg1913Birth53],
@@ -75,8 +75,8 @@ export const evidence: EvidenceData<Ids>[] = [
     parents: [PersonId.Timofey],
     child: PersonId.Paraskeva,
     reason: {
-      ru: 'Вывод из отчества и девичьей фамилии Параскевы в акте о браке.',
-      en: 'Inferred from Paraskeva’s patronymic and maiden name in the marriage record.',
+      ru: `Вывод из отчества и девичьей фамилии [Параскевы](${PersonId.Paraskeva}) в акте о браке.`,
+      en: `Inferred from [Paraskeva](${PersonId.Paraskeva})’s patronymic and maiden name in the marriage record.`,
     },
     status: Status.Likely,
     sources: [SourceId.Reg1908Marriage2],
@@ -85,8 +85,8 @@ export const evidence: EvidenceData<Ids>[] = [
     kind: ClaimKind.Couple,
     couple: [PersonId.Pavel, PersonId.Paraskeva],
     reason: {
-      ru: 'Акт о браке и ещё две записи, где она названа женой Павла.',
-      en: 'The marriage record and two further records in which she is named as Pavel’s wife.',
+      ru: `Акт о браке и ещё две записи, где она названа женой [Павла](${PersonId.Pavel}).`,
+      en: `The marriage record and two further records in which she is named as [Pavel](${PersonId.Pavel})’s wife.`,
     },
     status: Status.Confirmed,
     sources: [SourceId.Reg1908Marriage2, SourceId.Reg1908Birth84, SourceId.Reg1912Birth21],
@@ -95,8 +95,8 @@ export const evidence: EvidenceData<Ids>[] = [
     kind: ClaimKind.Siblings,
     siblings: [PersonId.Maria, PersonId.Klavdia],
     reason: {
-      ru: 'Совпадают имя, отец и село, и Мария старшая, как и по рассказам матери.',
-      en: 'The first name, father and village match, and Maria is the elder, as in Natalya Yakovleva’s account.',
+      ru: `Совпадают имя, отец и село, и [Мария](${PersonId.Maria}) старшая, как и по рассказам [Натальи Яковлевой](${PersonId.NatalyaYakovleva}).`,
+      en: `The first name, father and village match, and [Maria](${PersonId.Maria}) is the elder, as in [Natalya Yakovleva](${PersonId.NatalyaYakovleva})’s account.`,
     },
     status: Status.Likely,
     sources: [SourceId.Reg1908Birth84, SourceId.NatalyaAccount],
@@ -105,8 +105,8 @@ export const evidence: EvidenceData<Ids>[] = [
     kind: ClaimKind.Siblings,
     siblings: [PersonId.Konstantin, PersonId.Klavdia],
     reason: {
-      ru: 'По рассказам матери, брат Клавдии был лётчиком и погиб на войне. В базе место рождения указано как «Украина».',
-      en: 'According to Natalya Yakovleva’s account, Klavdia’s brother was a pilot and was killed in the war. The database gives the place of birth as “Украина” (Ukraine).',
+      ru: `По рассказам [Натальи Яковлевой](${PersonId.NatalyaYakovleva}), брат [Клавдии](${PersonId.Klavdia}) был лётчиком и погиб на войне. В базе место рождения указано как «Украина».`,
+      en: `According to [Natalya Yakovleva](${PersonId.NatalyaYakovleva})’s account, [Klavdia](${PersonId.Klavdia})’s brother was a pilot and was killed in the war. The database gives the place of birth as “Украина” (Ukraine).`,
     },
     status: Status.Likely,
     sources: [SourceId.NatalyaAccount, SourceId.KonstantinRoadOfMemory],
@@ -114,7 +114,10 @@ export const evidence: EvidenceData<Ids>[] = [
   {
     kind: ClaimKind.Siblings,
     siblings: [PersonId.Ekaterina, PersonId.Klavdia],
-    reason: { ru: 'Известна по рассказам матери.', en: 'Known from Natalya Yakovleva’s account.' },
+    reason: {
+      ru: `Известна по рассказам [Натальи Яковлевой](${PersonId.NatalyaYakovleva}).`,
+      en: `Known from [Natalya Yakovleva](${PersonId.NatalyaYakovleva})’s account.`,
+    },
     status: Status.Family,
     sources: [SourceId.NatalyaAccount],
   },
@@ -134,14 +137,17 @@ export const evidence: EvidenceData<Ids>[] = [
     parents: [PersonId.Iuliania],
     child: PersonId.Pavel,
     reason: {
-      ru: 'Записана женой Родиона в 1890, 1891 и 1906 годах. Могла быть и его второй женой.',
-      en: 'Recorded as Rodion’s wife in 1890, 1891 and 1906. She may have been his second wife.',
+      ru: `Записана женой [Родиона](${PersonId.Rodion}) в 1890, 1891 и 1906 годах. Могла быть и его второй женой.`,
+      en: `Recorded as [Rodion](${PersonId.Rodion})’s wife in 1890, 1891 and 1906. She may have been his second wife.`,
     },
     status: Status.Likely,
     sources: [SourceId.Reg1891Birth3, SourceId.Reg1906Death48, SourceId.Reg1890Birth37],
   },
   {
-    title: { ru: 'Отчество Родиона — Иванович', en: 'Rodion’s patronymic is Ivanovich' },
+    title: {
+      ru: `Отчество [Родиона](${PersonId.Rodion}) — Иванович`,
+      en: `[Rodion](${PersonId.Rodion})’s patronymic is Ivanovich`,
+    },
     reason: { ru: 'Семь записей 1889–1910 годов.', en: 'Seven records from 1889–1910.' },
     status: Status.Confirmed,
     sources: [SourceId.Reg1906Death48, SourceId.Reg1910Death33, SourceId.RodionWitness],
@@ -171,8 +177,8 @@ export const evidence: EvidenceData<Ids>[] = [
     parents: [PersonId.Gavrilo, PersonId.Leta],
     child: PersonId.Ivan,
     reason: {
-      ru: 'Крещение 8 мая 1802 года. Имя, отчество, фамилия, село и возраст сходятся с Иваном, который женился в 1821-м.',
-      en: 'Baptism on 8 May 1802. The first name, patronymic, surname, village and age agree with those of the Ivan who married in 1821.',
+      ru: `Крещение 8 мая 1802 года. Имя, отчество, фамилия, село и возраст сходятся с [Иваном](${PersonId.Ivan}), который женился в 1821-м.`,
+      en: `Baptism on 8 May 1802. The first name, patronymic, surname, village and age agree with those of the [Ivan](${PersonId.Ivan}) who married in 1821.`,
     },
     status: Status.Confirmed,
     sources: [SourceId.Reg1794Marriage18, SourceId.Reg1802Baptism29, SourceId.Reg1799Baptism52],
@@ -192,8 +198,8 @@ export const evidence: EvidenceData<Ids>[] = [
     kind: ClaimKind.Siblings,
     siblings: [PersonId.Feodosia, PersonId.Ivan],
     reason: {
-      ru: 'В записи о её браке прямо названа сестрой Ивана.',
-      en: 'The record of her marriage directly names her as the sister of Ivan.',
+      ru: `В записи о её браке прямо названа сестрой [Ивана](${PersonId.Ivan}).`,
+      en: `The record of her marriage directly names her as the sister of [Ivan](${PersonId.Ivan}).`,
     },
     status: Status.Document,
     sources: [SourceId.Reg1826Marriage10],
@@ -233,8 +239,8 @@ export const evidence: EvidenceData<Ids>[] = [
     parents: [PersonId.Natalya],
     child: PersonId.Vasily,
     reason: {
-      ru: 'Мать названа в списке 1945 года, то же имя помнит его дочь. Девичья фамилия известна с её слов.',
-      en: 'His mother is named in a list of 1945, and his daughter remembers the same name. The maiden name is known from the daughter’s account.',
+      ru: `Мать [Василия](${PersonId.Vasily}) названа в списке 1945 года, то же имя помнит его дочь, [Наталья Яковлева](${PersonId.NatalyaYakovleva}). Девичья фамилия известна с её слов.`,
+      en: `[Vasily](${PersonId.Vasily})’s mother is named in a list of 1945, and his daughter, [Natalya Yakovleva](${PersonId.NatalyaYakovleva}), remembers the same name. The maiden name is known from her account.`,
     },
     status: Status.Confirmed,
     sources: [SourceId.NatalyaAccount, SourceId.Repatriated1945],
@@ -244,8 +250,8 @@ export const evidence: EvidenceData<Ids>[] = [
     parents: [PersonId.Yakov],
     child: PersonId.Vasily,
     reason: {
-      ru: 'Вывод из совпадений: редчайшая фамилия, отчество и возраст. Хутор Якова был в солошинском приходе и сельсовете, избирателей там было всего тридцать.',
-      en: 'Inferred from matching details: an extremely rare surname, the patronymic and the age. Yakov’s hamlet belonged to the Soloshyne parish and village council, and had only thirty voters.',
+      ru: `Вывод из совпадений: редчайшая фамилия, отчество и возраст. Хутор [Якова](${PersonId.Yakov}) был в солошинском приходе и сельсовете, избирателей там было всего тридцать.`,
+      en: `Inferred from matching details: an extremely rare surname, the patronymic and the age. [Yakov](${PersonId.Yakov})’s hamlet belonged to the Soloshyne parish and village council, and had only thirty voters.`,
     },
     status: Status.Likely,
     sources: [
@@ -282,8 +288,8 @@ export const evidence: EvidenceData<Ids>[] = [
     kind: ClaimKind.Couple,
     couple: [PersonId.VasilyStepanovich, PersonId.Efrosinya],
     reason: {
-      ru: 'В 1927 году женой названа Пріська Максимовна. Та же Ефросинья Максимовна записана матерью Григория.',
-      en: 'In 1927 Priska Maksimovna is named as his wife. The same Efrosinya Maksimovna is recorded as the mother of Grigory.',
+      ru: `В 1927 году женой названа Пріська Максимовна. Та же [Ефросинья Максимовна](${PersonId.Efrosinya}) записана матерью [Григория](${PersonId.Grigory}).`,
+      en: `In 1927 Priska Maksimovna is named as his wife. The same [Efrosinya Maksimovna](${PersonId.Efrosinya}) is recorded as the mother of [Grigory](${PersonId.Grigory}).`,
     },
     status: Status.Confirmed,
     sources: [SourceId.GrigoryLosses, SourceId.Rights1927],
@@ -293,14 +299,17 @@ export const evidence: EvidenceData<Ids>[] = [
     parents: [PersonId.VasilyStepanovich, PersonId.Efrosinya],
     child: PersonId.Grigory,
     reason: {
-      ru: 'В протоколе 1930 года Григорий жил на содержании отца, а следующим вопросом разбирают Василия Степановича.',
-      en: 'In the minutes of 1930 Grigory was supported by his father, and the next item considers Vasily Stepanovich.',
+      ru: `В протоколе 1930 года [Григорий](${PersonId.Grigory}) жил на содержании отца, а следующим вопросом разбирают [Василия Степановича](${PersonId.VasilyStepanovich}).`,
+      en: `In the minutes of 1930 [Grigory](${PersonId.Grigory}) was supported by his father, and the next item considers [Vasily Stepanovich](${PersonId.VasilyStepanovich}).`,
     },
     status: Status.Confirmed,
     sources: [SourceId.GrigoryLosses, SourceId.Rights1927, SourceId.Rights1929, SourceId.Rights1930],
   },
   {
-    title: { ru: 'Леонид (1899) и Захар (1900) ↔ Григорий', en: 'Leonid (1899) and Zakhar (1900) ↔ Grigory' },
+    title: {
+      ru: `Леонид (1899) и Захар (1900) ↔ [Григорий](${PersonId.Grigory})`,
+      en: `Leonid (1899) and Zakhar (1900) ↔ [Grigory](${PersonId.Grigory})`,
+    },
     reason: {
       ru: 'Оба Васильевичи Сероокие из того же села, обоих призвал один военкомат в Павлодарской области. Возможно, братья.',
       en: 'Both bore the surname Serooki and the patronymic Vasilievich and came from the same village, and both were called up by the same military registration office in Pavlodar region. Possibly brothers.',

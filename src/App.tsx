@@ -3,6 +3,7 @@ import { Ask } from './components/Ask'
 import { Doubts } from './components/Doubts'
 import { FamilyMap } from './components/FamilyMap'
 import { PersonDialog } from './components/PersonDialog'
+import { OpenPersonContext } from './components/PersonLink'
 import { Proof } from './components/Proof'
 import { ScanDialog } from './components/ScanDialog'
 import { Scans } from './components/Scans'
@@ -44,7 +45,11 @@ export function App() {
   const openPerson = (id: string) => {
     const href = tree.linkOf(id)
     if (href) location.assign(href)
-    else setPerson(id)
+    else {
+      // the card would open under a scan
+      setScan(null)
+      setPerson(id)
+    }
   }
 
   const parts: [Section, ReactNode][] = [
@@ -57,7 +62,7 @@ export function App() {
   ]
 
   return (
-    <>
+    <OpenPersonContext value={openPerson}>
       <nav aria-label={ui.sections} className="sticky top-0 z-10 flex border-b border-line bg-linen">
         <div className="flex min-w-0 flex-1 gap-1 overflow-x-auto pl-[max(5vw-12px,4px)] [scrollbar-width:none]">
           {back && (
@@ -84,7 +89,7 @@ export function App() {
       <Tree onPerson={openPerson} />
       <main>
         {has(Section.Stories) && <Stories onScan={setScan} />}
-        {tree.map && <FamilyMap map={tree.map} onPerson={openPerson} />}
+        {tree.map && <FamilyMap map={tree.map} />}
         {parts
           .filter(([section]) => has(section))
           .map(([section, part]) => (
@@ -98,8 +103,8 @@ export function App() {
         <p className="content">{tree.footer}</p>
       </footer>
 
-      {person && <PersonDialog id={person} onPerson={openPerson} onScan={setScan} onClose={() => setPerson(null)} />}
+      {person && <PersonDialog id={person} onScan={setScan} onClose={() => setPerson(null)} />}
       {scan !== null && <ScanDialog index={scan} onChange={setScan} onClose={() => setScan(null)} />}
-    </>
+    </OpenPersonContext>
   )
 }
