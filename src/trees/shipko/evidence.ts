@@ -156,8 +156,8 @@ export const evidence: EvidenceData<Ids>[] = [
     parents: [PersonId.MikhailLebedev, PersonId.Maria],
     child: PersonId.VladimirMikhailovich,
     reason: {
-      ru: `Мать назвала семья. Отчество и фамилия [Владимира](${PersonId.VladimirMikhailovich}) совпадают с именем и фамилией мужа [Марии](${PersonId.Maria}) в свидетельстве о браке 1946 года. Документ о рождении предстоит найти.`,
-      en: `The family named the mother. [Vladimir](${PersonId.VladimirMikhailovich})’s patronymic and surname agree with those of [Maria](${PersonId.Maria})’s husband in the marriage certificate of 1946. A birth document has yet to be found.`,
+      ru: `Мать назвала семья. Отчество и фамилия [Владимира](${PersonId.VladimirMikhailovich}) совпадают с именем и фамилией мужа [Марии](${PersonId.Maria}) в свидетельстве о браке 1946 года. По рассказу семьи, он старший из детей. Документ о рождении предстоит найти.`,
+      en: `The family named the mother. [Vladimir](${PersonId.VladimirMikhailovich})’s patronymic and surname agree with those of [Maria](${PersonId.Maria})’s husband in the marriage certificate of 1946. According to the family, he is the eldest child. A birth document has yet to be found.`,
     },
     status: Status.Likely,
     sources: [SourceId.FamilyAccount, SourceId.Marriage1946Maria],
