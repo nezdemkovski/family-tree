@@ -1,6 +1,6 @@
 # Family tree
 
-My family, told through documents. The tree grows from me. So far it holds my mother's side: the Skrynytsia, Nezdemkovski and Serooki families from central Ukraine, back to a wedding in 1794. My father's side, the Yakovlev family from near Omsk, goes back to 1899. My wife's family has [a tree of its own](https://nezdemkovski.github.io/family-tree/en/shipko/), with the Shipko and Shentyabin families of the Kerch Peninsula.
+My family, told through documents. The tree grows from me. So far it holds my mother's side: the Skrynytsia, Nezdemkovskiy and Serooki families from central Ukraine, back to a wedding in 1794. My father's side, the Yakovlev family from near Omsk, goes back to 1899. My wife's family has [a tree of its own](https://nezdemkovski.github.io/family-tree/en/shipko/), with the Shipko and Shentyabin families of the Kerch Peninsula.
 
 The page looks like a rushnyk, a Ukrainian embroidered towel. Every line, flower and coastline is drawn in cross-stitch. The page comes in Russian, the default, and in English.
 

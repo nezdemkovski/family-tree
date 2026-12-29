@@ -27,7 +27,7 @@ export const nezdemkovski: TreeData<Ids> = {
   root: PersonId.Yuri,
   families: {
     [Family.Skrynytsia]: { name: { ru: 'Скриницы', en: 'Skrynytsia' }, colour: Colour.Red },
-    [Family.Nezdemkovski]: { name: { ru: 'Нездемковские', en: 'Nezdemkovski' }, colour: Colour.Blue },
+    [Family.Nezdemkovski]: { name: { ru: 'Нездемковские', en: 'Nezdemkovskiy' }, colour: Colour.Blue },
     [Family.Serooki]: { name: { ru: 'Сероокие', en: 'Serooki' }, colour: Colour.Black },
     [Family.Yakovlev]: { name: { ru: 'Яковлевы', en: 'Yakovlev' }, colour: Colour.Green },
     [Family.Shipko]: { name: { ru: 'Шипко', en: 'Shipko' }, colour: Colour.Violet },

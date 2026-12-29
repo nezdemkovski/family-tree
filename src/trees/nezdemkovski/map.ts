@@ -82,7 +82,7 @@ const places: PlaceData<Ids>[] = [
     isDocumented: true,
     text: {
       ru: `Отсюда 22 июня 1941 года призвали [Василия Скриницу](${PersonId.VasilyPavlovich}), а в марте 1944-го [Григория Сероокого](${PersonId.Grigory}). Здесь же [Ефросинья Максимовна](${PersonId.Efrosinya}) ждала вестей о пропавшем сыне. По рассказам [Натальи Яковлевой](${PersonId.NatalyaYakovleva}), в Кривом Роге жили родители [Василия](${PersonId.Vasily}) или [Клавдии](${PersonId.Klavdia}). Предстоит установить, кто именно: [Яков](${PersonId.Yakov}) и [Наталья Нездемковские](${PersonId.Natalya}) или [Павел](${PersonId.Pavel}) и [Параскева Скриницы](${PersonId.Paraskeva}).`,
-      en: `[Vasily Skrynytsia](${PersonId.VasilyPavlovich}) was called up from here on 22 June 1941, and [Grigory Serooki](${PersonId.Grigory}) in March 1944. Here too [Efrosinya Maksimovna](${PersonId.Efrosinya}) waited for news of her missing son. According to [Natalya Yakovleva](${PersonId.NatalyaYakovleva})’s account, the parents of either [Vasily](${PersonId.Vasily}) or [Klavdia](${PersonId.Klavdia}) lived in Kryvyi Rih. It remains to be established which couple it was: [Yakov](${PersonId.Yakov}) and [Natalya Nezdemkovski](${PersonId.Natalya}), or [Pavel](${PersonId.Pavel}) and [Paraskeva Skrynytsia](${PersonId.Paraskeva}).`,
+      en: `[Vasily Skrynytsia](${PersonId.VasilyPavlovich}) was called up from here on 22 June 1941, and [Grigory Serooki](${PersonId.Grigory}) in March 1944. Here too [Efrosinya Maksimovna](${PersonId.Efrosinya}) waited for news of her missing son. According to [Natalya Yakovleva](${PersonId.NatalyaYakovleva})’s account, the parents of either [Vasily](${PersonId.Vasily}) or [Klavdia](${PersonId.Klavdia}) lived in Kryvyi Rih. It remains to be established which couple it was: [Yakov](${PersonId.Yakov}) and [Natalya Nezdemkovskaya](${PersonId.Natalya}), or [Pavel](${PersonId.Pavel}) and [Paraskeva Skrynytsia](${PersonId.Paraskeva}).`,
     },
     people: [PersonId.VasilyPavlovich, PersonId.Grigory, PersonId.Efrosinya],
     sources: [SourceId.NatalyaAccount, SourceId.VasilyPavlovichImmortalRegiment, SourceId.GrigoryLosses],
@@ -149,7 +149,7 @@ const places: PlaceData<Ids>[] = [
     family: Family.Skrynytsia,
     isDocumented: true,
     text: {
-      ru: `Здесь [Василий Скриница](${PersonId.VasilyPavlovich}) закончил войну. Сейчас в Праге живёт [Юрий Нездемковский](${PersonId.Yuri}).`,
+      ru: `Здесь [Василий Скриница](${PersonId.VasilyPavlovich}) закончил войну. Сейчас в Праге живёт [Юрий Нездемковски](${PersonId.Yuri}).`,
       en: `[Vasily Skrynytsia](${PersonId.VasilyPavlovich}) ended the war here. [Yuri Nezdemkovski](${PersonId.Yuri}) now lives in Prague.`,
     },
     people: [PersonId.VasilyPavlovich, PersonId.Yuri],
@@ -171,7 +171,7 @@ const places: PlaceData<Ids>[] = [
     isDocumented: false,
     text: {
       ru: `[Василий Нездемковский](${PersonId.Vasily}) угнан на принудительные работы 17 марта 1942 года. Освобождён в Австрии 7 апреля 1945 года и зачислен рядовым.`,
-      en: `[Vasily Nezdemkovski](${PersonId.Vasily}) was taken for forced labour on 17 March 1942. He was liberated in Austria on 7 April 1945 and enlisted as a private.`,
+      en: `[Vasily Nezdemkovskiy](${PersonId.Vasily}) was taken for forced labour on 17 March 1942. He was liberated in Austria on 7 April 1945 and enlisted as a private.`,
     },
     people: [PersonId.Vasily],
     sources: [SourceId.Repatriated1945],
@@ -221,7 +221,7 @@ const places: PlaceData<Ids>[] = [
     family: Family.Yakovlev,
     isDocumented: true,
     text: {
-      ru: `Здесь жили [Николай Александрович](${PersonId.Nikolai}) и [Валентина Степановна Яковлевы](${PersonId.Valentina}). В 1958 году у них родился сын [Александр](${PersonId.Aleksandr}). В 1982 году здесь умер [Николай Александрович](${PersonId.Nikolai}), а в 1989 году родился [Юрий Нездемковский](${PersonId.Yuri}).`,
+      ru: `Здесь жили [Николай Александрович](${PersonId.Nikolai}) и [Валентина Степановна Яковлевы](${PersonId.Valentina}). В 1958 году у них родился сын [Александр](${PersonId.Aleksandr}). В 1982 году здесь умер [Николай Александрович](${PersonId.Nikolai}), а в 1989 году родился [Юрий Нездемковски](${PersonId.Yuri}).`,
       en: `[Nikolai Aleksandrovich](${PersonId.Nikolai}) and [Valentina Stepanovna Yakovlev](${PersonId.Valentina}) lived here. Their son [Aleksandr](${PersonId.Aleksandr}) was born in 1958. [Nikolai Aleksandrovich](${PersonId.Nikolai}) died here in 1982, and [Yuri Nezdemkovski](${PersonId.Yuri}) was born here in 1989.`,
     },
     people: [PersonId.Nikolai, PersonId.Valentina, PersonId.Aleksandr, PersonId.Yuri],
@@ -260,7 +260,7 @@ const routes: RouteData<Ids>[] = [
   {
     view: MapView.Far,
     family: Family.Nezdemkovski,
-    label: { ru: 'Василий Нездемковский', en: 'Vasily Nezdemkovski' },
+    label: { ru: 'Василий Нездемковский', en: 'Vasily Nezdemkovskiy' },
     labelOn: 1,
     labelAt: 0.5,
     stops: [PlaceId.Homeland, PlaceId.Austria, PlaceId.Saryagash],

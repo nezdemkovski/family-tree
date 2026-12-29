@@ -48,7 +48,7 @@ export const sources: Record<SourceId, SourceData> = {
   },
   [SourceId.FamilyTree]: {
     text: {
-      ru: `Семейное древо, которое ведёт [Юрий Нездемковский](${PersonId.Yuri}), по состоянию на декабрь 2026 года.`,
+      ru: `Семейное древо, которое ведёт [Юрий Нездемковски](${PersonId.Yuri}), по состоянию на декабрь 2026 года.`,
       en: `The family tree kept by [Yuri Nezdemkovski](${PersonId.Yuri}), as of December 2026.`,
     },
     links: [],
@@ -116,7 +116,7 @@ export const sources: Record<SourceId, SourceData> = {
   [SourceId.VasilyJubilee1985]: {
     text: {
       ru: `[Нездемковский Василий Яковлевич](${PersonId.Vasily}), юбилейная картотека, орден Отечественной войны II степени, 6 апреля 1985 года.`,
-      en: `[Vasily Yakovlevich Nezdemkovski](${PersonId.Vasily}), jubilee award card index, Order of the Patriotic War, 2nd Class, 6 April 1985.`,
+      en: `[Vasily Yakovlevich Nezdemkovskiy](${PersonId.Vasily}), jubilee award card index, Order of the Patriotic War, 2nd Class, 6 April 1985.`,
     },
     links: [{ href: 'https://poisk.re/awards/anniversaries/1512806958', label: 'poisk.re' }],
   },

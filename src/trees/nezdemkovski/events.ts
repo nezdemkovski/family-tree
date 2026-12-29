@@ -186,7 +186,7 @@ export const events: Record<EventId, FamilyEventData<Ids>> = {
     date: '1915-10-04',
     text: {
       ru: `Рядовой [Яков Нездемковский](${PersonId.Yakov}) с хутора Исаевка попал в госпиталь с тифом`,
-      en: `Private [Yakov Nezdemkovski](${PersonId.Yakov}) from the hamlet of Isaivka was admitted to hospital with typhoid fever`,
+      en: `Private [Yakov Nezdemkovskiy](${PersonId.Yakov}) from the hamlet of Isaivka was admitted to hospital with typhoid fever`,
     },
     family: Family.Nezdemkovski,
     people: [PersonId.Yakov],
@@ -247,7 +247,7 @@ export const events: Record<EventId, FamilyEventData<Ids>> = {
     date: '1942-03-17',
     text: {
       ru: `[Василий Нездемковский](${PersonId.Vasily}) угнан немцами на принудительные работы`,
-      en: `[Vasily Nezdemkovski](${PersonId.Vasily}) was taken by the Germans for forced labour`,
+      en: `[Vasily Nezdemkovskiy](${PersonId.Vasily}) was taken by the Germans for forced labour`,
     },
     family: Family.Nezdemkovski,
     people: [PersonId.Vasily],
@@ -278,7 +278,7 @@ export const events: Record<EventId, FamilyEventData<Ids>> = {
     date: '1985-04-06',
     text: {
       ru: `[Василия Нездемковского](${PersonId.Vasily}) наградили орденом Отечественной войны II степени`,
-      en: `[Vasily Nezdemkovski](${PersonId.Vasily}) was awarded the Order of the Patriotic War, 2nd Class`,
+      en: `[Vasily Nezdemkovskiy](${PersonId.Vasily}) was awarded the Order of the Patriotic War, 2nd Class`,
     },
     family: Family.Nezdemkovski,
     people: [PersonId.Vasily],

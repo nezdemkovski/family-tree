@@ -13,7 +13,7 @@ export const searches: SearchData[] = [
     },
     what: {
       ru: 'Нездемковские и Сероокие. Солошино, с. 135–141, четыре акта за январь. Озёры, с. 97–107. Григоро-Бригадировка, с. 7–11',
-      en: 'The Nezdemkovski and Serooki families. Soloshyne, pp. 135–141, four records for January. Ozera, pp. 97–107. Hryhoro-Bryhadyrivka, pp. 7–11',
+      en: 'The Nezdemkovskiy and Serooki families. Soloshyne, pp. 135–141, four records for January. Ozera, pp. 97–107. Hryhoro-Bryhadyrivka, pp. 7–11',
     },
     result: {
       ru: 'Не нашлись',
@@ -33,7 +33,7 @@ export const searches: SearchData[] = [
     },
     what: {
       ru: 'Нездемковские и Сероокие. Солошино, с. 308–380, 37 актов из номеров 1–62',
-      en: 'The Nezdemkovski and Serooki families. Soloshyne, pp. 308–380, 37 records numbered between 1 and 62',
+      en: 'The Nezdemkovskiy and Serooki families. Soloshyne, pp. 308–380, 37 records numbered between 1 and 62',
     },
     result: {
       ru: 'Не нашлись. Акт 40 на с. 352, неразборчивый в алфавите, оказался записью о Миколе Нескоромном',
@@ -53,7 +53,7 @@ export const searches: SearchData[] = [
     },
     what: {
       ru: 'Нездемковские. Буква Н, с. 30–31',
-      en: 'The Nezdemkovski family. The letter N, pp. 30–31',
+      en: 'The Nezdemkovskiy family. The letter N, pp. 30–31',
     },
     result: {
       ru: 'Не нашлись',
@@ -73,7 +73,7 @@ export const searches: SearchData[] = [
     },
     what: {
       ru: 'Нездемковские и Сероокие. Вся книга, по Солошину один акт, с. 4',
-      en: 'The Nezdemkovski and Serooki families. The whole register, with one Soloshyne record, p. 4',
+      en: 'The Nezdemkovskiy and Serooki families. The whole register, with one Soloshyne record, p. 4',
     },
     result: {
       ru: 'Не нашлись',
@@ -89,7 +89,7 @@ export const searches: SearchData[] = [
     },
     what: {
       ru: 'Нездемковские. Буква Н, с. 19, в основном сёла около Кобеляк',
-      en: 'The Nezdemkovski family. The letter N, p. 19, mostly villages near Kobeliaky',
+      en: 'The Nezdemkovskiy family. The letter N, p. 19, mostly villages near Kobeliaky',
     },
     result: {
       ru: 'Не нашлись',
@@ -109,7 +109,7 @@ export const searches: SearchData[] = [
     },
     what: {
       ru: 'Нездемковские. Буква Н, с. 17, в основном сёла около Кобеляк',
-      en: 'The Nezdemkovski family. The letter N, p. 17, mostly villages near Kobeliaky',
+      en: 'The Nezdemkovskiy family. The letter N, p. 17, mostly villages near Kobeliaky',
     },
     result: {
       ru: 'Не нашлись',
@@ -129,7 +129,7 @@ export const searches: SearchData[] = [
     },
     what: {
       ru: 'Нездемковские и Сероокие. Солошино, с. 191–198, акты 1–8 за 1943 год. Озёры, с. 54–72. Григоро-Бригадировка, с. 38–44',
-      en: 'The Nezdemkovski and Serooki families. Soloshyne, pp. 191–198, records 1–8 of 1943. Ozera, pp. 54–72. Hryhoro-Bryhadyrivka, pp. 38–44',
+      en: 'The Nezdemkovskiy and Serooki families. Soloshyne, pp. 191–198, records 1–8 of 1943. Ozera, pp. 54–72. Hryhoro-Bryhadyrivka, pp. 38–44',
     },
     result: {
       ru: 'Не нашлись',
@@ -149,7 +149,7 @@ export const searches: SearchData[] = [
     },
     what: {
       ru: 'Нездемковские и Сероокие. Солошино, с. 246–292, акты 1 и 9–52',
-      en: 'The Nezdemkovski and Serooki families. Soloshyne, pp. 246–292, records 1 and 9–52',
+      en: 'The Nezdemkovskiy and Serooki families. Soloshyne, pp. 246–292, records 1 and 9–52',
     },
     result: {
       ru: 'Не нашлись',
@@ -169,7 +169,7 @@ export const searches: SearchData[] = [
     },
     what: {
       ru: 'Нездемковские и Сероокие. Лицевые стороны всей книги. Солошино, примерно с. 206–227, в основном октябрь–декабрь 1943 года',
-      en: 'The Nezdemkovski and Serooki families. The front sides of the whole register. Soloshyne, about pp. 206–227, mostly October–December 1943',
+      en: 'The Nezdemkovskiy and Serooki families. The front sides of the whole register. Soloshyne, about pp. 206–227, mostly October–December 1943',
     },
     result: {
       ru: 'Не нашлись',
@@ -189,7 +189,7 @@ export const searches: SearchData[] = [
     },
     what: {
       ru: 'Нездемковские и Сероокие. Солошино, с. 338–377, акты 14–45',
-      en: 'The Nezdemkovski and Serooki families. Soloshyne, pp. 338–377, records 14–45',
+      en: 'The Nezdemkovskiy and Serooki families. Soloshyne, pp. 338–377, records 14–45',
     },
     result: {
       ru: 'Не нашлись',
@@ -209,7 +209,7 @@ export const searches: SearchData[] = [
     },
     what: {
       ru: 'Нездемковские и Сероокие. Супруги во всей книге. Солошино, с. 82–87, три брака',
-      en: 'The Nezdemkovski and Serooki families. The spouses in the whole register. Soloshyne, pp. 82–87, three marriages',
+      en: 'The Nezdemkovskiy and Serooki families. The spouses in the whole register. Soloshyne, pp. 82–87, three marriages',
     },
     result: {
       ru: 'Не нашлись',
@@ -225,11 +225,11 @@ export const searches: SearchData[] = [
     },
     what: {
       ru: 'Нездемковские и Сероокие, все 1638 карточек Озерской волости',
-      en: 'The Nezdemkovski and Serooki families, all 1,638 cards of Ozera volost',
+      en: 'The Nezdemkovskiy and Serooki families, all 1,638 cards of Ozera volost',
     },
     result: {
       ru: `Только те, кто уже учтён: [Яков Нездемковский](${PersonId.Yakov}) и трое Сирооких`,
-      en: `Only those already recorded: [Yakov Nezdemkovski](${PersonId.Yakov}) and three of the Serooki family`,
+      en: `Only those already recorded: [Yakov Nezdemkovskiy](${PersonId.Yakov}) and three of the Serooki family`,
     },
     left: {
       ru: 'Другие волости. Примерно в 600 карточках село не указано',
@@ -245,7 +245,7 @@ export const searches: SearchData[] = [
     },
     what: {
       ru: 'Нездемковский, точное написание',
-      en: 'Nezdemkovski, exact spelling',
+      en: 'Nezdemkovskiy, exact spelling',
     },
     result: {
       ru: `Только [Василий](${PersonId.Vasily}), два документа, оба учтены`,
@@ -265,7 +265,7 @@ export const searches: SearchData[] = [
     },
     what: {
       ru: 'Нездемковские',
-      en: 'The Nezdemkovski family',
+      en: 'The Nezdemkovskiy family',
     },
     result: {
       ru: 'Не нашлись. Поиск идёт по заголовкам дел, а не по именам внутри',
@@ -281,7 +281,7 @@ export const searches: SearchData[] = [
     },
     what: {
       ru: 'Нездемковские и Сероокие, Кишеньковский район',
-      en: 'The Nezdemkovski and Serooki families, Kyshenky district',
+      en: 'The Nezdemkovskiy and Serooki families, Kyshenky district',
     },
     result: {
       ru: 'Списки есть в описи, сканов не видно',
@@ -301,7 +301,7 @@ export const searches: SearchData[] = [
     },
     what: {
       ru: 'Нездемковские и Сероокие',
-      en: 'The Nezdemkovski and Serooki families',
+      en: 'The Nezdemkovskiy and Serooki families',
     },
     result: {
       ru: 'Книги есть в описи',
@@ -373,7 +373,7 @@ export const searches: SearchData[] = [
   },
   {
     where: { ru: 'Акты об ущербе 1944 года, 20 сельсоветов', en: 'War damage reports of 1944, 20 village councils' },
-    what: { ru: 'Дворы Нездемковских', en: 'Nezdemkovski households' },
+    what: { ru: 'Дворы Нездемковских', en: 'Nezdemkovskiy households' },
     result: {
       ru: 'Среди хозяев их нет. Солошино прочитали дважды',
       en: 'They are not among the householders. The Soloshyne reports were read twice',
@@ -384,7 +384,7 @@ export const searches: SearchData[] = [
       ru: 'Списки лишённых прав и протоколы 1920–1930',
       en: 'Minutes and lists of people deprived of voting rights, 1920–1930',
     },
-    what: { ru: 'Нездемковские', en: 'The Nezdemkovski family' },
+    what: { ru: 'Нездемковские', en: 'The Nezdemkovskiy family' },
     result: { ru: 'Не нашлись', en: 'Not found' },
     left: {
       ru: 'Протоколы, которые проверило только машинное распознавание',

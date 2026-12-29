@@ -149,7 +149,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sources: [SourceId.GrigoryLosses, SourceId.Rights1927],
   },
   [PersonId.Yakov]: {
-    name: { ru: 'Яков Андреевич Нездемковский', en: 'Yakov Andreevich Nezdemkovski' },
+    name: { ru: 'Яков Андреевич Нездемковский', en: 'Yakov Andreevich Nezdemkovskiy' },
     life: { birth: '1895~' },
     sex: Sex.Male,
     family: Family.Nezdemkovski,
@@ -229,7 +229,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sources: [SourceId.Reg1908Marriage2, SourceId.Reg1908Birth84, SourceId.Reg1912Birth21, SourceId.Reg1913Birth53],
   },
   [PersonId.Vladimir]: {
-    name: { ru: 'Владимир Яковлевич Нездемковский', en: 'Vladimir Yakovlevich Nezdemkovski' },
+    name: { ru: 'Владимир Яковлевич Нездемковский', en: 'Vladimir Yakovlevich Nezdemkovskiy' },
     life: { birth: '1931-06-06', death: '1961-01-16' },
     sex: Sex.Male,
     family: Family.Nezdemkovski,
@@ -241,7 +241,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sources: [SourceId.Gravestones],
   },
   [PersonId.Vasily]: {
-    name: { ru: 'Василий Яковлевич Нездемковский', en: 'Vasily Yakovlevich Nezdemkovski' },
+    name: { ru: 'Василий Яковлевич Нездемковский', en: 'Vasily Yakovlevich Nezdemkovskiy' },
     life: { birth: '1919-02-20', death: '2003-02-28' },
     sex: Sex.Male,
     family: Family.Nezdemkovski,
@@ -390,7 +390,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
   [PersonId.NatalyaYakovleva]: {
     name: {
       ru: 'Наталья Васильевна Яковлева (Нездемковская)',
-      en: 'Natalya Vasilievna Yakovleva (née\u00a0Nezdemkovski)',
+      en: 'Natalya Vasilievna Yakovleva (née Nezdemkovskaya)',
     },
     short: { ru: 'Наталья Яковлева', en: 'Natalya Yakovleva' },
     life: { birth: '1962' },
@@ -404,7 +404,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sources: [SourceId.NatalyaAccount],
   },
   [PersonId.Yuri]: {
-    name: { ru: 'Юрий Нездемковский', en: 'Yuri Nezdemkovski' },
+    name: { ru: 'Юрий Нездемковски', en: 'Yuri Nezdemkovski' },
     life: { birth: '1989-11-27' },
     sex: Sex.Male,
     family: Family.Nezdemkovski,
@@ -467,7 +467,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
   },
   // the brothers of Natalya Yakovleva and their families; wives and children are folded
   [PersonId.AleksandrVasilievich]: {
-    name: { ru: 'Александр Васильевич Нездемковский', en: 'Aleksandr Vasilievich Nezdemkovski' },
+    name: { ru: 'Александр Васильевич Нездемковский', en: 'Aleksandr Vasilievich Nezdemkovskiy' },
     life: { birth: '1951' },
     mayBeLiving: true,
     sex: Sex.Male,
@@ -494,7 +494,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sources: [SourceId.FamilyTree],
   },
   [PersonId.Tatyana]: {
-    name: { ru: 'Татьяна Александровна Нездемковская', en: 'Tatyana Aleksandrovna Nezdemkovski' },
+    name: { ru: 'Татьяна Александровна Нездемковская', en: 'Tatyana Aleksandrovna Nezdemkovskaya' },
     life: {},
     mayBeLiving: true,
     folded: true,
@@ -507,7 +507,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sources: [SourceId.FamilyTree],
   },
   [PersonId.NatalyaAleksandrovna]: {
-    name: { ru: 'Наталья Александровна Нездемковская', en: 'Natalya Aleksandrovna Nezdemkovski' },
+    name: { ru: 'Наталья Александровна Нездемковская', en: 'Natalya Aleksandrovna Nezdemkovskaya' },
     life: {},
     mayBeLiving: true,
     folded: true,
@@ -520,7 +520,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sources: [SourceId.FamilyTree],
   },
   [PersonId.Viktor]: {
-    name: { ru: 'Виктор Васильевич Нездемковский', en: 'Viktor Vasilievich Nezdemkovski' },
+    name: { ru: 'Виктор Васильевич Нездемковский', en: 'Viktor Vasilievich Nezdemkovskiy' },
     life: {},
     mayBeLiving: true,
     sex: Sex.Male,
@@ -532,7 +532,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sources: [SourceId.FamilyTree],
   },
   [PersonId.Galina]: {
-    name: { ru: 'Галина Нездемковская', en: 'Galina Nezdemkovski' },
+    name: { ru: 'Галина Нездемковская', en: 'Galina Nezdemkovskaya' },
     life: {},
     mayBeLiving: true,
     folded: true,
@@ -558,7 +558,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sources: [SourceId.FamilyTree],
   },
   [PersonId.AleksandrViktorovich]: {
-    name: { ru: 'Александр Викторович Нездемковский', en: 'Aleksandr Viktorovich Nezdemkovski' },
+    name: { ru: 'Александр Викторович Нездемковский', en: 'Aleksandr Viktorovich Nezdemkovskiy' },
     life: { birth: '1969' },
     mayBeLiving: true,
     folded: true,
@@ -585,7 +585,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sources: [SourceId.FamilyTree],
   },
   [PersonId.Sergey]: {
-    name: { ru: 'Сергей Викторович Нездемковский', en: 'Sergey Viktorovich Nezdemkovski' },
+    name: { ru: 'Сергей Викторович Нездемковский', en: 'Sergey Viktorovich Nezdemkovskiy' },
     life: {},
     mayBeLiving: true,
     folded: true,
@@ -598,7 +598,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sources: [SourceId.FamilyTree],
   },
   [PersonId.Ilya]: {
-    name: { ru: 'Илья Александрович Нездемковский', en: 'Ilya Aleksandrovich Nezdemkovski' },
+    name: { ru: 'Илья Александрович Нездемковский', en: 'Ilya Aleksandrovich Nezdemkovskiy' },
     life: {},
     mayBeLiving: true,
     folded: true,
@@ -611,7 +611,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sources: [SourceId.FamilyTree],
   },
   [PersonId.Timur]: {
-    name: { ru: 'Тимур Александрович Нездемковский', en: 'Timur Aleksandrovich Nezdemkovski' },
+    name: { ru: 'Тимур Александрович Нездемковский', en: 'Timur Aleksandrovich Nezdemkovskiy' },
     life: {},
     mayBeLiving: true,
     folded: true,
@@ -624,7 +624,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sources: [SourceId.FamilyTree],
   },
   [PersonId.Iskander]: {
-    name: { ru: 'Искандер Александрович Нездемковский', en: 'Iskander Aleksandrovich Nezdemkovski' },
+    name: { ru: 'Искандер Александрович Нездемковский', en: 'Iskander Aleksandrovich Nezdemkovskiy' },
     life: {},
     mayBeLiving: true,
     folded: true,
@@ -638,7 +638,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
   },
   // her family has a tree of its own in src/trees/shipko
   [PersonId.EkaterinaShipko]: {
-    name: { ru: 'Екатерина Нездемковская (Шипко)', en: 'Ekaterina Nezdemkovski (née\u00a0Shipko)' },
+    name: { ru: 'Екатерина Нездемковски (Шипко)', en: 'Ekaterina Nezdemkovski (née\u00a0Shipko)' },
     life: {},
     mayBeLiving: true,
     sex: Sex.Female,

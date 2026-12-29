@@ -36,7 +36,7 @@ export const stories: StoryData<Ids>[] = [
   },
   {
     family: Family.Nezdemkovski,
-    title: { ru: 'Нездемковские с хутора Исаевка', en: 'The Nezdemkovski family of the hamlet of Isaivka' },
+    title: { ru: 'Нездемковские с хутора Исаевка', en: 'The Nezdemkovskiy family of the hamlet of Isaivka' },
     lead: {
       ru: 'Семья происходит с Полтавщины, из села Солошино и соседнего хутора Исаевка. В 1923 году на хуторе числилось тридцать избирателей.',
       en: 'The family comes from the Poltava region, from the village of Soloshyne and the neighbouring hamlet of Isaivka. In 1923 the hamlet had thirty registered voters.',
@@ -64,7 +64,7 @@ export const stories: StoryData<Ids>[] = [
     },
     lead: {
       ru: `«Бувший великий крамарь, експортник, мавший універсальну лавку та хлібну ссипку». Так сельсовет в 1930 году описал [Василия Степановича](${PersonId.VasilyStepanovich}), вероятного деда [Василия Нездемковского](${PersonId.Vasily}).`,
-      en: `“Бувший великий крамарь, експортник, мавший універсальну лавку та хлібну ссипку” (A former big merchant and exporter who had a general store and a grain purchasing business). This is how the village council described [Vasily Stepanovich](${PersonId.VasilyStepanovich}), the probable grandfather of [Vasily Nezdemkovski](${PersonId.Vasily}), in 1930.`,
+      en: `“Бувший великий крамарь, експортник, мавший універсальну лавку та хлібну ссипку” (A former big merchant and exporter who had a general store and a grain purchasing business). This is how the village council described [Vasily Stepanovich](${PersonId.VasilyStepanovich}), the probable grandfather of [Vasily Nezdemkovskiy](${PersonId.Vasily}), in 1930.`,
     },
     steps: [
       {

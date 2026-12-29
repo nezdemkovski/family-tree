@@ -517,7 +517,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sources: [SourceId.FamilyAccount],
   },
   [PersonId.Ekaterina]: {
-    name: { ru: 'Екатерина Нездемковская (Шипко)', en: 'Ekaterina Nezdemkovski (née\u00a0Shipko)' },
+    name: { ru: 'Екатерина Нездемковски (Шипко)', en: 'Ekaterina Nezdemkovski (née\u00a0Shipko)' },
     life: {},
     mayBeLiving: true,
     sex: Sex.Female,
@@ -529,7 +529,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sources: [],
   },
   [PersonId.Yuri]: {
-    name: { ru: 'Юрий Нездемковский', en: 'Yuri Nezdemkovski' },
+    name: { ru: 'Юрий Нездемковски', en: 'Yuri Nezdemkovski' },
     life: { birth: '1989' },
     sex: Sex.Male,
     family: Family.Nezdemkovski,

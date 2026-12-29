@@ -29,7 +29,7 @@ test('names', () => {
     surname: 'Яковлева',
     birthSurname: 'Нездемковская',
   })
-  expect(nameParts('Natalya Yakovleva (née\u00a0Nezdemkovski)').birthSurname).toBe('Nezdemkovski')
+  expect(nameParts('Natalya Yakovleva (née\u00a0Nezdemkovskaya)').birthSurname).toBe('Nezdemkovskaya')
 })
 
 test('adoption and divorce are read, and a broken file is an error', () => {

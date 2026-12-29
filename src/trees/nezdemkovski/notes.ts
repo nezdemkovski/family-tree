@@ -5,7 +5,7 @@ import { OutsiderId, PersonId, SourceId, type Ids } from './ids'
 export const questions: Both[] = [
   {
     ru: `Чьи родители жили в Кривом Роге: [Василия](${PersonId.Vasily}) ([Яков](${PersonId.Yakov}) и [Наталья Нездемковские](${PersonId.Natalya})) или [Клавдии](${PersonId.Klavdia}) ([Павел](${PersonId.Pavel}) и [Параскева Скриницы](${PersonId.Paraskeva}))? В какие годы и где они похоронены?`,
-    en: `Whose parents lived in Kryvyi Rih: [Vasily](${PersonId.Vasily})’s ([Yakov](${PersonId.Yakov}) and [Natalya Nezdemkovski](${PersonId.Natalya})) or [Klavdia](${PersonId.Klavdia})’s ([Pavel](${PersonId.Pavel}) and [Paraskeva Skrynytsia](${PersonId.Paraskeva}))? In which years, and where are they buried?`,
+    en: `Whose parents lived in Kryvyi Rih: [Vasily](${PersonId.Vasily})’s ([Yakov](${PersonId.Yakov}) and [Natalya Nezdemkovskaya](${PersonId.Natalya})) or [Klavdia](${PersonId.Klavdia})’s ([Pavel](${PersonId.Pavel}) and [Paraskeva Skrynytsia](${PersonId.Paraskeva}))? In which years, and where are they buried?`,
   },
   {
     ru: `Известны ли в семье [Василий Степанович Сероокий](${PersonId.VasilyStepanovich}), торговец, и его жена [Ефросинья Максимовна](${PersonId.Efrosinya})? В документе 1927 года она названа Пріськой, дома её могли звать и Фросей.`,
@@ -112,7 +112,7 @@ export const doubts: DoubtData<Ids>[] = [
     title: { ru: 'Кривой Рог.', en: 'Kryvyi Rih.' },
     text: {
       ru: `По рассказам [Натальи Яковлевой](${PersonId.NatalyaYakovleva}), там жили, вероятно, родители [Василия](${PersonId.Vasily}) или [Клавдии](${PersonId.Klavdia}). Если это [Яков](${PersonId.Yakov}) и [Наталья Нездемковские](${PersonId.Natalya}), версия о Серооких получит подтверждение: оттуда [Ефросинья Максимовна](${PersonId.Efrosinya}) разыскивала сына. В Кривом Роге был призван и [Василий Скриница](${PersonId.VasilyPavlovich}), поэтому речь может идти о [Павле](${PersonId.Pavel}) и [Параскеве](${PersonId.Paraskeva}).`,
-      en: `According to [Natalya Yakovleva](${PersonId.NatalyaYakovleva})’s account, it was probably the parents of [Vasily](${PersonId.Vasily}) or [Klavdia](${PersonId.Klavdia}) who lived there. If they were [Yakov](${PersonId.Yakov}) and [Natalya Nezdemkovski](${PersonId.Natalya}), the Serooki theory gains support: it was from there that [Efrosinya Maksimovna](${PersonId.Efrosinya}) searched for her son. [Vasily Skrynytsia](${PersonId.VasilyPavlovich}) was also called up in Kryvyi Rih, so the account may refer to [Pavel](${PersonId.Pavel}) and [Paraskeva](${PersonId.Paraskeva}).`,
+      en: `According to [Natalya Yakovleva](${PersonId.NatalyaYakovleva})’s account, it was probably the parents of [Vasily](${PersonId.Vasily}) or [Klavdia](${PersonId.Klavdia}) who lived there. If they were [Yakov](${PersonId.Yakov}) and [Natalya Nezdemkovskaya](${PersonId.Natalya}), the Serooki theory gains support: it was from there that [Efrosinya Maksimovna](${PersonId.Efrosinya}) searched for her son. [Vasily Skrynytsia](${PersonId.VasilyPavlovich}) was also called up in Kryvyi Rih, so the account may refer to [Pavel](${PersonId.Pavel}) and [Paraskeva](${PersonId.Paraskeva}).`,
     },
     sources: [SourceId.NatalyaAccount, SourceId.VasilyPavlovichImmortalRegiment, SourceId.GrigoryLosses],
   },

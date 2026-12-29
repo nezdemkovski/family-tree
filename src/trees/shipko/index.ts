@@ -15,10 +15,10 @@ import { stories } from './stories'
 
 export const shipko: TreeData<Ids> = {
   page: Page.Shipko,
-  back: { page: Page.Nezdemkovski, label: { ru: 'К древу Нездемковских', en: 'To the Nezdemkovski tree' } },
+  back: { page: Page.Nezdemkovski, label: { ru: 'К древу Нездемковских', en: 'To the Nezdemkovskiy tree' } },
   title: { ru: 'Семья Шипко', en: 'The Shipko Family' },
   intro: {
-    ru: 'Родословная Екатерины Нездемковской, урождённой Шипко. Составлена по рассказам семьи, метрическим книгам Крыма с 1873 года и военным документам. Нажмите на цветок, чтобы открыть биографию, документы и источники.',
+    ru: 'Родословная Екатерины Нездемковски, урождённой Шипко. Составлена по рассказам семьи, метрическим книгам Крыма с 1873 года и военным документам. Нажмите на цветок, чтобы открыть биографию, документы и источники.',
     en: 'The genealogy of Ekaterina Nezdemkovski, née Shipko, based on family accounts, Crimean parish registers from 1873 onwards and military documents. Select a flower to open a biography with its documents and sources.',
   },
   footer: {
@@ -32,7 +32,7 @@ export const shipko: TreeData<Ids> = {
     [Family.Todorov]: { name: { ru: 'Тодоровы', en: 'Todorov' }, colour: Colour.Black },
     [Family.Zaryankin]: { name: { ru: 'Зарянкины', en: 'Zaryankin' }, colour: Colour.Green },
     [Family.Lebedev]: { name: { ru: 'Лебедевы и Живжиры', en: 'Lebedev and Zhivzhir' }, colour: Colour.Ochre },
-    [Family.Nezdemkovski]: { name: { ru: 'Нездемковские', en: 'Nezdemkovski' }, colour: Colour.Blue },
+    [Family.Nezdemkovski]: { name: { ru: 'Нездемковски', en: 'Nezdemkovski' }, colour: Colour.Blue },
   },
   people,
   outsiders,

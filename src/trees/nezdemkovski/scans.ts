@@ -212,7 +212,7 @@ export const scans: ScanData<Ids>[] = [
     title: { ru: 'Яков в госпитале', en: 'Yakov in hospital' },
     caption: {
       ru: `4 октября: «[Нездѣмковскій Яковъ Андреевичъ](${PersonId.Yakov})», 20 лет, рядовой 8-го Сибирского стрелкового запасного батальона, хутор Исаевка, брюшной тиф.`,
-      en: `4 October: “Нездѣмковскій Яковъ Андреевичъ” ([Nezdemkovski Yakov Andreevich](${PersonId.Yakov})), aged 20, private in the 8th Siberian Reserve Rifle Battalion, hamlet of Isaivka, typhoid fever.`,
+      en: `4 October: “Нездѣмковскій Яковъ Андреевичъ” ([Nezdemkovskiy Yakov Andreevich](${PersonId.Yakov})), aged 20, private in the 8th Siberian Reserve Rifle Battalion, hamlet of Isaivka, typhoid fever.`,
     },
     source: SourceId.YakovHospital1915,
     family: Family.Nezdemkovski,
