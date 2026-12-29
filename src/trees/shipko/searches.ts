@@ -296,8 +296,62 @@ export const searches: SearchData[] = [
       en: 'None were found under any spelling of the surname, and no link with Melitopol or Crimea either. The known descendants lived mostly in the Baltic provinces, and their spouses were Löwis, Engelhardt, Pfeil, Wöhrmann, Zoeckell, von Meck and Glasenapp',
     },
     left: {
-      ru: `Дети Александра, Анны Юлианны и Елизаветы Левиз не прослежены. Родовод и Geni не открылись, справочник балтийских рыцарств не прочитан. Не известны жена [Антона Шентяпина](${PersonId.AntonShentyapin}) и девичья фамилия [Евфросинии Илларионовны](${PersonId.Evfrosinia})`,
-      en: `The children of Alexander, Anna Juliane and Elisabeth von Löwis have not been traced. Rodovid and Geni did not open, and the handbook of the Baltic nobility has not been read. The wife of [Anton Shentyapin](${PersonId.AntonShentyapin}) and the maiden name of [Evfrosinia Illarionovna](${PersonId.Evfrosinia}) are unknown`,
+      ru: `В Geni у Елизаветы Пфайль указан один ребёнок, Альма, в замужестве фон Майдель, у Анны Юлианны Энгельгардт трое, у Александра детей нет. Имена остальных там скрыты, их потомки не прослежены. В Родоводе внуков нет. Справочник балтийских рыцарств не прочитан. Не известны жена [Антона Шентяпина](${PersonId.AntonShentyapin}) и девичья фамилия [Евфросинии Илларионовны](${PersonId.Evfrosinia})`,
+      en: `Geni lists one child of Elisabeth Pfeil, Alma, married von Maydell, three of Anna Juliane Engelhardt and none of Alexander. The other names are hidden there, and their descendants have not been traced. Rodovid has no grandchildren. The handbook of the Baltic nobility has not been read. The wife of [Anton Shentyapin](${PersonId.AntonShentyapin}) and the maiden name of [Evfrosinia Illarionovna](${PersonId.Evfrosinia}) are unknown`,
+    },
+    date: '2026-12-30',
+  },
+  {
+    where: {
+      ru: `«Память народа» и указатель метрик FamilySearch`,
+      en: `Memory of the People and the FamilySearch index of parish registers`,
+    },
+    what: {
+      ru: `[Ефрем](${PersonId.Efrem}) и дядя [Трофим](${PersonId.TrofimZhivzhir}), фамилии Живжир, Живжиров, Живжиренко и Живжиронко`,
+      en: `[Efrem](${PersonId.Efrem}) and uncle [Trofim](${PersonId.TrofimZhivzhir}), surnames Zhivzhir, Zhivzhirov, Zhivzhirenko and Zhivzhironko`,
+    },
+    result: {
+      ru: `Найден Трофим Митрофанович Живжиренко из Бересняг, призванный в Краснодаре. Рождения Ефрема и Трофима в указателе нет. В черкасских метриках есть Митрофан Игнатьев Живжир с женой Марией Филипповной, но он умер 15 февраля 1896 года. С годами рождения Трофима, 1897 или 1899, это не сходится`,
+      en: `Trofim Mitrofanovich Zhivzhirenko of Beresnyagi, called up in Krasnodar, was found. The index has no births of Efrem or Trofim. The Cherkasy registers have a Mitrofan Ignatyev Zhivzhir with his wife Maria Filippovna, but he died on 15 February 1896. That does not fit Trofim’s years of birth, 1897 or 1899`,
+    },
+    left: {
+      ru: `Метрики Бересняг за 1880–1900 годы на снимках не прочитаны. Снимки двух других наградных приказов Трофима не прочитаны`,
+      en: `The registers of Beresnyagi for 1880–1900 have not been read on the scans, nor have the scans of Trofim’s two other award orders`,
+    },
+    date: '2026-12-30',
+  },
+  {
+    where: { ru: `«Память народа»`, en: `Memory of the People` },
+    what: {
+      ru: `[Михаил Стефанович Лебедев](${PersonId.MikhailLebedev}), [Иван Миланченко](${PersonId.IvanMilanchenko}), [Евгений Арсентьевич Зарянкин](${PersonId.EvgenyZaryankin}), Тодоровы из Кривого Рога`,
+      en: `[Mikhail Stefanovich Lebedev](${PersonId.MikhailLebedev}), [Ivan Milanchenko](${PersonId.IvanMilanchenko}), [Evgeny Arsentyevich Zaryankin](${PersonId.EvgenyZaryankin}), the Todorovs of Krivoy Rog`,
+    },
+    result: {
+      ru: `Доказанных совпадений нет. Из Лебедевых ближе всех к Кубани Михаил Стефанович, 1915 года рождения, из Веселовского района Ростовской области, награждённый за оборону Кавказа, но родство не доказано. Среди просмотренных Миланченко нет уроженцев Кубани. Евгения Арсентьевича Зарянкина нет. По запросу «Тодоров, Кривой Рог» записей нет`,
+      en: `No proved matches. Of the Lebedevs, the closest to the Kuban is Mikhail Stefanovich, born in 1915, of Vesyoly district, Rostov region, decorated for the defence of the Caucasus, but no kinship is proved. None of the Milanchenkos viewed was born in the Kuban. There is no Evgeny Arsentyevich Zaryankin. “Todorov, Krivoy Rog” gives no entries`,
+    },
+    left: {
+      ru: `Просмотрены первые страницы результатов. Нужны годы рождения Лебедева и Миланченко`,
+      en: `Only the first pages of results were viewed. The years of birth of Lebedev and Milanchenko are needed`,
+    },
+    date: '2026-12-30',
+  },
+  {
+    where: {
+      ru: `FamilySearch, «Офицеры русской императорской армии» (ria1914.info), общий поиск в интернете`,
+      en: `FamilySearch, Officers of the Russian Imperial Army (ria1914.info), general web search`,
+    },
+    what: {
+      ru: `Шентябины на службе в Петербурге, Домника Гончарова, жена [Георгия](${PersonId.GeorgyErmolaevich})`,
+      en: `Shentyabins serving in St Petersburg; Domnika Goncharova, wife of [Georgy](${PersonId.GeorgyErmolaevich})`,
+    },
+    result: {
+      ru: `Шентябиных в Петербурге не найдено. Среди офицеров нет Шентяпина, Шентябина и Шиндяпина. Домника, вероятно, родилась 6 января 1893 года в Таврической губернии у Лукиана Георгиева Гончарова и Елены Петровой. Связи с семьёй жены Пушкина не видно`,
+      en: `No Shentyabins were found in St Petersburg. The officers’ database has no Shentyapin, Shentyabin or Shindyapin. Domnika was probably born on 6 January 1893 in Taurida province to Lukian Georgiev Goncharov and Elena Petrova. No link with the family of Pushkin’s wife is visible`,
+    },
+    left: {
+      ru: `База «Памяти героев Великой войны» не открылась, а солдат и унтер-офицеров нужно искать в ней. Справочники «Весь Петербург» не просмотрены. Полк можно определить по семейным фотографиям в форме`,
+      en: `The database of heroes of the Great War did not open, and it is the place to look for soldiers and non-commissioned officers. The directories “All Petersburg” have not been checked. Family photographs in uniform may identify the regiment`,
     },
     date: '2026-12-30',
   },

@@ -24,8 +24,8 @@ export const questions: Both[] = [
     en: `When were [Fyodor](${PersonId.FyodorZaryankin}) and [Evgeny](${PersonId.EvgenyZaryankin}) Zaryankin born? What were [Sofya](${PersonId.SofyaZaryankina})’s patronymic and maiden name? Was Evgeny’s father killed in the war? Are there any photographs of the graves in the village of Bel?`,
   },
   {
-    ru: `Как звали брата [Марии Живжир](${PersonId.Maria}), который уехал в Петербург? Не [Алексей](${OutsiderId.AlekseyZhivzhir}) ли это? Какой была девичья фамилия их матери, [Евдокии Ивановны](${PersonId.Evdokia})? По чьей линии был дядя [Трофим](${OutsiderId.Trofim}) из Краснодара?`,
-    en: `What was the name of [Maria Zhivzhir](${PersonId.Maria})’s brother who moved to St Petersburg? Could he be [Aleksey](${OutsiderId.AlekseyZhivzhir})? What was the maiden name of their mother, [Evdokia Ivanovna](${PersonId.Evdokia})? On which side was uncle [Trofim](${OutsiderId.Trofim}) of Krasnodar?`,
+    ru: `Как звали брата [Марии Живжир](${PersonId.Maria}), который уехал в Петербург? Не [Алексей](${OutsiderId.AlekseyZhivzhir}) ли это? Какой была девичья фамилия их матери, [Евдокии Ивановны](${PersonId.Evdokia})? Помнит ли семья, что дядя [Трофим](${PersonId.TrofimZhivzhir}) из Краснодара воевал и как звали его детей?`,
+    en: `What was the name of [Maria Zhivzhir](${PersonId.Maria})’s brother who moved to St Petersburg? Could he be [Aleksey](${OutsiderId.AlekseyZhivzhir})? What was the maiden name of their mother, [Evdokia Ivanovna](${PersonId.Evdokia})? Does the family remember uncle [Trofim](${PersonId.TrofimZhivzhir}) of Krasnodar serving in the war, and the names of his children?`,
   },
   {
     ru: `Какими были фамилия, отчество, год и место рождения [Дмитрия](${PersonId.DmitryLebedev}), отца [Елены](${PersonId.Elena}) и [Валентины](${PersonId.Valentina})? Был ли он женат на [Марии](${PersonId.Maria}) и когда она рассталась с [Михаилом Лебедевым](${PersonId.MikhailLebedev})? Ответ может быть в свидетельстве о рождении дочери.`,

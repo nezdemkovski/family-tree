@@ -49,6 +49,7 @@ export enum PersonId {
   MitrofanZhivzhir = 'mitrofan-zhivzhir',
   Efrem = 'efrem',
   Evdokia = 'evdokia',
+  TrofimZhivzhir = 'trofim-zhivzhir',
   Maria = 'maria',
   MikhailLebedev = 'mikhail-lebedev',
   DmitryLebedev = 'dmitry-lebedev',
@@ -160,6 +161,7 @@ export enum SourceId {
   Passport1980Maria = 'passport-1980-maria',
   LowisWikipedia = 'lowis-wikipedia',
   LowisForum = 'lowis-forum',
+  Award1944Trofim = 'award-1944-trofim',
 }
 
 /** The value is the file name in images/scans. */
@@ -228,6 +230,7 @@ export enum ScanId {
   Maria1924 = '1924-maria-zhivzhir',
   MariaMarriage1946 = '1946-maria-lebedeva-brak',
   MariaPassport1980 = '1980-maria-lebedeva-pasport',
+  Trofim1944 = '1944-trofim-zhivzhirenko',
   IvanFyodorovich = 'ivan-fyodorovich',
 }
 
@@ -250,7 +253,6 @@ export enum PlaceId {
 
 /** People outside the tree who are named in the texts. */
 export enum OutsiderId {
-  Trofim = 'trofim',
   ArsenIpatovich = 'arsen-ipatovich',
   TamaraTodorova = 'tamara-todorova',
   KlavdiaShipka = 'klavdia-shipka',

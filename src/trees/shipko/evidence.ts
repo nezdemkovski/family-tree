@@ -214,6 +214,17 @@ export const evidence: EvidenceData<Ids>[] = [
     sources: [SourceId.Birth1924Maria],
   },
   {
+    kind: ClaimKind.Parents,
+    parents: [PersonId.MitrofanZhivzhir],
+    child: PersonId.TrofimZhivzhir,
+    reason: {
+      ru: `Семья помнит дядю Трофима из Краснодара. У призванного там Трофима Живжиренко совпадают редкая фамилия и отчество с [Ефремом](${PersonId.Efrem}). Метрик обоих братьев пока нет.`,
+      en: `The family remembers an uncle Trofim in Krasnodar. Trofim Zhivzhirenko, called up there, shares the rare surname and the patronymic with [Efrem](${PersonId.Efrem}). The birth records of both brothers have not been found yet.`,
+    },
+    status: Status.Likely,
+    sources: [SourceId.Award1944Trofim, SourceId.Birth1924Maria, SourceId.FamilyAccount],
+  },
+  {
     kind: ClaimKind.Couple,
     couple: [PersonId.MikhailLebedev, PersonId.Maria],
     reason: { ru: 'Свидетельство о браке от 3 марта 1946 года.', en: 'The marriage certificate of 3 March 1946.' },

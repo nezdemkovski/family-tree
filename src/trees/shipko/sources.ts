@@ -676,4 +676,11 @@ export const sources: Record<SourceId, SourceData> = {
     },
     links: [{ href: 'https://forum.vgd.ru/39/145651/', label: 'forum.vgd.ru' }],
   },
+  [SourceId.Award1944Trofim]: {
+    text: {
+      ru: 'Живжиренко Трофим Митрофанович, приказ 256-го стрелкового полка № 8/н от 14 февраля 1944 года. ЦАМО, ф. 33, оп. 686044, д. 3893, и учётная карточка награждённого.',
+      en: 'Trofim Mitrofanovich Zhivzhirenko, order no. 8/n of the 256th Rifle Regiment, 14 February 1944. TsAMO, fond 33, opis 686044, delo 3893, and his award index card.',
+    },
+    links: [{ href: 'https://pamyat-naroda.ru/heroes/person-hero74863167/', label: 'pamyat-naroda.ru' }],
+  },
 }

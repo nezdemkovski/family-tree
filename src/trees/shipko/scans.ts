@@ -783,6 +783,18 @@ export const scans: ScanData<Ids>[] = [
     people: [PersonId.Maria],
   },
   {
+    file: ScanId.Trofim1944,
+    year: '1944',
+    title: { ru: 'Трофим Живжиренко, медаль «За боевые заслуги»', en: 'Trofim Zhivzhirenko, medal For Battle Merit' },
+    caption: {
+      ru: `[Трофим Митрофанович](${PersonId.TrofimZhivzhir}), вероятный брат [Ефрема](${PersonId.Efrem}). В приказе он назван связным штаба полка с тылом, на войне с 1941 года, два ранения, 1897 года рождения, украинец. Домашний адрес закрыт в самой базе.`,
+      en: `[Trofim Mitrofanovich](${PersonId.TrofimZhivzhir}), probable brother of [Efrem](${PersonId.Efrem}). The order calls him a messenger between regimental headquarters and the rear, in the war since 1941, twice wounded, born in 1897, Ukrainian. The home address is covered in the database itself.`,
+    },
+    source: SourceId.Award1944Trofim,
+    family: Family.Lebedev,
+    people: [PersonId.TrofimZhivzhir],
+  },
+  {
     file: ScanId.IvanFyodorovich,
     kind: ScanKind.Portrait,
     title: { ru: 'Иван Шипко, вероятный родственник', en: 'Ivan Shipko, a probable relative' },

@@ -49,13 +49,6 @@ export const outsiders: Record<OutsiderId, OutsiderData> = {
       en: 'Husband of Elena Chernomortseva. Either this is Pyotr Avdeev himself in a first marriage or a namesake.',
     },
   },
-  [OutsiderId.Trofim]: {
-    name: { ru: 'Трофим', en: 'Trofim' },
-    text: {
-      ru: 'Дядя Марии Живжир, жил в Краснодаре. Брат её отца или матери, поэтому фамилия неизвестна.',
-      en: 'An uncle of Maria Zhivzhir who lived in Krasnodar. He was a brother of either her father or her mother, so his surname is not known.',
-    },
-  },
   [OutsiderId.ArsenIpatovich]: {
     name: { ru: 'Арсен Ипатович Зарянкин', en: 'Arsen Ipatovich Zaryankin' },
     text: {

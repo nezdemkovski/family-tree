@@ -506,10 +506,21 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Male,
     family: Family.Lebedev,
     text: {
-      ru: `В свидетельстве о рождении [Марии](${PersonId.Maria}) записан как Живжиронко, русский. Жена [Евдокия Ивановна](${PersonId.Evdokia}). По рассказу семьи, у них родилось 13 детей, но большинство умерли маленькими. Выросли трое: [Мария](${PersonId.Maria}), [Прасковья](${PersonId.Praskovya}) и брат, который уехал в Петербург, его имя забыто. У Марии был дядя [Трофим](${OutsiderId.Trofim}) из Краснодара. Большинство Живжиров в метриках происходят из села Бересняги под Каневом.`,
-      en: `The birth certificate of [Maria](${PersonId.Maria}) gives his surname as Zhivzhironko and records him as Russian. His wife was [Evdokia Ivanovna](${PersonId.Evdokia}). According to the family, they had 13 children, but most died young. Three grew up: [Maria](${PersonId.Maria}), [Praskovya](${PersonId.Praskovya}) and a brother who moved to St Petersburg and whose name is forgotten. Maria had an uncle, [Trofim](${OutsiderId.Trofim}), in Krasnodar. Most of the Zhivzhirs in parish registers come from the village of Beresnyagi near Kanev.`,
+      ru: `В свидетельстве о рождении [Марии](${PersonId.Maria}) записан как Живжиронко, русский. Жена [Евдокия Ивановна](${PersonId.Evdokia}). По рассказу семьи, у них родилось 13 детей, но большинство умерли маленькими. Выросли трое: [Мария](${PersonId.Maria}), [Прасковья](${PersonId.Praskovya}) и брат, который уехал в Петербург, его имя забыто. Вероятный брат [Трофим](${PersonId.TrofimZhivzhir}) родился в селе Бересняги под Каневом, оттуда же большинство Живжиров в метриках.`,
+      en: `The birth certificate of [Maria](${PersonId.Maria}) gives his surname as Zhivzhironko and records him as Russian. His wife was [Evdokia Ivanovna](${PersonId.Evdokia}). According to the family, they had 13 children, but most died young. Three grew up: [Maria](${PersonId.Maria}), [Praskovya](${PersonId.Praskovya}) and a brother who moved to St Petersburg and whose name is forgotten. His probable brother [Trofim](${PersonId.TrofimZhivzhir}) was born in the village of Beresnyagi near Kanev, where most of the Zhivzhirs in parish registers come from.`,
     },
     sources: [SourceId.Birth1924Maria, SourceId.FamilyAccount, SourceId.IndexZhivzhir],
+  },
+  [PersonId.TrofimZhivzhir]: {
+    name: { ru: 'Трофим Митрофанович Живжиренко', en: 'Trofim Mitrofanovich Zhivzhirenko' },
+    life: { birth: '1897/1899' },
+    sex: Sex.Male,
+    family: Family.Lebedev,
+    text: {
+      ru: `Семья помнит дядю [Марии](${PersonId.Maria}) Трофима из Краснодара. Вероятно, это он: в военных документах отчество то же, что у [Ефрема](${PersonId.Efrem}), место рождения Бересняги, призван Краснодарским военкоматом в 1941 году. Год рождения записан как 1897 и как 1899. Стрелок и связной 256-го стрелкового полка, сержант, дважды ранен. Награждён медалью «За боевые заслуги» 14 февраля 1944 года, двумя медалями «За отвагу» 13 ноября 1944 года и 25 мая 1945 года и медалью «За оборону Кавказа». В 1942 году его числили пропавшим без вести, но войну он пережил.`,
+      en: `The family remembers [Maria](${PersonId.Maria})’s uncle Trofim of Krasnodar. This is probably him: in military documents his patronymic is the same as [Efrem](${PersonId.Efrem})’s, his birthplace is Beresnyagi, and he was called up by the Krasnodar enlistment office in 1941. His year of birth is given as both 1897 and 1899. A rifleman and messenger of the 256th Rifle Regiment, a sergeant, twice wounded. He received the medal For Battle Merit on 14 February 1944, two medals For Courage on 13 November 1944 and 25 May 1945, and the medal For the Defence of the Caucasus. In 1942 he was listed as missing, but he survived the war.`,
+    },
+    sources: [SourceId.Award1944Trofim, SourceId.FamilyAccount],
   },
   [PersonId.Evdokia]: {
     name: { ru: 'Евдокия Ивановна Живжир', en: 'Evdokia Ivanovna Zhivzhir' },
@@ -845,7 +856,7 @@ export const unions: Union<PersonId>[] = [
   { parents: [PersonId.Valentina], children: [PersonId.Igor] },
   { parents: [PersonId.Praskovya, PersonId.IvanMilanchenko], children: [] },
   { parents: [PersonId.Efrem, PersonId.Evdokia], children: [PersonId.Maria, PersonId.Praskovya] },
-  { parents: [PersonId.MitrofanZhivzhir], children: [PersonId.Efrem] },
+  { parents: [PersonId.MitrofanZhivzhir], children: [PersonId.Efrem, PersonId.TrofimZhivzhir] },
   { parents: [PersonId.Nikolay, PersonId.Lidia], children: [PersonId.Emelyan, PersonId.AndreyNikolaevich] },
   { parents: [PersonId.Emelyan], children: [PersonId.Leonid] },
   {
