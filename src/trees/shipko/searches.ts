@@ -228,4 +228,23 @@ export const searches: SearchData[] = [
     },
     date: '2026-12-29',
   },
+  {
+    where: {
+      ru: '«Память народа», записи и деревья FamilySearch, общий поиск в интернете',
+      en: 'Memory of the People, FamilySearch records and trees, general web search',
+    },
+    what: {
+      ru: `Семья и взрослые сыновья [Егора Тодорова](${PersonId.Egor})`,
+      en: `The family and grown-up sons of [Egor Todorov](${PersonId.Egor})`,
+    },
+    result: {
+      ru: 'Тодоровых с отчеством Егорович или Георгиевич из Горловки не найдено. В деревьях FamilySearch подходящего Егора или Георги нет. По запросу «Тодоров, Горловка» указатель выдаёт крымские метрики других Тодоровых, связи с Егором не видно',
+      en: 'No Todorov with the patronymic Egorovich or Georgievich from Gorlovka was found. The FamilySearch trees have no matching Egor or Georgi. For “Todorov, Gorlovka” the index returns Crimean parish records of other Todorovs, with no visible link to Egor',
+    },
+    left: {
+      ru: 'Просмотрены только первые страницы результатов. Полные имена родителей должна дать запись о рождении ребёнка Егора, её могут запросить родственники',
+      en: 'Only the first pages of results were viewed. The birth record of a child of Egor should give the full names of both parents, and relatives can request it',
+    },
+    date: '2026-12-29',
+  },
 ]
