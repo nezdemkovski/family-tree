@@ -49,6 +49,12 @@ const shortName = (id: PersonId) => getPerson(id).short ?? getPerson(id).name.sp
 const and = localize({ ru: ' и ', en: ' and ' })
 const spouses = localize({ ru: 'муж и жена', en: 'husband and wife' })
 
+/** The reason given for a parent and child, if it is written down. */
+export function reasonFor(parent: PersonId, child: PersonId): string | undefined {
+  const found = evidenceData.find((e) => 'parents' in e && e.child === child && e.parents.includes(parent))
+  return found && localize(found.reason)
+}
+
 /** The table of evidence. */
 export const relations: Relation[] = evidenceData.map((e) => {
   const title =

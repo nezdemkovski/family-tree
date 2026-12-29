@@ -83,6 +83,18 @@ Everything else follows from that:
 
 `bun test` checks the terms, that no two people or branches overlap, and that the facts make sense: nobody dies before being born, parents are older than their children, events fall within a lifetime, and every link has evidence.
 
+### GEDCOM
+
+The page has a button that saves the whole tree as GEDCOM 5.5.1, with dates, sources, adoption, divorce and the grounds for each link. Our own data stays the main one, because GEDCOM has no place for two languages or for typed certainty.
+
+To bring people in from another program:
+
+```bash
+bun run import family.ged
+```
+
+It finds the people we already have, lists dates that differ, and prints drafts of the new people and unions to paste into `people.ts`. It writes nothing by itself: names need an English spelling, links need evidence, and living people should agree to be published.
+
 ## How certainty is marked
 
 - **Confirmed:** several independent sources agree.

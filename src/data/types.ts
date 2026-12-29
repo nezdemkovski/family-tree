@@ -14,6 +14,8 @@ export type PersonData = {
   name: Both
   /** a short name for lists, the first name by default */
   short?: Both
+  /** birth surname, when `name` has the husband's; empty when it is not known */
+  born?: Both
   life: Life
   sex: Sex
   family: Family

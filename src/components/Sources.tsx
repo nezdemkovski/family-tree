@@ -2,6 +2,16 @@ import { sourceIds, sources } from '../data/sources'
 import { SourceText } from './ui'
 import { ui } from '../i18n/ui'
 
+async function download() {
+  const { toGedcom } = await import('../gedcom/write')
+  const url = URL.createObjectURL(new Blob([toGedcom()], { type: 'text/plain;charset=utf-8' }))
+  const link = document.createElement('a')
+  link.href = url
+  link.download = 'family-tree.ged'
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
+
 export function Sources() {
   return (
     <section id="sources" className="band">
@@ -18,6 +28,16 @@ export function Sources() {
             </li>
           ))}
         </ol>
+        <p className="mt-9 text-sm text-soft">
+          <button
+            type="button"
+            onClick={download}
+            className="mr-3 min-h-11 rounded-[3px] border-[1.5px] border-line px-4 py-2 text-[15px] font-medium text-ink"
+          >
+            {ui.download}
+          </button>
+          {ui.downloadNote}
+        </p>
       </div>
     </section>
   )

@@ -128,6 +128,7 @@ export const people = {
   },
   efros: {
     name: { ru: 'Ефросинья Максимовна Сероокая', en: 'Efrosinya Maksimovna Serooki' },
+    born: { ru: '', en: '' },
     life: { mentioned: '1927/..' },
     sex: 'f',
     family: 'serooki',
@@ -173,6 +174,7 @@ export const people = {
   },
   akilina: {
     name: { ru: 'Акилина Родионовна Поворознюк', en: 'Akilina Rodionovna Povorozniuk' },
+    born: { ru: 'Скриница', en: 'Skrynytsia' },
     life: { birth: '1886~' },
     sex: 'f',
     family: 'skrynytsia',
@@ -239,6 +241,7 @@ export const people = {
   },
   maria: {
     name: { ru: 'Мария Павловна Прокопенко', en: 'Maria Pavlovna Prokopenko' },
+    born: { ru: 'Скриница', en: 'Skrynytsia' },
     life: { birth: '1908-11-16' },
     sex: 'f',
     family: 'skrynytsia',
@@ -284,6 +287,7 @@ export const people = {
   },
   ekat: {
     name: { ru: 'Екатерина Павловна Комиссарова', en: 'Ekaterina Pavlovna Komissarova' },
+    born: { ru: 'Скриница', en: 'Skrynytsia' },
     life: {},
     sex: 'f',
     family: 'skrynytsia',
@@ -303,6 +307,7 @@ export const people = {
   },
   valentina: {
     name: { ru: 'Валентина Степановна Яковлева', en: 'Valentina Stepanovna Yakovlev' },
+    born: { ru: '', en: '' },
     life: {},
     sex: 'f',
     family: 'yakovlev',

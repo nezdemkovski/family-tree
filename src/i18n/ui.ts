@@ -107,6 +107,11 @@ export const ui = localize({
     result: { ru: 'Результат', en: 'Result' },
   },
   sources: { ru: 'Источники', en: 'Sources' },
+  download: { ru: 'Скачать древо в формате GEDCOM', en: 'Download the tree as GEDCOM' },
+  downloadNote: {
+    ru: 'Файл открывают программы и сайты для родословных.',
+    en: 'Genealogy programs and websites can open this file.',
+  },
   person: {
     close: { ru: 'Закрыть', en: 'Close' },
     openPhoto: { ru: 'Открыть фотографию', en: 'Open the photograph' },
