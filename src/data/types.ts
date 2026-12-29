@@ -1,4 +1,5 @@
 import type { Both, Localized } from '../i18n'
+import type { Sex } from '../family/kinship'
 import type { families } from './labels'
 import type { people } from './people'
 
@@ -9,12 +10,10 @@ export type Status = 'ok' | 'doc' | 'fam' | 'maybe' | 'hyp' | 'open'
 export type PersonData = {
   name: Both
   years?: Both
+  sex: Sex
   family: Family
-  x: number
-  generation: number
+  /** how reliably this person is linked to the tree */
   status: Status
-  small?: boolean
-  role?: Both
   text: Both
   sources: number[]
 }

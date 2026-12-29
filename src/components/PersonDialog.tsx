@@ -1,12 +1,13 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react'
 import { events } from '../data/events'
 import { families } from '../data/labels'
-import { getPerson } from '../data/people'
+import { getPerson, personIds, rootId } from '../data/people'
 import { scans } from '../data/scans'
 import type { PersonId } from '../data/types'
-import { kinOf } from '../lib/kin'
+import { closeKin, family, isClosest, kinshipOf } from '../family'
 import { scanAlt, scanUrl } from '../lib/scans'
 import { sourceByNumber, SourceText, Tag } from './ui'
+import { lang } from '../i18n'
 import { ui } from '../i18n/ui'
 
 function Part({ title, children }: { title?: string; children: ReactNode }) {
@@ -15,6 +16,49 @@ function Part({ title, children }: { title?: string; children: ReactNode }) {
       {title && <h3 className="mb-2.5 text-[22px] leading-tight">{title}</h3>}
       {children}
     </section>
+  )
+}
+
+const byName = personIds.toSorted((a, b) => getPerson(a).name.localeCompare(getPerson(b).name, lang))
+
+/** What this person is to anyone else on the tree. */
+function Kinship({ id, onPerson }: { id: PersonId; onPerson: (id: PersonId) => void }) {
+  const [other, setOther] = useState<PersonId>(id === rootId ? family.parentsOf(rootId)[0] : rootId)
+  const kinship = kinshipOf(id, other)
+  return (
+    <Part title={ui.person.kinship}>
+      <label className="block text-sm text-soft">
+        {ui.person.kinshipWith}
+        <select
+          value={other}
+          onChange={(e) => setOther(e.target.value as PersonId)}
+          className="mt-1 block min-h-11 w-full rounded-[3px] border-[1.5px] border-line bg-linen px-3 py-2 text-base text-ink"
+        >
+          {byName
+            .filter((p) => p !== id)
+            .map((p) => (
+              <option key={p} value={p}>
+                {[getPerson(p).name, getPerson(p).years].filter(Boolean).join(', ')}
+              </option>
+            ))}
+        </select>
+      </label>
+      <p aria-live="polite" className="mt-3 font-display text-xl leading-tight first-letter:uppercase">
+        {kinship?.label ?? ui.person.noKinship}
+      </p>
+      {kinship && kinship.path.length > 2 && (
+        <p className="mt-2 text-sm text-soft">
+          {kinship.path.map((step, i) => (
+            <Fragment key={step}>
+              {i > 0 && ' → '}
+              <button type="button" onClick={() => onPerson(step)} className="underline underline-offset-3">
+                {getPerson(step).name}
+              </button>
+            </Fragment>
+          ))}
+        </p>
+      )}
+    </Part>
   )
 }
 
@@ -36,7 +80,8 @@ export function PersonDialog({ id, onPerson, onScan, onClose }: Props) {
   }, [id])
 
   const p = getPerson(id)
-  const kin = kinOf(id)
+  const kin = closeKin(id)
+  const role = isClosest(id) ? null : kinshipOf(id, rootId)?.label
   const life = events.filter((e) => e.people.includes(id))
   const own = scans.map((s, index) => ({ ...s, index })).filter((s) => s.people.includes(id))
   const portrait = own.find((s) => s.kind === 'portrait')
@@ -63,7 +108,7 @@ export function PersonDialog({ id, onPerson, onScan, onClose }: Props) {
         <h2 id="person-name" className="mt-2 text-[32px]">
           {p.name}
         </h2>
-        {(p.years || p.role) && <p className="mt-1.5">{[p.years, p.role].filter(Boolean).join(' · ')}</p>}
+        {(p.years || role) && <p className="mt-1.5">{[p.years, role].filter(Boolean).join(' · ')}</p>}
       </header>
       <Part>
         {portrait && (
@@ -88,18 +133,19 @@ export function PersonDialog({ id, onPerson, onScan, onClose }: Props) {
           <div className="flex flex-wrap gap-2">
             {kin.map((k) => (
               <button
-                key={k.id}
+                key={k}
                 type="button"
-                onClick={() => onPerson(k.id)}
+                onClick={() => onPerson(k)}
                 className="min-h-11 rounded-[3px] border-[1.5px] border-line px-3.5 py-2 text-start text-[15px]"
               >
-                {getPerson(k.id).name}
-                <small className="block text-[13px] text-soft">{k.label}</small>
+                {getPerson(k).name}
+                <small className="block text-[13px] text-soft">{kinshipOf(k, id)?.label}</small>
               </button>
             ))}
           </div>
         </Part>
       )}
+      <Kinship key={id} id={id} onPerson={onPerson} />
       {life.length > 0 && (
         <Part title={ui.person.timeline}>
           <ul>

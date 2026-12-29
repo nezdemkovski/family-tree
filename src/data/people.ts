@@ -1,19 +1,14 @@
 import { localize } from '../i18n'
 import type { Person, PersonData, PersonId, Union } from './types'
 
-// x: position in stitches from the left, generation: row from the top
+// Places on the tree, generations and kinship are computed in src/family from `unions` below.
 export const people = {
   gavrilo: {
     name: { ru: 'Гаврило Скриниченко', en: 'Gavrilo Skrynychenko' },
     years: { ru: 'женился в 1794', en: 'married 1794' },
+    sex: 'm',
     family: 'skrynytsia',
-    x: 68,
-    generation: 0,
     status: 'ok',
-    role: {
-      ru: 'возможно, прапрапрапрадед, отец Ивана',
-      en: 'possibly great-great-great-great-grandfather, father of Ivan',
-    },
     text: {
       ru: 'Самый ранний известный предок. В 1794 году, уже вдовцом, обвенчался с Марией Летой. Писари звали его то Скриниченко, то Скрипниченко, а в 1799 году просто «Летин зять». В 1808 году был крёстным у соседей.',
       en: 'The earliest known ancestor. In 1794, already a widower, he married Maria Leta. The scribes called him sometimes Skrynychenko and sometimes Skrypnychenko, and in 1799 simply “Летин зять” (Leta’s son-in-law). In 1808 he was godfather to a neighbour’s child.',
@@ -23,14 +18,9 @@ export const people = {
   leta: {
     name: { ru: 'Мария Лета', en: 'Maria Leta' },
     years: { ru: 'замужем с 1794', en: 'married 1794' },
+    sex: 'f',
     family: 'skrynytsia',
-    x: 86,
-    generation: 0,
     status: 'ok',
-    role: {
-      ru: 'возможно, прапрапрапрабабушка, мать Ивана',
-      en: 'possibly great-great-great-great-grandmother, mother of Ivan',
-    },
     text: {
       ru: 'Дочь Ивана Леты. В записи 1799 года Гаврило назван зятем Леты, поэтому ясно, что Мария и есть мать Ивана.',
       en: 'Daughter of Ivan Leta. A record of 1799 calls Gavrilo the son-in-law of Leta, so it is clear that Maria is the mother of Ivan.',
@@ -40,14 +30,9 @@ export const people = {
   matvey: {
     name: { ru: 'Матвей Пилипас', en: 'Matvey Pilipas' },
     years: { ru: 'упомянут в 1817–1835', en: 'mentioned in 1817–1835' },
+    sex: 'm',
     family: 'skrynytsia',
-    x: 104,
-    generation: 0,
     status: 'ok',
-    role: {
-      ru: 'возможно, прапрапрапрадед, отец Пелагеи',
-      en: 'possibly great-great-great-great-grandfather, father of Pelageya',
-    },
     text: {
       ru: 'Матвей Андреевич. Назван отцом невесты в записи о браке 1821 года, отчество известно из записей 1833 и 1835 годов.',
       en: 'Matvey Andreevich. Named as the bride’s father in the marriage record of 1821; his patronymic is known from records of 1833 and 1835.',
@@ -57,12 +42,9 @@ export const people = {
   feodosia: {
     name: { ru: 'Феодосия Гавриловна', en: 'Feodosia Gavrilovna' },
     years: { ru: 'замужем с 1826', en: 'married 1826' },
+    sex: 'f',
     family: 'skrynytsia',
-    x: 60,
-    generation: 1,
     status: 'doc',
-    small: true,
-    role: { ru: 'сестра Ивана', en: 'sister of Ivan' },
     text: {
       ru: '29 января 1826 года вышла за Онуфрия Безродного. В записи о браке прямо названа сестрой Ивана.',
       en: 'On 29 January 1826 she married Onufry Bezrodny. The marriage record directly names her as the sister of Ivan.',
@@ -72,14 +54,9 @@ export const people = {
   ivan: {
     name: { ru: 'Иван Гаврилович Скриниченко', en: 'Ivan Gavrilovich Skrynychenko' },
     years: { ru: 'р. 1802', en: 'b. 1802' },
+    sex: 'm',
     family: 'skrynytsia',
-    x: 78,
-    generation: 1,
     status: 'hyp',
-    role: {
-      ru: 'возможно, прапрапрадед, отец Родиона',
-      en: 'possibly great-great-great-grandfather, father of Rodion',
-    },
     text: {
       ru: 'Крещён 8 мая 1802 года в Успенской церкви. В 1821 году женился на Пелагее Пилипас. К 1864 году его фамилию уже пишут «Скринныця». Иван и его родители подтверждены документами, происхождение Родиона от него остаётся версией.',
       en: 'Baptised on 8 May 1802 in the Church of the Dormition. In 1821 he married Pelageya Pilipas. By 1864 his surname was already being written “Скринныця” (Skrynnytsia). Ivan and his parents are confirmed by documents; Rodion’s descent from him remains a hypothesis.',
@@ -89,14 +66,9 @@ export const people = {
   pelageya: {
     name: { ru: 'Пелагея Матвеевна Пилипас', en: 'Pelageya Matveevna Pilipas' },
     years: { ru: 'ок. 1804 – 1864', en: 'c. 1804 – 1864' },
+    sex: 'f',
     family: 'skrynytsia',
-    x: 98,
-    generation: 1,
     status: 'hyp',
-    role: {
-      ru: 'возможно, прапрапрабабушка, мать Родиона',
-      en: 'possibly great-great-great-grandmother, mother of Rodion',
-    },
     text: {
       ru: 'Умерла 3 июля 1864 года, 60 лет. Запись о её смерти связала две формы фамилии, Скриниченко и Скрыница.',
       en: 'Died on 3 July 1864, aged 60. The record of her death linked two forms of the surname, Skrynychenko and Skrynytsia.',
@@ -106,12 +78,9 @@ export const people = {
   dionisiy: {
     name: { ru: 'Дионисий Иванович Скрыница', en: 'Dionisy Ivanovich Skrynytsia' },
     years: { ru: 'р. ок. 1831', en: 'b. c. 1831' },
+    sex: 'm',
     family: 'skrynytsia',
-    x: 72,
-    generation: 2,
     status: 'maybe',
-    small: true,
-    role: { ru: 'возможно, брат Родиона', en: 'possibly brother of Rodion' },
     text: {
       ru: 'В 1851 году венчался как Скриниченко, в 1864-м записан Скрыницей. Жена Александра Никифоровна, урождённая Кучер.',
       en: 'In 1851 he was married under the name Skrynychenko; in 1864 he was recorded as Skrynytsia. His wife was Aleksandra Nikiforovna, née Kucher.',
@@ -121,11 +90,9 @@ export const people = {
   rodion: {
     name: { ru: 'Родион Иванович Скриница', en: 'Rodion Ivanovich Skrynytsia' },
     years: { ru: '1838/42 – 1910', en: '1838/42 – 1910' },
+    sex: 'm',
     family: 'skrynytsia',
-    x: 88,
-    generation: 2,
     status: 'maybe',
-    role: { ru: 'прапрадед, отец Павла', en: 'great-great-grandfather, father of Pavel' },
     text: {
       ru: 'Крестьянин из Верблюжки. Пять раз был поручителем на чужих свадьбах. Умер 24 июня 1910 года, по записи ему был 71 год. Отчество Иванович стоит в семи записях.',
       en: 'A peasant from Verbliuzhka. He was a marriage witness at other people’s weddings five times. He died on 24 June 1910, aged 71 according to the record. The patronymic Ivanovich appears in seven records.',
@@ -135,11 +102,9 @@ export const people = {
   iuliania: {
     name: { ru: 'Иулиания Кирилловна', en: 'Iuliania Kirillovna' },
     years: { ru: 'умерла в 1906', en: 'died 1906' },
+    sex: 'f',
     family: 'skrynytsia',
-    x: 106,
-    generation: 2,
     status: 'maybe',
-    role: { ru: 'вероятно, прапрабабушка, жена Родиона', en: 'probably great-great-grandmother, wife of Rodion' },
     text: {
       ru: 'Умерла 10 октября 1906 года. Вероятно, мать Павла, хотя могла быть и второй женой Родиона.',
       en: 'Died on 10 October 1906. Probably the mother of Pavel, although she may have been Rodion’s second wife.',
@@ -149,11 +114,9 @@ export const people = {
   timofey: {
     name: { ru: 'Тимофей Литвинов', en: 'Timofey Litvinov' },
     years: { ru: 'годы неизвестны', en: 'dates unknown' },
+    sex: 'm',
     family: 'skrynytsia',
-    x: 124,
-    generation: 2,
     status: 'maybe',
-    role: { ru: 'прапрадед, отец Параскевы', en: 'great-great-grandfather, father of Paraskeva' },
     text: {
       ru: 'Известен по отчеству и девичьей фамилии дочери.',
       en: 'Known from his daughter’s patronymic and maiden name.',
@@ -163,14 +126,9 @@ export const people = {
   vasst: {
     name: { ru: 'Василий Степанович Сероокий', en: 'Vasily Stepanovich Serooki' },
     years: { ru: 'р. ок. 1870', en: 'b. c. 1870' },
+    sex: 'm',
     family: 'serooki',
-    x: 28,
-    generation: 2,
     status: 'maybe',
-    role: {
-      ru: 'вероятно, прапрадед, отец Натальи Васильевны',
-      en: 'probably great-great-grandfather, father of Natalya Vasilievna',
-    },
     text: {
       ru: 'Торговал в Григоро-Бригадировке: держал лавку и скупал зерно. В 1923, 1927 и 1930 годах его лишали избирательных прав. Отец Григория, возможно, и Натальи Васильевны.',
       en: 'A trader in Hryhoro-Bryhadyrivka who kept a shop and bought up grain. In 1923, 1927 and 1930 he was deprived of voting rights. Father of Grigory and possibly of Natalya Vasilievna.',
@@ -180,14 +138,9 @@ export const people = {
   efros: {
     name: { ru: 'Ефросинья Максимовна Сероокая', en: 'Efrosinya Maksimovna Serooki' },
     years: { ru: 'упомянута с 1927', en: 'mentioned from 1927' },
+    sex: 'f',
     family: 'serooki',
-    x: 46,
-    generation: 2,
     status: 'maybe',
-    role: {
-      ru: 'вероятно, прапрабабушка, мать Натальи Васильевны',
-      en: 'probably great-great-grandmother, mother of Natalya Vasilievna',
-    },
     text: {
       ru: 'Жена Василия Степановича. В бумагах 1927 года она Пріська, это домашняя форма имени Ефросинья. Когда в 1944-м пропал сын Григорий, разыскивала его из Кривого Рога.',
       en: 'Wife of Vasily Stepanovich. In papers of 1927 she appears as Priska, a familiar form of the name Efrosinya. When her son Grigory went missing in 1944, she searched for him from Kryvyi Rih.',
@@ -197,11 +150,9 @@ export const people = {
   yakov: {
     name: { ru: 'Яков Андреевич Нездемковский', en: 'Yakov Andreevich Nezdemkovski' },
     years: { ru: 'р. ок. 1895', en: 'b. c. 1895' },
+    sex: 'm',
     family: 'nezdemkovski',
-    x: 12,
-    generation: 3,
     status: 'maybe',
-    role: { ru: 'прадед, отец Василия', en: 'great-grandfather, father of Vasily' },
     text: {
       ru: 'Рядовой Первой мировой с хутора Исаевка. 4 октября 1915 года, в 20 лет, попал в госпиталь с брюшным тифом. Фамилия редчайшая, а хутор относился к Солошину, родному селу Василия: общий приход и общий сельсовет.',
       en: 'A private in the First World War, from the hamlet of Isaivka. On 4 October 1915, aged 20, he was admitted to hospital with typhoid fever. The surname is extremely rare, and the hamlet belonged to Soloshyne, Vasily’s native village: they shared a parish and a village council.',
@@ -211,11 +162,9 @@ export const people = {
   natalya: {
     name: { ru: 'Наталья Васильевна Сироока', en: 'Natalya Vasilievna Sirooka' },
     years: { ru: 'упомянута в 1945', en: 'mentioned in 1945' },
+    sex: 'f',
     family: 'serooki',
-    x: 36,
-    generation: 3,
     status: 'ok',
-    role: { ru: 'прабабушка, мать Василия', en: 'great-grandmother, mother of Vasily' },
     text: {
       ru: 'В 1945 году Василий назвал матерью Наталию Васильевну, то же имя помнит его дочь, Наталья Яковлева. Девичья фамилия известна из семейного рассказа.',
       en: 'In 1945 Vasily named his mother as Natalya Vasilievna, and his daughter, Natalya Yakovleva, remembers the same name. The maiden name is known from a family account.',
@@ -225,12 +174,9 @@ export const people = {
   grigory: {
     name: { ru: 'Григорий Васильевич Сероокий', en: 'Grigory Vasilievich Serooki' },
     years: { ru: '1906 – пропал в 1944', en: '1906 – missing 1944' },
+    sex: 'm',
     family: 'serooki',
-    x: 52,
-    generation: 3,
     status: 'maybe',
-    small: true,
-    role: { ru: 'вероятно, брат Натальи Васильевны', en: 'probably brother of Natalya Vasilievna' },
     text: {
       ru: 'В 1930 году его с женой Александрой лишили прав за то, что жили на содержании отца-торговца. В марте 1944-го призван в Кривом Роге, в июне пропал без вести.',
       en: 'In 1930 he and his wife Aleksandra were deprived of voting rights because they were supported by his father, a trader. In March 1944 he was called up in Kryvyi Rih, and in June he went missing in action.',
@@ -240,12 +186,9 @@ export const people = {
   akilina: {
     name: { ru: 'Акилина Родионовна Поворознюк', en: 'Akilina Rodionovna Povorozniuk' },
     years: { ru: 'р. ок. 1886', en: 'b. c. 1886' },
+    sex: 'f',
     family: 'skrynytsia',
-    x: 68,
-    generation: 3,
     status: 'maybe',
-    small: true,
-    role: { ru: 'сестра Павла', en: 'sister of Pavel' },
     text: {
       ru: 'В 1905 году вышла за Карпа Поворознюка. Крестила старшую дочь Павла, а её муж был поручителем на его свадьбе.',
       en: 'In 1905 she married Karp Povorozniuk. She was godmother to Pavel’s eldest daughter, and her husband was a marriage witness at Pavel’s wedding.',
@@ -255,12 +198,9 @@ export const people = {
   maxim: {
     name: { ru: 'Максим Родионович Скриница', en: 'Maksim Rodionovich Skrynytsia' },
     years: { ru: 'упомянут в 1895', en: 'mentioned in 1895' },
+    sex: 'm',
     family: 'skrynytsia',
-    x: 82,
-    generation: 3,
     status: 'hyp',
-    small: true,
-    role: { ru: 'возможно, брат Павла', en: 'possibly brother of Pavel' },
     text: {
       ru: 'В 1895 году у него уже родилась дочь Евдокия, значит он заметно старше Павла.',
       en: 'His daughter Evdokia was born as early as 1895, so he was noticeably older than Pavel.',
@@ -270,11 +210,9 @@ export const people = {
   pavel: {
     name: { ru: 'Павел Родионович Скриница', en: 'Pavel Rodionovich Skrynytsia' },
     years: { ru: 'р. 1888/89', en: 'b. 1888/89' },
+    sex: 'm',
     family: 'skrynytsia',
-    x: 97,
-    generation: 3,
     status: 'maybe',
-    role: { ru: 'прадед, отец Клавдии', en: 'great-grandfather, father of Klavdia' },
     text: {
       ru: 'Обвенчался 16 января 1908 года в Верблюжке, ему было 19 лет. В 1912 году служил рядовым.',
       en: 'Married on 16 January 1908 in Verbliuzhka, aged 19. In 1912 he was serving as a private.',
@@ -284,11 +222,9 @@ export const people = {
   paraskeva: {
     name: { ru: 'Параскева Тимофеевна Литвинова', en: 'Paraskeva Timofeevna Litvinova' },
     years: { ru: 'р. 1887/88', en: 'b. 1887/88' },
+    sex: 'f',
     family: 'skrynytsia',
-    x: 118,
-    generation: 3,
     status: 'maybe',
-    role: { ru: 'прабабушка, мать Клавдии', en: 'great-grandmother, mother of Klavdia' },
     text: {
       ru: 'Вышла за Павла в 20 лет. Женой Павла названа в записях 1908, 1912 и 1913 годов.',
       en: 'Married Pavel at the age of 20. She is named as Pavel’s wife in records of 1908, 1912 and 1913.',
@@ -298,12 +234,9 @@ export const people = {
   vladimir: {
     name: { ru: 'Владимир Яковлевич Нездемковский', en: 'Vladimir Yakovlevich Nezdemkovski' },
     years: { ru: '1931–1961', en: '1931–1961' },
+    sex: 'm',
     family: 'nezdemkovski',
-    x: 8,
-    generation: 4,
     status: 'maybe',
-    small: true,
-    role: { ru: 'брат Василия', en: 'brother of Vasily' },
     text: {
       ru: 'Похоронен в Сарыагаче. Вероятно, брат Василия: та же редкая фамилия, то же отчество и похожие таблички на памятниках.',
       en: 'Buried in Saryagach (modern Saryagash). Probably Vasily’s brother: the same rare surname, the same patronymic and similar plaques on the gravestones.',
@@ -313,11 +246,9 @@ export const people = {
   vasily: {
     name: { ru: 'Василий Яковлевич Нездемковский', en: 'Vasily Yakovlevich Nezdemkovski' },
     years: { ru: '1919–2003', en: '1919–2003' },
+    sex: 'm',
     family: 'nezdemkovski',
-    x: 25,
-    generation: 4,
     status: 'fam',
-    role: { ru: 'дед, отец Натальи Яковлевой', en: 'grandfather, father of Natalya Yakovleva' },
     text: {
       ru: 'Родом из Солошина на Полтавщине. 17 марта 1942 года угнан немцами на принудительные работы. 7 апреля 1945 года освобождён в Австрии и зачислен рядовым. После войны жил в Сарыагаче. В 1985 году награждён орденом Отечественной войны II степени.',
       en: 'Came from Soloshyne in the Poltava region. On 17 March 1942 he was taken by the Germans for forced labour. On 7 April 1945 he was liberated in Austria and enlisted as a private. After the war he lived in Saryagach (modern Saryagash). In 1985 he was awarded the Order of the Patriotic War, 2nd Class.',
@@ -327,12 +258,9 @@ export const people = {
   maria: {
     name: { ru: 'Мария Павловна Прокопенко', en: 'Maria Pavlovna Prokopenko' },
     years: { ru: 'р. 1908', en: 'b. 1908' },
+    sex: 'f',
     family: 'skrynytsia',
-    x: 91,
-    generation: 4,
     status: 'maybe',
-    small: true,
-    role: { ru: 'старшая сестра Клавдии', en: 'elder sister of Klavdia' },
     text: {
       ru: 'Родилась 16 ноября 1908 года. По рассказам матери, старшую сестру Клавдии звали Мария Прокопенко. С записью сходятся имя, отец и село.',
       en: 'Born on 16 November 1908. According to Natalya Yakovleva’s account, Klavdia’s elder sister was called Maria Prokopenko. The first name, father and village agree with the record.',
@@ -342,11 +270,9 @@ export const people = {
   klavdia: {
     name: { ru: 'Клавдия Павловна Скриница', en: 'Klavdia Pavlovna Skrynytsia' },
     years: { ru: '1922–1994', en: '1922–1994' },
+    sex: 'f',
     family: 'skrynytsia',
-    x: 107,
-    generation: 4,
     status: 'fam',
-    role: { ru: 'бабушка, мать Натальи Яковлевой', en: 'grandmother, mother of Natalya Yakovleva' },
     text: {
       ru: 'Родом из Верблюжки, жила в Сарыагаче. Запись о её рождении в 1922 году предстоит найти.',
       en: 'Came from Verbliuzhka and lived in Saryagach (modern Saryagash). The record of her birth in 1922 has yet to be found.',
@@ -356,12 +282,9 @@ export const people = {
   vasp: {
     name: { ru: 'Василий Павлович Скриница', en: 'Vasily Pavlovich Skrynytsia' },
     years: { ru: '1912–1958', en: '1912–1958' },
+    sex: 'm',
     family: 'skrynytsia',
-    x: 123,
-    generation: 4,
     status: 'ok',
-    small: true,
-    role: { ru: 'брат Клавдии', en: 'brother of Klavdia' },
     text: {
       ru: 'Майор интендантской службы. По данным «Бессмертного полка», призван в Кривом Роге 22 июня 1941 года, прошёл Одессу, Сталинград и Прагу. Наталья Яковлева, дочь Клавдии, знала его сына, своего двоюродного брата.',
       en: 'A major in the quartermaster service. According to the Immortal Regiment website, he was called up in Kryvyi Rih on 22 June 1941, and his service took him through Odesa, Stalingrad and Prague. Natalya Yakovleva, Klavdia’s daughter, knew his son, her cousin.',
@@ -371,12 +294,9 @@ export const people = {
   konst: {
     name: { ru: 'Константин Павлович Скриница', en: 'Konstantin Pavlovich Skrynytsia' },
     years: { ru: '1918 – 1942/43', en: '1918 – 1942/43' },
+    sex: 'm',
     family: 'skrynytsia',
-    x: 137,
-    generation: 4,
     status: 'maybe',
-    small: true,
-    role: { ru: 'брат Клавдии', en: 'brother of Klavdia' },
     text: {
       ru: 'Лётчик, лейтенант. Погиб на войне. В его карточке стоит дата гибели 14 июня 1943 года, а в рассказе там же назван 1942-й.',
       en: 'A pilot with the rank of lieutenant. He was killed in the war. His record card gives the date of death as 14 June 1943, while the narrative in the same source gives 1942.',
@@ -386,23 +306,18 @@ export const people = {
   ekat: {
     name: { ru: 'Екатерина Павловна Комиссарова', en: 'Ekaterina Pavlovna Komissarova' },
     years: { ru: 'годы неизвестны', en: 'dates unknown' },
+    sex: 'f',
     family: 'skrynytsia',
-    x: 151,
-    generation: 4,
     status: 'fam',
-    small: true,
-    role: { ru: 'сестра Клавдии', en: 'sister of Klavdia' },
     text: { ru: 'Известна со слов матери.', en: 'Known from Natalya Yakovleva’s account.' },
     sources: [8],
   },
   nikolai: {
     name: { ru: 'Николай Яковлев', en: 'Nikolai Yakovlev' },
     years: { ru: '1931–1982', en: '1931–1982' },
+    sex: 'm',
     family: 'yakovlev',
-    x: -20,
-    generation: 4,
     status: 'fam',
-    role: { ru: 'дед, отец Александра', en: 'grandfather, father of Aleksandr' },
     text: {
       ru: 'Годы жизни указаны по данным семьи.',
       en: 'His dates are given according to the family.',
@@ -411,20 +326,17 @@ export const people = {
   },
   valentina: {
     name: { ru: 'Валентина', en: 'Valentina' },
+    sex: 'f',
     family: 'yakovlev',
-    x: -6,
-    generation: 4,
     status: 'fam',
-    role: { ru: 'бабушка, мать Александра', en: 'grandmother, mother of Aleksandr' },
     text: { ru: 'Девичья фамилия и годы жизни уточняются.', en: 'Her maiden name and dates are being clarified.' },
     sources: [],
   },
   papa: {
     name: { ru: 'Александр Яковлев', en: 'Aleksandr Yakovlev' },
     years: { ru: 'р. 1958', en: 'b. 1958' },
+    sex: 'm',
     family: 'yakovlev',
-    x: -13,
-    generation: 5,
     status: 'ok',
     text: {
       ru: 'Отцовская линия родословной будет дополнена.',
@@ -435,9 +347,8 @@ export const people = {
   mama: {
     name: { ru: 'Наталья Яковлева (Нездемковская)', en: 'Natalya Yakovleva (née\u00a0Nezdemkovski)' },
     years: { ru: 'р. 1962', en: 'b. 1962' },
+    sex: 'f',
     family: 'nezdemkovski',
-    x: 66,
-    generation: 5,
     status: 'fam',
     text: {
       ru: 'С её рассказов началось исследование: Верблюжка, дядя-лётчик, фамилия Сироока и Кривой Рог.',
@@ -448,9 +359,8 @@ export const people = {
   me: {
     name: { ru: 'Юрий Нездемковский', en: 'Yuri Nezdemkovski' },
     years: { ru: 'р. 27.11.1989', en: 'b. 27 November 1989' },
+    sex: 'm',
     family: 'nezdemkovski',
-    x: 26,
-    generation: 6,
     status: 'ok',
     text: {
       ru: 'Родился 27 ноября 1989 года в Алматы. Живёт в Праге.',

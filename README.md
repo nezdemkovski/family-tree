@@ -29,6 +29,7 @@ bun install
 bun dev        # development server, English at /en/
 bun run build  # static site in dist/
 bun run lint
+bun test
 ```
 
 `dist/` is plain static files with relative paths, so it works on any hosting, at a domain root or in a subfolder. The page asks search engines not to index it.
@@ -43,7 +44,7 @@ All content lives in `src/data`, apart from the markup. Every text is a pair, `{
 
 | File | What it holds |
 | --- | --- |
-| `people.ts` | People, their place on the tree (`x`, `generation`) and who is whose parent (`unions`) |
+| `people.ts` | People, and who is whose parent (`unions`) |
 | `events.ts` | Timeline |
 | `stories.ts` | Family stories |
 | `labels.ts` | Families with their names and colours, and the certainty labels |
@@ -63,14 +64,21 @@ Images are matched by file name:
 
 The embroidery is generated in `src/lib/embroidery.ts`. The sea, rivers and borders of the map are precomputed by `bun scripts/build-map.mjs`, which is only needed after changing the map edges in `src/lib/geo.ts`.
 
-### Adding another side of the family
+### Adding people
 
-1. Add each new family to `families` in `src/data/labels.ts`, and its colours to `src/index.css`.
-2. Add the people to `people.ts`. Take `x` from the free columns to the left or right of the existing tree. Negative numbers work too: the cloth grows to fit.
-3. Link them in `unions`. The Yakovlev family already starts on the left, with `papa` and his parents.
-4. Add a story to `stories.ts`, and dates, places and scans as they turn up.
+The tree is computed. The only facts about kinship are in `unions` in `people.ts`: who the parents are and who their children are.
 
-The filters, the map and the person cards pick up a new family on their own.
+1. Add the person to `people`: names, dates, sex, family, certainty and a short text in both languages.
+2. Add them to a union: `{ parents: ['papa', 'mama'], children: ['me'] }`. Leave `children` empty for a couple without children on the tree.
+3. For a new family, add it to `families` in `src/data/labels.ts`, and its colours to `src/index.css`.
+
+Everything else follows from that:
+
+- **Places** (`src/family/layout.ts`): ancestors above, descendants below, brothers and sisters on the outer side of each couple. The cloth grows to fit.
+- **Kinship** (`src/family/kinship.ts`): what anyone is to anyone else, in Russian and English, including cousins and relatives by marriage. The person card shows the chain of people between them.
+- **Certainty**: a chain is as reliable as its weakest link, so an ancestor behind a hypothesis is only a possible one.
+
+`bun test` checks the terms, and that no two people or branches overlap.
 
 ## How certainty is marked
 

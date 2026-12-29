@@ -113,9 +113,8 @@ export const ui = localize({
     relatives: { ru: 'Родственники', en: 'Relatives' },
     timeline: { ru: 'Хронология', en: 'Timeline' },
     papers: { ru: 'Документы и фотографии', en: 'Documents and photographs' },
-    parent: { ru: 'отец или мать', en: 'parent' },
-    sibling: { ru: 'брат или сестра', en: 'sibling' },
-    spouse: { ru: 'муж или жена', en: 'spouse' },
-    child: { ru: 'сын или дочь', en: 'child' },
+    kinship: { ru: 'Степень родства', en: 'Kinship' },
+    kinshipWith: { ru: 'По отношению к кому', en: 'In relation to' },
+    noKinship: { ru: 'Связь не найдена', en: 'No connection found' },
   },
 })

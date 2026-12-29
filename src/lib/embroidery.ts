@@ -1,21 +1,23 @@
 import { familyIds } from '../data/labels'
 import { getPerson, personIds, rootId, unions } from '../data/people'
-import type { Family, Person, Status } from '../data/types'
+import type { Family, PersonId, Status } from '../data/types'
+import { isDirect, placeOf } from '../family'
 
 /** Stitch size in pixels and distance between generations in stitches. */
 export const CELL = 7
 export const ROW = 24
 
-const everyone = personIds.map(getPerson)
-const root = getPerson(rootId)
-const LEFT = Math.min(...everyone.map((p) => p.x)) - 8
-const RIGHT = Math.max(...everyone.map((p) => p.x)) + 7
+const places = personIds.map(placeOf)
+const columns = places.map((p) => p.x)
+const lastGeneration = Math.max(...places.map((p) => p.generation))
+const LEFT = Math.min(...columns) - 8
 
-/** The cloth grows with the people on it, so another side of the family can go left or right. */
-export const TREE_WIDTH = (RIGHT - LEFT) * CELL
-export const TREE_HEIGHT = (root.generation * ROW + 31) * CELL
+/** The cloth grows with the people on it. */
+export const TREE_WIDTH = (Math.max(...columns) + 7 - LEFT) * CELL
+export const TREE_HEIGHT = (lastGeneration * ROW + 31) * CELL
 /** Column of a person on the cloth, in stitches. */
-export const columnOf = (p: Person) => p.x - LEFT
+export const columnOf = (id: PersonId) => placeOf(id).x - LEFT
+export const generationOf = (id: PersonId) => placeOf(id).generation
 
 type Pattern = readonly string[]
 type Certainty = 'sure' | 'likely' | 'guess'
@@ -74,7 +76,8 @@ const vase: Pattern = [
 const certainty = (status: Status): Certainty =>
   status === 'maybe' ? 'likely' : status === 'hyp' || status === 'open' ? 'guess' : 'sure'
 
-const patternFor = (p: Person) => (p.small ? buds : flowers)[certainty(p.status)]
+/** Ancestors are full flowers, their brothers and sisters are buds. */
+const patternFor = (id: PersonId) => (isDirect(id) ? flowers : buds)[certainty(getPerson(id).status)]
 
 type Cells = Set<string>
 type Layer = Record<Family, Cells>
@@ -107,17 +110,18 @@ function embroider() {
   const blooms = emptyLayer()
 
   for (const id of personIds) {
-    const p = getPerson(id)
-    const pattern = patternFor(p)
+    const pattern = patternFor(id)
     const size = pattern.length
-    sewPattern(blooms[p.family], pattern, columnOf(p) - (size >> 1), p.generation * ROW + 9 - size)
+    sewPattern(blooms[getPerson(id).family], pattern, columnOf(id) - (size >> 1), generationOf(id) * ROW + 9 - size)
   }
-  sewPattern(blooms[root.family], vase, columnOf(root) - 7, root.generation * ROW + 20)
+  // the tree grows out of a vase, unless there are children below the root
+  if (generationOf(rootId) === lastGeneration)
+    sewPattern(blooms[getPerson(rootId).family], vase, columnOf(rootId) - 7, lastGeneration * ROW + 20)
 
   for (const { parents, children } of unions) {
-    const branchY = getPerson(parents[0]).generation * ROW + 21
-    const branch = lines[getPerson(children[0]).family]
-    const xs = [...parents, ...children].map((id) => columnOf(getPerson(id)))
+    const branchY = generationOf(parents[0]) * ROW + 21
+    const branch = lines[getPerson(children[0] ?? parents[0]).family]
+    const xs = [...parents, ...children].map(columnOf)
     const from = Math.min(...xs)
     const to = Math.max(...xs)
     for (let x = from; x <= to; x++) {
@@ -130,13 +134,13 @@ function embroider() {
     }
     for (const id of parents) {
       const p = getPerson(id)
-      for (let y = p.generation * ROW + 9; y < branchY; y++) sew(lines[p.family], columnOf(p), y)
+      for (let y = generationOf(id) * ROW + 9; y < branchY; y++) sew(lines[p.family], columnOf(id), y)
     }
     for (const id of children) {
       const p = getPerson(id)
-      const top = p.generation * ROW + (p.small ? 4 : 0)
+      const top = generationOf(id) * ROW + (isDirect(id) ? 0 : 4)
       const solid = certainty(p.status) === 'sure'
-      for (let y = branchY + 1; y < top; y++) if (solid || y % 2) sew(lines[p.family], columnOf(p), y)
+      for (let y = branchY + 1; y < top; y++) if (solid || y % 2) sew(lines[p.family], columnOf(id), y)
     }
   }
 

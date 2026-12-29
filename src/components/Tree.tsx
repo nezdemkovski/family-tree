@@ -1,16 +1,27 @@
 import { useEffect, useRef, useState } from 'react'
 import { families, familyFilters, type FamilyFilter } from '../data/labels'
-import { getPerson, personIds, rootId } from '../data/people'
+import { getPerson, personIds } from '../data/people'
 import type { Family, PersonId } from '../data/types'
-import { CELL, columnOf, embroidery, flowers, patternPath, ROW, TREE_HEIGHT, TREE_WIDTH } from '../lib/embroidery'
+import { isClosest } from '../family'
+import {
+  CELL,
+  columnOf,
+  embroidery,
+  flowers,
+  generationOf,
+  patternPath,
+  ROW,
+  TREE_HEIGHT,
+  TREE_WIDTH,
+} from '../lib/embroidery'
 import { faceUrl } from '../lib/scans'
 import { Chips } from './ui'
 import { lang } from '../i18n'
 import { ui } from '../i18n/ui'
 
 const filters = familyFilters(personIds.map(getPerson))
-const top = personIds.map(getPerson).filter((p) => p.generation === 0)
-const oldest = top.reduce((sum, p) => sum + columnOf(p), 0) / top.length
+const top = personIds.filter((id) => generationOf(id) === 0)
+const oldest = top.reduce((sum, id) => sum + columnOf(id), 0) / top.length
 const legend = [
   { pattern: flowers.sure, label: ui.tree.sure },
   { pattern: flowers.likely, label: ui.tree.likely },
@@ -93,14 +104,13 @@ export function Tree({ onPerson }: { onPerson: (id: PersonId) => void }) {
           {personIds.map((id) => {
             const p = getPerson(id)
             const face = faceUrl(id)
-            const isClose = p.generation >= getPerson(rootId).generation - 1
             return (
               <button
                 key={id}
                 type="button"
                 onClick={() => onPerson(id)}
-                style={{ left: (columnOf(p) + 0.5) * CELL, top: p.generation * ROW * CELL }}
-                className={`group absolute -translate-x-1/2 rounded-md pt-[66px] text-center leading-[1.22] transition-opacity duration-250 ${isClose ? 'w-[160px] text-base' : `w-[104px] text-[13px] ${dim(p.family)}`}`}
+                style={{ left: (columnOf(id) + 0.5) * CELL, top: generationOf(id) * ROW * CELL }}
+                className={`group absolute -translate-x-1/2 rounded-md pt-[66px] text-center leading-[1.22] transition-opacity duration-250 ${isClosest(id) ? 'w-[160px] text-base' : `w-[104px] text-[13px] ${dim(p.family)}`}`}
               >
                 {face && (
                   <img
@@ -111,7 +121,7 @@ export function Tree({ onPerson }: { onPerson: (id: PersonId) => void }) {
                 )}
                 <b className="block bg-linen whitespace-pre-line font-semibold underline-offset-3 group-hover:underline group-hover:decoration-2">
                   {/* neighbours are close: one word per line */}
-                  {isClose ? p.name : p.name.replaceAll(' ', '\n')}
+                  {isClosest(id) ? p.name : p.name.replaceAll(' ', '\n')}
                 </b>
                 {p.years && <span className="block bg-linen text-soft">{p.years}</span>}
               </button>

@@ -1,6 +1,6 @@
 /** The page is built twice: Russian at the root, English in /en/. The language comes from <html lang>. */
 export type Lang = 'ru' | 'en'
-export const lang: Lang = document.documentElement.lang === 'en' ? 'en' : 'ru'
+export const lang: Lang = globalThis.document?.documentElement.lang === 'en' ? 'en' : 'ru'
 
 /** A text in both languages. A missing translation is a type error. */
 export type Both = { ru: string; en: string }
