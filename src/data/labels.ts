@@ -41,7 +41,7 @@ export const familyIds = Object.keys(families) as Family[]
 export const statusNames: Record<Status, string> = localize({
   ok: { ru: 'Подтверждено', en: 'Confirmed' },
   doc: { ru: 'Документ', en: 'Document' },
-  fam: { ru: 'Со слов матери', en: 'Family testimony' },
+  fam: { ru: 'По данным семьи', en: 'Family testimony' },
   maybe: { ru: 'Вероятно', en: 'Likely' },
   hyp: { ru: 'Предположение', en: 'Hypothesis' },
   open: { ru: 'Открытый вопрос', en: 'Open question' },

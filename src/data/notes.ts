@@ -97,8 +97,8 @@ export const doubts: Doubt[] = localize<DoubtData[]>([
   {
     title: { ru: 'Где родился Василий Яковлевич.', en: 'Where Vasily Yakovlevich was born.' },
     text: {
-      ru: 'В картотеке 1985 года — Сарыагач, в списке 1945 года — Солошино. Список надёжнее: он составлен на 40 лет раньше, и мать в нём названа верно. Солошино упоминается и в рассказах матери. Год рождения 1919, но в семейном дереве 1918.',
-      en: 'The 1985 card index gives Saryagach, the 1945 list Soloshyne. The list is more reliable: it was drawn up 40 years earlier and names his mother correctly. Soloshyne is also mentioned in Natalya Yakovleva’s account. The year of birth is 1919, but 1918 in the family tree.',
+      ru: 'В картотеке 1985 года — Сарыагач, в списке 1945 года — Солошино. Список надёжнее: он составлен на 40 лет раньше, и мать в нём названа верно. Солошино упоминается и в рассказах матери.',
+      en: 'The 1985 card index gives Saryagach, the 1945 list Soloshyne. The list is more reliable: it was drawn up 40 years earlier and names his mother correctly. Soloshyne is also mentioned in Natalya Yakovleva’s account.',
     },
     sources: [7, 8, 17, 40],
   },

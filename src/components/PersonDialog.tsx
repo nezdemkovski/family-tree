@@ -76,7 +76,7 @@ export function PersonDialog({ id, onPerson, onScan, onClose }: Props) {
             <img src={scanUrl(portrait.file)} alt={scanAlt(portrait)} className="max-h-[420px] max-w-full" />
           </button>
         )}
-        {p.sources.length > 0 && (
+        {(p.sources.length > 0 || p.status === 'fam') && (
           <p className="mb-3">
             <Tag status={p.status} />
           </p>

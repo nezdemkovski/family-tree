@@ -1,6 +1,6 @@
-# Nezdemkovski family tree
+# Family tree
 
-My family, told through documents. The tree grows from me. So far it holds my mother's side: the Skrynytsia, Nezdemkovski and Serooki families from central Ukraine, back to a wedding in 1794. My father's side comes next.
+My family, told through documents. The tree grows from me. So far it holds my mother's side: the Skrynytsia, Nezdemkovski and Serooki families from central Ukraine, back to a wedding in 1794. My father's side, the Yakovlev family, has just begun.
 
 The page looks like a rushnyk, a Ukrainian embroidered towel. Every line, flower and coastline is drawn in cross-stitch. The page comes in Russian, the default, and in English.
 
@@ -67,7 +67,7 @@ The embroidery is generated in `src/lib/embroidery.ts`. The sea, rivers and bord
 
 1. Add each new family to `families` in `src/data/labels.ts`, and its colours to `src/index.css`.
 2. Add the people to `people.ts`. Take `x` from the free columns to the left or right of the existing tree. Negative numbers work too: the cloth grows to fit.
-3. Link them in `unions`. The father, `papa`, is already there and waits for his parents.
+3. Link them in `unions`. The Yakovlev family already starts on the left, with `papa` and his parents.
 4. Add a story to `stories.ts`, and dates, places and scans as they turn up.
 
 The filters, the map and the person cards pick up a new family on their own.
@@ -76,7 +76,7 @@ The filters, the map and the person cards pick up a new family on their own.
 
 - **Confirmed:** several independent sources agree.
 - **Document:** one record says it directly.
-- **Family memory:** known from my mother's stories.
+- **Family memory:** known from relatives, not yet from a document.
 - **Likely** and **hypothesis:** a good or a possible version without direct proof.
 - **Open:** not settled yet.
 

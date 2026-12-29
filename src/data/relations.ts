@@ -12,6 +12,15 @@ export const relations: Relation[] = localize<RelationData[]>([
     sources: [8],
   },
   {
+    title: { ru: 'Николай и Валентина → Александр Яковлев', en: 'Nikolai and Valentina → Aleksandr Yakovlev' },
+    reason: {
+      ru: 'По данным семьи. Подтвердить родство могут документы о рождении и браке.',
+      en: 'According to the family. Birth and marriage documents could confirm the relationship.',
+    },
+    status: 'fam',
+    sources: [],
+  },
+  {
     title: { ru: 'Василий Павлович ↔ Клавдия', en: 'Vasily Pavlovich ↔ Klavdia' },
     reason: {
       ru: 'Наталья Яковлева, дочь Клавдии, узнала его на фотографии и подтвердила, что знала его сына, своего двоюродного брата. В офицерской карточке место рождения — Верблюжка.',

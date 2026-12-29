@@ -395,11 +395,35 @@ export const people = {
     text: { ru: 'Известна со слов матери.', en: 'Known from Natalya Yakovleva’s account.' },
     sources: [8],
   },
+  nikolai: {
+    name: { ru: 'Николай Яковлев', en: 'Nikolai Yakovlev' },
+    years: { ru: '1931–1982', en: '1931–1982' },
+    family: 'yakovlev',
+    x: -20,
+    generation: 4,
+    status: 'fam',
+    role: { ru: 'дед, отец Александра', en: 'grandfather, father of Aleksandr' },
+    text: {
+      ru: 'Годы жизни указаны по данным семьи.',
+      en: 'His dates are given according to the family.',
+    },
+    sources: [],
+  },
+  valentina: {
+    name: { ru: 'Валентина', en: 'Valentina' },
+    family: 'yakovlev',
+    x: -6,
+    generation: 4,
+    status: 'fam',
+    role: { ru: 'бабушка, мать Александра', en: 'grandmother, mother of Aleksandr' },
+    text: { ru: 'Девичья фамилия и годы жизни уточняются.', en: 'Her maiden name and dates are being clarified.' },
+    sources: [],
+  },
   papa: {
     name: { ru: 'Александр Яковлев', en: 'Aleksandr Yakovlev' },
     years: { ru: 'р. 1958', en: 'b. 1958' },
     family: 'yakovlev',
-    x: 40,
+    x: -13,
     generation: 5,
     status: 'ok',
     text: {
@@ -425,7 +449,7 @@ export const people = {
     name: { ru: 'Юрий Нездемковский', en: 'Yuri Nezdemkovski' },
     years: { ru: 'р. 27.11.1989', en: 'b. 27 November 1989' },
     family: 'nezdemkovski',
-    x: 53,
+    x: 26,
     generation: 6,
     status: 'ok',
     text: {
@@ -444,6 +468,7 @@ export const getPerson = (id: PersonId): Person => localized[id]
 
 export const unions: Union[] = [
   { parents: ['papa', 'mama'], children: ['me'] },
+  { parents: ['nikolai', 'valentina'], children: ['papa'] },
   { parents: ['vasily', 'klavdia'], children: ['mama'] },
   { parents: ['yakov', 'natalya'], children: ['vasily', 'vladimir'] },
   { parents: ['vasst', 'efros'], children: ['natalya', 'grigory'] },
