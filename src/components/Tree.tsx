@@ -115,7 +115,7 @@ export function Tree({ onPerson }: { onPerson: (id: string) => void }) {
                 key={id}
                 id={id}
                 style={{ left: (cloth.columnOf(id) + 0.5) * CELL, top: cloth.generationOf(id) * ROW * CELL }}
-                className={`group absolute -translate-x-1/2 rounded-md pt-[66px] text-center leading-[1.22] transition-opacity duration-250 ${isClosest(id) ? 'w-[160px] text-base' : `w-[104px] text-[13px] ${dim(p.family)}`}`}
+                className={`group absolute -translate-x-1/2 rounded-md pt-[66px] text-center leading-[1.22] transition-opacity duration-250 ${isClosest(id) ? 'w-[168px] text-base' : `w-[104px] text-[13px] ${dim(p.family)}`}`}
               >
                 {face && (
                   <img

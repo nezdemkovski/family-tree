@@ -45,7 +45,11 @@ test('nothing is lost on the way there and back', () => {
     expect(p.unclear).toEqual([])
   }
   const name = (id: string) => back.people.find((p) => p.id === id)!
-  expect(name('Imama')).toMatchObject({ given: 'Наталья', surname: 'Нездемковская', marriedSurname: 'Яковлева' })
+  expect(name('Imama')).toMatchObject({
+    given: 'Наталья Васильевна',
+    surname: 'Нездемковская',
+    marriedSurname: 'Яковлева',
+  })
   expect(name('Iakilina')).toMatchObject({ surname: 'Скриница', marriedSurname: 'Поворознюк' })
   expect(name('Ivalentina')).toMatchObject({ surname: 'Есина', marriedSurname: 'Яковлева' })
   expect(name('Iefros')).toMatchObject({ surname: '', marriedSurname: 'Сероокая' })
