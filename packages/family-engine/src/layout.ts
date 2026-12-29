@@ -65,7 +65,8 @@ export function layout<Id>(graph: Graph<Id>, root: Id, halfWidth: (id: Id) => nu
    * when the children of the first one are in the way.
    */
   function join(parents: Block<Id>, parentIds: Id[], children: Block<Id>, childIds: Id[], side?: Side) {
-    const shift = middle(xs(parents, parentIds)) - middle(xs(children, childIds))
+    // whole steps only: rounding the places afterwards would push neighbours together
+    const shift = Math.round(middle(xs(parents, parentIds)) - middle(xs(children, childIds)))
     let above = parents
     let below = children
     if (!side) above = move(parents, -shift)
@@ -95,24 +96,28 @@ export function layout<Id>(graph: Graph<Id>, root: Id, halfWidth: (id: Id) => nu
       ...(right.room.has(g) ? [both + 2 * (to - centre - right.room.get(g)![0])] : []),
     ])
     const touching = xs(beside(left, right), [parentIds[1]])[0] - xs(right, [parentIds[1]])[0]
-    const extra = Math.max(0, ...needed.map((dx) => dx - touching))
+    const extra = Math.max(0, ...needed.map((dx) => Math.ceil(dx - touching) + 1))
     // widen the inner edge: `row` then keeps the distance
     const room = new Map([...left.room].map(([g, [l, r]]) => [g, [l, r + extra]] as [number, [number, number]]))
     return [{ places: left.places, room }, right]
   }
 
-  /** A person with their partners and children; `except` is the union that is drawn elsewhere. */
+  /**
+   * A person with their partners and children; `except` is the union that is drawn elsewhere.
+   * Without it the partners take turns on both sides, so that the branches of two marriages do not cross.
+   */
   function withDescendants(id: Id, generation: number, side = Side.Right, except?: object): Block<Id> {
     return graph
       .unionsOf(id)
       .filter((union) => union !== except)
       .reduce(
-        (block, union) => {
+        (block, union, i) => {
+          const own = except || i % 2 === 0 ? side : side === Side.Left ? Side.Right : Side.Left
           const partners = union.parents.filter((p) => p !== id).map((p) => single(p, generation))
-          const couple = row(side === Side.Left ? [...partners, block] : [block, ...partners])
+          const couple = row(own === Side.Left ? [...partners, block] : [block, ...partners])
           if (!union.children.length) return couple
           const children = row(union.children.map((c) => withDescendants(c, generation + 1)))
-          return join(couple, union.parents, children, union.children, side)
+          return join(couple, union.parents, children, union.children, own)
         },
         single(id, generation),
       )
@@ -129,7 +134,9 @@ export function layout<Id>(graph: Graph<Id>, root: Id, halfWidth: (id: Id) => nu
       withAncestors(p, generation - 1, alone ? side : i ? Side.Right : Side.Left, union),
     )
     const parents = row(spread(above, union.parents, children, union.children))
-    return join(parents, union.parents, children, union.children)
+    // one parent cannot be spread, so the children step aside from the cousins, who stand on the outer side
+    const aside = side === Side.Left ? Side.Right : Side.Left
+    return join(parents, union.parents, children, union.children, union.parents.length === 1 ? aside : undefined)
   }
 
   /** People the rules above do not reach, such as parents-in-law, stand at the end of their row. */
