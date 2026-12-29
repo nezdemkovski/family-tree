@@ -27,6 +27,7 @@ family.kinshipOf('gran', 'me')
 | `closeKinOf(id)` | Parents, siblings, partners, children and stepfamily |
 | `parentsOf(id)` | All parents, adoptive ones included |
 | `mainParentsOf(id)` | The parents the tree follows: birth parents when they are known |
+| `partnersOf(id)` | Husbands and wives, former ones included |
 | `isDirect(id)` | Whether the person is the root or an ancestor of the root |
 | `statusOf(id)`, `linkStatus(parent, child)` | How well a person or a link is known |
 | `layout(halfWidth)` | A place for everyone, and the branches between them |

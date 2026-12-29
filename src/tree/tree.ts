@@ -1,7 +1,9 @@
 import { createFamily, lifeLabel } from 'family-engine'
 import { createContext, use } from 'react'
 import { lang, localize } from '../i18n'
+import { ui } from '../i18n/ui'
 import { colours, type ColourClasses } from '../lib/colours'
+import { linkTo } from '../lib/pages'
 import { weave } from './cloth'
 import { eventsOf } from './events'
 import { relationsOf } from './relations'
@@ -32,13 +34,27 @@ export function createTree(data: TreeData, images = noImages) {
     evidence: evidence.filter((e) => e.kind !== undefined),
   })
 
-  /** The root and their parents are shown larger. */
-  const isClosest = (id: string) => id === root || family.mainParentsOf(root).includes(id)
+  const closest = [root, ...family.mainParentsOf(root), ...family.partnersOf(root)]
+  /** The root, their parents and partners are shown larger. */
+  const isClosest = (id: string) => closest.includes(id)
+
   /** «1912–1958», «р. ок. 1870», «упомянут в 1895» */
-  const lifeOf = (id: string): string => localize(lifeLabel(people[id].life, people[id].sex, id === root))
+  function lifeOf(id: string): string {
+    const { life, sex, page } = people[id]
+    if (page !== undefined) return ui.person.ownPage
+    // the root is alive: dates that are not given are not unknown
+    if (id === root && !Object.keys(life).length) return ''
+    return localize(lifeLabel(life, sex, id === root))
+  }
+  /** Where a person has a page of their own. */
+  function linkOf(id: string): string | undefined {
+    const { page } = people[id]
+    return page === undefined ? undefined : linkTo(page, data.page)
+  }
 
   return {
     data,
+    back: localize(data.back?.label),
     title: localize(data.title),
     intro: localize(data.intro),
     footer: localize(data.footer),
@@ -50,6 +66,7 @@ export function createTree(data: TreeData, images = noImages) {
     byName: personIds.toSorted((a, b) => people[a].name.localeCompare(people[b].name, lang)),
     isClosest,
     lifeOf,
+    linkOf,
     /** What one person is to another, with the chain of people between them. */
     kinshipOf: (from: string, to: string) => localize(family.kinshipOf(from, to)),
     cloth: weave({ root, family, families, people, personIds, isClosest }),

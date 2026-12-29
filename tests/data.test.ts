@@ -2,15 +2,17 @@ import { describe, expect, test } from 'bun:test'
 import { ClaimKind, dateRange } from 'family-engine'
 import { createTree } from '../src/tree/tree'
 import { nezdemkovski } from '../src/trees/nezdemkovski'
+import { PersonId } from '../src/trees/nezdemkovski/ids'
+import { shipko } from '../src/trees/shipko'
 import { trees } from './trees'
 
 const year = (n: number) => Math.floor(n / 10000)
 
 describe.each(trees)('the facts of %s make sense', (_, data) => {
-  const { people, unions, root, events = [], evidence = [] } = data
+  const { people, unions, events = [], evidence = [] } = data
   const personIds = Object.keys(people)
   const life = (id: string) => people[id].life
-  const { family } = createTree(data)
+  const { family, isClosest } = createTree(data)
 
   test('nobody dies before being born', () => {
     for (const id of personIds) {
@@ -58,9 +60,8 @@ describe.each(trees)('the facts of %s make sense', (_, data) => {
         expect(unions.some((u) => e.couple.every((s) => u.parents.includes(s)))).toBe(true)
     }
   })
-  test('everyone but the root and their parents has evidence', () => {
-    const known = [root, ...family.mainParentsOf(root)]
-    for (const id of personIds) if (!known.includes(id)) expect(family.statusOf(id), id).toBeDefined()
+  test('everyone but the closest has evidence', () => {
+    for (const id of personIds) if (!isClosest(id)) expect(family.statusOf(id), id).toBeDefined()
   })
   test('every person has both languages', () => {
     for (const [id, p] of Object.entries(people))
@@ -76,4 +77,15 @@ test('births and deaths reach the timeline once', () => {
   ])
   expect(events.filter((e) => e.year === '1802')).toHaveLength(1)
   expect(relations[0].title).toBe('Василий и Клавдия → Наталья Яковлева')
+})
+
+test('families with pages of their own do not mix', () => {
+  const [main, other] = [createTree(nezdemkovski), createTree(shipko)]
+  expect(main.linkOf(PersonId.EkaterinaShipko)).toBe('./shipko/')
+  expect(main.linkOf(PersonId.Yuri)).toBeUndefined()
+  expect(other.linkOf(other.root)).toBeUndefined()
+  // the husband is on her tree only as a way back
+  const visitors = other.personIds.filter((id) => other.linkOf(id))
+  expect(visitors.map((id) => [other.kinshipOf(id, other.root)?.label, other.linkOf(id)])).toEqual([['муж', '../']])
+  expect(other.events.flatMap((e) => e.people)).not.toContain(visitors[0])
 })

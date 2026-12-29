@@ -25,6 +25,7 @@ export function createFamily<Id extends string>({ root, people, unions, evidence
     isDirect: (id: Id) => line.has(id),
     parentsOf: graph.parentsOf,
     mainParentsOf: graph.mainParentsOf,
+    partnersOf: graph.partnersOf,
     closeKinOf: graph.closeKinOf,
     linkStatus,
     statusOf,

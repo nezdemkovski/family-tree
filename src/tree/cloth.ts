@@ -26,8 +26,9 @@ export function weave({ root, family, families, people, personIds, isClosest }: 
   /** Column of a person on the cloth, in stitches. */
   const columnOf = (id: string) => places.get(id)!.x - left
   const generationOf = (id: string) => places.get(id)!.generation
-  /** Ancestors are full flowers, their brothers and sisters are buds. */
-  const patternFor = (id: string) => (family.isDirect(id) ? flowers : buds)[certaintyOf(family.statusOf(id))]
+  /** Ancestors and the closest family are full flowers, brothers and sisters are buds. */
+  const patternFor = (id: string) =>
+    (family.isDirect(id) || isClosest(id) ? flowers : buds)[certaintyOf(family.statusOf(id))]
 
   const familyIds = Object.keys(families)
   const emptyLayer = () => Object.fromEntries(familyIds.map((id): [string, Cells] => [id, new Set()]))
@@ -49,6 +50,11 @@ export function weave({ root, family, families, people, personIds, isClosest }: 
     const thread = lines[people[children[0] ?? parents[0]].family]
     const from = branch.from - left
     const to = branch.to - left
+    if (!children.length) {
+      // a couple without children is joined flower to flower
+      for (let x = from + 6; x <= to - 6; x++) sew(thread, x, generation * ROW + 4)
+      continue
+    }
     for (let x = from; x <= to; x++) {
       sew(thread, x, branchY)
       // small leaves

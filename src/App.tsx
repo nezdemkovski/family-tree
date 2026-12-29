@@ -33,10 +33,19 @@ const contentOf = (tree: FamilyTree): Record<Section, unknown[]> => ({
 
 export function App() {
   const tree = useTree()
+  const { page, back } = tree.data
   const content = contentOf(tree)
   const has = (section: Section) => content[section].length > 0
+  const sections = Object.values(Section).filter(has)
+  const link = 'flex-none px-3 py-3.5 text-[15px] font-medium hover:text-red'
   const [person, setPerson] = useState<string | null>(null)
   const [scan, setScan] = useState<number | null>(null)
+
+  const openPerson = (id: string) => {
+    const href = tree.linkOf(id)
+    if (href) location.assign(href)
+    else setPerson(id)
+  }
 
   const parts: [Section, ReactNode][] = [
     [Section.Years, <Timeline />],
@@ -51,16 +60,20 @@ export function App() {
     <>
       <nav aria-label={ui.sections} className="sticky top-0 z-10 flex border-b border-line bg-linen">
         <div className="flex min-w-0 flex-1 gap-1 overflow-x-auto pl-[max(5vw-12px,4px)] [scrollbar-width:none]">
-          {Object.values(Section)
-            .filter(has)
-            .map((id) => (
-              <a key={id} href={`#${id}`} className="flex-none px-3 py-3.5 text-[15px] font-medium hover:text-red">
+          {back && (
+            <a href={linkTo(back.page, page)} className={link}>
+              {tree.back}
+            </a>
+          )}
+          {sections.length > 1 &&
+            sections.map((id) => (
+              <a key={id} href={`#${id}`} className={link}>
                 {ui.nav[id]}
               </a>
             ))}{' '}
         </div>
         <a
-          href={linkTo(tree.data.page, tree.data.page, otherLanguage)}
+          href={linkTo(page, page, otherLanguage)}
           hrefLang={otherLanguage}
           lang={otherLanguage}
           className="flex-none border-l border-line px-4 py-3.5 text-[15px] font-medium hover:text-red min-[821px]:pr-[5vw]"
@@ -68,10 +81,10 @@ export function App() {
           {ui.otherLanguage}
         </a>
       </nav>
-      <Tree onPerson={setPerson} />
+      <Tree onPerson={openPerson} />
       <main>
         {has(Section.Stories) && <Stories onScan={setScan} />}
-        {tree.map && <FamilyMap map={tree.map} onPerson={setPerson} />}
+        {tree.map && <FamilyMap map={tree.map} onPerson={openPerson} />}
         {parts
           .filter(([section]) => has(section))
           .map(([section, part]) => (
@@ -81,11 +94,11 @@ export function App() {
             </Fragment>
           ))}
       </main>
-      <footer className="band pt-0! text-sm text-soft">
+      <footer className={`band text-sm text-soft ${sections.length > 1 ? 'pt-0!' : 'pt-6!'}`}>
         <p className="content">{tree.footer}</p>
       </footer>
 
-      {person && <PersonDialog id={person} onPerson={setPerson} onScan={setScan} onClose={() => setPerson(null)} />}
+      {person && <PersonDialog id={person} onPerson={openPerson} onScan={setScan} onClose={() => setPerson(null)} />}
       {scan !== null && <ScanDialog index={scan} onChange={setScan} onClose={() => setScan(null)} />}
     </>
   )

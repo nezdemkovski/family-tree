@@ -5,6 +5,7 @@ import { buds, flowers, patternPath } from '../lib/embroidery'
 import { MAP_CELL, MAP_COLS, MAP_ROWS, MapView, toCell } from '../lib/geo'
 import { useTree, type FamilyTree } from '../tree/tree'
 import { Side, type Place } from '../tree/types'
+import { PersonLink } from './PersonLink'
 import { Chips, Refs, SectionHead } from './ui'
 
 const WIDTH = MAP_COLS * MAP_CELL
@@ -231,14 +232,14 @@ function PlaceInfo({ place, onPerson }: { place: Place; onPerson: (id: string) =
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
           {place.people.map((id) => (
-            <button
+            <PersonLink
               key={id}
-              type="button"
-              onClick={() => onPerson(id)}
+              id={id}
+              onPerson={onPerson}
               className="min-h-11 rounded-[3px] border-[1.5px] border-line px-3.5 py-2 text-start text-[15px]"
             >
               {people[id].name}
-            </button>
+            </PersonLink>
           ))}
         </div>
       </div>

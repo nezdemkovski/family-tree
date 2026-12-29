@@ -6,6 +6,7 @@ export enum Family {
   Nezdemkovski = 'nezdemkovski',
   Serooki = 'serooki',
   Yakovlev = 'yakovlev',
+  Shipko = 'shipko',
 }
 
 /** The value is also the file name of a portrait in images/faces. */
@@ -43,6 +44,7 @@ export enum PersonId {
   Aleksandr = 'papa',
   NatalyaYakovleva = 'mama',
   Yuri = 'me',
+  EkaterinaShipko = 'ekaterina',
 }
 
 /** The number of a source on the page comes from the order in sources.ts. */

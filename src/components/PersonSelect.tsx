@@ -26,7 +26,7 @@ export function PersonSelect({ value, onPerson, except, placeholder, label, ...p
         .filter((id) => id !== except)
         .map((id) => (
           <option key={id} value={id}>
-            {people[id].name}, {lifeOf(id)}
+            {[people[id].name, lifeOf(id)].filter(Boolean).join(', ')}
           </option>
         ))}
     </Select>

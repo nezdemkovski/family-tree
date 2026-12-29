@@ -19,6 +19,8 @@ export type PersonData<I extends Ids = Ids> = {
   family: I['family']
   text: Both
   sources: I['source'][]
+  /** the page of their own tree, which opens in place of the card */
+  page?: Page
 }
 
 export enum ScanKind {
@@ -115,6 +117,8 @@ export type MapData<I extends Ids = Ids> = {
 /** Everything one page tells. Parts that are left out do not appear on it. */
 export type TreeData<I extends Ids = Ids> = {
   page: Page
+  /** the tree this one branched off from */
+  back?: { page: Page; label: Both }
   title: Both
   intro: Both
   footer: Both

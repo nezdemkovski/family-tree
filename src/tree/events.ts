@@ -2,12 +2,15 @@ import { byDate, dayLabel, lifeEvents, LifeEventKind, yearLabel, type LifeEvent 
 import { localize } from '../i18n'
 import type { FamilyEvent, TreeData } from './types'
 
-/** The timeline: events told in full, with births and deaths added from the people themselves. */
+/**
+ * The timeline: events told in full, with births and deaths added from the people themselves.
+ * Those who have a page of their own are left to it.
+ */
 export function eventsOf({ people, events = [] }: TreeData): FamilyEvent[] {
   const isTold = (id: string, { kind }: LifeEvent) =>
     events.some((e) => (kind === LifeEventKind.Birth ? e.birthOf : e.deathOf) === id)
   const added = Object.entries(people).flatMap(([id, person]) =>
-    lifeEvents(person)
+    (person.page === undefined ? lifeEvents(person) : [])
       .filter((e) => !isTold(id, e))
       .map(({ date, text }) => ({ date, text, family: person.family, people: [id] })),
   )

@@ -41,14 +41,13 @@ Built with React, TypeScript, Vite and Tailwind CSS 4.
 ## How the code is laid out
 
 - `packages/family-engine` computes kinship, certainty, places on the tree, dates and GEDCOM. It is a package of its own and cannot import anything from the site. [Its README](packages/family-engine/README.md) describes the functions.
-- `src/data` holds the facts.
-- `src/family` gives the facts to the engine and puts the answers into the language of the page.
-- `src/lib/embroidery.ts` turns places and branches into stitches.
+- `src/trees` holds the facts, a folder for each tree. A page loads only its own folder.
+- `src/tree` gives the facts to the engine, puts the answers into the language of the page and sews the tree.
 - `src/components` holds the page itself.
 
 ## Editing the content
 
-All content lives in `src/data`, apart from the markup. Every text is a pair, `{ ru: '…', en: '…' }`, and the build fails if one language is missing. The words of the interface are in `src/i18n/ui.ts`.
+Each tree has a folder in `src/trees` with its content, apart from the markup. Only `ids.ts`, `people.ts` and `index.ts` are required. The page leaves out the parts that have no content. Every text is a pair, `{ ru: '…', en: '…' }`, and the build fails if one language is missing. The words of the interface are in `src/i18n/ui.ts`.
 
 | File | What it holds |
 | --- | --- |
@@ -56,8 +55,8 @@ All content lives in `src/data`, apart from the markup. Every text is a pair, `{
 | `people.ts` | People, and who is whose parent (`unions`) |
 | `events.ts` | Events told in full; births and deaths come from `people.ts` |
 | `stories.ts` | Family stories |
-| `labels.ts` | Families with their names and colours, and the certainty labels |
-| `places.ts` | Places and routes on the map |
+| `index.ts` | The title of the page, the root, and the families with their names and colours |
+| `map.ts` | Places and routes on the map |
 | `scans.ts` | Photos and scans |
 | `evidence.ts` | Why each family link is believed, and how certain it is |
 | `notes.ts` | Questions, doubts and unsuccessful searches |
@@ -67,13 +66,13 @@ Everything is referred to through enums, such as `PersonId.Ivan` or `SourceId.Re
 
 Dates are written once, in [EDTF](https://www.loc.gov/standards/datetime/): `1912-05-08`, `1912-03`, `1870~` for about 1870, `1838/1842` for one of these years, `1821-02-06?` for probably. The labels in both languages, ages and the births and deaths on the timeline follow from them.
 
-Images are matched by file name:
+Images are matched by file name, inside the folder of the tree:
 
-- `src/assets/scans/` holds the images listed in `scans.ts`, named after the value in `ScanId`.
-- `src/assets/pages/` holds the whole archive page for a scan with the same name.
-- `src/assets/faces/` holds the small portraits on the tree, named after the value in `PersonId`.
+- `images/scans/` holds the images listed in `scans.ts`, named after the value in `ScanId`.
+- `images/pages/` holds the whole archive page for a scan with the same name.
+- `images/faces/` holds the small portraits on the tree, named after the value in `PersonId`.
 
-The embroidery is generated in `src/lib/embroidery.ts`. The sea, rivers and borders of the map are precomputed by `bun scripts/build-map.mjs`, which is only needed after changing the map edges in `src/lib/geo.ts`.
+The embroidery is generated in `src/tree/cloth.ts` and `src/lib/embroidery.ts`. The sea, rivers and borders of the map are precomputed by `bun scripts/build-map.mjs`, which is only needed after changing the map edges in `src/lib/geo.ts`.
 
 ### Adding people
 
@@ -82,7 +81,7 @@ The tree is computed. The only facts about kinship are in `unions` in `people.ts
 1. Add a name to `PersonId` in `ids.ts` and the person to `people`: name, dates, sex, family and a short text in both languages.
 2. Add them to a union: `{ parents: [PersonId.Ivan, PersonId.Pelageya], children: [PersonId.Rodion] }`. Leave `children` empty for a couple without children on the tree. A second marriage is a second union. Mark `divorced: true` when a couple parted, and list adopted children in `adopted` as well as in `children`.
 3. Say in `evidence.ts` why you believe the link, how certain it is and what the sources are. The flower on the tree, the card and the table of evidence all use it.
-4. For a new family, add it to `Family` in `ids.ts`, to `families` in `labels.ts`, and its colours to `src/index.css`.
+4. For a new family, add it to `Family` in `ids.ts`, and to `families` in `index.ts`. A new colour goes to `src/lib/colours.ts` and `src/index.css`.
 
 Everything else follows from that:
 
@@ -91,6 +90,16 @@ Everything else follows from that:
 - **Certainty** (`evidence.ts`): a chain is as reliable as its weakest link, so an ancestor behind a hypothesis is only a possible one.
 
 `bun test` checks the terms, that no two people or branches overlap, and that the facts make sense: nobody dies before being born, parents are older than their children, events fall within a lifetime, and every link has evidence.
+
+### Adding a tree
+
+A family that married in can have a tree of its own, so that the facts do not mix. `src/trees/shipko` is an example.
+
+1. Create a folder in `src/trees` with `ids.ts`, `people.ts`, `index.ts` and `main.ts`.
+2. Add its address to `Page` in `src/lib/pages.ts`.
+3. Add an `index.html` for each language, and list both in `vite.config.ts`.
+4. On the first tree, give the person `page: Page.…`. A click then opens the new page in place of the card.
+5. Add the tree to `tests/trees.ts`.
 
 ### GEDCOM
 

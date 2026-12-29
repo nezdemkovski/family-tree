@@ -1,10 +1,11 @@
-import { Certainty } from 'family-engine'
+import { Certainty, certaintyOf } from 'family-engine'
 import { useEffect, useRef, useState } from 'react'
 import { Section, ui } from '../i18n/ui'
 import { CELL, flowers, patternPath, ROW } from '../lib/embroidery'
 import { AnyFamily, familyFilters } from '../lib/filters'
 import { LayerKind } from '../tree/cloth'
 import { useTree } from '../tree/tree'
+import { PersonLink } from './PersonLink'
 import { PersonSelect } from './PersonSelect'
 import { Chips } from './ui'
 
@@ -15,7 +16,19 @@ const legend = [
 ]
 
 export function Tree({ onPerson }: { onPerson: (id: string) => void }) {
-  const { title, intro, families, people, personIds, cloth, isClosest, lifeOf, faceUrl } = useTree()
+  const {
+    title,
+    intro,
+    families,
+    people,
+    personIds,
+    cloth,
+    family: kin,
+    isClosest,
+    lifeOf,
+    linkOf,
+    faceUrl,
+  } = useTree()
   const [family, setFamily] = useState<string>(AnyFamily.All)
   const frame = useRef<HTMLDivElement>(null)
   const top = personIds.filter((id) => cloth.generationOf(id) === 0)
@@ -26,6 +39,14 @@ export function Tree({ onPerson }: { onPerson: (id: string) => void }) {
     const el = frame.current
     if (el) el.scrollLeft = Math.max(0, oldest * CELL - el.clientWidth / 2)
   }, [oldest])
+
+  const own = personIds.filter((id) => !linkOf(id))
+  const filters = familyFilters(
+    families,
+    own.map((id) => people[id]),
+  )
+  const hasFilters = Object.keys(filters).length > 2
+  const hasDoubts = own.some((id) => certaintyOf(kin.statusOf(id)) !== Certainty.Sure)
 
   const dim = (f: string) => (family !== AnyFamily.All && family !== f ? 'opacity-[.14]' : '')
 
@@ -38,34 +59,33 @@ export function Tree({ onPerson }: { onPerson: (id: string) => void }) {
         <h1 className="text-[clamp(34px,5vw,52px)]">{title}</h1>
         <div>
           <p className="max-w-[56ch]">{intro}</p>
-          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-soft">
-            {legend.map(({ pattern, label }) => (
-              <span key={label} className="flex items-center gap-[7px]">
-                <svg viewBox="0 0 63 63" aria-hidden="true" className="size-6 fill-none stroke-red stroke-[2.6]">
-                  <path d={patternPath(pattern)} />
-                </svg>
-                {label}
-              </span>
-            ))}
-          </div>
+          {hasDoubts && (
+            <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-soft">
+              {legend.map(({ pattern, label }) => (
+                <span key={label} className="flex items-center gap-[7px]">
+                  <svg viewBox="0 0 63 63" aria-hidden="true" className="size-6 fill-none stroke-red stroke-[2.6]">
+                    <path d={patternPath(pattern)} />
+                  </svg>
+                  {label}
+                </span>
+              ))}
+            </div>
+          )}
         </div>
       </header>
 
-      <div className="gutter flex flex-wrap items-center gap-3 pb-4">
-        <Chips
-          label={ui.tree.filter}
-          options={familyFilters(families, Object.values(people))}
-          value={family}
-          onChange={setFamily}
-        />
-        <PersonSelect
-          id="find"
-          label={ui.tree.find}
-          placeholder={ui.tree.find}
-          onPerson={onPerson}
-          className="max-w-full min-w-[260px]"
-        />
-      </div>
+      {own.length > 1 && (
+        <div className="gutter flex flex-wrap items-center gap-3 pb-4">
+          {hasFilters && <Chips label={ui.tree.filter} options={filters} value={family} onChange={setFamily} />}
+          <PersonSelect
+            id="find"
+            label={ui.tree.find}
+            placeholder={ui.tree.find}
+            onPerson={onPerson}
+            className="max-w-full min-w-[260px]"
+          />
+        </div>
+      )}
 
       <div
         ref={frame}
@@ -91,10 +111,10 @@ export function Tree({ onPerson }: { onPerson: (id: string) => void }) {
             const p = people[id]
             const face = faceUrl(id)
             return (
-              <button
+              <PersonLink
                 key={id}
-                type="button"
-                onClick={() => onPerson(id)}
+                id={id}
+                onPerson={onPerson}
                 style={{ left: (cloth.columnOf(id) + 0.5) * CELL, top: cloth.generationOf(id) * ROW * CELL }}
                 className={`group absolute -translate-x-1/2 rounded-md pt-[66px] text-center leading-[1.22] transition-opacity duration-250 ${isClosest(id) ? 'w-[160px] text-base' : `w-[104px] text-[13px] ${dim(p.family)}`}`}
               >
@@ -110,7 +130,7 @@ export function Tree({ onPerson }: { onPerson: (id: string) => void }) {
                   {isClosest(id) ? p.name : p.name.replaceAll(' ', '\n')}
                 </b>
                 <span className="block bg-linen text-soft">{lifeOf(id)}</span>
-              </button>
+              </PersonLink>
             )
           })}
         </div>

@@ -1,13 +1,14 @@
 import { useTree } from '../tree/tree'
+import { PersonLink } from './PersonLink'
 import { PersonMark } from './PersonMark'
 
 /** Someone else in the card: their mark from the tree, their name and one more line. */
 export function PersonRow({ id, note, onPerson }: { id: string; note?: string; onPerson: (id: string) => void }) {
   const { people, lifeOf } = useTree()
   return (
-    <button
-      type="button"
-      onClick={() => onPerson(id)}
+    <PersonLink
+      id={id}
+      onPerson={onPerson}
       className="group relative grid w-full grid-cols-[40px_1fr] items-center gap-x-3.5 py-2 text-start sm:grid-cols-[40px_1fr_auto]"
     >
       <PersonMark id={id} />
@@ -19,6 +20,6 @@ export function PersonRow({ id, note, onPerson }: { id: string; note?: string; o
         </span>
       </span>
       {note && <span className="max-w-[170px] text-end text-sm text-soft max-sm:hidden">{note}</span>}
-    </button>
+    </PersonLink>
   )
 }

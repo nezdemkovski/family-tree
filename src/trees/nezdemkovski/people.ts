@@ -1,4 +1,5 @@
 import { Sex, type Union } from 'family-engine'
+import { Page } from '../../lib/pages'
 import type { PersonData } from '../../tree/types'
 import { Family, PersonId, SourceId, type Ids } from './ids'
 
@@ -379,9 +380,20 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     },
     sources: [],
   },
+  // her family has a tree of its own in src/trees/shipko
+  [PersonId.EkaterinaShipko]: {
+    name: { ru: 'Екатерина Нездемковская (Шипко)', en: 'Ekaterina Nezdemkovski (née\u00a0Shipko)' },
+    life: {},
+    sex: Sex.Female,
+    family: Family.Shipko,
+    text: { ru: 'Жена Юрия, урождённая Шипко.', en: 'Wife of Yuri, born Shipko.' },
+    sources: [],
+    page: Page.Shipko,
+  },
 }
 
 export const unions: Union<PersonId>[] = [
+  { parents: [PersonId.Yuri, PersonId.EkaterinaShipko], children: [] },
   { parents: [PersonId.Aleksandr, PersonId.NatalyaYakovleva], children: [PersonId.Yuri] },
   { parents: [PersonId.Nikolai, PersonId.Valentina], children: [PersonId.Aleksandr] },
   { parents: [PersonId.AleksandrPavlovich, PersonId.Varvara], children: [PersonId.Nikolai] },
