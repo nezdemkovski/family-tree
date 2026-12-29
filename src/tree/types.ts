@@ -15,6 +15,8 @@ export type PersonData<I extends Ids = Ids> = {
   /** birth surname, when `name` has the husband's; empty when it is not known */
   born?: Both
   life: Life
+  /** their dates are left out on purpose, which is not the same as unknown */
+  mayBeLiving?: boolean
   sex: Sex
   family: I['family']
   text: Both

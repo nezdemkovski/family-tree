@@ -4,6 +4,7 @@ import { createTree } from '../src/tree/tree'
 import { nezdemkovski } from '../src/trees/nezdemkovski'
 import { PersonId } from '../src/trees/nezdemkovski/ids'
 import { shipko } from '../src/trees/shipko'
+import { PersonId as ShipkoId } from '../src/trees/shipko/ids'
 import { trees } from './trees'
 
 const year = (n: number) => Math.floor(n / 10000)
@@ -77,6 +78,15 @@ test('births and deaths reach the timeline once', () => {
   ])
   expect(events.filter((e) => e.year === '1802')).toHaveLength(1)
   expect(relations[0].title).toBe('Василий и Клавдия → Наталья Яковлева')
+})
+
+test('a link that rests on a patronymic makes the whole line behind it only likely', () => {
+  const { kinshipOf, root } = createTree(shipko)
+  const label = (id: ShipkoId) => kinshipOf(id, root)?.label
+  expect(label(ShipkoId.Leonid)).toBe('прадед')
+  expect(label(ShipkoId.Emelyan)).toBe('вероятно, прапрадед')
+  expect(label(ShipkoId.Agrippina)).toBe('возможно, прапрабабушка')
+  expect(label(ShipkoId.Nikolay1915)).toBe('вероятно, брат прабабушки')
 })
 
 test('families with pages of their own do not mix', () => {

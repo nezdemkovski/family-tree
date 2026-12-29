@@ -40,10 +40,9 @@ export function createTree(data: TreeData, images = noImages) {
 
   /** «1912–1958», «р. ок. 1870», «упомянут в 1895» */
   function lifeOf(id: string): string {
-    const { life, sex, page } = people[id]
+    const { life, sex, page, mayBeLiving } = people[id]
     if (page !== undefined) return ui.person.ownPage
-    // the root is alive: dates that are not given are not unknown
-    if (id === root && !Object.keys(life).length) return ''
+    if (mayBeLiving && !Object.keys(life).length) return ''
     return localize(lifeLabel(life, sex, id === root))
   }
   /** Where a person has a page of their own. */

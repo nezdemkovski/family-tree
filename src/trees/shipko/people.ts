@@ -1,15 +1,452 @@
 import { Sex, type Union } from 'family-engine'
 import { Page } from '../../lib/pages'
 import type { PersonData } from '../../tree/types'
-import { Family, PersonId, type Ids } from './ids'
+import { Family, PersonId, SourceId, type Ids } from './ids'
 
 export const people: Record<PersonId, PersonData<Ids>> = {
+  // Shipko
+  [PersonId.KonstantinShipka]: {
+    name: { ru: 'Константин Шипка', en: 'Konstantin Shipka' },
+    short: { ru: 'Константин Шипка', en: 'Konstantin Shipka' },
+    life: {},
+    sex: Sex.Male,
+    family: Family.Shipko,
+    text: {
+      ru: 'Из села Шведовка Кременчугского уезда Полтавской губернии. Известен по отчеству шести сыновей, которые к 1890-м годам жили на Керченском полуострове. Записи о нём самом предстоит найти.',
+      en: 'From the village of Shvedovka, Kremenchug district, Poltava province. Known from the patronymic of six sons, who were living on the Kerch Peninsula by the 1890s. A record of Konstantin himself has yet to be found.',
+    },
+    sources: [SourceId.Birth1897Georgy, SourceId.Birth1902Dmitry, SourceId.Birth1902Emelyan, SourceId.Birth1916Klavdia],
+  },
+  [PersonId.Nikolay]: {
+    name: { ru: 'Николай Константинович Шипка', en: 'Nikolay Konstantinovich Shipka' },
+    life: { mentioned: '1902/1916' },
+    sex: Sex.Male,
+    family: Family.Shipko,
+    text: {
+      ru: 'Крестьянин села Шведовка, жил в Крыму. В 1902 году у него и Лидии Ивановны родился Емельян. В записи 1916 года о рождении дочери Клавдии женой названа Анастасия Михайловна.',
+      en: 'A peasant of the village of Shvedovka who lived in Crimea. Emelyan was born to him and Lidia Ivanovna in 1902. The record of the birth of his daughter Klavdia in 1916 names Anastasia Mikhailovna as his wife.',
+    },
+    sources: [SourceId.Birth1902Emelyan, SourceId.Birth1916Klavdia, SourceId.IndexShipka],
+  },
+  [PersonId.Lidia]: {
+    name: { ru: 'Лидия Ивановна', en: 'Lidia Ivanovna' },
+    life: { mentioned: '1902' },
+    sex: Sex.Female,
+    family: Family.Shipko,
+    text: {
+      ru: 'Мать Емельяна. В метрической записи 1902 года названа Лидией Иоанновой. Девичья фамилия пока неизвестна.',
+      en: 'Mother of Emelyan. The parish record of 1902 calls her Lidia Ioannova. Her maiden name is not yet known.',
+    },
+    sources: [SourceId.Birth1902Emelyan],
+  },
+  [PersonId.Pyotr]: {
+    name: { ru: 'Пётр Константинович Шипка', en: 'Pyotr Konstantinovich Shipka' },
+    life: { mentioned: '1897/1902' },
+    sex: Sex.Male,
+    family: Family.Shipko,
+    text: {
+      ru: 'Крестьянин Келебердинской волости Кременчугского уезда. С женой Анной Лукьяновной крестил в Крыму Георгия, Марию, Феодору и Симеона.',
+      en: 'A peasant of Keleberda volost, Kremenchug district. He and his wife Anna Lukyanovna had Georgy, Maria, Feodora and Simeon baptised in Crimea.',
+    },
+    sources: [SourceId.Birth1897Georgy, SourceId.IndexShipka],
+  },
+  [PersonId.Fedot]: {
+    name: { ru: 'Федот Константинович Шипка', en: 'Fedot Konstantinovich Shipka' },
+    life: { mentioned: '1899/1904' },
+    sex: Sex.Male,
+    family: Family.Shipko,
+    text: {
+      ru: 'Отец Дмитрия, рождённого в 1902 году. По указателю метрик, у него были также Мария и Андрей.',
+      en: 'Father of Dmitry, born in 1902. According to the index of parish registers, he also had Maria and Andrey.',
+    },
+    sources: [SourceId.Birth1902Dmitry, SourceId.IndexShipka],
+  },
+  [PersonId.Fyodor]: {
+    name: { ru: 'Фёдор Константинович Шипка', en: 'Fyodor Konstantinovich Shipka' },
+    life: { mentioned: '1908/1917' },
+    sex: Sex.Male,
+    family: Family.Shipko,
+    text: {
+      ru: 'По указателю метрик, с женой Параскевой Евфимьевной крестил пятерых детей с 1908 по 1917 год.',
+      en: 'According to the index of parish registers, he and his wife Paraskeva Evfimyevna had five children baptised between 1908 and 1917.',
+    },
+    sources: [SourceId.IndexShipka],
+  },
+  [PersonId.Daniil]: {
+    name: { ru: 'Даниил Константинович Шипка', en: 'Daniil Konstantinovich Shipka' },
+    life: { mentioned: '1890/1905' },
+    sex: Sex.Male,
+    family: Family.Shipko,
+    text: {
+      ru: 'В 1902 году стал крёстным Дмитрия, сына Федота. По указателю метрик, крестил своих детей в Крыму уже в 1890 году.',
+      en: 'In 1902 he was godfather to Dmitry, son of Fedot. According to the index of parish registers, he was having his own children baptised in Crimea as early as 1890.',
+    },
+    sources: [SourceId.Birth1902Dmitry, SourceId.IndexShipka],
+  },
+  [PersonId.Vasily]: {
+    name: { ru: 'Василий Константинович Шипка', en: 'Vasily Konstantinovich Shipka' },
+    life: { mentioned: '1897/1905' },
+    sex: Sex.Male,
+    family: Family.Shipko,
+    text: {
+      ru: 'В 1897 году стал крёстным Георгия, сына Петра. В 1905 году крестил дочь Матрёну.',
+      en: 'In 1897 he was godfather to Georgy, son of Pyotr. In 1905 he had his daughter Matryona baptised.',
+    },
+    sources: [SourceId.Birth1897Georgy, SourceId.IndexShipka],
+  },
+  [PersonId.Emelyan]: {
+    name: { ru: 'Емельян Николаевич Шипко', en: 'Emelyan Nikolaevich Shipko' },
+    life: { birth: '1902-08-06' },
+    sex: Sex.Male,
+    family: Family.Shipko,
+    text: {
+      ru: 'До войны жил в деревне Коп-Кипчак на Керченском полуострове. Призван в июне 1941 года, служил телефонистом в артиллерии и дошёл до Берлина. Награждён двумя медалями «За отвагу» и медалью «За боевые заслуги». В военных документах записан как Шибко.',
+      en: 'Before the war he lived in the village of Kop-Kipchak on the Kerch Peninsula. Called up in June 1941, he served as a telephone operator in the artillery and reached Berlin. He was awarded two Medals “For Courage” and the Medal “For Battle Merit”. Military documents spell his surname Shibko.',
+    },
+    sources: [
+      SourceId.Birth1902Emelyan,
+      SourceId.Order1943,
+      SourceId.Award1944,
+      SourceId.Award1945,
+      SourceId.EmelyanRoadOfMemory,
+    ],
+  },
+  [PersonId.Georgy]: {
+    name: { ru: 'Георгий Петрович Шипко', en: 'Georgy Petrovich Shipko' },
+    life: { birth: '1897-01-20', missing: '1944-04' },
+    sex: Sex.Male,
+    family: Family.Shipko,
+    text: {
+      ru: 'Родился в деревне Карангит, жил в селе Ленинское. Призван в октябре 1941 года, пропал без вести в апреле 1944 года. Жена Домна Фёдоровна.',
+      en: 'Born in the village of Karangit, lived in the village of Leninskoye. Called up in October 1941 and went missing in April 1944. His wife was Domna Fyodorovna.',
+    },
+    sources: [SourceId.Birth1897Georgy, SourceId.GeorgyLosses, SourceId.CrimeaMemoryBook],
+  },
+  [PersonId.Dmitry]: {
+    name: { ru: 'Дмитрий Федотович Шипко', en: 'Dmitry Fedotovich Shipko' },
+    life: { birth: '1902-10-20', missing: '1944-07' },
+    sex: Sex.Male,
+    family: Family.Shipko,
+    text: {
+      ru: 'Родился в Карангите, жил в селе Ленинское. Пропал без вести в июле 1944 года.',
+      en: 'Born in Karangit, lived in the village of Leninskoye. Went missing in July 1944.',
+    },
+    sources: [SourceId.Birth1902Dmitry, SourceId.CrimeaMemoryBook],
+  },
+  [PersonId.FyodorFyodorovich]: {
+    name: { ru: 'Фёдор Фёдорович Шипко', en: 'Fyodor Fyodorovich Shipko' },
+    short: { ru: 'Фёдор Фёдорович', en: 'Fyodor Fyodorovich' },
+    life: { birth: '1912-07-01', missing: '1941-08' },
+    sex: Sex.Male,
+    family: Family.Shipko,
+    text: {
+      ru: 'Родился в деревне Каялы-Сарт. Лейтенант, пропал без вести в августе 1941 года.',
+      en: 'Born in the village of Kayaly-Sart. A lieutenant who went missing in August 1941.',
+    },
+    sources: [SourceId.IndexShipka, SourceId.CrimeaMemoryBook],
+  },
+  [PersonId.Leonid]: {
+    name: { ru: 'Леонид Емельянович Шипко', en: 'Leonid Emelyanovich Shipko' },
+    life: { death: '2006~' },
+    sex: Sex.Male,
+    family: Family.Shipko,
+    text: {
+      ru: 'По данным семьи, умер около 2006 года в Смоленской области. Документ с годом и местом его рождения предстоит найти.',
+      en: 'According to the family, he died around 2006 in Smolensk region. A document giving the year and place of his birth has yet to be found.',
+    },
+    sources: [SourceId.FamilyAccount],
+  },
+
+  // Shentyabin and Avdeev
+  [PersonId.AntonShentyapin]: {
+    name: { ru: 'Антон Шентяпин', en: 'Anton Shentyapin' },
+    life: {},
+    sex: Sex.Male,
+    family: Family.Shentyabin,
+    text: {
+      ru: 'В 1873 году его сын Ермолай записан мелитопольским 2-й гильдии купеческим сыном. Отсюда следует, что Антон был купцом в Мелитополе.',
+      en: 'In 1873 his son Ermolay was recorded as the son of a merchant of the 2nd guild of Melitopol. It follows that Anton was a merchant in Melitopol.',
+    },
+    sources: [SourceId.Birth1873Anna],
+  },
+  [PersonId.Ermolay]: {
+    name: { ru: 'Ермолай Антонович Шентябин', en: 'Ermolay Antonovich Shentyabin' },
+    life: { mentioned: '1873/1886' },
+    sex: Sex.Male,
+    family: Family.Shentyabin,
+    text: {
+      ru: 'В 1873 году записан купеческим сыном, в 1881 году мелитопольским мещанином. С женой Евфросинией крестил Анну, Константина, Георгия и Фёдора.',
+      en: 'Recorded in 1873 as a merchant’s son and in 1881 as a townsman of Melitopol. He and his wife Evfrosinia had Anna, Konstantin, Georgy and Fyodor baptised.',
+    },
+    sources: [SourceId.Birth1873Anna, SourceId.Birth1881Konstantin, SourceId.IndexShentyapin],
+  },
+  [PersonId.Evfrosinia]: {
+    name: { ru: 'Евфросиния Илларионовна', en: 'Evfrosinia Illarionovna' },
+    life: { mentioned: '1873/1886' },
+    sex: Sex.Female,
+    family: Family.Shentyabin,
+    text: {
+      ru: 'Жена Ермолая. Названа матерью в записях о рождении Анны и Константина. Девичья фамилия пока неизвестна.',
+      en: 'Wife of Ermolay. Named as the mother in the birth records of Anna and Konstantin. Her maiden name is not yet known.',
+    },
+    sources: [SourceId.Birth1873Anna, SourceId.Birth1881Konstantin],
+  },
+  [PersonId.PyotrAvdeev]: {
+    name: { ru: 'Пётр Иванович Авдеев', en: 'Pyotr Ivanovich Avdeev' },
+    life: { mentioned: '1890/1912' },
+    sex: Sex.Male,
+    family: Family.Shentyabin,
+    text: {
+      ru: 'Государственный крестьянин, жил в деревне Шейх-Эли Владиславовской волости. Его дочь Евфросиния стала крёстной внучки Марии в 1912 году.',
+      en: 'A state peasant who lived in the village of Sheikh-Eli, Vladislavovka volost. In 1912 his daughter Evfrosinia was godmother to his granddaughter Maria.',
+    },
+    sources: [SourceId.Birth1890Agrippina, SourceId.Birth1912Maria],
+  },
+  [PersonId.AnnaAvdeeva]: {
+    name: { ru: 'Анна Корнилиевна Авдеева', en: 'Anna Kornilievna Avdeeva' },
+    short: { ru: 'Анна Авдеева', en: 'Anna Avdeeva' },
+    life: { mentioned: '1890' },
+    sex: Sex.Female,
+    family: Family.Shentyabin,
+    text: {
+      ru: 'Мать Агриппины, названа в записи о её рождении. Девичья фамилия пока неизвестна.',
+      en: 'Mother of Agrippina, named in the record of her birth. Her maiden name is not yet known.',
+    },
+    sources: [SourceId.Birth1890Agrippina],
+  },
+  [PersonId.Konstantin]: {
+    name: { ru: 'Константин Ермолаевич Шентябин', en: 'Konstantin Ermolaevich Shentyabin' },
+    short: { ru: 'Константин Шентябин', en: 'Konstantin Shentyabin' },
+    life: { birth: '1881-09-19' },
+    sex: Sex.Male,
+    family: Family.Shentyabin,
+    text: {
+      ru: 'Мелитопольский мещанин. В 1909 году женился на Агриппине Авдеевой. Крёстные двоих их детей жили в Семи Колодезях, нынешнем Ленино.',
+      en: 'A townsman of Melitopol. In 1909 he married Agrippina Avdeeva. The godparents of two of their children lived in Sem Kolodezei, now Lenino.',
+    },
+    sources: [
+      SourceId.Birth1881Konstantin,
+      SourceId.Marriage1909,
+      SourceId.Birth1909Ekaterina,
+      SourceId.Birth1913Aleksandr,
+      SourceId.Birth1915Nikolay,
+    ],
+  },
+  [PersonId.Agrippina]: {
+    name: { ru: 'Агриппина Петровна Шентябина (Авдеева)', en: 'Agrippina Petrovna Shentyabina (née\u00a0Avdeeva)' },
+    life: { birth: '1890-06-15' },
+    sex: Sex.Female,
+    family: Family.Shentyabin,
+    text: {
+      ru: 'Крестьянка деревни Шейх-Эли. Обвенчалась с Константином 18 января 1909 года, в 18 лет. С 1909 по 1915 год у них родились пятеро детей.',
+      en: 'A peasant of the village of Sheikh-Eli. She married Konstantin on 18 January 1909, aged 18. Five children were born to them between 1909 and 1915.',
+    },
+    sources: [SourceId.Birth1890Agrippina, SourceId.Marriage1909],
+  },
+  [PersonId.AnnaErmolaevna]: {
+    name: { ru: 'Анна Ермолаевна Шентяпина', en: 'Anna Ermolaevna Shentyapina' },
+    short: { ru: 'Анна Ермолаевна', en: 'Anna Ermolaevna' },
+    life: { birth: '1873-01-21' },
+    sex: Sex.Female,
+    family: Family.Shentyabin,
+    text: {
+      ru: 'Запись о её рождении самая ранняя из прочитанных о семье: в ней Ермолай назван купеческим сыном.',
+      en: 'The record of her birth is the earliest one read so far about the family. It calls Ermolay a merchant’s son.',
+    },
+    sources: [SourceId.Birth1873Anna],
+  },
+  [PersonId.GeorgyErmolaevich]: {
+    name: { ru: 'Георгий Ермолаевич Шиндяпин', en: 'Georgy Ermolaevich Shindyapin' },
+    life: { birth: '1884~' },
+    sex: Sex.Male,
+    family: Family.Shentyabin,
+    text: {
+      ru: 'По указателю метрик, 23 октября 1911 года женился на Домнике Лукьяновне Гончаровой.',
+      en: 'According to the index of parish registers, he married Domnika Lukyanovna Goncharova on 23 October 1911.',
+    },
+    sources: [SourceId.IndexShentyapin],
+  },
+  [PersonId.FyodorErmolaevich]: {
+    name: { ru: 'Фёдор Ермолаевич Шентяпин', en: 'Fyodor Ermolaevich Shentyapin' },
+    short: { ru: 'Фёдор Ермолаевич', en: 'Fyodor Ermolaevich' },
+    life: { birth: '1886-05-21' },
+    sex: Sex.Male,
+    family: Family.Shentyabin,
+    text: {
+      ru: 'По указателю метрик, 31 января 1911 года женился на Матроне Кучирявенко. В том же году стал крёстным Надежды, дочери Константина.',
+      en: 'According to the index of parish registers, he married Matrona Kuchiryavenko on 31 January 1911. In the same year he was godfather to Nadezhda, daughter of Konstantin.',
+    },
+    sources: [SourceId.IndexShentyapin, SourceId.Birth1911Nadezhda],
+  },
+  [PersonId.Tamara]: {
+    name: { ru: 'Тамара Константиновна Шипко (Шентябина)', en: 'Tamara Konstantinovna Shipko (née\u00a0Shentyabina)' },
+    life: { death: '1994' },
+    sex: Sex.Female,
+    family: Family.Shentyabin,
+    text: {
+      ru: 'По данным семьи, умерла в 1994 году. Её девичью фамилию в семье произносят и как Шинтябина. Год и место рождения предстоит найти.',
+      en: 'According to the family, she died in 1994. The family also pronounces her maiden name Shintyabina. The year and place of her birth have yet to be found.',
+    },
+    sources: [SourceId.FamilyAccount],
+  },
+  [PersonId.Ekaterina1909]: {
+    name: { ru: 'Екатерина Константиновна Шентябина', en: 'Ekaterina Konstantinovna Shentyabina' },
+    life: { birth: '1909-11-29' },
+    sex: Sex.Female,
+    family: Family.Shentyabin,
+    text: {
+      ru: 'Старшая дочь Константина и Агриппины. Крёстным был Фридрих Рапп из Семи Колодезей.',
+      en: 'The eldest daughter of Konstantin and Agrippina. Her godfather was Friedrich Rapp of Sem Kolodezei.',
+    },
+    sources: [SourceId.Birth1909Ekaterina],
+  },
+  [PersonId.Nadezhda]: {
+    name: { ru: 'Надежда Константиновна Шентябина', en: 'Nadezhda Konstantinovna Shentyabina' },
+    life: { birth: '1911-02-04' },
+    sex: Sex.Female,
+    family: Family.Shentyabin,
+    text: {
+      ru: 'Дочь Константина и Агриппины. Крёстным был брат отца, Фёдор Ермолаевич.',
+      en: 'Daughter of Konstantin and Agrippina. Her godfather was her father’s brother, Fyodor Ermolaevich.',
+    },
+    sources: [SourceId.Birth1911Nadezhda],
+  },
+  [PersonId.Maria1912]: {
+    name: { ru: 'Мария Константиновна Шентябина', en: 'Maria Konstantinovna Shentyabina' },
+    life: { birth: '1912-08-03' },
+    sex: Sex.Female,
+    family: Family.Shentyabin,
+    text: {
+      ru: 'Дочь Константина и Агриппины. Крёстной была сестра матери, Евфросиния Авдеева.',
+      en: 'Daughter of Konstantin and Agrippina. Her godmother was her mother’s sister, Evfrosinia Avdeeva.',
+    },
+    sources: [SourceId.Birth1912Maria],
+  },
+  [PersonId.Aleksandr]: {
+    name: { ru: 'Александр Константинович Шентябин', en: 'Aleksandr Konstantinovich Shentyabin' },
+    life: { birth: '1913-12-12' },
+    sex: Sex.Male,
+    family: Family.Shentyabin,
+    text: {
+      ru: 'Сын Константина и Агриппины. В Книге Памяти Крыма есть Александр Константинович Шентябин, 1914 года рождения, из Семи Колодезей, пропавший без вести. Вероятно, это он.',
+      en: 'Son of Konstantin and Agrippina. The Crimean Book of Memory lists Aleksandr Konstantinovich Shentyabin, born in 1914 in Sem Kolodezei, as missing in action. This is probably him.',
+    },
+    sources: [SourceId.Birth1913Aleksandr, SourceId.CrimeaMemoryBook],
+  },
+  [PersonId.Nikolay1915]: {
+    name: { ru: 'Николай Константинович Шентябин', en: 'Nikolay Konstantinovich Shentyabin' },
+    life: { birth: '1915-12-06' },
+    sex: Sex.Male,
+    family: Family.Shentyabin,
+    text: {
+      ru: 'Сын Константина и Агриппины. По рассказам семьи, у Тамары был брат Николай.',
+      en: 'Son of Konstantin and Agrippina. According to family accounts, Tamara had a brother named Nikolay.',
+    },
+    sources: [SourceId.Birth1915Nikolay, SourceId.FamilyAccount],
+  },
+
+  // Todorov
+  [PersonId.Egor]: {
+    name: { ru: 'Егор Тодоров', en: 'Egor Todorov' },
+    life: {},
+    sex: Sex.Male,
+    family: Family.Todorov,
+    text: {
+      ru: 'По данным семьи, болгарин, который в военное время оказался в Горловке. По-болгарски его, вероятно, звали Георги.',
+      en: 'According to the family, a Bulgarian who found himself in Gorlovka during the war. His Bulgarian name was probably Georgi.',
+    },
+    sources: [SourceId.FamilyAccount],
+  },
+
+  // Lebedev and Zhivzhir
+  [PersonId.Efrem]: {
+    name: { ru: 'Ефрем Живжир', en: 'Efrem Zhivzhir' },
+    life: {},
+    sex: Sex.Male,
+    family: Family.Lebedev,
+    text: {
+      ru: 'Известен по отчеству и девичьей фамилии дочери. Большинство Живжиров в метриках происходят из села Бересняги под Каневом.',
+      en: 'Known from his daughter’s patronymic and maiden name. Most of the Zhivzhirs in parish registers come from the village of Beresnyagi near Kanev.',
+    },
+    sources: [SourceId.FamilyAccount, SourceId.IndexZhivzhir],
+  },
+  [PersonId.Maria]: {
+    name: { ru: 'Мария Ефремовна Лебедева (Живжир)', en: 'Maria Efremovna Lebedeva (née\u00a0Zhivzhir)' },
+    life: { birth: '1925' },
+    sex: Sex.Female,
+    family: Family.Lebedev,
+    text: {
+      ru: 'По данным семьи, родом из Гулькевичей или Кропоткина на Кубани.',
+      en: 'According to the family, she came from Gulkevichi or Kropotkin in the Kuban region.',
+    },
+    sources: [SourceId.FamilyAccount],
+  },
+
+  // grandparents and parents
+  [PersonId.Anatoly]: {
+    name: { ru: 'Анатолий Леонидович Шипко', en: 'Anatoly Leonidovich Shipko' },
+    life: {},
+    mayBeLiving: true,
+    sex: Sex.Male,
+    family: Family.Shipko,
+    text: { ru: 'Сын Леонида и Тамары.', en: 'Son of Leonid and Tamara.' },
+    sources: [SourceId.FamilyAccount],
+  },
+  [PersonId.Alla]: {
+    name: { ru: 'Алла Егоровна Шипко (Тодорова)', en: 'Alla Egorovna Shipko (née\u00a0Todorova)' },
+    life: {},
+    mayBeLiving: true,
+    sex: Sex.Female,
+    family: Family.Todorov,
+    text: { ru: 'Дочь Егора Тодорова.', en: 'Daughter of Egor Todorov.' },
+    sources: [SourceId.FamilyAccount],
+  },
+  [PersonId.FyodorZaryankin]: {
+    name: { ru: 'Фёдор Зарянкин', en: 'Fyodor Zaryankin' },
+    short: { ru: 'Фёдор Зарянкин', en: 'Fyodor Zaryankin' },
+    life: {},
+    sex: Sex.Male,
+    family: Family.Zaryankin,
+    text: {
+      ru: 'По данным семьи, похоронен в деревне Бель, там же похоронен его отец. В документах Зарянкины часто встречаются в Бели Дубровенского района Витебской области.',
+      en: 'According to the family, he is buried in the village of Bel, where his father is buried too. In documents the Zaryankins often appear in Bel, Dubrovno district, Vitebsk region.',
+    },
+    sources: [SourceId.FamilyAccount, SourceId.ArsenLosses, SourceId.BelRadzima],
+  },
+  [PersonId.Elena]: {
+    name: { ru: 'Елена Лебедева', en: 'Elena Lebedeva' },
+    life: {},
+    mayBeLiving: true,
+    sex: Sex.Female,
+    family: Family.Lebedev,
+    text: { ru: 'Дочь Марии Ефремовны.', en: 'Daughter of Maria Efremovna.' },
+    sources: [SourceId.FamilyAccount],
+  },
+  [PersonId.Andrey]: {
+    name: { ru: 'Андрей Анатольевич Шипко', en: 'Andrey Anatolyevich Shipko' },
+    life: {},
+    mayBeLiving: true,
+    sex: Sex.Male,
+    family: Family.Shipko,
+    text: { ru: 'Сын Анатолия и Аллы.', en: 'Son of Anatoly and Alla.' },
+    sources: [SourceId.FamilyAccount],
+  },
+  [PersonId.Natalya]: {
+    name: { ru: 'Наталья Фёдоровна Шипко (Зарянкина)', en: 'Natalya Fyodorovna Shipko (née\u00a0Zaryankina)' },
+    life: {},
+    mayBeLiving: true,
+    sex: Sex.Female,
+    family: Family.Zaryankin,
+    text: { ru: 'Дочь Фёдора и Елены.', en: 'Daughter of Fyodor and Elena.' },
+    sources: [SourceId.FamilyAccount],
+  },
   [PersonId.Ekaterina]: {
     name: { ru: 'Екатерина Нездемковская (Шипко)', en: 'Ekaterina Nezdemkovski (née\u00a0Shipko)' },
     life: {},
+    mayBeLiving: true,
     sex: Sex.Female,
     family: Family.Shipko,
-    text: { ru: 'Урождённая Шипко.', en: 'Born Shipko.' },
+    text: { ru: 'Дочь Андрея и Натальи.', en: 'Daughter of Andrey and Natalya.' },
     sources: [],
   },
   [PersonId.Yuri]: {
@@ -23,4 +460,39 @@ export const people: Record<PersonId, PersonData<Ids>> = {
   },
 }
 
-export const unions: Union<PersonId>[] = [{ parents: [PersonId.Ekaterina, PersonId.Yuri], children: [] }]
+export const unions: Union<PersonId>[] = [
+  { parents: [PersonId.Ekaterina, PersonId.Yuri], children: [] },
+  { parents: [PersonId.Andrey, PersonId.Natalya], children: [PersonId.Ekaterina] },
+  { parents: [PersonId.Anatoly, PersonId.Alla], children: [PersonId.Andrey] },
+  { parents: [PersonId.FyodorZaryankin, PersonId.Elena], children: [PersonId.Natalya] },
+  { parents: [PersonId.Leonid, PersonId.Tamara], children: [PersonId.Anatoly] },
+  { parents: [PersonId.Egor], children: [PersonId.Alla] },
+  { parents: [PersonId.Maria], children: [PersonId.Elena] },
+  { parents: [PersonId.Efrem], children: [PersonId.Maria] },
+  { parents: [PersonId.Nikolay, PersonId.Lidia], children: [PersonId.Emelyan] },
+  { parents: [PersonId.Emelyan], children: [PersonId.Leonid] },
+  {
+    parents: [PersonId.KonstantinShipka],
+    children: [PersonId.Nikolay, PersonId.Pyotr, PersonId.Fedot, PersonId.Fyodor, PersonId.Daniil, PersonId.Vasily],
+  },
+  { parents: [PersonId.Pyotr], children: [PersonId.Georgy] },
+  { parents: [PersonId.Fedot], children: [PersonId.Dmitry] },
+  { parents: [PersonId.Fyodor], children: [PersonId.FyodorFyodorovich] },
+  {
+    parents: [PersonId.Konstantin, PersonId.Agrippina],
+    children: [
+      PersonId.Tamara,
+      PersonId.Ekaterina1909,
+      PersonId.Nadezhda,
+      PersonId.Maria1912,
+      PersonId.Aleksandr,
+      PersonId.Nikolay1915,
+    ],
+  },
+  {
+    parents: [PersonId.Ermolay, PersonId.Evfrosinia],
+    children: [PersonId.Konstantin, PersonId.AnnaErmolaevna, PersonId.GeorgyErmolaevich, PersonId.FyodorErmolaevich],
+  },
+  { parents: [PersonId.AntonShentyapin], children: [PersonId.Ermolay] },
+  { parents: [PersonId.PyotrAvdeev, PersonId.AnnaAvdeeva], children: [PersonId.Agrippina] },
+]

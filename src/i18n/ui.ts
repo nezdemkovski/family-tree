@@ -62,9 +62,14 @@ export const ui = localize({
   scans: {
     title: { ru: 'Фотографии и документы', en: 'Photographs and Documents' },
     intro: {
-      ru: 'Нажмите на изображение, чтобы открыть его, и ещё раз, чтобы увеличить. Для многих записей доступна вся страница книги. Листать можно стрелками.',
-      en: 'Select an image to open it, and again to enlarge it. For many entries the whole page of the register is available. Use the arrow keys to move between images.',
+      ru: 'Нажмите на изображение, чтобы открыть его, и ещё раз, чтобы увеличить.',
+      en: 'Select an image to open it, and again to enlarge it.',
     },
+    pages: {
+      ru: 'Для многих записей доступна вся страница книги.',
+      en: 'For many entries the whole page of the register is available.',
+    },
+    arrows: { ru: 'Листать можно стрелками.', en: 'Use the arrow keys to move between images.' },
     filter: { ru: 'Документы семьи', en: 'Documents of the family' },
     dialog: { ru: 'Скан документа', en: 'Document scan' },
     previous: { ru: 'Назад', en: 'Previous' },

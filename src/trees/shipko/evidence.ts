@@ -1,0 +1,350 @@
+import { ClaimKind, Status } from 'family-engine'
+import type { EvidenceData } from '../../tree/types'
+import { PersonId, SourceId, type Ids } from './ids'
+
+// Why we believe that two people are related. An entry without a kind is about something else.
+export const evidence: EvidenceData<Ids>[] = [
+  {
+    kind: ClaimKind.Parents,
+    parents: [PersonId.Anatoly, PersonId.Alla],
+    child: PersonId.Andrey,
+    reason: {
+      ru: 'По рассказу семьи, отчество Андрея согласуется.',
+      en: 'From the family account. Andrey’s patronymic agrees with it.',
+    },
+    status: Status.Family,
+    sources: [SourceId.FamilyAccount],
+  },
+  {
+    kind: ClaimKind.Parents,
+    parents: [PersonId.FyodorZaryankin, PersonId.Elena],
+    child: PersonId.Natalya,
+    reason: {
+      ru: 'По рассказу семьи, отчество Натальи согласуется.',
+      en: 'From the family account. Natalya’s patronymic agrees with it.',
+    },
+    status: Status.Family,
+    sources: [SourceId.FamilyAccount],
+  },
+  {
+    kind: ClaimKind.Parents,
+    parents: [PersonId.Leonid, PersonId.Tamara],
+    child: PersonId.Anatoly,
+    reason: {
+      ru: 'По рассказу семьи, отчество Анатолия согласуется.',
+      en: 'From the family account. Anatoly’s patronymic agrees with it.',
+    },
+    status: Status.Family,
+    sources: [SourceId.FamilyAccount],
+  },
+  {
+    kind: ClaimKind.Parents,
+    parents: [PersonId.Egor],
+    child: PersonId.Alla,
+    reason: {
+      ru: 'По рассказу семьи. Имя отца взято из отчества Аллы.',
+      en: 'From the family account. The father’s first name is taken from Alla’s patronymic.',
+    },
+    status: Status.Family,
+    sources: [SourceId.FamilyAccount],
+  },
+  {
+    kind: ClaimKind.Parents,
+    parents: [PersonId.Maria],
+    child: PersonId.Elena,
+    reason: { ru: 'По рассказу семьи.', en: 'From the family account.' },
+    status: Status.Family,
+    sources: [SourceId.FamilyAccount],
+  },
+  {
+    kind: ClaimKind.Parents,
+    parents: [PersonId.Efrem],
+    child: PersonId.Maria,
+    reason: {
+      ru: 'Семья назвала отчество и девичью фамилию Марии.',
+      en: 'The family gave Maria’s patronymic and maiden name.',
+    },
+    status: Status.Family,
+    sources: [SourceId.FamilyAccount],
+  },
+  {
+    kind: ClaimKind.Parents,
+    parents: [PersonId.Emelyan],
+    child: PersonId.Leonid,
+    reason: {
+      ru: 'Семья подтвердила отчество Емельянович. Другого Емельяна Шипко в районе не найдено, возраст подходит. Запись, где названы оба, предстоит найти.',
+      en: 'The family confirmed the patronymic Emelyanovich. No other Emelyan Shipko has been found in the district, and his age fits. A record that names both has yet to be found.',
+    },
+    status: Status.Likely,
+    sources: [SourceId.FamilyAccount, SourceId.Birth1902Emelyan, SourceId.EmelyanRoadOfMemory],
+  },
+  {
+    kind: ClaimKind.Parents,
+    parents: [PersonId.Nikolay, PersonId.Lidia],
+    child: PersonId.Emelyan,
+    reason: {
+      ru: 'Оба родителя названы в метрической записи 1902 года. В военных документах совпадают имя, отчество, год рождения и район.',
+      en: 'Both parents are named in the parish record of 1902. Military documents agree on the first name, patronymic, year of birth and district.',
+    },
+    status: Status.Confirmed,
+    sources: [SourceId.Birth1902Emelyan, SourceId.Award1945, SourceId.EmelyanRoadOfMemory],
+  },
+  {
+    kind: ClaimKind.Parents,
+    parents: [PersonId.KonstantinShipka],
+    child: PersonId.Nikolay,
+    reason: {
+      ru: 'Отчество «Константинов» стоит в записях 1902 и 1916 годов.',
+      en: 'The records of 1902 and 1916 both give the patronymic Konstantinov.',
+    },
+    status: Status.Confirmed,
+    sources: [SourceId.Birth1902Emelyan, SourceId.Birth1916Klavdia],
+  },
+  {
+    kind: ClaimKind.Parents,
+    parents: [PersonId.KonstantinShipka],
+    child: PersonId.Pyotr,
+    reason: {
+      ru: 'В записи 1897 года Пётр Константинов Шипка назван крестьянином той же Келебердинской волости. Братья крестили детей друг у друга.',
+      en: 'The record of 1897 calls Pyotr Konstantinov Shipka a peasant of the same Keleberda volost. The brothers were godfathers to one another’s children.',
+    },
+    status: Status.Confirmed,
+    sources: [SourceId.Birth1897Georgy, SourceId.Birth1902Emelyan],
+  },
+  {
+    kind: ClaimKind.Parents,
+    parents: [PersonId.KonstantinShipka],
+    child: PersonId.Fedot,
+    reason: {
+      ru: 'В записи 1902 года указана та же Келебердинская волость. Крёстным его сына был Даниил Константинов Шипка.',
+      en: 'The record of 1902 gives the same Keleberda volost. The godfather of his son was Daniil Konstantinov Shipka.',
+    },
+    status: Status.Confirmed,
+    sources: [SourceId.Birth1902Dmitry],
+  },
+  {
+    kind: ClaimKind.Parents,
+    parents: [PersonId.KonstantinShipka],
+    child: PersonId.Fyodor,
+    reason: {
+      ru: 'Отчество и фамилия стоят в указателе метрик. Сами записи предстоит прочитать.',
+      en: 'The patronymic and surname are given in the index of parish registers. The records themselves have yet to be read.',
+    },
+    status: Status.Document,
+    sources: [SourceId.IndexShipka],
+  },
+  {
+    kind: ClaimKind.Parents,
+    parents: [PersonId.KonstantinShipka],
+    child: PersonId.Daniil,
+    reason: {
+      ru: 'Назван Даниилом Константиновым Шипкой в записи 1902 года, где он крёстный у сына Федота.',
+      en: 'Named as Daniil Konstantinov Shipka in the record of 1902, where he is godfather to Fedot’s son.',
+    },
+    status: Status.Document,
+    sources: [SourceId.Birth1902Dmitry, SourceId.IndexShipka],
+  },
+  {
+    kind: ClaimKind.Parents,
+    parents: [PersonId.KonstantinShipka],
+    child: PersonId.Vasily,
+    reason: {
+      ru: 'Назван Василием Константиновым Шипкой в записи 1897 года, где он крёстный у сына Петра.',
+      en: 'Named as Vasily Konstantinov Shipka in the record of 1897, where he is godfather to Pyotr’s son.',
+    },
+    status: Status.Document,
+    sources: [SourceId.Birth1897Georgy, SourceId.IndexShipka],
+  },
+  {
+    kind: ClaimKind.Parents,
+    parents: [PersonId.Pyotr],
+    child: PersonId.Georgy,
+    reason: {
+      ru: 'Имя, отчество, год и местность совпадают в метрике и в списке военкомата.',
+      en: 'The first name, patronymic, year and area agree in the parish record and in the military office list.',
+    },
+    status: Status.Confirmed,
+    sources: [SourceId.Birth1897Georgy, SourceId.GeorgyLosses],
+  },
+  {
+    kind: ClaimKind.Parents,
+    parents: [PersonId.Fedot],
+    child: PersonId.Dmitry,
+    reason: {
+      ru: 'Имя, редкое отчество и год совпадают в метрике и в Книге Памяти.',
+      en: 'The first name, the rare patronymic and the year agree in the parish record and in the Book of Memory.',
+    },
+    status: Status.Confirmed,
+    sources: [SourceId.Birth1902Dmitry, SourceId.CrimeaMemoryBook],
+  },
+  {
+    kind: ClaimKind.Parents,
+    parents: [PersonId.Fyodor],
+    child: PersonId.FyodorFyodorovich,
+    reason: {
+      ru: 'Имя, отчество и год совпадают в указателе метрик и в Книге Памяти.',
+      en: 'The first name, patronymic and year agree in the index of parish registers and in the Book of Memory.',
+    },
+    status: Status.Confirmed,
+    sources: [SourceId.IndexShipka, SourceId.CrimeaMemoryBook],
+  },
+  {
+    kind: ClaimKind.Parents,
+    parents: [PersonId.Konstantin],
+    child: PersonId.Tamara,
+    reason: {
+      ru: 'Семья назвала отчество Константиновна и помнит брата Николая. В метриках того же района есть Константин с сыном Николаем. Запись, где названы Тамара и Константин, предстоит найти.',
+      en: 'The family gave the patronymic Konstantinovna and remembers a brother, Nikolay. Parish registers of the same district have a Konstantin with a son named Nikolay. A record that names both Tamara and Konstantin has yet to be found.',
+    },
+    status: Status.Likely,
+    sources: [SourceId.FamilyAccount, SourceId.Birth1915Nikolay],
+  },
+  {
+    kind: ClaimKind.Parents,
+    parents: [PersonId.Agrippina],
+    child: PersonId.Tamara,
+    reason: {
+      ru: 'Она была женой Константина, и по возрасту подходит. Имени матери Тамары семья не называла.',
+      en: 'She was the wife of Konstantin, and her age fits. The family has not given the name of Tamara’s mother.',
+    },
+    status: Status.Hypothesis,
+    sources: [SourceId.Marriage1909, SourceId.Birth1890Agrippina],
+  },
+  {
+    kind: ClaimKind.Couple,
+    couple: [PersonId.Konstantin, PersonId.Agrippina],
+    reason: { ru: 'Запись о браке 18 января 1909 года.', en: 'The marriage record of 18 January 1909.' },
+    status: Status.Document,
+    sources: [SourceId.Marriage1909],
+  },
+  {
+    kind: ClaimKind.Parents,
+    parents: [PersonId.Konstantin, PersonId.Agrippina],
+    child: PersonId.Ekaterina1909,
+    reason: {
+      ru: 'Оба родителя названы в записи о рождении 1909 года.',
+      en: 'Both parents are named in the birth record of 1909.',
+    },
+    status: Status.Document,
+    sources: [SourceId.Birth1909Ekaterina],
+  },
+  {
+    kind: ClaimKind.Parents,
+    parents: [PersonId.Konstantin, PersonId.Agrippina],
+    child: PersonId.Nadezhda,
+    reason: {
+      ru: 'Оба родителя названы в записи о рождении 1911 года.',
+      en: 'Both parents are named in the birth record of 1911.',
+    },
+    status: Status.Document,
+    sources: [SourceId.Birth1911Nadezhda],
+  },
+  {
+    kind: ClaimKind.Parents,
+    parents: [PersonId.Konstantin, PersonId.Agrippina],
+    child: PersonId.Maria1912,
+    reason: {
+      ru: 'Оба родителя названы в записи о рождении 1912 года.',
+      en: 'Both parents are named in the birth record of 1912.',
+    },
+    status: Status.Document,
+    sources: [SourceId.Birth1912Maria],
+  },
+  {
+    kind: ClaimKind.Parents,
+    parents: [PersonId.Konstantin, PersonId.Agrippina],
+    child: PersonId.Aleksandr,
+    reason: {
+      ru: 'Оба родителя названы в записи о рождении 1913 года.',
+      en: 'Both parents are named in the birth record of 1913.',
+    },
+    status: Status.Document,
+    sources: [SourceId.Birth1913Aleksandr],
+  },
+  {
+    kind: ClaimKind.Parents,
+    parents: [PersonId.Konstantin, PersonId.Agrippina],
+    child: PersonId.Nikolay1915,
+    reason: {
+      ru: 'Оба родителя названы в записи о рождении 1915 года.',
+      en: 'Both parents are named in the birth record of 1915.',
+    },
+    status: Status.Document,
+    sources: [SourceId.Birth1915Nikolay],
+  },
+  {
+    kind: ClaimKind.Parents,
+    parents: [PersonId.Ermolay, PersonId.Evfrosinia],
+    child: PersonId.Konstantin,
+    reason: {
+      ru: 'Родители названы в записи о рождении 1881 года. Отчество, сословие и возраст совпадают с записью о браке 1909 года.',
+      en: 'The parents are named in the birth record of 1881. The patronymic, estate and age agree with the marriage record of 1909.',
+    },
+    status: Status.Confirmed,
+    sources: [SourceId.Birth1881Konstantin, SourceId.Marriage1909],
+  },
+  {
+    kind: ClaimKind.Parents,
+    parents: [PersonId.Ermolay, PersonId.Evfrosinia],
+    child: PersonId.AnnaErmolaevna,
+    reason: {
+      ru: 'Оба родителя названы в записи о рождении 1873 года.',
+      en: 'Both parents are named in the birth record of 1873.',
+    },
+    status: Status.Document,
+    sources: [SourceId.Birth1873Anna],
+  },
+  {
+    kind: ClaimKind.Parents,
+    parents: [PersonId.Ermolay, PersonId.Evfrosinia],
+    child: PersonId.FyodorErmolaevich,
+    reason: {
+      ru: 'Указатель метрик, 1886 год. В 1911 году он крёстный у дочери Константина. Скан 1886 года предстоит прочитать.',
+      en: 'Index of parish registers, 1886. In 1911 he was godfather to Konstantin’s daughter. The scan of 1886 has yet to be read.',
+    },
+    status: Status.Document,
+    sources: [SourceId.IndexShentyapin, SourceId.Birth1911Nadezhda],
+  },
+  {
+    kind: ClaimKind.Parents,
+    parents: [PersonId.Ermolay, PersonId.Evfrosinia],
+    child: PersonId.GeorgyErmolaevich,
+    reason: {
+      ru: 'Отчество и редкая фамилия в записи о браке 1911 года, по указателю метрик. Скан предстоит прочитать.',
+      en: 'The patronymic and the rare surname in the marriage entry of 1911, according to the index of parish registers. The scan has yet to be read.',
+    },
+    status: Status.Likely,
+    sources: [SourceId.IndexShentyapin],
+  },
+  {
+    kind: ClaimKind.Parents,
+    parents: [PersonId.AntonShentyapin],
+    child: PersonId.Ermolay,
+    reason: {
+      ru: 'В записи 1873 года Ермолай назван Антониевым и купеческим сыном.',
+      en: 'The record of 1873 gives Ermolay’s patronymic as Antoniev and calls him a merchant’s son.',
+    },
+    status: Status.Document,
+    sources: [SourceId.Birth1873Anna],
+  },
+  {
+    kind: ClaimKind.Parents,
+    parents: [PersonId.PyotrAvdeev, PersonId.AnnaAvdeeva],
+    child: PersonId.Agrippina,
+    reason: {
+      ru: 'Родители названы в записи о рождении 1890 года. Имя, отчество и возраст совпадают с записью о браке 1909 года.',
+      en: 'The parents are named in the birth record of 1890. The first name, patronymic and age agree with the marriage record of 1909.',
+    },
+    status: Status.Confirmed,
+    sources: [SourceId.Birth1890Agrippina, SourceId.Marriage1909],
+  },
+  {
+    title: { ru: 'Алексей Живжир (1912) ↔ Мария', en: 'Aleksey Zhivzhir (1912) ↔ Maria' },
+    reason: {
+      ru: 'Редкая фамилия, то же отчество Ефремович и тот же район Кубани. Возможно, старший брат.',
+      en: 'A rare surname, the same patronymic Efremovich and the same district of the Kuban region. Possibly an elder brother.',
+    },
+    status: Status.Hypothesis,
+    sources: [SourceId.AlekseyZhivzhir],
+  },
+]

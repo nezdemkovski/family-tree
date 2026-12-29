@@ -1,6 +1,6 @@
 # Family tree
 
-My family, told through documents. The tree grows from me. So far it holds my mother's side: the Skrynytsia, Nezdemkovski and Serooki families from central Ukraine, back to a wedding in 1794. My father's side, the Yakovlev family from near Omsk, goes back to 1899.
+My family, told through documents. The tree grows from me. So far it holds my mother's side: the Skrynytsia, Nezdemkovski and Serooki families from central Ukraine, back to a wedding in 1794. My father's side, the Yakovlev family from near Omsk, goes back to 1899. My wife's family has [a tree of its own](https://nezdemkovski.github.io/family-tree/en/shipko/), with the Shipko and Shentyabin families of the Kerch Peninsula.
 
 The page looks like a rushnyk, a Ukrainian embroidered towel. Every line, flower and coastline is drawn in cross-stitch. The page comes in Russian, the default, and in English.
 
@@ -64,6 +64,8 @@ Each tree has a folder in `src/trees` with its content, apart from the markup. O
 
 Everything is referred to through enums, such as `PersonId.Ivan` or `SourceId.Reg1908Marriage2`, so a typo fails the build. The number of a source on the page is worked out from the order in `sources.ts`. `tests/enums.test.ts` keeps plain strings out of types and comparisons.
 
+Mark a person as `mayBeLiving` to leave their dates out without calling them unknown.
+
 Dates are written once, in [EDTF](https://www.loc.gov/standards/datetime/): `1912-05-08`, `1912-03`, `1870~` for about 1870, `1838/1842` for one of these years, `1821-02-06?` for probably. The labels in both languages, ages and the births and deaths on the timeline follow from them.
 
 Images are matched by file name, inside the folder of the tree:
@@ -125,6 +127,6 @@ The search goes on: a single entry could have been missed on the pages we have l
 
 ## Sources and rights
 
-Records come from the state archives of the Kirovohrad, Odesa and Poltava regions, FamilySearch, and the Russian military archives and memorial sites. Each one is cited on the page. Scans and photographs belong to their archives and owners and are shown here for family research. Map data is from [Natural Earth](https://www.naturalearthdata.com), in the public domain.
+Records come from the state archives of the Kirovohrad, Odesa and Poltava regions and of Crimea, FamilySearch, and the Russian military archives and memorial sites. Each one is cited on the page. Scans and photographs belong to their archives and owners and are shown here for family research. Map data is from [Natural Earth](https://www.naturalearthdata.com), in the public domain.
 
 For living relatives, only the name, year of birth and relationship are given.

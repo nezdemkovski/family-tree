@@ -6,7 +6,9 @@ import { useTree } from '../tree/tree'
 import { Chips, SectionHead } from './ui'
 
 export function Scans({ onScan }: { onScan: (index: number) => void }) {
-  const { families, scans, scanUrl } = useTree()
+  const { families, scans, scanUrl, pageUrl } = useTree()
+  const hasPages = scans.some((s) => pageUrl(s.file))
+  const help = [ui.scans.intro, ...(hasPages ? [ui.scans.pages] : []), ui.scans.arrows]
   const [family, setFamily] = useState<string>(AnyFamily.All)
   const all = scans.map((scan, index) => ({ scan, index }))
   const shown = all.filter(({ scan }) => family === AnyFamily.All || scan.family === family)
@@ -33,7 +35,7 @@ export function Scans({ onScan }: { onScan: (index: number) => void }) {
   return (
     <section id={Section.Scans} className="band">
       <div className="content">
-        <SectionHead title={ui.scans.title}>{ui.scans.intro}</SectionHead>
+        <SectionHead title={ui.scans.title}>{help.join(' ')}</SectionHead>
         <Chips label={ui.scans.filter} options={familyFilters(families, scans)} value={family} onChange={setFamily} />
         {photos.length > 0 && (
           <div className="mt-6 grid grid-cols-2 items-start gap-x-4 gap-y-[30px] min-[601px]:grid-cols-3 min-[601px]:gap-x-8 min-[1000px]:grid-cols-5">

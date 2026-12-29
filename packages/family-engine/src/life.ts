@@ -29,7 +29,12 @@ export function lifeLabel(life: Life, sex: Sex, exactBirth = false): Bilingual {
     const b = exactBirth ? fullLabel(birth) : yearLabel(birth)
     return { ru: `р. ${b.ru}`, en: `b. ${b.en}` }
   }
-  if (death) return { ru: `${m ? 'умер' : 'умерла'} в ${yearLabel(death).ru}`, en: `died ${yearLabel(death).en}` }
+  if (death) {
+    const { ru, en } = yearLabel(death)
+    // «умер около 2006», but «р. ок. 1870»
+    const when = parseDate(death).about ? ru.replace('ок.', 'около') : `в ${ru}`
+    return { ru: `${m ? 'умер' : 'умерла'} ${when}`, en: `died ${en}` }
+  }
   if (married)
     return { ru: `${m ? 'женился в' : 'замужем с'} ${yearLabel(married).ru}`, en: `married ${yearLabel(married).en}` }
   if (mentioned) {

@@ -1,26 +1,45 @@
 import { Colour } from '../../lib/colours'
 import { Page } from '../../lib/pages'
 import type { TreeData } from '../../tree/types'
+import { events } from './events'
+import { evidence } from './evidence'
 import { Family, PersonId, type Ids } from './ids'
+import { doubts, questions, searches, todos } from './notes'
 import { people, unions } from './people'
+import { scans } from './scans'
+import { sources } from './sources'
+import { stories } from './stories'
 
 export const shipko: TreeData<Ids> = {
   page: Page.Shipko,
   back: { page: Page.Nezdemkovski, label: { ru: 'К древу Нездемковских', en: 'To the Nezdemkovski tree' } },
   title: { ru: 'Семья Шипко', en: 'The Shipko Family' },
   intro: {
-    ru: 'Древо начинается с Екатерины Нездемковской, урождённой Шипко. Сведения о её родителях и предках будут добавлены.',
-    en: 'The tree begins with Ekaterina Nezdemkovski, née Shipko. Her parents and ancestors are to be added.',
+    ru: 'Родословная Екатерины Нездемковской, урождённой Шипко. Составлена по рассказам семьи, метрическим книгам Крыма с 1873 года и военным документам. Нажмите на цветок, чтобы открыть биографию, документы и источники.',
+    en: 'The genealogy of Ekaterina Nezdemkovski, née Shipko, based on family accounts, Crimean parish registers from 1873 onwards and military documents. Select a flower to open a biography with its documents and sources.',
   },
   footer: {
-    ru: 'О ныне живущих родственниках указаны только имя, год рождения и родство.',
-    en: 'For living relatives, only the name, year of birth and relationship are given.',
+    ru: 'Исследование продолжается: родство старших поколений отчасти держится на рассказах семьи. О ныне живущих родственниках указаны только имя и родство. По состоянию на 29 декабря 2026 года.',
+    en: 'The research continues: kinship in the older generations rests partly on family accounts. For living relatives, only the name and relationship are given. As of 29 December 2026.',
   },
   root: PersonId.Ekaterina,
   families: {
     [Family.Shipko]: { name: { ru: 'Шипко', en: 'Shipko' }, colour: Colour.Violet },
+    [Family.Shentyabin]: { name: { ru: 'Шентябины', en: 'Shentyabin' }, colour: Colour.Red },
+    [Family.Todorov]: { name: { ru: 'Тодоровы', en: 'Todorov' }, colour: Colour.Black },
+    [Family.Zaryankin]: { name: { ru: 'Зарянкины', en: 'Zaryankin' }, colour: Colour.Green },
+    [Family.Lebedev]: { name: { ru: 'Лебедевы и Живжиры', en: 'Lebedev and Zhivzhir' }, colour: Colour.Ochre },
     [Family.Nezdemkovski]: { name: { ru: 'Нездемковские', en: 'Nezdemkovski' }, colour: Colour.Blue },
   },
   people,
   unions,
+  evidence,
+  events,
+  stories,
+  scans,
+  sources,
+  questions,
+  todos,
+  doubts,
+  searches,
 }

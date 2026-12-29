@@ -18,6 +18,7 @@ describe('dates', () => {
     expect(lifeLabel({ birth: '1912-05-08', death: '1958-11-28' }, Sex.Male).ru).toBe('1912–1958')
     expect(lifeLabel({ birth: '1906', missing: '1944-06' }, Sex.Male).ru).toBe('1906 – пропал в 1944')
     expect(lifeLabel({ death: '1906-10-10' }, Sex.Female).ru).toBe('умерла в 1906')
+    expect(lifeLabel({ death: '2006~' }, Sex.Male)).toEqual({ ru: 'умер около 2006', en: 'died c. 2006' })
     expect(lifeLabel({ mentioned: '1927/..' }, Sex.Female).en).toBe('mentioned from 1927')
     expect(lifeLabel({ birth: '1989-11-27' }, Sex.Male, true)).toEqual({
       ru: 'р. 27.11.1989',

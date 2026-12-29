@@ -3,13 +3,14 @@ import { readGedcom } from 'family-engine/gedcom'
 import { gedcomOf } from '../src/tree/gedcom'
 import { createTree } from '../src/tree/tree'
 import { nezdemkovski } from '../src/trees/nezdemkovski'
+import { trees } from './trees'
 
 const tree = createTree(nezdemkovski)
 const { people, personIds } = tree
 const { unions } = nezdemkovski
 const text = gedcomOf(tree)
-test('the file is well formed', () => {
-  const lines = text.replace('\uFEFF', '').trim().split('\n')
+test.each(trees)('the file of %s is well formed', (_, data) => {
+  const lines = gedcomOf(createTree(data)).replace('\uFEFF', '').trim().split('\n')
   expect(lines[0]).toBe('0 HEAD')
   expect(lines.at(-1)).toBe('0 TRLR')
   let level = 0
@@ -21,8 +22,8 @@ test('the file is well formed', () => {
     expect(line, line).not.toEndWith(' ')
     level = next
   }
-  const refs = new Set(lines.flatMap((l) => /^0 (@\w+@)/.exec(l)?.[1] ?? []))
-  for (const line of lines) for (const used of line.match(/@\w+@/g) ?? []) expect(refs.has(used), line).toBe(true)
+  const refs = new Set(lines.flatMap((l) => /^0 (@[^@ ]+@)/.exec(l)?.[1] ?? []))
+  for (const line of lines) for (const used of line.match(/@[^@ ]+@/g) ?? []) expect(refs.has(used), line).toBe(true)
 })
 
 test('nothing is lost on the way there and back', () => {

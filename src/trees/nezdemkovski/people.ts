@@ -384,6 +384,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
   [PersonId.EkaterinaShipko]: {
     name: { ru: 'Екатерина Нездемковская (Шипко)', en: 'Ekaterina Nezdemkovski (née\u00a0Shipko)' },
     life: {},
+    mayBeLiving: true,
     sex: Sex.Female,
     family: Family.Shipko,
     text: { ru: 'Жена Юрия, урождённая Шипко.', en: 'Wife of Yuri, born Shipko.' },
