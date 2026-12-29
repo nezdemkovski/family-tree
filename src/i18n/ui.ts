@@ -34,6 +34,8 @@ export const ui = localize({
     guess: { ru: 'предположение', en: 'hypothesis' },
     filter: { ru: 'Показать семью', en: 'Show family' },
     find: { ru: 'Найти человека', en: 'Find a person' },
+    unfold: { ru: 'Показать всех родственников', en: 'Show all relatives' },
+    fold: { ru: 'Скрыть дальних родственников', en: 'Hide distant relatives' },
     label: { ru: 'Семейное древо, прокручивается вбок', en: 'Family tree, scrolls sideways' },
   },
   stories: {

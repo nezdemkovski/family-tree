@@ -25,6 +25,8 @@ export type PersonData<I extends Ids = Ids> = {
   life: Life
   /** their dates are left out on purpose, which is not the same as unknown */
   mayBeLiving?: boolean
+  /** a distant relative, shown only when the reader asks for everyone */
+  folded?: boolean
   sex: Sex
   family: I['family']
   text: Both

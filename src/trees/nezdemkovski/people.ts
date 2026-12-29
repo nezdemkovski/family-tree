@@ -442,6 +442,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
   [PersonId.Martyna]: {
     name: { ru: 'Мартына Катажина Гавловска', en: 'Martyna Katarzyna Gawłowska' },
     life: { birth: '1997' },
+    folded: true,
     sex: Sex.Female,
     family: Family.Yakovlev,
     text: {
@@ -454,6 +455,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
   [PersonId.Michal]: {
     name: { ru: 'Михал Анджей Яковлев', en: 'Michał Andrzej Yakovlev' },
     life: { birth: '2018' },
+    folded: true,
     sex: Sex.Male,
     family: Family.Yakovlev,
     text: {
@@ -463,7 +465,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     lifeSources: { [LifeEventKind.Birth]: [SourceId.FamilyTree] },
     sources: [SourceId.FamilyTree],
   },
-  // the brothers of Natalya Yakovleva and their families
+  // the brothers of Natalya Yakovleva and their families; wives and children are folded
   [PersonId.AleksandrVasilievich]: {
     name: { ru: 'Александр Васильевич Нездемковский', en: 'Aleksandr Vasilievich Nezdemkovski' },
     life: { birth: '1951' },
@@ -481,6 +483,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     name: { ru: 'Людмила Келиш', en: 'Lyudmila Kelish' },
     life: { birth: '1952' },
     mayBeLiving: true,
+    folded: true,
     sex: Sex.Female,
     family: Family.Nezdemkovski,
     text: {
@@ -494,6 +497,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     name: { ru: 'Татьяна Александровна Нездемковская', en: 'Tatyana Aleksandrovna Nezdemkovski' },
     life: {},
     mayBeLiving: true,
+    folded: true,
     sex: Sex.Female,
     family: Family.Nezdemkovski,
     text: {
@@ -506,6 +510,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     name: { ru: 'Наталья Александровна Нездемковская', en: 'Natalya Aleksandrovna Nezdemkovski' },
     life: {},
     mayBeLiving: true,
+    folded: true,
     sex: Sex.Female,
     family: Family.Nezdemkovski,
     text: {
@@ -530,6 +535,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     name: { ru: 'Галина Нездемковская', en: 'Galina Nezdemkovski' },
     life: {},
     mayBeLiving: true,
+    folded: true,
     sex: Sex.Female,
     family: Family.Nezdemkovski,
     text: {
@@ -542,6 +548,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     name: { ru: 'Светлана Васенина', en: 'Svetlana Vasenina' },
     life: {},
     mayBeLiving: true,
+    folded: true,
     sex: Sex.Female,
     family: Family.Nezdemkovski,
     text: {
@@ -554,6 +561,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     name: { ru: 'Александр Викторович Нездемковский', en: 'Aleksandr Viktorovich Nezdemkovski' },
     life: { birth: '1969' },
     mayBeLiving: true,
+    folded: true,
     sex: Sex.Male,
     family: Family.Nezdemkovski,
     text: {
@@ -567,6 +575,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     name: { ru: 'Асель Тулегенова', en: 'Asel Tulegenova' },
     life: {},
     mayBeLiving: true,
+    folded: true,
     sex: Sex.Female,
     family: Family.Nezdemkovski,
     text: {
@@ -579,6 +588,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     name: { ru: 'Сергей Викторович Нездемковский', en: 'Sergey Viktorovich Nezdemkovski' },
     life: {},
     mayBeLiving: true,
+    folded: true,
     sex: Sex.Male,
     family: Family.Nezdemkovski,
     text: {
@@ -591,6 +601,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     name: { ru: 'Илья Александрович Нездемковский', en: 'Ilya Aleksandrovich Nezdemkovski' },
     life: {},
     mayBeLiving: true,
+    folded: true,
     sex: Sex.Male,
     family: Family.Nezdemkovski,
     text: {
@@ -603,6 +614,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     name: { ru: 'Тимур Александрович Нездемковский', en: 'Timur Aleksandrovich Nezdemkovski' },
     life: {},
     mayBeLiving: true,
+    folded: true,
     sex: Sex.Male,
     family: Family.Nezdemkovski,
     text: {
@@ -615,6 +627,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     name: { ru: 'Искандер Александрович Нездемковский', en: 'Iskander Aleksandrovich Nezdemkovski' },
     life: {},
     mayBeLiving: true,
+    folded: true,
     sex: Sex.Male,
     family: Family.Nezdemkovski,
     text: {

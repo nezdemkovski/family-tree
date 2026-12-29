@@ -1,9 +1,10 @@
 import { Certainty, certaintyOf } from 'family-engine'
-import { useEffect, useRef, useState } from 'react'
+import { use, useEffect, useRef, useState } from 'react'
 import { Section, ui } from '../i18n/ui'
 import { CELL, flowers, patternPath, ROW } from '../lib/embroidery'
 import { AnyFamily, familyFilters } from '../lib/filters'
 import { LayerKind } from '../tree/cloth'
+import { FoldingContext } from '../tree/folding'
 import { useTree } from '../tree/tree'
 import { PersonLink } from './PersonLink'
 import { PersonSelect } from './PersonSelect'
@@ -29,6 +30,7 @@ export function Tree({ onPerson }: { onPerson: (id: string) => void }) {
     linkOf,
     faceUrl,
   } = useTree()
+  const folding = use(FoldingContext)
   const [family, setFamily] = useState<string>(AnyFamily.All)
   const frame = useRef<HTMLDivElement>(null)
   const top = personIds.filter((id) => cloth.generationOf(id) === 0)
@@ -84,6 +86,15 @@ export function Tree({ onPerson }: { onPerson: (id: string) => void }) {
             onPerson={onPerson}
             className="max-w-full min-w-[260px]"
           />
+          {folding && (
+            <button
+              type="button"
+              onClick={folding.toggle}
+              className="min-h-11 text-[15px] font-medium underline decoration-dotted underline-offset-4 hover:text-red"
+            >
+              {folding.isFolded ? ui.tree.unfold : ui.tree.fold}
+            </button>
+          )}
         </div>
       )}
 

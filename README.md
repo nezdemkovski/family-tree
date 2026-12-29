@@ -134,4 +134,4 @@ The search goes on: a single entry could have been missed on the pages we have l
 
 Records come from the state archives of the Kirovohrad, Odesa and Poltava regions and of Crimea, FamilySearch, and the Russian military archives and memorial sites. Each one is cited on the page. Scans and photographs belong to their archives and owners and are shown here for family research. Map data is from [Natural Earth](https://www.naturalearthdata.com), in the public domain.
 
-For living relatives, only the name, year of birth and relationship are given.
+For living relatives, only the name, year of birth and relationship are given. Distant ones have `folded: true` in `people.ts`: the page leaves them out until the reader presses “Show all relatives” or opens a link to their card. This only tidies the page. Their data is still in the repository and in the files of the site.
