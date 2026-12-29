@@ -66,8 +66,8 @@ export const ui = localize({
       en: 'Select an image to open it, and again to enlarge it.',
     },
     pages: {
-      ru: 'Для многих записей доступна вся страница книги.',
-      en: 'For many entries the whole page of the register is available.',
+      ru: 'Кнопка «Вся страница» показывает документ целиком, если он доступен.',
+      en: 'The “Whole page” button shows the full document where it is available.',
     },
     arrows: { ru: 'Листать можно стрелками.', en: 'Use the arrow keys to move between images.' },
     filter: { ru: 'Документы семьи', en: 'Documents of the family' },

@@ -65,7 +65,7 @@ export function ScanDialog({ index, onChange, onClose }: Props) {
         </button>
       </div>
       <div
-        className={`overflow-auto ${zoomed ? '' : 'grid place-items-center'}`}
+        className={`overflow-auto ${zoomed ? '' : 'grid grid-rows-[100%] place-items-center'}`}
         onClick={(e) => e.target === e.currentTarget && onClose()}
       >
         <img

@@ -20,7 +20,7 @@ export function Doubts() {
         <h2 className="heading mt-16">{ui.doubts.searches}</h2>
         <Table heads={[ui.doubts.where, ui.doubts.what, ui.doubts.result]}>
           {searches.map((s) => (
-            <Row key={s.where} cells={[s.where, s.what, s.result]} />
+            <Row key={s.where + s.what} cells={[s.where, s.what, s.result]} />
           ))}
         </Table>
       </div>
