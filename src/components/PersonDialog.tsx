@@ -36,6 +36,14 @@ export function PersonDialog({ id, onScan, onClose }: Props) {
   }, [id])
 
   const p = people[id]
+  // names the card in tabs, bookmarks and the history
+  useEffect(() => {
+    const { title } = document
+    document.title = `${p.name} · ${title}`
+    return () => {
+      document.title = title
+    }
+  }, [p.name])
   const status = family.statusOf(id)
   const kin = family.closeKinOf(id)
   const role = isClosest(id) ? null : kinshipOf(id, root)?.label

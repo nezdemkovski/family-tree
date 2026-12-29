@@ -15,6 +15,7 @@ import { Rushnyk } from './components/ui'
 import { lang, Lang } from './i18n'
 import { Section, ui } from './i18n/ui'
 import { linkTo } from './lib/pages'
+import { usePersonAddress } from './lib/usePersonAddress'
 import { useTree, type FamilyTree } from './tree/tree'
 
 const otherLanguage = lang === Lang.Ru ? Lang.En : Lang.Ru
@@ -39,8 +40,12 @@ export function App() {
   const has = (section: Section) => content[section].length > 0
   const sections = Object.values(Section).filter(has)
   const link = 'flex-none px-3 py-3.5 text-[15px] font-medium hover:text-red'
-  const [person, setPerson] = useState<string | null>(null)
   const [scan, setScan] = useState<number | null>(null)
+  const card = usePersonAddress(
+    // whoever has a page of their own has no card
+    (id) => tree.personIds.includes(id) && !tree.linkOf(id),
+    () => setScan(null),
+  )
 
   const openPerson = (id: string) => {
     const href = tree.linkOf(id)
@@ -48,7 +53,7 @@ export function App() {
     else {
       // the card would open under a scan
       setScan(null)
-      setPerson(id)
+      card.open(id)
     }
   }
 
@@ -103,7 +108,7 @@ export function App() {
         <p className="content">{tree.footer}</p>
       </footer>
 
-      {person && <PersonDialog id={person} onScan={setScan} onClose={() => setPerson(null)} />}
+      {card.person && <PersonDialog id={card.person} onScan={setScan} onClose={card.close} />}
       {scan !== null && <ScanDialog index={scan} onChange={setScan} onClose={() => setScan(null)} />}
     </OpenPersonContext>
   )
