@@ -8,8 +8,8 @@ export const questions: string[] = localize<Both[]>([
     en: 'Whose parents lived in Kryvyi Rih: Vasily’s (Yakov and Natalya Nezdemkovski) or Klavdia’s (Pavel and Paraskeva Skrynytsia)? In which years, and where are they buried?',
   },
   {
-    ru: 'Известны ли в семье Василий Степанович Сероокий, торговец, и его жена Ефросинья (Пріська) Максимовна?',
-    en: 'Does the family know of Vasily Stepanovich Serooki, a trader, and his wife Efrosinya (Priska) Maksimovna?',
+    ru: 'Известны ли в семье Василий Степанович Сероокий, торговец, и его жена Ефросинья Максимовна? В документе 1927 года она названа Пріськой, дома её могли звать и Фросей.',
+    en: 'Does the family know of Vasily Stepanovich Serooki, a trader, and his wife Efrosinya Maksimovna? A document of 1927 calls her Priska, and at home she may also have been called Frosya.',
   },
   {
     ru: 'Что известно о семье сына Василия Скриницы? Сохранились ли фотографии, письма, анкеты?',
@@ -20,8 +20,8 @@ export const questions: string[] = localize<Both[]>([
     en: 'Who lived in Bilhorod-Dnistrovskyi: Vasily Skrynytsia or his son?',
   },
   {
-    ru: 'Упоминалась ли в семье Параскева (Прасковья) Литвинова?',
-    en: 'Was Paraskeva (Praskovya) Litvinova ever mentioned in the family?',
+    ru: 'Упоминалась ли в семье Параскева Литвинова, жена Павла Скриницы? Её могли звать Прасковьей, Параской или Пашей.',
+    en: 'Was Paraskeva Litvinova, the wife of Pavel Skrynytsia, ever mentioned in the family? She may have been called Praskovya, Paraska or Pasha.',
   },
   {
     ru: 'Когда и откуда Василий и Клавдия приехали в Сарыагач?',
