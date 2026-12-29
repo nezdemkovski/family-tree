@@ -39,6 +39,18 @@ export const scans: ScanData<Ids>[] = [
     people: [PersonId.PyotrAvdeev, PersonId.MariaPopova],
   },
   {
+    file: ScanId.Nikolay1893,
+    year: '1893',
+    title: { ru: 'Свадьба Николая и Лидии', en: 'Marriage of Nikolay and Lidia' },
+    caption: {
+      ru: `12 ноября, запись № 32. Запасной рядовой Шведовского общества Кременчугского уезда [Николай Константинов Шипка](${PersonId.Nikolay}), 26 лет, и крестьянка Хорольского уезда [Лидия Иоаннова Давида](${PersonId.Lidia}), 18 лет. Для обоих брак первый.`,
+      en: `12 November, record no. 32. [Nikolay Konstantinov Shipka](${PersonId.Nikolay}), a reserve private of the Shvedovka community, Kremenchug district, aged 26, and [Lidia Ioannova Davida](${PersonId.Lidia}), a peasant of Khorol district, aged 18. It is the first marriage for both.`,
+    },
+    source: SourceId.Marriage1893Nikolay,
+    family: Family.Shipko,
+    people: [PersonId.Nikolay, PersonId.Lidia, PersonId.KonstantinShipka],
+  },
+  {
     file: ScanId.Emelyan1902,
     year: '1902',
     title: { ru: 'Рождение Емельяна', en: 'Birth of Emelyan' },
@@ -49,6 +61,30 @@ export const scans: ScanData<Ids>[] = [
     source: SourceId.Birth1902Emelyan,
     family: Family.Shipko,
     people: [PersonId.Emelyan, PersonId.Nikolay, PersonId.Lidia, PersonId.KonstantinShipka],
+  },
+  {
+    file: ScanId.Lidia1905,
+    year: '1905',
+    title: { ru: 'Смерть Лидии Шибко', en: 'Death of Lidia Shibko' },
+    caption: {
+      ru: `26 ноября, запись № 46 среди женщин. Крестьянка местечка Келеберды Кременчугского уезда Лидия Иоаннова Шибко, 31 года. Вероятно, это [первая жена Николая](${PersonId.Lidia}).`,
+      en: `26 November, record no. 46 among the women. Lidia Ioannova Shibko, a peasant of the town of Keleberda, Kremenchug district, aged 31. She is probably [Nikolay’s first wife](${PersonId.Lidia}).`,
+    },
+    source: SourceId.Death1905Lidia,
+    family: Family.Shipko,
+    people: [PersonId.Lidia],
+  },
+  {
+    file: ScanId.Nikolay1906,
+    year: '1906',
+    title: { ru: 'Свадьба Николая и Анастасии', en: 'Marriage of Nikolay and Anastasia' },
+    caption: {
+      ru: `14 мая, запись № 10. Крестьянин деревни Шведовки [Николай Константинов Шипко](${PersonId.Nikolay}), 39 лет, вторым браком, и Анастасия Максимова Пузырева из Хорольского уезда, 22 лет, первым.`,
+      en: `14 May, record no. 10. [Nikolay Konstantinov Shipko](${PersonId.Nikolay}), a peasant of the village of Shvedovka, aged 39, marries for the second time. The bride is Anastasia Maximova Puzyreva of Khorol district, aged 22, and it is her first marriage.`,
+    },
+    source: SourceId.Marriage1906Nikolay,
+    family: Family.Shipko,
+    people: [PersonId.Nikolay, PersonId.KonstantinShipka],
   },
   {
     file: ScanId.Marriage1909,
