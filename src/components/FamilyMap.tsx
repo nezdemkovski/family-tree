@@ -82,7 +82,7 @@ export function FamilyMap({ onPerson }: { onPerson: (id: PersonId) => void }) {
         <div className="content">
           <SectionHead title="Где всё это было">
             Нажми на цветок, чтобы узнать, что связывает место с семьёй. Стежки между местами показывают, кто откуда и
-            куда попал, а не точную дорогу. Границы и названия стран современные.
+            куда попал, сама линия условная. Границы и названия стран современные.
           </SectionHead>
           <Chips label="Какая карта" options={viewNames} value={view} onChange={setView} />
         </div>

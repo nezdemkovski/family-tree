@@ -12,7 +12,7 @@ export const statusNames: Record<Status, string> = {
   fam: 'Со слов мамы',
   maybe: 'Вероятно',
   hyp: 'Предположение',
-  open: 'Не решено',
+  open: 'Открытый вопрос',
 }
 
 export type FamilyFilter = Family | 'all'

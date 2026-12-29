@@ -16,7 +16,7 @@ The page looks like a rushnyk, a Ukrainian embroidered towel. Every line, flower
 - **Timeline.** Dated events since 1794.
 - **Photos and scans.** Portraits and archive records. Many open as a whole page of the original book.
 - **Evidence.** What each family link rests on, and how reliable it is.
-- **Open questions.** What to ask, where sources disagree, and where we searched and found nothing.
+- **Open questions.** What to ask, where sources disagree, and where we have already searched.
 
 ![The cross-stitched map](docs/map.jpg)
 
@@ -70,7 +70,7 @@ The embroidery is generated in `src/lib/embroidery.ts`. The sea, rivers and bord
 - **Likely** and **hypothesis:** a good or a possible version without direct proof.
 - **Open:** not settled yet.
 
-"Not found" means "not seen on the pages we looked through". A single entry could have been missed.
+The search goes on: a single entry could have been missed on the pages we have looked through.
 
 ## Sources and rights
 

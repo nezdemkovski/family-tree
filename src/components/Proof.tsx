@@ -4,7 +4,7 @@ import type { Status } from '../data/types'
 import { Row, Table } from './Table'
 import { Chips, Refs, SectionHead, Tag } from './ui'
 
-const filters = { all: 'Все связи', sure: 'Подтверждено', likely: 'Вероятно', open: 'Не решено' }
+const filters = { all: 'Все связи', sure: 'Подтверждено', likely: 'Вероятно', open: 'Открытые вопросы' }
 type Filter = keyof typeof filters
 const groups: Record<Exclude<Filter, 'all'>, Status[]> = {
   sure: ['ok', 'doc'],
@@ -19,7 +19,7 @@ export function Proof() {
       <div className="content">
         <SectionHead title="На чём держится каждая связь">
           «Подтверждено»: сходятся несколько независимых источников. «Документ»: прямо написано в одном. «Вероятно»:
-          хорошая версия без прямого доказательства.
+          хорошая версия, собранная по косвенным признакам.
         </SectionHead>
         <Chips label="Надёжность" options={filters} value={filter} onChange={setFilter} />
         <Table heads={['Связь', 'Почему так думаем', 'Надёжность']}>

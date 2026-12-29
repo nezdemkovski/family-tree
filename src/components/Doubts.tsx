@@ -15,7 +15,7 @@ export function Doubts() {
             </li>
           ))}
         </ul>
-        <h2 className="heading mt-16">Где искали и не нашли</h2>
+        <h2 className="heading mt-16">Где уже искали</h2>
         <Table heads={['Где', 'Кого или что', 'Чем кончилось']}>
           {searches.map((s) => (
             <Row key={s.where} cells={[s.where, s.what, s.result]} />
