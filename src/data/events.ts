@@ -1,10 +1,10 @@
-import { localize } from '../i18n'
-import type { FamilyEvent, FamilyEventData } from './types'
+import type { FamilyEventData } from './types'
 
-export const events: FamilyEvent[] = localize<FamilyEventData[]>([
+// Births and deaths of people on the tree are added from `life` in people.ts. An event marked with
+// `birthOf` or `deathOf` says more and takes the place of the automatic one.
+export const eventData: FamilyEventData[] = [
   {
-    year: '1794',
-    date: { ru: '23 мая', en: '23 May' },
+    date: '1794-05-23',
     text: {
       ru: 'Вдовец Гаврило Скриниченко обвенчался с Марией Летой в Верблюжке',
       en: 'The widower Gavrilo Skrynychenko married Maria Leta in Verbliuzhka',
@@ -13,43 +13,38 @@ export const events: FamilyEvent[] = localize<FamilyEventData[]>([
     people: ['gavrilo', 'leta'],
   },
   {
-    year: '1796',
-    date: { ru: '31 января', en: '31 January' },
+    date: '1796-01-31',
     text: { ru: 'Крестили их дочь Евдокию', en: 'Their daughter Evdokia was baptised' },
     family: 'skrynytsia',
     people: ['gavrilo', 'leta'],
   },
   {
-    year: '1799',
-    date: { ru: '6 июля', en: '6 July' },
+    date: '1799-07-06',
     text: { ru: 'Крестили их дочь Анну', en: 'Their daughter Anna was baptised' },
     family: 'skrynytsia',
     people: ['gavrilo', 'leta'],
   },
   {
-    year: '1802',
-    date: { ru: '8 мая', en: '8 May' },
+    date: '1802-05-08',
+    birthOf: 'ivan',
     text: { ru: 'Крестили их сына Ивана', en: 'Their son Ivan was baptised' },
     family: 'skrynytsia',
     people: ['ivan', 'gavrilo', 'leta'],
   },
   {
-    year: '1808',
-    date: { ru: '17 мая', en: '17 May' },
+    date: '1808-05-17',
     text: { ru: 'Гаврило стал крёстным у соседей', en: 'Gavrilo became godfather to a neighbour’s child' },
     family: 'skrynytsia',
     people: ['gavrilo'],
   },
   {
-    year: '1821',
-    date: { ru: 'вероятно, 6 февраля', en: 'probably 6 February' },
+    date: '1821-02-06?',
     text: { ru: 'Иван Скриниченко обвенчался с Пелагеей Пилипас', en: 'Ivan Skrynychenko married Pelageya Pilipas' },
     family: 'skrynytsia',
     people: ['ivan', 'pelageya'],
   },
   {
-    year: '1826',
-    date: { ru: '29 января', en: '29 January' },
+    date: '1826-01-29',
     text: {
       ru: 'Феодосия, сестра Ивана, вышла замуж за Онуфрия Безродного',
       en: 'Feodosia, Ivan’s sister, married Onufry Bezrodny',
@@ -58,8 +53,7 @@ export const events: FamilyEvent[] = localize<FamilyEventData[]>([
     people: ['feodosia'],
   },
   {
-    year: '1829',
-    date: { ru: '25 июля', en: '25 July' },
+    date: '1829-07-25',
     text: {
       ru: 'У Ивана и Пелагеи родилась Анна. Она умерла в 1831 году',
       en: 'Anna was born to Ivan and Pelageya. She died in 1831',
@@ -68,29 +62,25 @@ export const events: FamilyEvent[] = localize<FamilyEventData[]>([
     people: ['ivan', 'pelageya'],
   },
   {
-    year: '1833',
-    date: { ru: '17 сентября', en: '17 September' },
+    date: '1833-09-17',
     text: { ru: 'Родилась их дочь Любовь', en: 'Their daughter Lyubov was born' },
     family: 'skrynytsia',
     people: ['ivan', 'pelageya'],
   },
   {
-    year: '1836',
-    date: { ru: '20 января', en: '20 January' },
+    date: '1836-01-20',
     text: { ru: 'Родилась дочь Ксения', en: 'Their daughter Ksenia was born' },
     family: 'skrynytsia',
     people: ['ivan', 'pelageya'],
   },
   {
-    year: '1842',
-    date: { ru: '8 апреля', en: '8 April' },
+    date: '1842-04-08',
     text: { ru: 'Родился Иродион, возможно, Родион Иванович', en: 'Irodion was born, possibly Rodion Ivanovich' },
     family: 'skrynytsia',
     people: ['rodion', 'ivan', 'pelageya'],
   },
   {
-    year: '1851',
-    date: { ru: '4 ноября', en: '4 November' },
+    date: '1851-11-04',
     text: {
       ru: 'Дионисий Скриниченко, 20 лет, обвенчался с Александрой Кучер',
       en: 'Dionisy Skrynychenko, aged 20, married Aleksandra Kucher',
@@ -99,8 +89,8 @@ export const events: FamilyEvent[] = localize<FamilyEventData[]>([
     people: ['dionisiy'],
   },
   {
-    year: '1864',
-    date: { ru: '3 июля', en: '3 July' },
+    date: '1864-07-03',
+    deathOf: 'pelageya',
     text: {
       ru: 'Умерла Пелагея Матвеевна. Фамилию мужа теперь пишут «Скринныця»',
       en: 'Pelageya Matveevna died. Her husband’s surname was by now written “Скринныця” (Skrynnytsia)',
@@ -109,8 +99,7 @@ export const events: FamilyEvent[] = localize<FamilyEventData[]>([
     people: ['pelageya', 'ivan'],
   },
   {
-    year: '1889',
-    date: { ru: '20 октября', en: '20 October' },
+    date: '1889-10-20',
     text: {
       ru: 'Родион был поручителем на свадьбе. В ноябре умерла его дочь София, 7 лет',
       en: 'Rodion was a marriage witness. In November his daughter Sofia died, aged 7',
@@ -119,29 +108,19 @@ export const events: FamilyEvent[] = localize<FamilyEventData[]>([
     people: ['rodion'],
   },
   {
-    year: '1895',
-    date: { ru: '6 июля', en: '6 July' },
+    date: '1895-07-06',
     text: { ru: 'У Максима Родионовича родилась дочь Евдокия', en: 'Maksim Rodionovich’s daughter Evdokia was born' },
     family: 'skrynytsia',
     people: ['maxim'],
   },
   {
-    year: '1905',
-    date: { ru: '26 октября', en: '26 October' },
+    date: '1905-10-26',
     text: { ru: 'Акилина вышла замуж за Карпа Поворознюка', en: 'Akilina married Karp Povorozniuk' },
     family: 'skrynytsia',
     people: ['akilina'],
   },
   {
-    year: '1906',
-    date: { ru: '10 октября', en: '10 October' },
-    text: { ru: 'Умерла Иулиания Кирилловна', en: 'Iuliania Kirillovna died' },
-    family: 'skrynytsia',
-    people: ['iuliania'],
-  },
-  {
-    year: '1908',
-    date: { ru: '16 января', en: '16 January' },
+    date: '1908-01-16',
     text: {
       ru: 'Павел Скриница обвенчался с Параскевой Литвиновой',
       en: 'Pavel Skrynytsia married Paraskeva Litvinova',
@@ -150,22 +129,14 @@ export const events: FamilyEvent[] = localize<FamilyEventData[]>([
     people: ['pavel', 'paraskeva'],
   },
   {
-    year: '1908',
-    date: { ru: '16 ноября', en: '16 November' },
+    date: '1908-11-16',
+    birthOf: 'maria',
     text: { ru: 'Родилась их дочь Мария', en: 'Their daughter Maria was born' },
     family: 'skrynytsia',
     people: ['maria', 'pavel', 'paraskeva'],
   },
   {
-    year: '1910',
-    date: { ru: '24 июня', en: '24 June' },
-    text: { ru: 'Умер Родион Иванович', en: 'Rodion Ivanovich died' },
-    family: 'skrynytsia',
-    people: ['rodion'],
-  },
-  {
-    year: '1912',
-    date: { ru: 'март', en: 'March' },
+    date: '1912-03',
     text: {
       ru: 'Павел служил рядовым, Параскева стала крёстной сыну Литвиновых',
       en: 'Pavel was serving as a private, and Paraskeva became godmother to a son of the Litvinov family',
@@ -174,15 +145,7 @@ export const events: FamilyEvent[] = localize<FamilyEventData[]>([
     people: ['pavel', 'paraskeva'],
   },
   {
-    year: '1912',
-    date: { ru: '8 мая', en: '8 May' },
-    text: { ru: 'Родился Василий Павлович Скриница', en: 'Vasily Pavlovich Skrynytsia was born' },
-    family: 'skrynytsia',
-    people: ['vasp'],
-  },
-  {
-    year: '1915',
-    date: { ru: '4 октября', en: '4 October' },
+    date: '1915-10-04',
     text: {
       ru: 'Рядовой Яков Нездемковский с хутора Исаевка попал в госпиталь с тифом',
       en: 'Private Yakov Nezdemkovski from the hamlet of Isaivka was admitted to hospital with typhoid fever',
@@ -191,15 +154,8 @@ export const events: FamilyEvent[] = localize<FamilyEventData[]>([
     people: ['yakov'],
   },
   {
-    year: '1918',
-    date: { ru: '25 апреля', en: '25 April' },
-    text: { ru: 'Родился Константин Павлович Скриница', en: 'Konstantin Pavlovich Skrynytsia was born' },
-    family: 'skrynytsia',
-    people: ['konst'],
-  },
-  {
-    year: '1919',
-    date: { ru: '20 февраля', en: '20 February' },
+    date: '1919-02-20',
+    birthOf: 'vasily',
     text: {
       ru: 'Родился Василий Яковлевич. По списку 1945 года, в Солошине',
       en: 'Vasily Yakovlevich was born. According to the 1945 list, this was in Soloshyne',
@@ -208,15 +164,7 @@ export const events: FamilyEvent[] = localize<FamilyEventData[]>([
     people: ['vasily'],
   },
   {
-    year: '1922',
-    date: { ru: '16 февраля', en: '16 February' },
-    text: { ru: 'Родилась Клавдия Павловна', en: 'Klavdia Pavlovna was born' },
-    family: 'skrynytsia',
-    people: ['klavdia'],
-  },
-  {
-    year: '1923',
-    date: { ru: '21 октября', en: '21 October' },
+    date: '1923-10-21',
     text: {
       ru: 'Торговца Василия Степановича Сероокого лишили избирательных прав',
       en: 'The trader Vasily Stepanovich Serooki was deprived of voting rights',
@@ -225,8 +173,7 @@ export const events: FamilyEvent[] = localize<FamilyEventData[]>([
     people: ['vasst'],
   },
   {
-    year: '1927',
-    date: { ru: '31 мая', en: '31 May' },
+    date: '1927-05-31',
     text: {
       ru: 'Василию Степановичу вернули избирательные права, позже и его жене',
       en: 'Voting rights were restored to Vasily Stepanovich, and later to his wife',
@@ -235,8 +182,7 @@ export const events: FamilyEvent[] = localize<FamilyEventData[]>([
     people: ['vasst', 'efros'],
   },
   {
-    year: '1930',
-    date: { ru: '11 сентября', en: '11 September' },
+    date: '1930-09-11',
     text: {
       ru: 'Василия Степановича и Григория с женой оставили без избирательных прав',
       en: 'Vasily Stepanovich, Grigory and Grigory’s wife were left without voting rights',
@@ -245,22 +191,13 @@ export const events: FamilyEvent[] = localize<FamilyEventData[]>([
     people: ['vasst', 'grigory'],
   },
   {
-    year: '1931',
-    date: { ru: '6 июня', en: '6 June' },
-    text: { ru: 'Родился Владимир Яковлевич', en: 'Vladimir Yakovlevich was born' },
-    family: 'nezdemkovski',
-    people: ['vladimir'],
-  },
-  {
-    year: '1941',
-    date: { ru: '22 июня', en: '22 June' },
+    date: '1941-06-22',
     text: { ru: 'Василия Скриницу призвали в Кривом Роге', en: 'Vasily Skrynytsia was called up in Kryvyi Rih' },
     family: 'skrynytsia',
     people: ['vasp'],
   },
   {
-    year: '1942',
-    date: { ru: '17 марта', en: '17 March' },
+    date: '1942-03-17',
     text: {
       ru: 'Василий Нездемковский угнан немцами на принудительные работы',
       en: 'Vasily Nezdemkovski was taken by the Germans for forced labour',
@@ -269,8 +206,8 @@ export const events: FamilyEvent[] = localize<FamilyEventData[]>([
     people: ['vasily'],
   },
   {
-    year: '1944',
-    date: { ru: 'июнь', en: 'June' },
+    date: '1944-06',
+    deathOf: 'grigory',
     text: {
       ru: 'Григорий Сероокий пропал без вести. Его разыскивала мать из Кривого Рога',
       en: 'Grigory Serooki went missing in action. His mother searched for him from Kryvyi Rih',
@@ -279,8 +216,7 @@ export const events: FamilyEvent[] = localize<FamilyEventData[]>([
     people: ['grigory', 'efros'],
   },
   {
-    year: '1945',
-    date: { ru: '7 апреля', en: '7 April' },
+    date: '1945-04-07',
     text: {
       ru: 'Василия освободили в Австрии и зачислили в 235-й запасной стрелковый полк',
       en: 'Vasily was liberated in Austria and enlisted in the 235th Reserve Rifle Regiment',
@@ -289,15 +225,7 @@ export const events: FamilyEvent[] = localize<FamilyEventData[]>([
     people: ['vasily'],
   },
   {
-    year: '1958',
-    date: { ru: '28 ноября', en: '28 November' },
-    text: { ru: 'Умер майор Василий Скриница', en: 'Major Vasily Skrynytsia died' },
-    family: 'skrynytsia',
-    people: ['vasp'],
-  },
-  {
-    year: '1985',
-    date: { ru: '6 апреля', en: '6 April' },
+    date: '1985-04-06',
     text: {
       ru: 'Василия Нездемковского наградили орденом Отечественной войны II степени',
       en: 'Vasily Nezdemkovski was awarded the Order of the Patriotic War, 2nd Class',
@@ -305,4 +233,4 @@ export const events: FamilyEvent[] = localize<FamilyEventData[]>([
     family: 'nezdemkovski',
     people: ['vasily'],
   },
-])
+]

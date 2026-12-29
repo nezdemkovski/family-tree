@@ -1,12 +1,12 @@
 import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react'
-import { events } from '../data/events'
 import { families } from '../data/labels'
 import { getPerson, personIds, rootId } from '../data/people'
 import { scans } from '../data/scans'
+import { sources } from '../data/sources'
 import type { PersonId } from '../data/types'
-import { closeKin, family, isClosest, kinshipOf } from '../family'
+import { closeKin, events, family, isClosest, kinshipOf, lifeOf, statusOf } from '../family'
 import { scanAlt, scanUrl } from '../lib/scans'
-import { sourceByNumber, SourceText, Tag } from './ui'
+import { SourceText, Tag } from './ui'
 import { lang } from '../i18n'
 import { ui } from '../i18n/ui'
 
@@ -38,7 +38,7 @@ function Kinship({ id, onPerson }: { id: PersonId; onPerson: (id: PersonId) => v
             .filter((p) => p !== id)
             .map((p) => (
               <option key={p} value={p}>
-                {[getPerson(p).name, getPerson(p).years].filter(Boolean).join(', ')}
+                {getPerson(p).name}, {lifeOf(p)}
               </option>
             ))}
         </select>
@@ -80,6 +80,7 @@ export function PersonDialog({ id, onPerson, onScan, onClose }: Props) {
   }, [id])
 
   const p = getPerson(id)
+  const status = statusOf(id)
   const kin = closeKin(id)
   const role = isClosest(id) ? null : kinshipOf(id, rootId)?.label
   const life = events.filter((e) => e.people.includes(id))
@@ -108,7 +109,7 @@ export function PersonDialog({ id, onPerson, onScan, onClose }: Props) {
         <h2 id="person-name" className="mt-2 text-[32px]">
           {p.name}
         </h2>
-        {(p.years || role) && <p className="mt-1.5">{[p.years, role].filter(Boolean).join(' · ')}</p>}
+        <p className="mt-1.5">{[lifeOf(id), role].filter(Boolean).join(' · ')}</p>
       </header>
       <Part>
         {portrait && (
@@ -121,9 +122,9 @@ export function PersonDialog({ id, onPerson, onScan, onClose }: Props) {
             <img src={scanUrl(portrait.file)} alt={scanAlt(portrait)} className="max-h-[420px] max-w-full" />
           </button>
         )}
-        {(p.sources.length > 0 || p.status === 'fam') && (
+        {status && (
           <p className="mb-3">
-            <Tag status={p.status} />
+            <Tag status={status} />
           </p>
         )}
         <p>{p.text}</p>
@@ -151,7 +152,8 @@ export function PersonDialog({ id, onPerson, onScan, onClose }: Props) {
           <ul>
             {life.map((e) => (
               <li key={e.year + e.text} className="py-[7px]">
-                <b>{e.year}</b>, {e.date}. {e.text}
+                <b>{e.year}</b>
+                {e.day && `, ${e.day}`}. {e.text}
               </li>
             ))}
           </ul>
@@ -181,7 +183,7 @@ export function PersonDialog({ id, onPerson, onScan, onClose }: Props) {
           <ul>
             {p.sources.map((n) => (
               <li key={n} className="py-[7px]">
-                <SourceText source={sourceByNumber(n)} />
+                <SourceText source={sources[n]} />
               </li>
             ))}
           </ul>

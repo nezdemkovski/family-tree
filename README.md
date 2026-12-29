@@ -45,16 +45,18 @@ All content lives in `src/data`, apart from the markup. Every text is a pair, `{
 | File | What it holds |
 | --- | --- |
 | `people.ts` | People, and who is whose parent (`unions`) |
-| `events.ts` | Timeline |
+| `events.ts` | Events told in full; births and deaths come from `people.ts` |
 | `stories.ts` | Family stories |
 | `labels.ts` | Families with their names and colours, and the certainty labels |
 | `places.ts` | Places and routes on the map |
 | `scans.ts` | Photos and scans |
-| `relations.ts` | Evidence for each family link |
+| `evidence.ts` | Why each family link is believed, and how certain it is |
 | `notes.ts` | Questions, doubts and unsuccessful searches |
-| `sources.ts` | Numbered sources |
+| `sources.ts` | Sources, each under a permanent name |
 
-A source is referred to by its position in `sources.ts`, so add new ones at the end.
+Sources are referred to by name, such as `'reg-1908-marriage-2'`. The number on the page is worked out from the order.
+
+Dates are written once, in [EDTF](https://www.loc.gov/standards/datetime/): `1912-05-08`, `1912-03`, `1870~` for about 1870, `1838/1842` for one of these years, `1821-02-06?` for probably. The labels in both languages, ages and the births and deaths on the timeline follow from them.
 
 Images are matched by file name:
 
@@ -68,9 +70,10 @@ The embroidery is generated in `src/lib/embroidery.ts`. The sea, rivers and bord
 
 The tree is computed. The only facts about kinship are in `unions` in `people.ts`: who the parents are and who their children are.
 
-1. Add the person to `people`: names, dates, sex, family, certainty and a short text in both languages.
+1. Add the person to `people`: name, dates, sex, family and a short text in both languages.
 2. Add them to a union: `{ parents: ['papa', 'mama'], children: ['me'] }`. Leave `children` empty for a couple without children on the tree. A second marriage is a second union. Mark `divorced: true` when a couple parted, and list adopted children in `adopted: ['…']` as well as in `children`.
-3. For a new family, add it to `families` in `src/data/labels.ts`, and its colours to `src/index.css`.
+3. Say in `evidence.ts` why you believe the link, how certain it is and what the sources are. The flower on the tree, the card and the table of evidence all use it.
+4. For a new family, add it to `families` in `src/data/labels.ts`, and its colours to `src/index.css`.
 
 Everything else follows from that:
 
@@ -78,7 +81,7 @@ Everything else follows from that:
 - **Kinship** (`src/family/kinship.ts`): what anyone is to anyone else, in Russian and English, including cousins, relatives by marriage, former partners, half-, step- and adoptive family. The person card shows the chain of people between them.
 - **Certainty**: a chain is as reliable as its weakest link, so an ancestor behind a hypothesis is only a possible one.
 
-`bun test` checks the terms, and that no two people or branches overlap.
+`bun test` checks the terms, that no two people or branches overlap, and that the facts make sense: nobody dies before being born, parents are older than their children, events fall within a lifetime, and every link has evidence.
 
 ## How certainty is marked
 

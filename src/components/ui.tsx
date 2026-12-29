@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { statusNames } from '../data/labels'
-import { sources } from '../data/sources'
+import { sourceIds, type SourceId } from '../data/sources'
 import type { Source, Status } from '../data/types'
 
 const tagStyles: Record<Status, string> = {
@@ -23,10 +23,10 @@ export function Tag({ status }: { status: Status }) {
 }
 
 /** Source numbers linking to the list at the end of the page. */
-export function Refs({ ids }: { ids: number[] }) {
-  return ids.map((n) => (
-    <a key={n} href={`#s${n}`} className="ml-1 underline underline-offset-3">
-      [{n}]
+export function Refs({ ids }: { ids: SourceId[] }) {
+  return ids.map((id) => (
+    <a key={id} href={`#source-${id}`} className="ml-1 underline underline-offset-3">
+      [{sourceIds.indexOf(id) + 1}]
     </a>
   ))
 }
@@ -49,7 +49,6 @@ export function SourceText({ source }: { source: Source }) {
     </>
   )
 }
-export const sourceByNumber = (n: number) => sources[n - 1]
 
 type ChipsProps<K extends string> = {
   label: string

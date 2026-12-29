@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { events } from '../data/events'
 import { familyFilters, families, type FamilyFilter } from '../data/labels'
+import { events } from '../family'
 import { Chips, SectionHead } from './ui'
 import { ui } from '../i18n/ui'
 
@@ -26,7 +26,7 @@ export function Timeline() {
                 </strong>
                 <div>
                   {e.text}
-                  <small className="block text-sm text-soft">{e.date}</small>
+                  {e.day && <small className="block text-sm text-soft">{e.day}</small>}
                 </div>
               </li>
             ))}

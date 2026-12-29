@@ -84,7 +84,7 @@ export const doubts: Doubt[] = localize<DoubtData[]>([
       ru: 'По рассказам матери, там жили дед и бабушка, вероятно, её собственные. Если это Нездемковские, версия о Серооких получит подтверждение: оттуда Ефросинья Максимовна разыскивала сына. В Кривом Роге был призван и Василий Скриница, поэтому речь может идти о Павле и Параскеве.',
       en: 'According to Natalya Yakovleva’s account, a grandfather and grandmother lived there, probably her own. If they were the Nezdemkovski grandparents, the Serooki theory gains support: it was from there that Efrosinya Maksimovna searched for her son. Vasily Skrynytsia was also called up in Kryvyi Rih, so the account may refer to Pavel and Paraskeva.',
     },
-    sources: [8, 12, 44],
+    sources: ['natalya-account', 'vasily-pavlovich-immortal-regiment', 'grigory-losses'],
   },
   {
     title: { ru: 'Плен или угон.', en: 'Captivity or forced labour.' },
@@ -92,7 +92,7 @@ export const doubts: Doubt[] = localize<DoubtData[]>([
       ru: 'На сайте «Память народа» у Василия Яковлевича написано «попал в плен», а в самом списке стоит «угнан немцами».',
       en: 'The Memory of the People database says of Vasily Yakovlevich “попал в плен” (taken prisoner), while the list itself says “угнан немцами” (taken away by the Germans).',
     },
-    sources: [40],
+    sources: ['repatriated-1945'],
   },
   {
     title: { ru: 'Где родился Василий Яковлевич.', en: 'Where Vasily Yakovlevich was born.' },
@@ -100,7 +100,7 @@ export const doubts: Doubt[] = localize<DoubtData[]>([
       ru: 'В картотеке 1985 года — Сарыагач, в списке 1945 года — Солошино. Список надёжнее: он составлен на 40 лет раньше, и мать в нём названа верно. Солошино упоминается и в рассказах матери.',
       en: 'The 1985 card index gives Saryagach, the 1945 list Soloshyne. The list is more reliable: it was drawn up 40 years earlier and names his mother correctly. Soloshyne is also mentioned in Natalya Yakovleva’s account.',
     },
-    sources: [7, 8, 17, 40],
+    sources: ['gravestones', 'natalya-account', 'vasily-jubilee-1985', 'repatriated-1945'],
   },
   {
     title: { ru: 'Медаль «За победу над Германией».', en: 'Medal “For the Victory over Germany”.' },
@@ -108,7 +108,7 @@ export const doubts: Doubt[] = localize<DoubtData[]>([
       ru: 'Её получил «Нездамковский» из 203-й дивизии, а в списке 1945 года дивизия названа 223-й.',
       en: 'It was awarded to “Нездамковский” (Nezdamkovski) of the 203rd Division, while the 1945 list gives the division as the 223rd.',
     },
-    sources: [40, 42],
+    sources: ['repatriated-1945', 'medal-1945'],
   },
   {
     title: { ru: 'Где родился Василий Скриница.', en: 'Where Vasily Skrynytsia was born.' },
@@ -116,7 +116,7 @@ export const doubts: Doubt[] = localize<DoubtData[]>([
       ru: 'Карточка называет Верблюжку, страница «Бессмертного полка» — Кривой Рог. В метрике Верблюжки за 1912 год его нет.',
       en: 'The officer’s card names Verbliuzhka, the Immortal Regiment page Kryvyi Rih. He does not appear in the Verbliuzhka parish register for 1912.',
     },
-    sources: [11, 12],
+    sources: ['vasily-pavlovich-officer-card', 'vasily-pavlovich-immortal-regiment'],
   },
   {
     title: { ru: 'Возраст Родиона.', en: 'Rodion’s age.' },
@@ -124,7 +124,7 @@ export const doubts: Doubt[] = localize<DoubtData[]>([
       ru: 'В 1910 году ему записали 71 год, а Иродиону 1842 года рождения было бы 68. Возраст пожилых людей часто записывали приблизительно.',
       en: 'In 1910 his age was recorded as 71, while Irodion, born in 1842, would have been 68. The ages of elderly people were often recorded approximately.',
     },
-    sources: [19, 21],
+    sources: ['reg-1910-death-33', 'reg-1842-birth-22'],
   },
   {
     title: { ru: 'Другая семья Скриниц.', en: 'Another Skrynytsia family.' },
@@ -132,7 +132,7 @@ export const doubts: Doubt[] = localize<DoubtData[]>([
       ru: 'В Верблюжке жил ещё Парфений Степанович с женой Марфой. Отчество другое, вероятно, это отдельная ветвь.',
       en: 'Parfeny Stepanovich and his wife Marfa also lived in Verbliuzhka. The patronymic is different, and this is probably a separate branch.',
     },
-    sources: [16],
+    sources: ['parfeny-children'],
   },
 ])
 

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { families, familyFilters, type FamilyFilter } from '../data/labels'
 import { getPerson, personIds } from '../data/people'
 import type { Family, PersonId } from '../data/types'
-import { isClosest } from '../family'
+import { isClosest, lifeOf } from '../family'
 import {
   CELL,
   columnOf,
@@ -75,7 +75,7 @@ export function Tree({ onPerson }: { onPerson: (id: PersonId) => void }) {
           <option value="">{ui.tree.find}</option>
           {byName.map((id) => (
             <option key={id} value={id}>
-              {[getPerson(id).name, getPerson(id).years].filter(Boolean).join(', ')}
+              {getPerson(id).name}, {lifeOf(id)}
             </option>
           ))}
         </select>
@@ -123,7 +123,7 @@ export function Tree({ onPerson }: { onPerson: (id: PersonId) => void }) {
                   {/* neighbours are close: one word per line */}
                   {isClosest(id) ? p.name : p.name.replaceAll(' ', '\n')}
                 </b>
-                {p.years && <span className="block bg-linen text-soft">{p.years}</span>}
+                <span className="block bg-linen text-soft">{lifeOf(id)}</span>
               </button>
             )
           })}

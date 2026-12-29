@@ -1,7 +1,7 @@
 import { familyIds } from '../data/labels'
 import { getPerson, personIds, rootId, unions } from '../data/people'
 import type { Family, PersonId, Status, Union } from '../data/types'
-import { isDirect, placeOf } from '../family'
+import { isDirect, placeOf, statusOf } from '../family'
 
 /** Stitch size in pixels and distance between generations in stitches. */
 export const CELL = 7
@@ -73,11 +73,11 @@ const vase: Pattern = [
   '....XXXXXXX....',
 ]
 
-const certainty = (status: Status): Certainty =>
+const certainty = (status: Status | undefined): Certainty =>
   status === 'maybe' ? 'likely' : status === 'hyp' || status === 'open' ? 'guess' : 'sure'
 
 /** Ancestors are full flowers, their brothers and sisters are buds. */
-const patternFor = (id: PersonId) => (isDirect(id) ? flowers : buds)[certainty(getPerson(id).status)]
+const patternFor = (id: PersonId) => (isDirect(id) ? flowers : buds)[certainty(statusOf(id))]
 
 type Cells = Set<string>
 type Layer = Record<Family, Cells>
@@ -163,7 +163,7 @@ function embroider() {
     for (const id of children) {
       const p = getPerson(id)
       const top = generationOf(id) * ROW + (isDirect(id) ? 0 : 4)
-      const solid = certainty(p.status) === 'sure'
+      const solid = certainty(statusOf(id)) === 'sure'
       for (let y = branchY + 1; y < top; y++) if (solid || y % 2) sew(lines[p.family], columnOf(id), y)
     }
   }

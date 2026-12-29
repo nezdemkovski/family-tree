@@ -164,23 +164,19 @@ const doubtPrefix = { ru: ['', 'вероятно, ', 'возможно, '], en: 
 
 export type Kinship<Id> = { ru: string; en: string; doubt: Doubt; path: Id[] }
 
-/**
- * Kinship of any two people. A chain is as reliable as its weakest link, and the reliability of a
- * link is written on the person it adds to the tree: on the parent for the direct line of the root,
- * on both for a brother or sister of an ancestor.
- */
+type Links<Id> = {
+  /** how doubtful it is that one person is the parent of another */
+  parent: (parentId: Id, childId: Id) => Doubt
+  /** brothers and sisters are linked to each other directly, whatever is known about their parents */
+  siblings: (a: Id, b: Id) => Doubt
+}
+
+/** Kinship of any two people. A chain is as reliable as its weakest link. */
 export function createKinship<Id>(
   graph: Graph<Id>,
-  root: Id,
   sexOf: (id: Id) => Sex,
-  doubtOf: (id: Id) => Doubt,
+  links: Links<Id> = { parent: () => 0, siblings: () => 0 },
 ): (from: Id, to: Id) => Kinship<Id> | null {
-  const line = graph.lineOf(root)
-  const linkDoubt = (parentId: Id, childId: Id) => {
-    if (line.has(childId)) return doubtOf(parentId)
-    return Math.max(doubtOf(childId), line.has(parentId) ? doubtOf(parentId) : 0) as Doubt
-  }
-
   return (from, to) => {
     if (from === to) return null
     const steps = graph.pathBetween(from, to)
@@ -189,11 +185,9 @@ export function createKinship<Id>(
     const doubts = steps.flatMap(({ kind }, i): Doubt[] => {
       const [here, next] = [path[i], path[i + 1]]
       if (kind === 'partner') return []
-      // siblings are linked to each other directly, whatever is known about their parents
-      if (kind === 'up' && steps[i + 1]?.kind === 'down')
-        return [here, path[i + 2]].filter((id) => !line.has(id)).map(doubtOf)
+      if (kind === 'up' && steps[i + 1]?.kind === 'down') return [links.siblings(here, path[i + 2])]
       if (kind === 'down' && steps[i - 1]?.kind === 'up') return []
-      return [kind === 'up' ? linkDoubt(next, here) : linkDoubt(here, next)]
+      return [kind === 'up' ? links.parent(next, here) : links.parent(here, next)]
     })
     const doubt = Math.max(0, ...doubts) as Doubt
     const { ru, en } = describe(from, steps, sexOf, graph)

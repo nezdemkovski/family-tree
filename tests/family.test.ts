@@ -68,7 +68,7 @@ const big = createGraph<string>([
   { parents: ['A2 F', 'A2h M'], children: [] },
 ])
 const sex = (id: string) => id.split(' ')[1].toLowerCase() as Sex
-const kin = createKinship(big, 'A11 M', sex, () => 0)
+const kin = createKinship(big, sex)
 const both = (a: string, b: string) => [kin(a, b)!.ru, kin(a, b)!.en]
 
 describe('kinship terms', () => {
@@ -114,7 +114,7 @@ describe('second marriages, divorce and adoption', () => {
     { parents: ['Ward M', 'WardWife F'], children: ['WardKid F'] },
     { parents: ['InLaw M'], children: ['WardWife F'] },
   ])
-  const kin = createKinship(graph, 'Me M', sex, () => 0)
+  const kin = createKinship(graph, sex)
   test.each([
     ['Dad M', 'Mum F', 'бывший муж', 'former husband'],
     ['Mum F', 'Dad M', 'бывшая жена', 'former wife'],

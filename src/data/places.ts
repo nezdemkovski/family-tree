@@ -1,5 +1,6 @@
 import { localize, type Both, type Localized } from '../i18n'
 import type { MapView } from '../lib/geo'
+import type { SourceId } from './sources'
 import type { Family, PersonId } from './types'
 
 type Side = 'left' | 'right' | 'top' | 'bottom'
@@ -16,7 +17,7 @@ type PlaceData = {
   certainty: 'sure' | 'guess'
   text: Both
   people: PersonId[]
-  sources: number[]
+  sources: SourceId[]
   /** which map shows it, label side, and how many cells to nudge the flower */
   on: Partial<Record<MapView, { side: Side; nudge?: [number, number] }>>
 }
@@ -38,7 +39,7 @@ export const places: Place[] = localize<PlaceData[]>([
       en: 'The home village of the Skrynytsia family. All the family’s parish register entries come from here: weddings, baptisms and burials from 1794 onwards. According to Natalya Yakovleva’s account, Klavdia also came from here. From 1980 to 1988 the village was called Pohrebniakove.',
     },
     people: ['gavrilo', 'leta', 'ivan', 'pelageya', 'rodion', 'pavel', 'paraskeva', 'maria', 'klavdia'],
-    sources: [1, 8, 30],
+    sources: ['reg-1908-marriage-2', 'natalya-account', 'reg-1794-marriage-18'],
     on: { home: { side: 'left' } },
   },
   {
@@ -55,7 +56,7 @@ export const places: Place[] = localize<PlaceData[]>([
       en: 'The 1945 list names Soloshyne as Vasily’s home village, while his father Yakov is recorded as coming from the hamlet of Isaivka. Soloshyne is also mentioned in Natalya Yakovleva’s account. The hamlet belonged to the parish of Soloshyne. Old Soloshyne was flooded by a reservoir, and in the early 1960s the village was rebuilt near Isaivka. The present-day village is marked.',
     },
     people: ['yakov', 'natalya', 'vasily'],
-    sources: [8, 14, 40, 56],
+    sources: ['natalya-account', 'yakov-hospital-1915', 'repatriated-1945', 'soloshyne-resettlement'],
     on: { home: { side: 'right', nudge: [3, 1] } },
   },
   {
@@ -72,7 +73,7 @@ export const places: Place[] = localize<PlaceData[]>([
       en: 'The village of the Sirooki family, next to Soloshyne. Here Vasily Stepanovich kept a shop and bought up grain, and here his family was deprived of voting rights.',
     },
     people: ['vasst', 'efros', 'grigory'],
-    sources: [50, 54],
+    sources: ['soloshyne-council-1923', 'rights-1930'],
     on: { home: { side: 'left', nudge: [-3, -1] } },
   },
   {
@@ -89,7 +90,7 @@ export const places: Place[] = localize<PlaceData[]>([
       en: 'Vasily Skrynytsia was called up from here on 22 June 1941, and Grigory Serooki in March 1944. Here too Efrosinya Maksimovna waited for news of her missing son. According to Natalya Yakovleva’s account, her grandfather and grandmother lived in Kryvyi Rih. It remains to be established whether they were the Nezdemkovski or the Skrynytsia grandparents.',
     },
     people: ['vasp', 'grigory', 'efros'],
-    sources: [8, 12, 44],
+    sources: ['natalya-account', 'vasily-pavlovich-immortal-regiment', 'grigory-losses'],
     on: { home: { side: 'right' } },
   },
   {
@@ -106,7 +107,7 @@ export const places: Place[] = localize<PlaceData[]>([
       en: 'According to the Immortal Regiment website, Vasily Skrynytsia took part in the fighting for Odesa.',
     },
     people: ['vasp'],
-    sources: [12],
+    sources: ['vasily-pavlovich-immortal-regiment'],
     on: { home: { side: 'right' }, far: { side: 'left' } },
   },
   {
@@ -123,7 +124,7 @@ export const places: Place[] = localize<PlaceData[]>([
       en: 'Known from Natalya Yakovleva’s account. Vasily Skrynytsia or his son lived here.',
     },
     people: ['vasp'],
-    sources: [8],
+    sources: ['natalya-account'],
     on: { home: { side: 'left' } },
   },
   {
@@ -140,7 +141,7 @@ export const places: Place[] = localize<PlaceData[]>([
       en: 'According to the Immortal Regiment website, Vasily Skrynytsia took part in the fighting for Stalingrad and was treated in a hospital in Astrakhan.',
     },
     people: ['vasp'],
-    sources: [12],
+    sources: ['vasily-pavlovich-immortal-regiment'],
     on: { far: { side: 'right' } },
   },
   {
@@ -157,7 +158,7 @@ export const places: Place[] = localize<PlaceData[]>([
       en: 'Vasily Skrynytsia ended the war here. Yuri Nezdemkovski now lives in Prague.',
     },
     people: ['vasp', 'me'],
-    sources: [12],
+    sources: ['vasily-pavlovich-immortal-regiment'],
     on: { far: { side: 'top' } },
   },
   {
@@ -177,7 +178,7 @@ export const places: Place[] = localize<PlaceData[]>([
       en: 'Vasily Nezdemkovski was taken for forced labour on 17 March 1942. He was liberated in Austria on 7 April 1945 and enlisted as a private.',
     },
     people: ['vasily'],
-    sources: [40],
+    sources: ['repatriated-1945'],
     on: { far: { side: 'bottom' } },
   },
   {
@@ -194,7 +195,7 @@ export const places: Place[] = localize<PlaceData[]>([
       en: 'Vasily and Klavdia lived here. They and Vladimir are also buried here. The year of the move and the reason for it remain to be established.',
     },
     people: ['vasily', 'klavdia', 'vladimir'],
-    sources: [7, 8, 17],
+    sources: ['gravestones', 'natalya-account', 'vasily-jubilee-1985'],
     on: { far: { side: 'top' } },
   },
 ])

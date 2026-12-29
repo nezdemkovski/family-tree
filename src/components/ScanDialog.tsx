@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { scans } from '../data/scans'
+import { sources } from '../data/sources'
 import { pageUrl, scanAlt, scanTitle, scanUrl } from '../lib/scans'
-import { sourceByNumber, SourceText } from './ui'
+import { SourceText } from './ui'
 import { ui } from '../i18n/ui'
 
 type Props = { index: number; onChange: (index: number) => void; onClose: () => void }
@@ -77,7 +78,7 @@ export function ScanDialog({ index, onChange, onClose }: Props) {
       <p className="max-w-[90ch] px-[18px] pt-3.5 pb-5">
         <b>{scanTitle(scan)}.</b> {scan.caption}
         <br />
-        <SourceText source={sourceByNumber(scan.source)} />
+        <SourceText source={sources[scan.source]} />
       </p>
     </dialog>
   )
