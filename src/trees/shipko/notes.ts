@@ -133,8 +133,8 @@ export const doubts: DoubtData<Ids>[] = [
   {
     title: { ru: 'Откуда пришли Авдеевы.', en: 'Where the Avdeevs came from.' },
     text: {
-      ru: `[Иван Евфимович Авдеев](${OutsiderId.IvanAvdeev}) из Салов в 1863 году записан переселенцем из Курской губернии. [Яков Евфимович](${OutsiderId.YakovAvdeev}), вероятно, его брат, в 1871 году записан крестьянином Корочанского уезда. Родство обоих с [Петром](${PersonId.PyotrAvdeev}) предстоит доказать.`,
-      en: `[Ivan Evfimovich Avdeev](${OutsiderId.IvanAvdeev}) of Saly was recorded in 1863 as a settler from Kursk province. [Yakov Evfimovich](${OutsiderId.YakovAvdeev}), probably his brother, was recorded in 1871 as a peasant of Korocha district. The kinship of both with [Pyotr](${PersonId.PyotrAvdeev}) has yet to be proved.`,
+      ru: `[Иван Евфимович Авдеев](${OutsiderId.IvanAvdeev}) из Салов в 1863 году записан переселенцем из Курской губернии. [Яков Еверистиевич](${OutsiderId.YakovAvdeev}) в 1871 году записан крестьянином Корочанского уезда той же губернии. Отчества у них разные. Родство обоих с [Петром](${PersonId.PyotrAvdeev}) предстоит доказать.`,
+      en: `[Ivan Evfimovich Avdeev](${OutsiderId.IvanAvdeev}) of Saly was recorded in 1863 as a settler from Kursk province. [Yakov Everistievich](${OutsiderId.YakovAvdeev}) was recorded in 1871 as a peasant of Korocha district in the same province. Their patronymics differ. The kinship of both with [Pyotr](${PersonId.PyotrAvdeev}) has yet to be proved.`,
     },
     sources: [SourceId.Birth1863Lyubov, SourceId.Birth1878Konstantin, SourceId.Marriage1871Yakov],
   },

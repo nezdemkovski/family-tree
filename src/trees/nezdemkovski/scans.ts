@@ -51,6 +51,18 @@ export const scans: ScanData<Ids>[] = [
     people: [PersonId.Ivan, PersonId.Gavrilo, PersonId.Leta],
   },
   {
+    file: ScanId.GavriloKrestny1808,
+    year: '1808',
+    title: { ru: 'Гаврило становится крёстным', en: 'Gavrilo becomes a godfather' },
+    caption: {
+      ru: `17 мая. Крёстный Стефана, сына Николая Карпова: «жител Вербл: [Гаврило](${PersonId.Gavrilo}) Скрипниченко».`,
+      en: `17 May. The godfather of Stefan, son of Nikolay Karpov, is “жител Вербл: Гаврило Скрипниченко” ([Gavrilo](${PersonId.Gavrilo}) Skrypnychenko, resident of Verbliuzhka).`,
+    },
+    source: SourceId.Reg1808Godfather,
+    family: Family.Skrynytsia,
+    people: [PersonId.Gavrilo],
+  },
+  {
     file: ScanId.IvanPelageyaPilipas1821,
     year: '1821',
     title: { ru: 'Свадьба Ивана и Пелагеи', en: 'Marriage of Ivan and Pelageya' },
@@ -87,6 +99,42 @@ export const scans: ScanData<Ids>[] = [
     people: [PersonId.Ivan, PersonId.Pelageya, PersonId.Matvey],
   },
   {
+    file: ScanId.FeodosiaPilipas1834,
+    year: '1834',
+    title: { ru: 'Феодосия Пилипас, дочь Матвея', en: 'Feodosia Pilipas, daughter of Matvey' },
+    caption: {
+      ru: `3 декабря. Крёстная Афанасия, сына рядового Ивана Павлова: «неслуж. инвалида [Матвея Пилипася](${PersonId.Matvey}) дочь Феодосия Матвеева».`,
+      en: `3 December. The godmother of Afanasy, son of the private Ivan Pavlov, is Feodosia Matveeva, daughter of the retired disabled soldier [Matvey Pilipas](${PersonId.Matvey}).`,
+    },
+    source: SourceId.PilipasGodparents,
+    family: Family.Skrynytsia,
+    people: [PersonId.Matvey],
+  },
+  {
+    file: ScanId.MatveyPilipas1835,
+    year: '1835',
+    title: { ru: 'Матвей Пилипас становится крёстным', en: 'Matvey Pilipas becomes a godfather' },
+    caption: {
+      ru: `13 мая. Крёстный Михаила, сына Мирона Иванова Терещенко: «неслуж. инвалид [Матвей Андреев Пилипась](${PersonId.Matvey})».`,
+      en: `13 May. The godfather of Mikhail, son of Miron Ivanov Tereshchenko, is the retired disabled soldier [Matvey Andreev Pilipas](${PersonId.Matvey}).`,
+    },
+    source: SourceId.PilipasGodparents,
+    family: Family.Skrynytsia,
+    people: [PersonId.Matvey],
+  },
+  {
+    file: ScanId.KseniaRozhdenie1836,
+    year: '1836',
+    title: { ru: 'Рождение дочери Ксении', en: 'Birth of their daughter Ksenia' },
+    caption: {
+      ru: `20 января, № 3. Ксения, дочь военного поселянина [Ивана Гаврилова Скрыпниченко](${PersonId.Ivan}) и [Пелагеи Матвеевой](${PersonId.Pelageya}). Крёстная: Феодосия Матвеева Пилипасева.`,
+      en: `20 January, no. 3. Ksenia, daughter of the military settler [Ivan Gavrilov Skrypnichenko](${PersonId.Ivan}) and [Pelageya Matveeva](${PersonId.Pelageya}). The godmother is Feodosia Matveeva Pilipaseva.`,
+    },
+    source: SourceId.Reg1836Birth3,
+    family: Family.Skrynytsia,
+    people: [PersonId.Ivan, PersonId.Pelageya],
+  },
+  {
     file: ScanId.IradionSkrinichenko1842,
     year: '1842',
     title: { ru: 'Рождение Иродиона', en: 'Birth of Irodion' },
@@ -99,6 +147,18 @@ export const scans: ScanData<Ids>[] = [
     people: [PersonId.Rodion, PersonId.Ivan, PersonId.Pelageya],
   },
   {
+    file: ScanId.DionisiyBrak1851,
+    year: '1851',
+    title: { ru: 'Свадьба Дионисия и Александры', en: 'Marriage of Dionisiy and Aleksandra' },
+    caption: {
+      ru: `4 ноября. Военный поселянин [Дионисий Иванов Скриниченко](${PersonId.Dionisiy}), 20 лет, и [Александра Никифорова](${OutsiderId.AleksandraKucher}), 17 лет. Для обоих это первый брак.`,
+      en: `4 November. The military settler [Dionisiy Ivanov Skrynychenko](${PersonId.Dionisiy}), aged 20, and [Aleksandra Nikiforova](${OutsiderId.AleksandraKucher}), aged 17. It is the first marriage for both.`,
+    },
+    source: SourceId.Reg1851Marriage,
+    family: Family.Skrynytsia,
+    people: [PersonId.Dionisiy],
+  },
+  {
     file: ScanId.PelageyaSmert1864,
     year: '1864',
     title: { ru: 'Смерть Пелагеи', en: 'Death of Pelageya' },
@@ -109,6 +169,42 @@ export const scans: ScanData<Ids>[] = [
     source: SourceId.Reg1864Death12,
     family: Family.Skrynytsia,
     people: [PersonId.Pelageya, PersonId.Ivan],
+  },
+  {
+    file: ScanId.DionisiyPoruchitel1864,
+    year: '1864',
+    title: { ru: 'Дионисий становится поручителем', en: 'Dionisiy acts as a marriage witness' },
+    caption: {
+      ru: `Брак № 22 Семёна Бондаренко. Поручитель со стороны жениха: «[Дионисий Иванов Скрыница](${PersonId.Dionisiy})».`,
+      en: `Marriage no. 22, of Semyon Bondarenko. The witness for the groom is [Dionisiy Ivanov Skrynytsia](${PersonId.Dionisiy}).`,
+    },
+    source: SourceId.Reg1864Marriage22,
+    family: Family.Skrynytsia,
+    people: [PersonId.Dionisiy],
+  },
+  {
+    file: ScanId.SofiaSmert1889,
+    year: '1889',
+    title: { ru: 'Смерть дочери Софии', en: 'Death of their daughter Sofia' },
+    caption: {
+      ru: `16 ноября, № 38. София, 7 лет, дочь «Вербл. крестьянина [Радиона Скрыницы](${PersonId.Rodion})».`,
+      en: `16 November, no. 38. Sofia, aged 7, daughter of [Radion Skrynytsia](${PersonId.Rodion}), a peasant of Verbliuzhka.`,
+    },
+    source: SourceId.Reg1889DeathSofia,
+    family: Family.Skrynytsia,
+    people: [PersonId.Rodion],
+  },
+  {
+    file: ScanId.IulianiaKrestnaya1890,
+    year: '1890',
+    title: { ru: 'Иулиания становится крёстной', en: 'Iuliania becomes a godmother' },
+    caption: {
+      ru: `1 июля, № 37. Крёстная Лукии, дочери Ивана Козуля: «[Радиона Скрыницы](${PersonId.Rodion}) жена [Иулиания Кирилова](${PersonId.Iuliania})».`,
+      en: `1 July, no. 37. The godmother of Lukia, daughter of Ivan Kozul, is [Iuliania Kirilova](${PersonId.Iuliania}), wife of [Radion Skrynytsia](${PersonId.Rodion}).`,
+    },
+    source: SourceId.Reg1890Birth37,
+    family: Family.Skrynytsia,
+    people: [PersonId.Iuliania, PersonId.Rodion],
   },
   {
     file: ScanId.IulianiyaZhenaRadiona1891,
@@ -145,6 +241,30 @@ export const scans: ScanData<Ids>[] = [
     source: SourceId.Reg1895Birth53,
     family: Family.Skrynytsia,
     people: [PersonId.Maxim],
+  },
+  {
+    file: ScanId.PyotrSynMaxima1898,
+    year: '1898',
+    title: { ru: 'Рождение Петра, сына Максима', en: 'Birth of Pyotr, son of Maxim' },
+    caption: {
+      ru: `27 июня, № 39. Пётр, сын [Максима Родионова Скриницы](${PersonId.Maxim}) и Анастасии Иоанновой.`,
+      en: `27 June, no. 39. Pyotr, son of [Maxim Rodionov Skrynytsia](${PersonId.Maxim}) and Anastasia Ioannova.`,
+    },
+    source: SourceId.Reg1898Birth39,
+    family: Family.Skrynytsia,
+    people: [PersonId.Maxim],
+  },
+  {
+    file: ScanId.AkilinaKarp1905,
+    year: '1905',
+    title: { ru: 'Свадьба Акилины и Карпа', en: 'Marriage of Akilina and Karp' },
+    caption: {
+      ru: `26 октября, № 42. [Карп Терентиев Поворознюк](${OutsiderId.KarpPovorozniuk}), 20 лет, и [Акилина Родионова Скриница](${PersonId.Akilina}), 19 лет. Для обоих это первый брак.`,
+      en: `26 October, no. 42. [Karp Terentiev Povorozniuk](${OutsiderId.KarpPovorozniuk}), aged 20, and [Akilina Rodionova Skrynytsia](${PersonId.Akilina}), aged 19. It is the first marriage for both.`,
+    },
+    source: SourceId.Reg1905Marriage42,
+    family: Family.Skrynytsia,
+    people: [PersonId.Akilina],
   },
   {
     file: ScanId.IulianiyaSmert1906,
@@ -207,6 +327,18 @@ export const scans: ScanData<Ids>[] = [
     people: [PersonId.Pavel, PersonId.Paraskeva],
   },
   {
+    file: ScanId.ParaskevaKrestnaya1913,
+    year: '1913',
+    title: { ru: 'Параскева становится крёстной', en: 'Paraskeva becomes a godmother' },
+    caption: {
+      ru: `6 мая, № 53. Крёстная Варвары, дочери Терентия Литвина: жена [Павла Скриницы](${PersonId.Pavel}) [Параскева Тимофеева](${PersonId.Paraskeva}).`,
+      en: `6 May, no. 53. The godmother of Varvara, daughter of Terenty Litvin, is [Paraskeva Timofeeva](${PersonId.Paraskeva}), wife of [Pavel Skrynytsia](${PersonId.Pavel}).`,
+    },
+    source: SourceId.Reg1913Birth53,
+    family: Family.Skrynytsia,
+    people: [PersonId.Paraskeva, PersonId.Pavel],
+  },
+  {
     file: ScanId.YakovGospital1915,
     year: '1915',
     title: { ru: 'Яков в госпитале', en: 'Yakov in hospital' },
@@ -217,6 +349,18 @@ export const scans: ScanData<Ids>[] = [
     source: SourceId.YakovHospital1915,
     family: Family.Nezdemkovski,
     people: [PersonId.Yakov],
+  },
+  {
+    file: ScanId.PavelKrestny1918,
+    year: '1918',
+    title: { ru: 'Павел становится крёстным', en: 'Pavel becomes a godfather' },
+    caption: {
+      ru: `25 июня, № 67. Крёстный Анны, дочери Антония Сиволапа: «[Павел Ирадионов Скриница](${PersonId.Pavel})».`,
+      en: `25 June, no. 67. The godfather of Anna, daughter of Antony Sivolap, is [Pavel Iradionov Skrynytsia](${PersonId.Pavel}).`,
+    },
+    source: SourceId.Reg1918Birth67,
+    family: Family.Skrynytsia,
+    people: [PersonId.Pavel],
   },
   {
     file: ScanId.SoloshinoSilradaIsaivka1923,
@@ -255,6 +399,18 @@ export const scans: ScanData<Ids>[] = [
     people: [PersonId.Efrosinya, PersonId.VasilyStepanovich],
   },
   {
+    file: ScanId.VasilyVidmova1927,
+    year: '1927',
+    title: { ru: 'Отказ вернуть Василию избирательные права', en: 'Refusal to restore Vasily’s voting rights' },
+    caption: {
+      ru: `Протокол Кишеньковского райизбиркома, февраль. [Василию Степановичу](${PersonId.VasilyStepanovich}), бывшему торговцу из Григоро-Бригадировки, решили «відмовити в поверненні виборчих прав».`,
+      en: `Minutes of the Kyshenky district electoral commission, February. [Vasily Stepanovich](${PersonId.VasilyStepanovich}), a former trader of Hryhoro-Bryhadyrivka, is refused: “відмовити в поверненні виборчих прав” (to refuse the return of voting rights).`,
+    },
+    source: SourceId.ElectionBoard1927,
+    family: Family.Serooki,
+    people: [PersonId.VasilyStepanovich],
+  },
+  {
     file: ScanId.SerookyPrava1929,
     year: '1929',
     title: { ru: 'Права вернули отцу и сыну', en: 'Voting rights restored to father and son' },
@@ -289,6 +445,18 @@ export const scans: ScanData<Ids>[] = [
     source: SourceId.Rights1930,
     family: Family.Serooki,
     people: [PersonId.VasilyStepanovich],
+  },
+  {
+    file: ScanId.LeonidSerooky1942,
+    year: '1942',
+    title: { ru: 'Леонид Сероокий, возможный родственник', en: 'Leonid Serooki, a possible relative' },
+    caption: {
+      ru: `Строка № 55 в списке 44-го запасного стрелкового полка: [Леонид Васильевич Сероокий](${OutsiderId.LeonidSerooki}), 1899 года рождения. Он мог быть братом [Григория](${PersonId.Grigory}), но это не доказано.`,
+      en: `Line no. 55 in the list of the 44th Reserve Rifle Regiment: [Leonid Vasilievich Serooki](${OutsiderId.LeonidSerooki}), born in 1899. He may have been a brother of [Grigory](${PersonId.Grigory}), but this is not proven.`,
+    },
+    source: SourceId.Leonid1942,
+    family: Family.Serooki,
+    people: [],
   },
   {
     file: ScanId.GrigorySerooky1944,

@@ -22,10 +22,10 @@ export const outsiders: Record<OutsiderId, OutsiderData> = {
     },
   },
   [OutsiderId.YakovAvdeev]: {
-    name: { ru: 'Яков Евфимович Авдеев', en: 'Yakov Evfimovich Avdeev' },
+    name: { ru: 'Яков Еверистиевич Авдеев', en: 'Yakov Everistievich Avdeev' },
     text: {
-      ru: 'Вероятно, брат Ивана Евфимовича. Муж Ирины Соколовской.',
-      en: 'Probably a brother of Ivan Evfimovich. Husband of Irina Sokolovskaya.',
+      ru: 'Крестьянин Корочанского уезда Курской губернии. Муж Ирины Соколовской. Родство с Иваном Авдеевым не доказано.',
+      en: 'A peasant of Korocha district, Kursk province. Husband of Irina Sokolovskaya. Kinship with Ivan Avdeev is not proven.',
     },
   },
   [OutsiderId.PyotrIvanovichAvdeev]: {

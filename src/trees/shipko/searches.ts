@@ -1,5 +1,5 @@
 import type { SearchData } from '../../tree/types'
-import { PersonId } from './ids'
+import { OutsiderId, PersonId } from './ids'
 
 /** Where we have looked. Read it before a new search and add to it afterwards, see AGENTS.md. */
 export const searches: SearchData[] = [
@@ -153,6 +153,25 @@ export const searches: SearchData[] = [
     left: {
       ru: 'Записи о детях на снимках не прочитаны. В 1909, 1911 и 1916 годах Анастасия записана Михайловной, а при браке Максимовной',
       en: 'The records of the children have not been read on the scans. In 1909, 1911 and 1916 Anastasia is recorded as Mikhailovna, but at her marriage as Maximovna',
+    },
+    date: '2026-12-29',
+  },
+  {
+    where: {
+      ru: 'FamilySearch, снимки крымских метрик 1844–1916 годов, на которые уже ссылался сайт',
+      en: 'FamilySearch, scans of Crimean parish registers of 1844–1916 that the site already cited',
+    },
+    what: {
+      ru: 'Крёстные, поручители и точное написание имён в записях Шипко, Шентябиных и Авдеевых',
+      en: 'Godparents, witnesses and the exact spelling of names in the records of the Shipko, Shentyabin and Avdeev families',
+    },
+    result: {
+      ru: `В браке 1871 года (плёнка 007801255, кадр 31) отчество [Якова Авдеева](${OutsiderId.YakovAvdeev}) читается как Еверистиев, а не Евфимов, как в указателе. В 1909 году (плёнка 007801126, кадр 148) крёстной [Екатерины](${PersonId.Ekaterina1909}) была Анна Ермолаева, жена Лавриненко, вероятно, [сестра Константина](${PersonId.AnnaErmolaevna}). Поручителем на свадьбе [Константина](${PersonId.Konstantin}) был Василий Антониев Лавриненко (кадр 154). На той же странице, в браке № 8 Глеба Никифорова и Зиновии Петровой Поповой, поручитель Андрей Петров Авдеев из Шейх-Эли, возможно, брат [Агриппины](${PersonId.Agrippina})`,
+      en: `In the marriage of 1871 (film 007801255, frame 31) the patronymic of [Yakov Avdeev](${OutsiderId.YakovAvdeev}) reads Everistiev, not Evfimov as in the index. In 1909 (film 007801126, frame 148) the godmother of [Ekaterina](${PersonId.Ekaterina1909}) was Anna Ermolaeva, the wife of Lavrinenko, probably [Konstantin’s sister](${PersonId.AnnaErmolaevna}). A witness at the wedding of [Konstantin](${PersonId.Konstantin}) was Vasily Antoniev Lavrinenko (frame 154). On the same page, in marriage no. 8 of Gleb Nikiforov and Zinovia Petrova Popova, a witness is Andrey Petrov Avdeev of Sheikh-Eli, possibly a brother of [Agrippina](${PersonId.Agrippina})`,
+    },
+    left: {
+      ru: 'Брак Анны Ермолаевны с Лавриненко, рождение Андрея Петровича Авдеева и рождение Зиновии Поповой не искали',
+      en: 'The marriage of Anna Ermolaevna to Lavrinenko and the births of Andrey Petrovich Avdeev and Zinovia Popova have not been looked for',
     },
     date: '2026-12-29',
   },

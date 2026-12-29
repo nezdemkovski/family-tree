@@ -1,7 +1,55 @@
 import type { ScanData } from '../../tree/types'
-import { Family, PersonId, ScanId, SourceId, type Ids } from './ids'
+import { Family, OutsiderId, PersonId, ScanId, SourceId, type Ids } from './ids'
 
 export const scans: ScanData<Ids>[] = [
+  {
+    file: ScanId.Yakov1844,
+    year: '1844',
+    title: { ru: 'Рождение Якова Шиндяпина', en: 'Birth of Yakov Shindyapin' },
+    caption: {
+      ru: `15 октября, № 50. Яков, сын [Ильи Фёдорова Шиндяпина](${OutsiderId.IlyaFyodorovich}) и Соломониды Семёновой. Родство с Шентябиными дерева не доказано.`,
+      en: `15 October, no. 50. Yakov, son of [Ilya Fyodorov Shindyapin](${OutsiderId.IlyaFyodorovich}) and Solomonida Semyonova. Kinship with the Shentyabins of this tree is not proven.`,
+    },
+    source: SourceId.Birth1844Yakov,
+    family: Family.Shentyabin,
+    people: [],
+  },
+  {
+    file: ScanId.Agafia1857,
+    year: '1857',
+    title: { ru: 'Рождение Агафии Шинтяпиной', en: 'Birth of Agafia Shintyapina' },
+    caption: {
+      ru: `10 февраля, № 12. Агафия, дочь государственного крестьянина [Ильи Фёдорова Шинтяпина](${OutsiderId.IlyaFyodorovich}) и Соломониды Семёновой. Это та же семья, что в записи 1844 года.`,
+      en: `10 February, no. 12. Agafia, daughter of the state peasant [Ilya Fyodorov Shintyapin](${OutsiderId.IlyaFyodorovich}) and Solomonida Semyonova. This is the same family as in the record of 1844.`,
+    },
+    source: SourceId.Birth1857Agafia,
+    family: Family.Shentyabin,
+    people: [],
+  },
+  {
+    file: ScanId.Lyubov1863,
+    year: '1863',
+    title: { ru: 'Рождение Любови, дочери Ивана Авдеева', en: 'Birth of Lyubov, daughter of Ivan Avdeev' },
+    caption: {
+      ru: `6 марта, № 16. Отец: государственный крестьянин [Иван Евфимов Авдеев](${OutsiderId.IvanAvdeev}), переселившийся из Курской губернии. Родство с [Петром Авдеевым](${PersonId.PyotrAvdeev}) не доказано.`,
+      en: `6 March, no. 16. The father is the state peasant [Ivan Evfimov Avdeev](${OutsiderId.IvanAvdeev}), who had moved from Kursk province. Kinship with [Pyotr Avdeev](${PersonId.PyotrAvdeev}) is not proven.`,
+    },
+    source: SourceId.Birth1863Lyubov,
+    family: Family.Shentyabin,
+    people: [],
+  },
+  {
+    file: ScanId.Yakov1871,
+    year: '1871',
+    title: { ru: 'Свадьба Якова Авдеева и Ирины Соколовской', en: 'Marriage of Yakov Avdeev and Irina Sokolovskaya' },
+    caption: {
+      ru: `7 ноября, № 28. Государственный крестьянин Корочанского уезда Курской губернии [Яков Еверистиев Авдеев](${OutsiderId.YakovAvdeev}) и Ирина Фёдорова Соколовская. Обоим по 20 лет.`,
+      en: `7 November, no. 28. [Yakov Everistiev Avdeev](${OutsiderId.YakovAvdeev}), a state peasant of Korocha district, Kursk province, and Irina Fyodorova Sokolovskaya. Both are aged 20.`,
+    },
+    source: SourceId.Marriage1871Yakov,
+    family: Family.Shentyabin,
+    people: [],
+  },
   {
     file: ScanId.Anna1873,
     year: '1873',
@@ -13,6 +61,72 @@ export const scans: ScanData<Ids>[] = [
     source: SourceId.Birth1873Anna,
     family: Family.Shentyabin,
     people: [PersonId.AnnaErmolaevna, PersonId.Ermolay, PersonId.Evfrosinia, PersonId.AntonShentyapin],
+  },
+  {
+    file: ScanId.Agrippina1875,
+    year: '1875',
+    title: {
+      ru: 'Рождение Агриппины, дочери Фёдора Шентябина',
+      en: 'Birth of Agrippina, daughter of Fyodor Shentyabin',
+    },
+    caption: {
+      ru: `22 июня, № 38. Агриппина, дочь мелитопольского мещанина [Фёдора Петрова Шентябина](${OutsiderId.FyodorPetrovich}) и Марии Михайловой.`,
+      en: `22 June, no. 38. Agrippina, daughter of [Fyodor Petrov Shentyabin](${OutsiderId.FyodorPetrovich}), a townsman of Melitopol, and Maria Mikhailova.`,
+    },
+    source: SourceId.Birth1875Agrippina,
+    family: Family.Shentyabin,
+    people: [],
+  },
+  {
+    file: ScanId.Artemy1877,
+    year: '1877',
+    title: { ru: 'Свадьба Артемия Шентябина', en: 'Marriage of Artemy Shentyabin' },
+    caption: {
+      ru: `11 ноября, № 18. Мелитопольский мещанин [Артемий Андреев Шентябин](${OutsiderId.ArtemyAndreevich}), 24 лет, и крестьянка Кременчугского уезда Мария Иванова, 18 лет.`,
+      en: `11 November, no. 18. [Artemy Andreev Shentyabin](${OutsiderId.ArtemyAndreevich}), a townsman of Melitopol, aged 24, and Maria Ivanova, a peasant of Kremenchug district, aged 18.`,
+    },
+    source: SourceId.Marriage1877Artemy,
+    family: Family.Shentyabin,
+    people: [],
+  },
+  {
+    file: ScanId.Konstantin1878,
+    year: '1878',
+    title: { ru: 'Рождение Константина, сына Ивана Авдеева', en: 'Birth of Konstantin, son of Ivan Avdeev' },
+    caption: {
+      ru: `7 августа, № 66. Константин, сын [Ивана Евфимова Авдеева](${OutsiderId.IvanAvdeev}).`,
+      en: `7 August, no. 66. Konstantin, son of [Ivan Evfimov Avdeev](${OutsiderId.IvanAvdeev}).`,
+    },
+    source: SourceId.Birth1878Konstantin,
+    family: Family.Shentyabin,
+    people: [],
+  },
+  {
+    file: ScanId.Pyotr1878,
+    year: '1878',
+    title: {
+      ru: 'Свадьба Петра Авдеева и Елены Черноморцевой',
+      en: 'Marriage of Pyotr Avdeev and Elena Chernomortseva',
+    },
+    caption: {
+      ru: `5 ноября, № 30. Поселянин Салынской волости [Пётр Иванов Авдеев](${OutsiderId.PyotrIvanovichAvdeev}) и феодосийская мещанка Елена Григорьева Черноморцева. Обоим по 18 лет. Один ли это человек с [Петром Ивановичем](${PersonId.PyotrAvdeev}) из дерева, неизвестно.`,
+      en: `5 November, no. 30. [Pyotr Ivanov Avdeev](${OutsiderId.PyotrIvanovichAvdeev}), a settler of Saly volost, and Elena Grigorieva Chernomortseva, a townswoman of Feodosia. Both are aged 18. It is not known whether he is the same man as [Pyotr Ivanovich](${PersonId.PyotrAvdeev}) on the tree.`,
+    },
+    source: SourceId.Marriage1878Pyotr,
+    family: Family.Shentyabin,
+    people: [],
+  },
+  {
+    file: ScanId.Ioann1879,
+    year: '1879',
+    title: { ru: 'Рождение Иоанна, сына Петра и Елены Авдеевых', en: 'Birth of Ioann, son of Pyotr and Elena Avdeev' },
+    caption: {
+      ru: `9 сентября, № 4. Отец: поселянин Салынской волости [Пётр Иванов Авдеев](${OutsiderId.PyotrIvanovichAvdeev}). Мать записана как Елена Егорова.`,
+      en: `9 September, no. 4. The father is [Pyotr Ivanov Avdeev](${OutsiderId.PyotrIvanovichAvdeev}), a settler of Saly volost. The mother is recorded as Elena Egorova.`,
+    },
+    source: SourceId.Birth1879Ioann,
+    family: Family.Shentyabin,
+    people: [],
   },
   {
     file: ScanId.Maria1881,
@@ -39,6 +153,54 @@ export const scans: ScanData<Ids>[] = [
     people: [PersonId.PyotrAvdeev, PersonId.MariaPopova],
   },
   {
+    file: ScanId.Lyubov1881,
+    year: '1881',
+    title: { ru: 'Рождение дочери Любови', en: 'Birth of their daughter Lyubov' },
+    caption: {
+      ru: `16 сентября, № 20. Любовь, дочь государственного крестьянина села Салы [Петра Иоаннова Авдеева](${PersonId.PyotrAvdeev}) и [Анны Корнилиевой](${PersonId.AnnaAvdeeva}). Крёстная: [Мария Корнилиева Попова](${PersonId.MariaPopova}).`,
+      en: `16 September, no. 20. Lyubov, daughter of [Pyotr Ioannov Avdeev](${PersonId.PyotrAvdeev}), a state peasant of the village of Saly, and [Anna Kornilieva](${PersonId.AnnaAvdeeva}). The godmother is [Maria Kornilieva Popova](${PersonId.MariaPopova}).`,
+    },
+    source: SourceId.Birth1881Lyubov,
+    family: Family.Shentyabin,
+    people: [PersonId.PyotrAvdeev, PersonId.AnnaAvdeeva, PersonId.MariaPopova],
+  },
+  {
+    file: ScanId.Konstantin1881,
+    year: '1881',
+    title: { ru: 'Рождение Константина', en: 'Birth of Konstantin' },
+    caption: {
+      ru: `19 сентября, № 100. [Константин](${PersonId.Konstantin}), сын мелитопольского мещанина [Ермолая Антонова Шентябина](${PersonId.Ermolay}) и [Ефросинии Иларионовой](${PersonId.Evfrosinia}).`,
+      en: `19 September, no. 100. [Konstantin](${PersonId.Konstantin}), son of [Ermolay Antonov Shentyabin](${PersonId.Ermolay}), a townsman of Melitopol, and [Efrosinia Ilarionova](${PersonId.Evfrosinia}).`,
+    },
+    source: SourceId.Birth1881Konstantin,
+    family: Family.Shentyabin,
+    people: [PersonId.Konstantin, PersonId.Ermolay, PersonId.Evfrosinia],
+  },
+  {
+    file: ScanId.Georgy1888,
+    year: '1888',
+    title: { ru: 'Рождение Георгия Ковалеридзе', en: 'Birth of Georgy Kovaleridze' },
+    caption: {
+      ru: `27 сентября, № 27. Георгий, сын [Корнилия Иоаннова Ковалеридзе](${PersonId.Kornily}) и Елены Емилиановой. Корнилий записан крестьянином деревни Новопетровка Роменского уезда.`,
+      en: `27 September, no. 27. Georgy, son of [Kornily Ioannov Kovaleridze](${PersonId.Kornily}) and Elena Emilianova. Kornily is recorded as a peasant of the village of Novopetrovka, Romny district.`,
+    },
+    source: SourceId.Birth1888Georgy,
+    family: Family.Shentyabin,
+    people: [PersonId.Kornily],
+  },
+  {
+    file: ScanId.Agrippina1890,
+    year: '1890',
+    title: { ru: 'Рождение Агриппины', en: 'Birth of Agrippina' },
+    caption: {
+      ru: `15 июня, № 57. [Агриппина](${PersonId.Agrippina}), дочь государственного крестьянина села Салы [Петра Иоаннова Авдеева](${PersonId.PyotrAvdeev}) и [Анны Корнилиевой](${PersonId.AnnaAvdeeva}).`,
+      en: `15 June, no. 57. [Agrippina](${PersonId.Agrippina}), daughter of [Pyotr Ioannov Avdeev](${PersonId.PyotrAvdeev}), a state peasant of the village of Saly, and [Anna Kornilieva](${PersonId.AnnaAvdeeva}).`,
+    },
+    source: SourceId.Birth1890Agrippina,
+    family: Family.Shentyabin,
+    people: [PersonId.Agrippina, PersonId.PyotrAvdeev, PersonId.AnnaAvdeeva],
+  },
+  {
     file: ScanId.Nikolay1893,
     year: '1893',
     title: { ru: 'Свадьба Николая и Лидии', en: 'Marriage of Nikolay and Lidia' },
@@ -51,6 +213,42 @@ export const scans: ScanData<Ids>[] = [
     people: [PersonId.Nikolay, PersonId.Lidia, PersonId.KonstantinShipka],
   },
   {
+    file: ScanId.Anna1896,
+    year: '1896',
+    title: { ru: 'Рождение дочери Анны', en: 'Birth of their daughter Anna' },
+    caption: {
+      ru: `5 июля, № 73. Анна, дочь крестьянина деревни Шейх-Эли [Петра Иоаннова Авдеева](${PersonId.PyotrAvdeev}) и [Анны Корнилиевой](${PersonId.AnnaAvdeeva}).`,
+      en: `5 July, no. 73. Anna, daughter of [Pyotr Ioannov Avdeev](${PersonId.PyotrAvdeev}), a peasant of the village of Sheikh-Eli, and [Anna Kornilieva](${PersonId.AnnaAvdeeva}).`,
+    },
+    source: SourceId.Birth1896Anna,
+    family: Family.Shentyabin,
+    people: [PersonId.PyotrAvdeev, PersonId.AnnaAvdeeva],
+  },
+  {
+    file: ScanId.Georgy1897,
+    year: '1897',
+    title: { ru: 'Рождение Георгия', en: 'Birth of Georgy' },
+    caption: {
+      ru: `20 января, № 13. [Георгий](${PersonId.Georgy}), сын [Петра Константинова Шипки](${PersonId.Pyotr}) и Анны Лукьяновой. Крёстный: [Василий Константинов Шипка](${PersonId.Vasily}).`,
+      en: `20 January, no. 13. [Georgy](${PersonId.Georgy}), son of [Pyotr Konstantinov Shipka](${PersonId.Pyotr}) and Anna Lukyanova. The godfather is [Vasily Konstantinov Shipka](${PersonId.Vasily}).`,
+    },
+    source: SourceId.Birth1897Georgy,
+    family: Family.Shipko,
+    people: [PersonId.Georgy, PersonId.Pyotr, PersonId.Vasily],
+  },
+  {
+    file: ScanId.Deaths1899,
+    year: '1899',
+    title: { ru: 'Смерть троих сыновей Петра Авдеева', en: 'Death of three sons of Pyotr Avdeev' },
+    caption: {
+      ru: `Записи № 10–12. Сыновья [Петра Авдеева](${PersonId.PyotrAvdeev}) умерли от кори: Григорий 17 февраля, Георгий 24 февраля, Иоанн 25 февраля. В первой записи отец назван Авдеенко. Похоронены на кладбище деревни Чокуль.`,
+      en: `Records no. 10–12. The sons of [Pyotr Avdeev](${PersonId.PyotrAvdeev}) died of measles: Grigory on 17 February, Georgy on 24 February and Ioann on 25 February. The first record calls the father Avdeenko. They were buried in the cemetery of the village of Chokul.`,
+    },
+    source: SourceId.Deaths1899,
+    family: Family.Shentyabin,
+    people: [PersonId.PyotrAvdeev, PersonId.AnnaAvdeeva],
+  },
+  {
     file: ScanId.Emelyan1902,
     year: '1902',
     title: { ru: 'Рождение Емельяна', en: 'Birth of Emelyan' },
@@ -61,6 +259,18 @@ export const scans: ScanData<Ids>[] = [
     source: SourceId.Birth1902Emelyan,
     family: Family.Shipko,
     people: [PersonId.Emelyan, PersonId.Nikolay, PersonId.Lidia, PersonId.KonstantinShipka],
+  },
+  {
+    file: ScanId.Dmitry1902,
+    year: '1902',
+    title: { ru: 'Рождение Дмитрия', en: 'Birth of Dmitry' },
+    caption: {
+      ru: `20 октября, № 67. [Димитрий](${PersonId.Dmitry}), сын [Федота Константинова Шипки](${PersonId.Fedot}) и Лукии Максимовой. Крёстный: [Даниил Константинов Шипка](${PersonId.Daniil}).`,
+      en: `20 October, no. 67. [Dimitry](${PersonId.Dmitry}), son of [Fedot Konstantinov Shipka](${PersonId.Fedot}) and Lukia Maximova. The godfather is [Daniil Konstantinov Shipka](${PersonId.Daniil}).`,
+    },
+    source: SourceId.Birth1902Dmitry,
+    family: Family.Shipko,
+    people: [PersonId.Dmitry, PersonId.Fedot, PersonId.Daniil],
   },
   {
     file: ScanId.Lidia1905,
@@ -99,6 +309,66 @@ export const scans: ScanData<Ids>[] = [
     people: [PersonId.Konstantin, PersonId.Agrippina],
   },
   {
+    file: ScanId.Ekaterina1909,
+    year: '1909',
+    title: { ru: 'Рождение Екатерины', en: 'Birth of Ekaterina' },
+    caption: {
+      ru: `29 ноября, № 105. [Екатерина](${PersonId.Ekaterina1909}), дочь [Константина Ермолаева Шентябина](${PersonId.Konstantin}) и [Агриппины Петровой](${PersonId.Agrippina}). Крёстные: Фридрих Якубов Рапп из Семи Колодезей и Анна Ермолаева, жена Лавриненко, вероятно, [сестра Константина](${PersonId.AnnaErmolaevna}).`,
+      en: `29 November, no. 105. [Ekaterina](${PersonId.Ekaterina1909}), daughter of [Konstantin Ermolaev Shentyabin](${PersonId.Konstantin}) and [Agrippina Petrova](${PersonId.Agrippina}). The godparents are Friedrich Yakubov Rapp of Sem Kolodezei and Anna Ermolaeva, the wife of Lavrinenko, probably [Konstantin’s sister](${PersonId.AnnaErmolaevna}).`,
+    },
+    source: SourceId.Birth1909Ekaterina,
+    family: Family.Shentyabin,
+    people: [PersonId.AnnaErmolaevna, PersonId.Ekaterina1909, PersonId.Konstantin, PersonId.Agrippina],
+  },
+  {
+    file: ScanId.Nadezhda1911,
+    year: '1911',
+    title: { ru: 'Рождение Надежды', en: 'Birth of Nadezhda' },
+    caption: {
+      ru: `4 февраля, № 13. [Надежда](${PersonId.Nadezhda}), дочь [Константина Ермолаева Шендяпина](${PersonId.Konstantin}) и [Агриппины Петровой](${PersonId.Agrippina}). Крёстный: [Фёдор Ермолаев Шендяпин](${PersonId.FyodorErmolaevich}).`,
+      en: `4 February, no. 13. [Nadezhda](${PersonId.Nadezhda}), daughter of [Konstantin Ermolaev Shendyapin](${PersonId.Konstantin}) and [Agrippina Petrova](${PersonId.Agrippina}). The godfather is [Fyodor Ermolaev Shendyapin](${PersonId.FyodorErmolaevich}).`,
+    },
+    source: SourceId.Birth1911Nadezhda,
+    family: Family.Shentyabin,
+    people: [PersonId.Nadezhda, PersonId.Konstantin, PersonId.Agrippina, PersonId.FyodorErmolaevich],
+  },
+  {
+    file: ScanId.Maria1912,
+    year: '1912',
+    title: { ru: 'Рождение Марии', en: 'Birth of Maria' },
+    caption: {
+      ru: `3 августа, № 57. [Мария](${PersonId.Maria1912}), дочь [Константина Ермолаева Шентяпина](${PersonId.Konstantin}) и [Агриппины Петровой](${PersonId.Agrippina}). Крёстная: Евфросиния, дочь [Петра Авдеева](${PersonId.PyotrAvdeev}) из деревни Шейх-Эли.`,
+      en: `3 August, no. 57. [Maria](${PersonId.Maria1912}), daughter of [Konstantin Ermolaev Shentyapin](${PersonId.Konstantin}) and [Agrippina Petrova](${PersonId.Agrippina}). The godmother is Evfrosinia, daughter of [Pyotr Avdeev](${PersonId.PyotrAvdeev}) of the village of Sheikh-Eli.`,
+    },
+    source: SourceId.Birth1912Maria,
+    family: Family.Shentyabin,
+    people: [PersonId.Maria1912, PersonId.Konstantin, PersonId.Agrippina, PersonId.PyotrAvdeev],
+  },
+  {
+    file: ScanId.Aleksandr1913,
+    year: '1913',
+    title: { ru: 'Рождение Александра', en: 'Birth of Aleksandr' },
+    caption: {
+      ru: `12 декабря, № 181. [Александр](${PersonId.Aleksandr}), сын [Константина Ермолаева Шиндяпина](${PersonId.Konstantin}) и [Агриппины Петровой](${PersonId.Agrippina}). Крёстная: Матильда Яковлева Рапова из деревни Семь Колодезей.`,
+      en: `12 December, no. 181. [Aleksandr](${PersonId.Aleksandr}), son of [Konstantin Ermolaev Shindyapin](${PersonId.Konstantin}) and [Agrippina Petrova](${PersonId.Agrippina}). The godmother is Matilda Yakovleva Rapova of the village of Sem Kolodezei.`,
+    },
+    source: SourceId.Birth1913Aleksandr,
+    family: Family.Shentyabin,
+    people: [PersonId.Aleksandr, PersonId.Konstantin, PersonId.Agrippina],
+  },
+  {
+    file: ScanId.Nikolay1915,
+    year: '1915',
+    title: { ru: 'Рождение Николая', en: 'Birth of Nikolay' },
+    caption: {
+      ru: `6 декабря, № 9. [Николай](${PersonId.Nikolay1915}), сын [Константина Ермолаева Шентябина](${PersonId.Konstantin}) и [Агриппины Петровой](${PersonId.Agrippina}).`,
+      en: `6 December, no. 9. [Nikolay](${PersonId.Nikolay1915}), son of [Konstantin Ermolaev Shentyabin](${PersonId.Konstantin}) and [Agrippina Petrova](${PersonId.Agrippina}).`,
+    },
+    source: SourceId.Birth1915Nikolay,
+    family: Family.Shentyabin,
+    people: [PersonId.Nikolay1915, PersonId.Konstantin, PersonId.Agrippina],
+  },
+  {
     file: ScanId.Klavdia1916,
     year: '1916',
     title: {
@@ -114,6 +384,54 @@ export const scans: ScanData<Ids>[] = [
     people: [PersonId.Nikolay, PersonId.KonstantinShipka],
   },
   {
+    file: ScanId.Fyodor1941,
+    year: '1941',
+    title: { ru: 'Приказ: Фёдор Шипко пропал без вести', en: 'Order: Fyodor Shipko missing in action' },
+    caption: {
+      ru: `Младший лейтенант [Фёдор Фёдорович Шипко](${PersonId.FyodorFyodorovich}), 1912 года рождения, командир стрелковой роты 862-го полка 197-й дивизии: «Пропал без вести в 1941 г.». Жена Мария Кирилловна.`,
+      en: `Junior Lieutenant [Fyodor Fyodorovich Shipko](${PersonId.FyodorFyodorovich}), born in 1912, commander of a rifle company in the 862nd Regiment of the 197th Division: “Пропал без вести в 1941 г.” (went missing in 1941). His wife is Maria Kirillovna.`,
+    },
+    source: SourceId.FyodorLosses,
+    family: Family.Shipko,
+    people: [PersonId.FyodorFyodorovich],
+  },
+  {
+    file: ScanId.Akim1941,
+    year: '1941',
+    title: { ru: 'Аким Шипко, возможный родственник', en: 'Akim Shipko, a possible relative' },
+    caption: {
+      ru: `Строка № 5 в списке потерь Ленинского райвоенкомата. Сержант Аким Николаевич Шипко, 1918 года рождения, пропал без вести в декабре 1941 года. Он мог быть сыном [Николая](${PersonId.Nikolay}), но это не доказано.`,
+      en: `Line no. 5 in the list of losses of the Leninsky district military office. Sergeant Akim Nikolaevich Shipko, born in 1918, went missing in December 1941. He may have been a son of [Nikolay](${PersonId.Nikolay}), but this is not proven.`,
+    },
+    source: SourceId.AkimLosses,
+    family: Family.Shipko,
+    people: [],
+  },
+  {
+    file: ScanId.Ivan1941,
+    year: '1941',
+    title: { ru: 'Иван Шипко, возможный родственник', en: 'Ivan Shipko, a possible relative' },
+    caption: {
+      ru: `Строка № 4. Иван Фёдорович Шипко, 1921 года рождения, призван в июне 1941 года и в том же году попал в плен в Алуште. Он мог быть сыном [Фёдора](${PersonId.Fyodor}), но это не доказано.`,
+      en: `Line no. 4. Ivan Fyodorovich Shipko, born in 1921, was called up in June 1941 and taken prisoner in Alushta the same year. He may have been a son of [Fyodor](${PersonId.Fyodor}), but this is not proven.`,
+    },
+    source: SourceId.IvanLosses,
+    family: Family.Shipko,
+    people: [],
+  },
+  {
+    file: ScanId.Dmitry1942,
+    year: '1942',
+    title: { ru: 'Список бывших военнопленных', en: 'List of former prisoners of war' },
+    caption: {
+      ru: `Строка № 23: [Дмитрий Федотович Шибко](${PersonId.Dmitry}), 1902 года рождения, боец 21-го истребительного батальона, призван Ленинским райвоенкоматом. Вероятно, это Дмитрий Шипко.`,
+      en: `Line no. 23: [Dmitry Fedotovich Shibko](${PersonId.Dmitry}), born in 1902, a soldier of the 21st Destruction Battalion, called up by the Leninsky district military office. This is probably Dmitry Shipko.`,
+    },
+    source: SourceId.DmitryCaptivity,
+    family: Family.Shipko,
+    people: [PersonId.Dmitry],
+  },
+  {
     file: ScanId.Emelyan1943,
     year: '1943',
     title: { ru: 'Приказ о медали «За отвагу»', en: 'Order for the Medal “For Courage”' },
@@ -124,6 +442,42 @@ export const scans: ScanData<Ids>[] = [
     source: SourceId.Order1943,
     family: Family.Shipko,
     people: [PersonId.Emelyan],
+  },
+  {
+    file: ScanId.Georgy1944,
+    year: '1944',
+    title: { ru: 'Георгий Шипко пропал без вести', en: 'Georgy Shipko missing in action' },
+    caption: {
+      ru: `Строка № 23 в списке Ленинского райвоенкомата. [Георгий Петрович Шипко](${PersonId.Georgy}), 1897 года рождения, из Карангита, призван в октябре 1941 года. Пометка: «Проп. б/в апр. 44». Жена Домна Фёдоровна.`,
+      en: `Line no. 23 in the list of the Leninsky district military office. [Georgy Petrovich Shipko](${PersonId.Georgy}), born in Karangit in 1897, called up in October 1941. The note reads “Проп. б/в апр. 44” (missing in action, April 1944). His wife is Domna Fyodorovna.`,
+    },
+    source: SourceId.GeorgyLosses,
+    family: Family.Shipko,
+    people: [PersonId.Georgy],
+  },
+  {
+    file: ScanId.Emelyan1944,
+    year: '1944',
+    title: { ru: 'Наградной лист: форсирование Вислы', en: 'Award recommendation: the crossing of the Vistula' },
+    caption: {
+      ru: `[Емельян](${PersonId.Emelyan}) проложил ночью под обстрелом телефонную линию, а с 1 по 5 августа чинил её под огнём. Представлен ко второй медали «За отвагу».`,
+      en: `[Emelyan](${PersonId.Emelyan}) laid a telephone line at night under fire and kept repairing it under fire from 1 to 5 August. He is recommended for a second Medal “For Courage”.`,
+    },
+    source: SourceId.Award1944,
+    family: Family.Shipko,
+    people: [PersonId.Emelyan],
+  },
+  {
+    file: ScanId.Arsen1944,
+    year: '1944',
+    title: { ru: 'Арсен Зарянкин из деревни Бель', en: 'Arsen Zaryankin of the village of Bel' },
+    caption: {
+      ru: `Строка № 9 в списке потерь Дубровенского района. Арсен Ипатович Зарянкин, 1895 года рождения, из деревни Бель, пропал без вести в мае 1944 года. Возможный родственник [Фёдора Зарянкина](${PersonId.FyodorZaryankin}), родство не доказано.`,
+      en: `Line no. 9 in the list of losses for Dubrovno district. Arsen Ipatovich Zaryankin, born in 1895, of the village of Bel, went missing in May 1944. A possible relative of [Fyodor Zaryankin](${PersonId.FyodorZaryankin}); the kinship is not proven.`,
+    },
+    source: SourceId.ArsenLosses,
+    family: Family.Zaryankin,
+    people: [],
   },
   {
     file: ScanId.Emelyan1945,
