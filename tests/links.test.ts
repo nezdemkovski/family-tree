@@ -33,9 +33,18 @@ describe.each(trees)('links in the texts of %s', (_, data) => {
   collect(data, [])
   const linksOf = (text: string) => [...new Set(piecesOf(text).flatMap((p) => p.person ?? []))].toSorted()
 
-  test('lead to people on the tree', () => {
+  const { people, outsiders = {} } = data
+  const known = [...Object.keys(people), ...Object.keys(outsiders)]
+  test('nobody is both on the tree and outside it', () => {
+    expect(new Set(known).size).toBe(known.length)
+  })
+  test('everyone outside the tree is named somewhere', () => {
+    const named = new Set(texts.flatMap(({ ru }) => linksOf(ru)))
+    for (const id of Object.keys(outsiders)) expect(named, id).toContain(id)
+  })
+  test('lead to people we know', () => {
     for (const { path, ru, en } of texts)
-      for (const id of [...linksOf(ru), ...linksOf(en)]) expect(Object.keys(data.people), path.join('.')).toContain(id)
+      for (const id of [...linksOf(ru), ...linksOf(en)]) expect(known, path.join('.')).toContain(id)
   })
   test('are the same in both languages', () => {
     for (const { path, ru, en } of texts) expect(linksOf(en), path.join('.')).toEqual(linksOf(ru))
@@ -44,7 +53,10 @@ describe.each(trees)('links in the texts of %s', (_, data) => {
     for (const { path, ru } of texts) {
       const field = path.at(-1)!
       const isPlain =
-        plainFields.includes(field) || path.length === 1 || (field === 'title' && plainTitles.includes(path[0]))
+        plainFields.includes(field) ||
+        path.length === 1 ||
+        path[0] === 'outsiders' ||
+        (field === 'title' && plainTitles.includes(path[0]))
       if (isPlain) expect(linksOf(ru), path.join('.')).toEqual([])
     }
   })

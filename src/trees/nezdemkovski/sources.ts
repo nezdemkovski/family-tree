@@ -1,5 +1,5 @@
 import type { SourceData } from '../../tree/types'
-import { PersonId, SourceId } from './ids'
+import { OutsiderId, PersonId, SourceId } from './ids'
 
 // The number shown on the page is the place in this list. «Там же» refers to the entry above it.
 export const sources: Record<SourceId, SourceData> = {
@@ -101,8 +101,8 @@ export const sources: Record<SourceId, SourceData> = {
   },
   [SourceId.ParfenyChildren]: {
     text: {
-      ru: 'Дети Парфения Скриницы: 1889, спр. 16, кадр 25, и 1894, спр. 20, кадр 34.',
-      en: 'Children of Parfeny Skrynytsia: 1889, file 16, frame 25, and 1894, file 20, frame 34.',
+      ru: `Дети [Парфения Скриницы](${OutsiderId.ParfenySkrynytsia}): 1889, спр. 16, кадр 25, и 1894, спр. 20, кадр 34.`,
+      en: `Children of [Parfeny Skrynytsia](${OutsiderId.ParfenySkrynytsia}): 1889, file 16, frame 25, and 1894, file 20, frame 34.`,
     },
     links: [{ href: 'http://archium.krop.archives.gov.ua/file-viewer/505', label: 'archium.krop.archives.gov.ua' }],
   },
@@ -258,8 +258,8 @@ export const sources: Record<SourceId, SourceData> = {
   },
   [SourceId.Reg1864Marriage22]: {
     text: {
-      ru: `1864, брак № 22, поручитель [Дионисий Скрыница](${PersonId.Dionisiy}), спр. 1478, л. 52, кадр 38. Рождения № 45 и 46, крёстная Александра Никифоровна, л. 19 об., кадр 19.`,
-      en: `1864, marriage no. 22, marriage witness [Dionisy Skrynytsia](${PersonId.Dionisiy}), file 1478, fol. 52, frame 38. Births no. 45 and 46, godmother Aleksandra Nikiforovna, fol. 19 verso, frame 19.`,
+      ru: `1864, брак № 22, поручитель [Дионисий Скрыница](${PersonId.Dionisiy}), спр. 1478, л. 52, кадр 38. Рождения № 45 и 46, крёстная [Александра Никифоровна](${OutsiderId.AleksandraKucher}), л. 19 об., кадр 19.`,
+      en: `1864, marriage no. 22, marriage witness [Dionisy Skrynytsia](${PersonId.Dionisiy}), file 1478, fol. 52, frame 38. Births no. 45 and 46, godmother [Aleksandra Nikiforovna](${OutsiderId.AleksandraKucher}), fol. 19 verso, frame 19.`,
     },
     links: [
       { href: 'https://www.familysearch.org/ark:/61903/3:1:3QHJ-TQLQ-17D2', label: 'familysearch.org' },
@@ -325,8 +325,8 @@ export const sources: Record<SourceId, SourceData> = {
   },
   [SourceId.Leonid1942]: {
     text: {
-      ru: 'Сероокий Леонид Васильевич, 1899 года рождения, список 44-го запасного стрелкового полка, 1942, № 55. ЦАМО.',
-      en: 'Leonid Vasilievich Serooki, born in 1899, list of the 44th Reserve Rifle Regiment, 1942, no. 55. TsAMO.',
+      ru: `[Сероокий Леонид Васильевич](${OutsiderId.LeonidSerooki}), 1899 года рождения, список 44-го запасного стрелкового полка, 1942, № 55. ЦАМО.`,
+      en: `[Leonid Vasilievich Serooki](${OutsiderId.LeonidSerooki}), born in 1899, list of the 44th Reserve Rifle Regiment, 1942, no. 55. TsAMO.`,
     },
     links: [{ href: 'https://pamyat-naroda.ru/heroes/memorial-chelovek_vpp1990492571/', label: 'pamyat-naroda.ru' }],
   },

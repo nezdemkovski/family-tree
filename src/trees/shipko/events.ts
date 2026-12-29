@@ -1,19 +1,19 @@
 import type { FamilyEventData } from '../../tree/types'
-import { Family, PersonId, SourceId, type Ids } from './ids'
+import { EventId, Family, OutsiderId, PersonId, SourceId, type Ids } from './ids'
 
 // Births and deaths of people on the tree are added from `life` in people.ts.
-export const events: FamilyEventData<Ids>[] = [
-  {
+export const events: Record<EventId, FamilyEventData<Ids>> = {
+  [EventId.MariaMarriage1881]: {
     date: '1881-04-26',
     text: {
-      ru: `[Мария Ковалеридзе](${PersonId.MariaPopova}) обвенчалась с Петром Поповым, поручителем был [Пётр Авдеев](${PersonId.PyotrAvdeev})`,
-      en: `[Maria Kovaleridze](${PersonId.MariaPopova}) married Pyotr Popov, with [Pyotr Avdeev](${PersonId.PyotrAvdeev}) as a witness`,
+      ru: `[Мария Ковалеридзе](${PersonId.MariaPopova}) обвенчалась с [Петром Поповым](${OutsiderId.PyotrPopov}), поручителем был [Пётр Авдеев](${PersonId.PyotrAvdeev})`,
+      en: `[Maria Kovaleridze](${PersonId.MariaPopova}) married [Pyotr Popov](${OutsiderId.PyotrPopov}), with [Pyotr Avdeev](${PersonId.PyotrAvdeev}) as a witness`,
     },
     family: Family.Shentyabin,
     people: [PersonId.MariaPopova, PersonId.PyotrAvdeev],
     sources: [SourceId.Marriage1881Maria],
   },
-  {
+  [EventId.AvdeevDeaths1899]: {
     date: '1899-02',
     text: {
       ru: `В Шейх-Эли от кори умерли трое сыновей [Петра](${PersonId.PyotrAvdeev}) и [Анны Авдеевых](${PersonId.AnnaAvdeeva})`,
@@ -23,7 +23,7 @@ export const events: FamilyEventData<Ids>[] = [
     people: [PersonId.PyotrAvdeev, PersonId.AnnaAvdeeva],
     sources: [SourceId.Deaths1899],
   },
-  {
+  [EventId.KonstantinMarriage1909]: {
     date: '1909-01-18',
     text: {
       ru: `[Константин Шентябин](${PersonId.Konstantin}) обвенчался с [Агриппиной Авдеевой](${PersonId.Agrippina})`,
@@ -33,7 +33,17 @@ export const events: FamilyEventData<Ids>[] = [
     people: [PersonId.Konstantin, PersonId.Agrippina],
     sources: [SourceId.Marriage1909],
   },
-  {
+  [EventId.KlavdiaBirth1916]: {
+    date: '1916-01-24',
+    text: {
+      ru: `Родилась [Клавдия](${OutsiderId.KlavdiaShipka}), дочь [Николая Константиновича](${PersonId.Nikolay}). В записи названо его родное село, Шведовка`,
+      en: `[Klavdia](${OutsiderId.KlavdiaShipka}), daughter of [Nikolay Konstantinovich](${PersonId.Nikolay}), was born. The record names his home village, Shvedovka`,
+    },
+    family: Family.Shipko,
+    people: [PersonId.Nikolay],
+    sources: [SourceId.Birth1916Klavdia],
+  },
+  [EventId.EmelyanCallUp1941]: {
     date: '1941-06',
     text: {
       ru: `[Емельяна Шипко](${PersonId.Emelyan}) призвал Ленинский военкомат Крыма`,
@@ -43,7 +53,7 @@ export const events: FamilyEventData<Ids>[] = [
     people: [PersonId.Emelyan],
     sources: [SourceId.Award1945, SourceId.EmelyanRoadOfMemory],
   },
-  {
+  [EventId.GeorgyCallUp1941]: {
     date: '1941-10',
     text: {
       ru: `Призвали [Георгия Шипко](${PersonId.Georgy})`,
@@ -53,7 +63,7 @@ export const events: FamilyEventData<Ids>[] = [
     people: [PersonId.Georgy],
     sources: [SourceId.GeorgyLosses, SourceId.CrimeaMemoryBook],
   },
-  {
+  [EventId.EmelyanDonets1943]: {
     date: '1943-07-17',
     text: {
       ru: `[Емельян Шипко](${PersonId.Emelyan}) форсировал Северный Донец и обеспечил связь под обстрелом. За это награждён медалью «За отвагу»`,
@@ -63,7 +73,7 @@ export const events: FamilyEventData<Ids>[] = [
     people: [PersonId.Emelyan],
     sources: [SourceId.Order1943],
   },
-  {
+  [EventId.EmelyanVistula1944]: {
     date: '1944-08',
     text: {
       ru: `[Емельян Шипко](${PersonId.Emelyan}) держал связь при форсировании Вислы и получил вторую медаль «За отвагу»`,
@@ -73,7 +83,7 @@ export const events: FamilyEventData<Ids>[] = [
     people: [PersonId.Emelyan],
     sources: [SourceId.Award1944],
   },
-  {
+  [EventId.EmelyanBerlin1945]: {
     date: '1945-04',
     text: {
       ru: `В Берлине [Емельян Шипко](${PersonId.Emelyan}) проложил телефонную линию через Шпрее и с 23 по 30 апреля исправил под обстрелом 14 повреждений`,
@@ -83,4 +93,4 @@ export const events: FamilyEventData<Ids>[] = [
     people: [PersonId.Emelyan],
     sources: [SourceId.Award1945],
   },
-]
+}

@@ -1,4 +1,4 @@
-/** A stretch of text, with the person it leads to. */
+/** A stretch of text, with the id of the person it names, on the tree or outside it. */
 export type Piece = { text: string; person?: string }
 
 const link = /\[([^\]]+)\]\(([\w-]+)\)/g

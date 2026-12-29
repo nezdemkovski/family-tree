@@ -1,7 +1,7 @@
 import { LifeEventKind, Sex, type Union } from 'family-engine'
 import { Page } from '../../lib/pages'
 import type { PersonData } from '../../tree/types'
-import { Family, PersonId, SourceId, type Ids } from './ids'
+import { Family, OutsiderId, PersonId, SourceId, type Ids } from './ids'
 
 // Places on the tree, generations and kinship are computed from `unions` below.
 export const people: Record<PersonId, PersonData<Ids>> = {
@@ -23,8 +23,8 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Female,
     family: Family.Skrynytsia,
     text: {
-      ru: `Дочь Ивана Леты. В записи 1799 года [Гаврило](${PersonId.Gavrilo}) назван зятем Леты, поэтому ясно, что Мария и есть мать [Ивана](${PersonId.Ivan}).`,
-      en: `Daughter of Ivan Leta. A record of 1799 calls [Gavrilo](${PersonId.Gavrilo}) the son-in-law of Leta, so it is clear that Maria is the mother of [Ivan](${PersonId.Ivan}).`,
+      ru: `Дочь [Ивана Леты](${OutsiderId.IvanLeta}). В записи 1799 года [Гаврило](${PersonId.Gavrilo}) назван зятем Леты, поэтому ясно, что Мария и есть мать [Ивана](${PersonId.Ivan}).`,
+      en: `Daughter of [Ivan Leta](${OutsiderId.IvanLeta}). A record of 1799 calls [Gavrilo](${PersonId.Gavrilo}) the son-in-law of Leta, so it is clear that Maria is the mother of [Ivan](${PersonId.Ivan}).`,
     },
     sources: [SourceId.Reg1794Marriage18, SourceId.Reg1802Baptism29, SourceId.Reg1799Baptism52],
   },
@@ -45,8 +45,8 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Female,
     family: Family.Skrynytsia,
     text: {
-      ru: `29 января 1826 года вышла за Онуфрия Безродного. В записи о браке прямо названа сестрой [Ивана](${PersonId.Ivan}).`,
-      en: `On 29 January 1826 she married Onufry Bezrodny. The marriage record directly names her as the sister of [Ivan](${PersonId.Ivan}).`,
+      ru: `29 января 1826 года вышла за [Онуфрия Безродного](${OutsiderId.OnufryBezrodny}). В записи о браке прямо названа сестрой [Ивана](${PersonId.Ivan}).`,
+      en: `On 29 January 1826 she married [Onufry Bezrodny](${OutsiderId.OnufryBezrodny}). The marriage record directly names her as the sister of [Ivan](${PersonId.Ivan}).`,
     },
     sources: [SourceId.Reg1826Marriage10],
   },
@@ -78,8 +78,8 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Male,
     family: Family.Skrynytsia,
     text: {
-      ru: 'В 1851 году венчался как Скриниченко, в 1864-м записан Скрыницей. Жена Александра Никифоровна, урождённая Кучер.',
-      en: 'In 1851 he was married under the name Skrynychenko; in 1864 he was recorded as Skrynytsia. His wife was Aleksandra Nikiforovna, née Kucher.',
+      ru: `В 1851 году венчался как Скриниченко, в 1864-м записан Скрыницей. Жена [Александра Никифоровна](${OutsiderId.AleksandraKucher}), урождённая Кучер.`,
+      en: `In 1851 he was married under the name Skrynychenko; in 1864 he was recorded as Skrynytsia. His wife was [Aleksandra Nikiforovna](${OutsiderId.AleksandraKucher}), née Kucher.`,
     },
     sources: [SourceId.Reg1851Marriage, SourceId.Reg1864Marriage22],
   },
@@ -190,8 +190,8 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Female,
     family: Family.Skrynytsia,
     text: {
-      ru: `В 1905 году вышла за Карпа Поворознюка. Крестила старшую дочь [Павла](${PersonId.Pavel}), а её муж был поручителем на его свадьбе.`,
-      en: `In 1905 she married Karp Povorozniuk. She was godmother to [Pavel](${PersonId.Pavel})’s eldest daughter, and her husband was a marriage witness at [Pavel](${PersonId.Pavel})’s wedding.`,
+      ru: `В 1905 году вышла за [Карпа Поворознюка](${OutsiderId.KarpPovorozniuk}). Крестила старшую дочь [Павла](${PersonId.Pavel}), а её муж был поручителем на его свадьбе.`,
+      en: `In 1905 she married [Karp Povorozniuk](${OutsiderId.KarpPovorozniuk}). She was godmother to [Pavel](${PersonId.Pavel})’s eldest daughter, and her husband was a marriage witness at [Pavel](${PersonId.Pavel})’s wedding.`,
     },
     sources: [SourceId.Reg1908Marriage2, SourceId.Reg1908Birth84, SourceId.Reg1905Marriage42],
   },

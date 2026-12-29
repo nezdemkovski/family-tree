@@ -53,8 +53,9 @@ Each tree has a folder in `src/trees` with its content, apart from the markup. O
 | --- | --- |
 | `ids.ts` | Permanent names of people, sources, scans, places and families |
 | `people.ts` | People, and who is whose parent (`unions`) |
+| `outsiders.ts` | People named in the texts who are not on the tree, each with a short note |
 | `events.ts` | Events told in full, each with its sources; births and deaths come from `people.ts`, their sources from `lifeSources` |
-| `stories.ts` | Family stories |
+| `stories.ts` | Family stories. Each step refers to events or to births and deaths, and adds only what they do not say |
 | `index.ts` | The title of the page, the root, and the families with their names and colours |
 | `map.ts` | Places and routes on the map |
 | `scans.ts` | Photos and scans |
@@ -69,7 +70,7 @@ Mark a person as `mayBeLiving` to leave their dates out without calling them unk
 
 Dates are written once, in [EDTF](https://www.loc.gov/standards/datetime/): `1912-05-08`, `1912-03`, `1870~` for about 1870, `1838/1842` for one of these years, `1821-02-06?` for probably. The labels in both languages, ages and the births and deaths on the timeline follow from them.
 
-People in the texts are links, as in a wiki: `` `Их сын [Иван](${PersonId.Ivan}) женился` ``. Pointing at a name shows who it is, and a click opens the card. Link every name of a person on the tree, in both languages, and only when it is certain that this very person is meant. Leave namesakes and people outside the tree as plain text. Titles of scans, stories and requests, names of places and everything else that `tests/links.test.ts` lists as plain cannot hold links.
+People in the texts are links, as in a wiki: `` `Их сын [Иван](${PersonId.Ivan}) женился` ``. Pointing at a name shows who it is, and a click opens the card. Link every name of a person on the tree, in both languages, and only when it is certain that this very person is meant. People outside the tree, such as a husband or a namesake, are linked the same way through `OutsiderId`, and pointing at them shows their note from `outsiders.ts`. Add someone there when they come up in several places or need more explaining than the sentence gives; leave the rest as plain text. Titles of scans, stories and requests, names of places and everything else that `tests/links.test.ts` lists as plain cannot hold links.
 
 Images are matched by file name, inside the folder of the tree:
 

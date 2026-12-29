@@ -7,7 +7,8 @@ import { linkTo } from '../lib/pages'
 import { weave } from './cloth'
 import { eventsOf } from './events'
 import { relationsOf } from './relations'
-import type { Person, Source, TreeData } from './types'
+import { storiesOf } from './stories'
+import type { Outsider, Person, Source, TreeData } from './types'
 
 /** Addresses of pictures by path, from `import.meta.glob`. */
 export type Images = { scans: Record<string, string>; pages: Record<string, string>; faces: Record<string, string> }
@@ -23,6 +24,8 @@ export function createTree(data: TreeData, images = noImages) {
   const { root, unions, evidence = [] } = data
   const personIds = Object.keys(data.people)
   const people: Record<string, Person> = localize(data.people)
+  const outsiders: Record<string, Outsider> = localize(data.outsiders ?? {})
+  const events = eventsOf(data)
   const families: Record<string, FamilyInfo> = Object.fromEntries(
     Object.entries(data.families).map(([id, { name, colour }]) => [id, { name: localize(name), ...colours[colour] }]),
   )
@@ -61,6 +64,7 @@ export function createTree(data: TreeData, images = noImages) {
     family,
     families,
     people,
+    outsiders,
     personIds,
     byName: personIds.toSorted((a, b) => people[a].name.localeCompare(people[b].name, lang)),
     isClosest,
@@ -70,9 +74,9 @@ export function createTree(data: TreeData, images = noImages) {
     kinshipOf: (from: string, to: string) => localize(family.kinshipOf(from, to)),
     cloth: weave({ root, family, families, people, personIds, isClosest }),
 
-    events: eventsOf(data),
+    events,
     relations: relationsOf(evidence, people),
-    stories: localize(data.stories ?? []),
+    stories: storiesOf(data.stories ?? [], events),
     map: localize(data.map),
     scans: localize(data.scans ?? []),
     sources,

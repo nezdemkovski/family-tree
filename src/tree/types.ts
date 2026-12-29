@@ -5,7 +5,15 @@ import type { MapEdges, MapView } from '../lib/geo'
 import type { Page } from '../lib/pages'
 
 /** The enums a tree uses to name its people, sources and so on. The components see plain strings. */
-export type Ids = { person: string; family: string; source: string; scan: string; place: string }
+export type Ids = {
+  person: string
+  outsider: string
+  event: string
+  family: string
+  source: string
+  scan: string
+  place: string
+}
 
 export type FamilyData = { name: Both; colour: Colour }
 export type PersonData<I extends Ids = Ids> = {
@@ -26,6 +34,9 @@ export type PersonData<I extends Ids = Ids> = {
   /** the page of their own tree, which opens in place of the card */
   page?: Page
 }
+
+/** Someone named in the texts who has no place on the tree. */
+export type OutsiderData = { name: Both; text: Both }
 
 export enum ScanKind {
   /** a face */
@@ -54,6 +65,8 @@ export type FamilyEventData<I extends Ids = Ids> = {
   birthOf?: I['person']
   deathOf?: I['person']
 }
+/** An event of events.ts, or a birth or death that people.ts gives. */
+export type EventRef<I extends Ids = Ids> = I['event'] | { person: I['person']; kind: LifeEventKind }
 type Grounds<I extends Ids> = { reason: Both; status: Status; sources: I['source'][] }
 /** An entry without a kind is about something else than a link between two people on the tree. */
 export type EvidenceData<I extends Ids = Ids> = Grounds<I> & (Claim<I['person']> | { kind?: undefined; title: Both })
@@ -61,7 +74,8 @@ export type StoryData<I extends Ids = Ids> = {
   family: I['family']
   title: Both
   lead: Both
-  steps: { year: string; text: Both }[]
+  /** The year and the facts come from the events, `more` adds what they do not say. */
+  steps: { events: EventRef<I>[]; more?: Both }[]
   scan: I['scan']
 }
 export type Link = { href: string; label: string }
@@ -144,9 +158,10 @@ export type TreeData<I extends Ids = Ids> = {
   /** in the order of the filter buttons */
   families: Record<I['family'], FamilyData>
   people: Record<I['person'], PersonData<I>>
+  outsiders?: Record<I['outsider'], OutsiderData>
   unions: Union<I['person']>[]
   evidence?: EvidenceData<I>[]
-  events?: FamilyEventData<I>[]
+  events?: Record<I['event'], FamilyEventData<I>>
   stories?: StoryData<I>[]
   map?: MapData<I>
   scans?: ScanData<I>[]
@@ -161,13 +176,22 @@ export type TreeData<I extends Ids = Ids> = {
 // what the components see: one language
 export type Person = Localized<PersonData>
 export type Scan = Localized<ScanData>
+export type Outsider = Localized<OutsiderData>
 export type FamilyEvent = {
+  id: string
   year: string
   day: string
   text: string
   family: string
   people: string[]
   sources: string[]
+}
+export type Story = {
+  family: string
+  title: string
+  lead: string
+  steps: { year: string; text: string }[]
+  scan: string
 }
 export type Relation = { title: string; reason: string; status: Status; sources: string[] }
 export type Source = Localized<SourceData>

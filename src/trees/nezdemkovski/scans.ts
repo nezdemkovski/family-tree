@@ -1,5 +1,5 @@
 import { ScanKind, type ScanData } from '../../tree/types'
-import { Family, PersonId, ScanId, SourceId, type Ids } from './ids'
+import { Family, OutsiderId, PersonId, ScanId, SourceId, type Ids } from './ids'
 
 export const scans: ScanData<Ids>[] = [
   {
@@ -7,8 +7,8 @@ export const scans: ScanData<Ids>[] = [
     year: '1794',
     title: { ru: 'Свадьба Гаврилы и Марии', en: 'Marriage of Gavrilo and Maria' },
     caption: {
-      ru: `23 мая, брак № 18: вдовец [Гаврило Скриниченко](${PersonId.Gavrilo}) и [Мария](${PersonId.Leta}), дочь Ивана Леты.`,
-      en: `23 May, marriage no. 18: the widower [Gavrilo Skrynychenko](${PersonId.Gavrilo}) and [Maria](${PersonId.Leta}), daughter of Ivan Leta.`,
+      ru: `23 мая, брак № 18: вдовец [Гаврило Скриниченко](${PersonId.Gavrilo}) и [Мария](${PersonId.Leta}), дочь [Ивана Леты](${OutsiderId.IvanLeta}).`,
+      en: `23 May, marriage no. 18: the widower [Gavrilo Skrynychenko](${PersonId.Gavrilo}) and [Maria](${PersonId.Leta}), daughter of [Ivan Leta](${OutsiderId.IvanLeta}).`,
     },
     source: SourceId.Reg1794Marriage18,
     family: Family.Skrynytsia,
@@ -31,8 +31,8 @@ export const scans: ScanData<Ids>[] = [
     year: '1799',
     title: { ru: 'Крещение дочери Анны', en: 'Baptism of their daughter Anna' },
     caption: {
-      ru: `6 июля, № 52. [Гаврило](${PersonId.Gavrilo}) назван зятем Леты: «Гаврійла Скриника, онъ же и Летинъ зять, и жены его [Маріи](${PersonId.Leta})».`,
-      en: `6 July, no. 52. [Gavrilo](${PersonId.Gavrilo}) is named as Leta’s son-in-law: “Гаврійла Скриника, онъ же и Летинъ зять, и жены его Маріи” (of Gavriil Skrynyk, who is also Leta’s son-in-law, and of his wife [Maria](${PersonId.Leta})).`,
+      ru: `6 июля, № 52. [Гаврило](${PersonId.Gavrilo}) назван зятем [Леты](${OutsiderId.IvanLeta}): «Гаврійла Скриника, онъ же и Летинъ зять, и жены его [Маріи](${PersonId.Leta})».`,
+      en: `6 July, no. 52. [Gavrilo](${PersonId.Gavrilo}) is named as [Leta](${OutsiderId.IvanLeta})’s son-in-law: “Гаврійла Скриника, онъ же и Летинъ зять, и жены его Маріи” (of Gavriil Skrynyk, who is also Leta’s son-in-law, and of his wife [Maria](${PersonId.Leta})).`,
     },
     source: SourceId.Reg1799Baptism52,
     family: Family.Skrynytsia,
@@ -67,8 +67,8 @@ export const scans: ScanData<Ids>[] = [
     year: '1826',
     title: { ru: 'Свадьба Феодосии, сестры Ивана', en: 'Marriage of Feodosia, Ivan’s sister' },
     caption: {
-      ru: `29 января, брак № 10: [Феодосия](${PersonId.Feodosia}) выходит замуж за Онуфрия Безродного. В записи сказано, что она сестра [Ивана](${PersonId.Ivan}).`,
-      en: `29 January, marriage no. 10: [Feodosia](${PersonId.Feodosia}) marries Onufry Bezrodny. The record states that she is [Ivan](${PersonId.Ivan})’s sister.`,
+      ru: `29 января, брак № 10: [Феодосия](${PersonId.Feodosia}) выходит замуж за [Онуфрия Безродного](${OutsiderId.OnufryBezrodny}). В записи сказано, что она сестра [Ивана](${PersonId.Ivan}).`,
+      en: `29 January, marriage no. 10: [Feodosia](${PersonId.Feodosia}) marries [Onufry Bezrodny](${OutsiderId.OnufryBezrodny}). The record states that she is [Ivan](${PersonId.Ivan})’s sister.`,
     },
     source: SourceId.Reg1826Marriage10,
     family: Family.Skrynytsia,

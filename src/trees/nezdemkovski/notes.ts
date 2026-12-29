@@ -1,6 +1,6 @@
 import type { Both } from '../../i18n'
 import type { DoubtData, TodoData } from '../../tree/types'
-import { PersonId, SourceId, type Ids } from './ids'
+import { OutsiderId, PersonId, SourceId, type Ids } from './ids'
 
 export const questions: Both[] = [
   {
@@ -165,8 +165,8 @@ export const doubts: DoubtData<Ids>[] = [
   {
     title: { ru: 'Другая семья Скриниц.', en: 'Another Skrynytsia family.' },
     text: {
-      ru: 'В Верблюжке жил ещё Парфений Степанович с женой Марфой. Отчество другое, вероятно, это отдельная ветвь.',
-      en: 'Parfeny Stepanovich and his wife Marfa also lived in Verbliuzhka. The patronymic is different, and this is probably a separate branch.',
+      ru: `В Верблюжке жил ещё [Парфений Степанович](${OutsiderId.ParfenySkrynytsia}) с женой Марфой. Отчество другое, вероятно, это отдельная ветвь.`,
+      en: `[Parfeny Stepanovich](${OutsiderId.ParfenySkrynytsia}) and his wife Marfa also lived in Verbliuzhka. The patronymic is different, and this is probably a separate branch.`,
     },
     sources: [SourceId.ParfenyChildren],
   },

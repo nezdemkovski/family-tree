@@ -1,7 +1,7 @@
 import { LifeEventKind, Sex, type Union } from 'family-engine'
 import { Page } from '../../lib/pages'
 import type { PersonData } from '../../tree/types'
-import { Family, PersonId, SourceId, type Ids } from './ids'
+import { Family, OutsiderId, PersonId, SourceId, type Ids } from './ids'
 
 export const people: Record<PersonId, PersonData<Ids>> = {
   // Shipko
@@ -23,8 +23,8 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Male,
     family: Family.Shipko,
     text: {
-      ru: `Крестьянин села Шведовка, жил в Крыму. В 1902 году у него и [Лидии Ивановны](${PersonId.Lidia}) родился [Емельян](${PersonId.Emelyan}). В записи 1916 года о рождении дочери Клавдии женой названа Анастасия Михайловна.`,
-      en: `A peasant of the village of Shvedovka who lived in Crimea. [Emelyan](${PersonId.Emelyan}) was born to him and [Lidia Ivanovna](${PersonId.Lidia}) in 1902. The record of the birth of his daughter Klavdia in 1916 names Anastasia Mikhailovna as his wife.`,
+      ru: `Крестьянин села Шведовка, жил в Крыму. В 1902 году у него и [Лидии Ивановны](${PersonId.Lidia}) родился [Емельян](${PersonId.Emelyan}). В записи 1916 года о рождении дочери [Клавдии](${OutsiderId.KlavdiaShipka}) женой названа Анастасия Михайловна.`,
+      en: `A peasant of the village of Shvedovka who lived in Crimea. [Emelyan](${PersonId.Emelyan}) was born to him and [Lidia Ivanovna](${PersonId.Lidia}) in 1902. The record of the birth of his daughter [Klavdia](${OutsiderId.KlavdiaShipka}) in 1916 names Anastasia Mikhailovna as his wife.`,
     },
     sources: [SourceId.Birth1902Emelyan, SourceId.Birth1916Klavdia, SourceId.IndexShipka],
   },
@@ -253,8 +253,8 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Female,
     family: Family.Shentyabin,
     text: {
-      ru: `Обвенчалась с Петром Поповым 26 апреля 1881 года, в 16 лет. Поручителем был [Пётр Авдеев](${PersonId.PyotrAvdeev}), а в сентябре она стала крёстной его дочери Любови. Возможно, сестра [Анны Авдеевой](${PersonId.AnnaAvdeeva}).`,
-      en: `She married Pyotr Popov on 26 April 1881, aged 16. [Pyotr Avdeev](${PersonId.PyotrAvdeev}) was a witness, and in September she was godmother to his daughter Lyubov. Possibly a sister of [Anna Avdeeva](${PersonId.AnnaAvdeeva}).`,
+      ru: `Обвенчалась с [Петром Поповым](${OutsiderId.PyotrPopov}) 26 апреля 1881 года, в 16 лет. Поручителем был [Пётр Авдеев](${PersonId.PyotrAvdeev}), а в сентябре она стала крёстной его дочери Любови. Возможно, сестра [Анны Авдеевой](${PersonId.AnnaAvdeeva}).`,
+      en: `She married [Pyotr Popov](${OutsiderId.PyotrPopov}) on 26 April 1881, aged 16. [Pyotr Avdeev](${PersonId.PyotrAvdeev}) was a witness, and in September she was godmother to his daughter Lyubov. Possibly a sister of [Anna Avdeeva](${PersonId.AnnaAvdeeva}).`,
     },
     sources: [SourceId.Marriage1881Maria, SourceId.Birth1881Lyubov],
   },

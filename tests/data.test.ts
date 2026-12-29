@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { ClaimKind, dateRange } from 'family-engine'
 import { withoutLinks } from '../src/lib/personLinks'
+import { eventId } from '../src/tree/events'
 import { createTree } from '../src/tree/tree'
 import { nezdemkovski } from '../src/trees/nezdemkovski'
 import { PersonId } from '../src/trees/nezdemkovski/ids'
@@ -11,7 +12,7 @@ import { trees } from './trees'
 const year = (n: number) => Math.floor(n / 10000)
 
 describe.each(trees)('the facts of %s make sense', (_, data) => {
-  const { people, unions, events = [], evidence = [] } = data
+  const { people, unions, events = {}, stories = [], evidence = [] } = data
   const personIds = Object.keys(people)
   const life = (id: string) => people[id].life
   const { family, isClosest } = createTree(data)
@@ -40,13 +41,25 @@ describe.each(trees)('the facts of %s make sense', (_, data) => {
         }
   })
   test('events happen within the lives of their people', () => {
-    for (const { date, people: who } of events)
+    for (const { date, people: who } of Object.values(events))
       for (const id of who) {
         const { birth, death, missing } = life(id)
         const end = death ?? missing
         if (birth) expect(dateRange(date)[1], `${date} ${id}`).toBeGreaterThanOrEqual(dateRange(birth)[0])
         if (end) expect(dateRange(date)[0], `${date} ${id}`).toBeLessThanOrEqual(dateRange(end)[1])
       }
+  })
+  test('stories go through the years and leave the dates to the events', () => {
+    const tree = createTree(data)
+    for (const [i, { steps }] of tree.stories.entries()) {
+      const years = steps.map((s) => s.year)
+      expect(years).toEqual([...new Set(years)].toSorted())
+      for (const [n, { events: refs, more }] of stories[i].steps.entries()) {
+        const told = refs.map((ref) => tree.events.find((e) => e.id === eventId(ref))?.year)
+        expect(new Set(told), years[n]).toEqual(new Set([years[n]]))
+        expect(`${more?.ru} ${more?.en}`).not.toMatch(/\d{4}/)
+      }
+    }
   })
   test('every event on the timeline has a source', () => {
     for (const { year, text, people: who, sources } of createTree(data).events) {

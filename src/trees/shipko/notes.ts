@@ -1,6 +1,6 @@
 import type { Both } from '../../i18n'
 import type { DoubtData, TodoData } from '../../tree/types'
-import { PersonId, SourceId, type Ids } from './ids'
+import { OutsiderId, PersonId, SourceId, type Ids } from './ids'
 
 export const questions: Both[] = [
   {
@@ -24,8 +24,8 @@ export const questions: Both[] = [
     en: `What was the name of [Fyodor Zaryankin](${PersonId.FyodorZaryankin})’s father? Are there any photographs of the graves in the village of Bel?`,
   },
   {
-    ru: `Был ли у [Марии Живжир](${PersonId.Maria}) старший брат Алексей? Как звали её мать?`,
-    en: `Did [Maria Zhivzhir](${PersonId.Maria}) have an elder brother, Aleksey? What was her mother’s name?`,
+    ru: `Был ли у [Марии Живжир](${PersonId.Maria}) старший брат [Алексей](${OutsiderId.AlekseyZhivzhir})? Как звали её мать?`,
+    en: `Did [Maria Zhivzhir](${PersonId.Maria}) have an elder brother, [Aleksey](${OutsiderId.AlekseyZhivzhir})? What was her mother’s name?`,
   },
   {
     ru: `Чем занималась [Мария Ефремовна](${PersonId.Maria}) во время войны? Сохранились ли документы или награды?`,
@@ -103,8 +103,8 @@ export const doubts: DoubtData<Ids>[] = [
   {
     title: { ru: 'Другие Шентяпины.', en: 'Other Shentyapins.' },
     text: {
-      ru: `К Мелитополю были приписаны и мещане Фёдор Петрович и Артемий Андреевич Шентябины. В Мелитопольском уезде жил государственный крестьянин Илья Фёдорович, записанный в 1844 году Шиндяпиным, а в 1857 году Шинтяпиным. Фамилия редкая, но родство с купцом [Антоном](${PersonId.AntonShentyapin}) не установлено.`,
-      en: `The townsmen Fyodor Petrovich and Artemy Andreevich Shentyabin were registered in Melitopol too. A state peasant of Melitopol district, Ilya Fyodorovich, was recorded as Shindyapin in 1844 and as Shintyapin in 1857. The surname is rare, but no kinship with the merchant [Anton](${PersonId.AntonShentyapin}) has been established.`,
+      ru: `К Мелитополю были приписаны и мещане [Фёдор Петрович](${OutsiderId.FyodorPetrovich}) и [Артемий Андреевич](${OutsiderId.ArtemyAndreevich}) Шентябины. В Мелитопольском уезде жил государственный крестьянин [Илья Фёдорович](${OutsiderId.IlyaFyodorovich}), записанный в 1844 году Шиндяпиным, а в 1857 году Шинтяпиным. Фамилия редкая, но родство с купцом [Антоном](${PersonId.AntonShentyapin}) не установлено.`,
+      en: `The townsmen [Fyodor Petrovich](${OutsiderId.FyodorPetrovich}) and [Artemy Andreevich](${OutsiderId.ArtemyAndreevich}) Shentyabin were registered in Melitopol too. A state peasant of Melitopol district, [Ilya Fyodorovich](${OutsiderId.IlyaFyodorovich}), was recorded as Shindyapin in 1844 and as Shintyapin in 1857. The surname is rare, but no kinship with the merchant [Anton](${PersonId.AntonShentyapin}) has been established.`,
     },
     sources: [
       SourceId.Birth1844Yakov,
@@ -117,32 +117,32 @@ export const doubts: DoubtData<Ids>[] = [
   {
     title: { ru: 'Другой Константин.', en: 'Another Konstantin.' },
     text: {
-      ru: `Известен и Константин Антонович Шинтябин, 1910 года рождения, из Джанкойского района. Он мог быть отцом [Тамары](${PersonId.Tamara}), если она родилась около 1930 года или позже. Ответит год её рождения.`,
-      en: `There was also a Konstantin Antonovich Shintyabin, born in 1910, of Dzhankoi district. He could be [Tamara](${PersonId.Tamara})’s father if she was born around 1930 or later. The year of her birth will settle this.`,
+      ru: `Известен и [Константин Антонович Шинтябин](${OutsiderId.KonstantinAntonovich}), 1910 года рождения, из Джанкойского района. Он мог быть отцом [Тамары](${PersonId.Tamara}), если она родилась около 1930 года или позже. Ответит год её рождения.`,
+      en: `There was also a [Konstantin Antonovich Shintyabin](${OutsiderId.KonstantinAntonovich}), born in 1910, of Dzhankoi district. He could be [Tamara](${PersonId.Tamara})’s father if she was born around 1930 or later. The year of her birth will settle this.`,
     },
     sources: [SourceId.KonstantinAntonovich],
   },
   {
     title: { ru: 'Два Петра Авдеевых.', en: 'Two men named Pyotr Avdeev.' },
     text: {
-      ru: `В 1878 году Пётр Иванович Авдеев из той же Салынской волости, 18 лет, женился на Елене Черноморцевой, а в 1879 году у них родился сын. Дальше этой пары в указателе нет, а с 1881 года в нём появляются дети [Петра](${PersonId.PyotrAvdeev}) и [Анны](${PersonId.AnnaAvdeeva}). Это мог быть первый брак того же человека или его тёзка.`,
-      en: `In 1878 a Pyotr Ivanovich Avdeev of the same Saly volost, aged 18, married Elena Chernomortseva, and in 1879 they had a son. The couple then disappears from the index, and from 1881 it lists the children of [Pyotr](${PersonId.PyotrAvdeev}) and [Anna](${PersonId.AnnaAvdeeva}). This could be an earlier marriage of the same man, or a namesake.`,
+      ru: `В 1878 году [Пётр Иванович Авдеев](${OutsiderId.PyotrIvanovichAvdeev}) из той же Салынской волости, 18 лет, женился на Елене Черноморцевой, а в 1879 году у них родился сын. Дальше этой пары в указателе нет, а с 1881 года в нём появляются дети [Петра](${PersonId.PyotrAvdeev}) и [Анны](${PersonId.AnnaAvdeeva}). Это мог быть первый брак того же человека или его тёзка.`,
+      en: `In 1878 a [Pyotr Ivanovich Avdeev](${OutsiderId.PyotrIvanovichAvdeev}) of the same Saly volost, aged 18, married Elena Chernomortseva, and in 1879 they had a son. The couple then disappears from the index, and from 1881 it lists the children of [Pyotr](${PersonId.PyotrAvdeev}) and [Anna](${PersonId.AnnaAvdeeva}). This could be an earlier marriage of the same man, or a namesake.`,
     },
     sources: [SourceId.Marriage1878Pyotr, SourceId.Birth1879Ioann, SourceId.Birth1881Lyubov],
   },
   {
     title: { ru: 'Откуда пришли Авдеевы.', en: 'Where the Avdeevs came from.' },
     text: {
-      ru: `Иван Евфимович Авдеев из Салов в 1863 году записан переселенцем из Курской губернии. Яков Евфимович, вероятно, его брат, в 1871 году записан крестьянином Корочанского уезда. Родство обоих с [Петром](${PersonId.PyotrAvdeev}) предстоит доказать.`,
-      en: `Ivan Evfimovich Avdeev of Saly was recorded in 1863 as a settler from Kursk province. Yakov Evfimovich, probably his brother, was recorded in 1871 as a peasant of Korocha district. The kinship of both with [Pyotr](${PersonId.PyotrAvdeev}) has yet to be proved.`,
+      ru: `[Иван Евфимович Авдеев](${OutsiderId.IvanAvdeev}) из Салов в 1863 году записан переселенцем из Курской губернии. [Яков Евфимович](${OutsiderId.YakovAvdeev}), вероятно, его брат, в 1871 году записан крестьянином Корочанского уезда. Родство обоих с [Петром](${PersonId.PyotrAvdeev}) предстоит доказать.`,
+      en: `[Ivan Evfimovich Avdeev](${OutsiderId.IvanAvdeev}) of Saly was recorded in 1863 as a settler from Kursk province. [Yakov Evfimovich](${OutsiderId.YakovAvdeev}), probably his brother, was recorded in 1871 as a peasant of Korocha district. The kinship of both with [Pyotr](${PersonId.PyotrAvdeev}) has yet to be proved.`,
     },
     sources: [SourceId.Birth1863Lyubov, SourceId.Birth1878Konstantin, SourceId.Marriage1871Yakov],
   },
   {
     title: { ru: 'Скульптор Кавалеридзе.', en: 'The sculptor Kavaleridze.' },
     text: {
-      ru: `Иван Кавалеридзе родился в 1887 году на хуторе Ладанском, нынешней Новопетровке, и крещён в Перекоповке. [Корнилий](${PersonId.Kornily}) записан крестьянином Новопетровки Перекоповской волости. Фамилия и место совпадают, родство не проверено.`,
-      en: `Ivan Kavaleridze was born in 1887 in the hamlet of Ladansky, now Novopetrivka, and baptised in Perekopivka. [Kornily](${PersonId.Kornily}) was recorded as a peasant of Novopetrovka, Perekopovka volost. The surname and the place agree, but the kinship has not been checked.`,
+      ru: `[Иван Кавалеридзе](${OutsiderId.IvanKavaleridze}) родился в 1887 году на хуторе Ладанском, нынешней Новопетровке, и крещён в Перекоповке. [Корнилий](${PersonId.Kornily}) записан крестьянином Новопетровки Перекоповской волости. Фамилия и место совпадают, родство не проверено.`,
+      en: `[Ivan Kavaleridze](${OutsiderId.IvanKavaleridze}) was born in 1887 in the hamlet of Ladansky, now Novopetrivka, and baptised in Perekopivka. [Kornily](${PersonId.Kornily}) was recorded as a peasant of Novopetrovka, Perekopovka volost. The surname and the place agree, but the kinship has not been checked.`,
     },
     sources: [SourceId.SculptorKavaleridze, SourceId.Birth1888Georgy],
   },

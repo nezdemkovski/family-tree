@@ -134,4 +134,40 @@ export enum PlaceId {
   Homeland = 'homeland',
 }
 
-export type Ids = { person: PersonId; family: Family; source: SourceId; scan: ScanId; place: PlaceId }
+/** People outside the tree who are named in the texts. */
+export enum OutsiderId {
+  KlavdiaShipka = 'klavdia-shipka',
+  PyotrPopov = 'pyotr-popov',
+  IvanAvdeev = 'ivan-avdeev',
+  YakovAvdeev = 'yakov-avdeev',
+  PyotrIvanovichAvdeev = 'pyotr-ivanovich-avdeev',
+  AlekseyZhivzhir = 'aleksey-zhivzhir',
+  KonstantinAntonovich = 'konstantin-antonovich',
+  FyodorPetrovich = 'fyodor-petrovich',
+  ArtemyAndreevich = 'artemy-andreevich',
+  IlyaFyodorovich = 'ilya-fyodorovich',
+  IvanKavaleridze = 'ivan-kavaleridze',
+}
+
+/** Events told in full. Family stories refer to them. */
+export enum EventId {
+  MariaMarriage1881 = 'maria-marriage-1881',
+  AvdeevDeaths1899 = 'avdeev-deaths-1899',
+  KonstantinMarriage1909 = 'konstantin-marriage-1909',
+  KlavdiaBirth1916 = 'klavdia-birth-1916',
+  EmelyanCallUp1941 = 'emelyan-call-up-1941',
+  GeorgyCallUp1941 = 'georgy-call-up-1941',
+  EmelyanDonets1943 = 'emelyan-donets-1943',
+  EmelyanVistula1944 = 'emelyan-vistula-1944',
+  EmelyanBerlin1945 = 'emelyan-berlin-1945',
+}
+
+export type Ids = {
+  person: PersonId
+  outsider: OutsiderId
+  event: EventId
+  family: Family
+  source: SourceId
+  scan: ScanId
+  place: PlaceId
+}

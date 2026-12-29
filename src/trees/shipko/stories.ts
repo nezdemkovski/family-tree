@@ -1,5 +1,6 @@
+import { LifeEventKind } from 'family-engine'
 import type { StoryData } from '../../tree/types'
-import { Family, PersonId, ScanId, type Ids } from './ids'
+import { EventId, Family, PersonId, ScanId, type Ids } from './ids'
 
 export const stories: StoryData<Ids>[] = [
   {
@@ -11,47 +12,37 @@ export const stories: StoryData<Ids>[] = [
     },
     steps: [
       {
-        year: '1897',
-        text: {
-          ru: `У [Петра Константиновича](${PersonId.Pyotr}) родился [Георгий](${PersonId.Georgy}), крёстным стал брат [Василий](${PersonId.Vasily}).`,
-          en: `[Georgy](${PersonId.Georgy}) was born to [Pyotr Konstantinovich](${PersonId.Pyotr}). His brother [Vasily](${PersonId.Vasily}) was the godfather.`,
+        events: [{ person: PersonId.Georgy, kind: LifeEventKind.Birth }],
+        more: {
+          ru: `Он сын [Петра Константиновича](${PersonId.Pyotr}), крёстным стал брат отца, [Василий](${PersonId.Vasily}).`,
+          en: `He was the son of [Pyotr Konstantinovich](${PersonId.Pyotr}). His father’s brother [Vasily](${PersonId.Vasily}) was the godfather.`,
         },
       },
       {
-        year: '1902',
-        text: {
-          ru: `У [Николая Константиновича](${PersonId.Nikolay}) родился [Емельян](${PersonId.Emelyan}), у [Федота](${PersonId.Fedot}) [Дмитрий](${PersonId.Dmitry}).`,
-          en: `[Emelyan](${PersonId.Emelyan}) was born to [Nikolay Konstantinovich](${PersonId.Nikolay}), and [Dmitry](${PersonId.Dmitry}) to [Fedot](${PersonId.Fedot}).`,
+        events: [
+          { person: PersonId.Emelyan, kind: LifeEventKind.Birth },
+          { person: PersonId.Dmitry, kind: LifeEventKind.Birth },
+        ],
+        more: {
+          ru: `[Емельян](${PersonId.Emelyan}) — сын [Николая Константиновича](${PersonId.Nikolay}), [Дмитрий](${PersonId.Dmitry}) — сын [Федота](${PersonId.Fedot}).`,
+          en: `[Emelyan](${PersonId.Emelyan}) was the son of [Nikolay Konstantinovich](${PersonId.Nikolay}), and [Dmitry](${PersonId.Dmitry}) of [Fedot](${PersonId.Fedot}).`,
         },
+      },
+      { events: [EventId.KlavdiaBirth1916] },
+      {
+        events: [
+          EventId.EmelyanCallUp1941,
+          { person: PersonId.FyodorFyodorovich, kind: LifeEventKind.Missing },
+          EventId.GeorgyCallUp1941,
+        ],
       },
       {
-        year: '1916',
-        text: {
-          ru: 'В записи о рождении Клавдии названо родное село отца, Шведовка.',
-          en: 'The birth record of Klavdia names her father’s home village, Shvedovka.',
-        },
+        events: [
+          { person: PersonId.Georgy, kind: LifeEventKind.Missing },
+          { person: PersonId.Dmitry, kind: LifeEventKind.Missing },
+        ],
       },
-      {
-        year: '1941',
-        text: {
-          ru: `Призвали [Емельяна](${PersonId.Emelyan}) и [Георгия](${PersonId.Georgy}). В августе пропал без вести [Фёдор Фёдорович](${PersonId.FyodorFyodorovich}).`,
-          en: `[Emelyan](${PersonId.Emelyan}) and [Georgy](${PersonId.Georgy}) were called up. [Fyodor Fyodorovich](${PersonId.FyodorFyodorovich}) went missing in August.`,
-        },
-      },
-      {
-        year: '1944',
-        text: {
-          ru: `Пропали без вести [Георгий](${PersonId.Georgy}) и [Дмитрий](${PersonId.Dmitry}).`,
-          en: `[Georgy](${PersonId.Georgy}) and [Dmitry](${PersonId.Dmitry}) went missing.`,
-        },
-      },
-      {
-        year: '1945',
-        text: {
-          ru: `[Емельян](${PersonId.Emelyan}) дошёл до Берлина и держал связь через Шпрее.`,
-          en: `[Emelyan](${PersonId.Emelyan}) reached Berlin and kept the telephone line across the Spree working.`,
-        },
-      },
+      { events: [EventId.EmelyanBerlin1945] },
     ],
     scan: ScanId.Emelyan1945,
   },
@@ -64,39 +55,27 @@ export const stories: StoryData<Ids>[] = [
     },
     steps: [
       {
-        year: '1873',
-        text: {
-          ru: `[Ермолай Антонович](${PersonId.Ermolay}) записан купеческим сыном 2-й гильдии.`,
-          en: `[Ermolay Antonovich](${PersonId.Ermolay}) was recorded as the son of a merchant of the 2nd guild.`,
+        events: [{ person: PersonId.AnnaErmolaevna, kind: LifeEventKind.Birth }],
+        more: {
+          ru: `Её отец, [Ермолай Антонович](${PersonId.Ermolay}), записан купеческим сыном 2-й гильдии.`,
+          en: `Her father, [Ermolay Antonovich](${PersonId.Ermolay}), was recorded as the son of a merchant of the 2nd guild.`,
         },
       },
       {
-        year: '1881',
-        text: {
-          ru: `Родился [Константин](${PersonId.Konstantin}). Его отец записан уже мещанином.`,
-          en: `[Konstantin](${PersonId.Konstantin}) was born. His father was by now recorded as a townsman.`,
-        },
+        events: [{ person: PersonId.Konstantin, kind: LifeEventKind.Birth }],
+        more: { ru: 'Его отец записан уже мещанином.', en: 'His father was by now recorded as a townsman.' },
       },
       {
-        year: '1909',
-        text: {
-          ru: `[Константин](${PersonId.Konstantin}) обвенчался с [Агриппиной Авдеевой](${PersonId.Agrippina}) из деревни Шейх-Эли.`,
-          en: `[Konstantin](${PersonId.Konstantin}) married [Agrippina Avdeeva](${PersonId.Agrippina}) of the village of Sheikh-Eli.`,
-        },
+        events: [EventId.KonstantinMarriage1909],
+        more: { ru: 'Она из деревни Шейх-Эли.', en: 'She was from the village of Sheikh-Eli.' },
       },
       {
-        year: '1915',
-        text: {
-          ru: `Родился [Николай](${PersonId.Nikolay1915}), пятый ребёнок в семье.`,
-          en: `[Nikolay](${PersonId.Nikolay1915}), the fifth child of the family, was born.`,
-        },
+        events: [{ person: PersonId.Nikolay1915, kind: LifeEventKind.Birth }],
+        more: { ru: 'Он пятый ребёнок в семье.', en: 'He was the fifth child of the family.' },
       },
       {
-        year: '1994',
-        text: {
-          ru: `По данным семьи, умерла [Тамара Константиновна](${PersonId.Tamara}).`,
-          en: `According to the family, [Tamara Konstantinovna](${PersonId.Tamara}) died.`,
-        },
+        events: [{ person: PersonId.Tamara, kind: LifeEventKind.Death }],
+        more: { ru: 'Год известен со слов семьи.', en: 'The year is known from the family.' },
       },
     ],
     scan: ScanId.Marriage1909,

@@ -164,4 +164,57 @@ export enum PlaceId {
   Homeland = 'homeland',
 }
 
-export type Ids = { person: PersonId; family: Family; source: SourceId; scan: ScanId; place: PlaceId }
+/** People outside the tree who are named in the texts. */
+export enum OutsiderId {
+  IvanLeta = 'ivan-leta',
+  OnufryBezrodny = 'onufry-bezrodny',
+  AleksandraKucher = 'aleksandra-kucher',
+  KarpPovorozniuk = 'karp-povorozniuk',
+  ParfenySkrynytsia = 'parfeny-skrynytsia',
+  LeonidSerooki = 'leonid-serooki',
+  ZakharSerooki = 'zakhar-serooki',
+  StepanEsin = 'stepan-esin',
+}
+
+/** Events told in full. Family stories refer to them. */
+export enum EventId {
+  GavriloMarriage1794 = 'gavrilo-marriage-1794',
+  EvdokiaBaptism1796 = 'evdokia-baptism-1796',
+  AnnaBaptism1799 = 'anna-baptism-1799',
+  IvanBaptism1802 = 'ivan-baptism-1802',
+  GavriloGodfather1808 = 'gavrilo-godfather-1808',
+  IvanMarriage1821 = 'ivan-marriage-1821',
+  FeodosiaMarriage1826 = 'feodosia-marriage-1826',
+  AnnaBirth1829 = 'anna-birth-1829',
+  LyubovBirth1833 = 'lyubov-birth-1833',
+  KseniaBirth1836 = 'ksenia-birth-1836',
+  IrodionBirth1842 = 'irodion-birth-1842',
+  DionisiyMarriage1851 = 'dionisiy-marriage-1851',
+  PelageyaDeath1864 = 'pelageya-death-1864',
+  RodionWitness1889 = 'rodion-witness-1889',
+  EvdokiaBirth1895 = 'evdokia-birth-1895',
+  AkilinaMarriage1905 = 'akilina-marriage-1905',
+  PavelMarriage1908 = 'pavel-marriage-1908',
+  MariaBirth1908 = 'maria-birth-1908',
+  PavelService1912 = 'pavel-service-1912',
+  YakovHospital1915 = 'yakov-hospital-1915',
+  VasilyBirth1919 = 'vasily-birth-1919',
+  RightsLost1923 = 'rights-lost-1923',
+  RightsRestored1927 = 'rights-restored-1927',
+  RightsLost1930 = 'rights-lost-1930',
+  VasilyPavlovichCallUp1941 = 'vasily-pavlovich-call-up-1941',
+  VasilyForcedLabour1942 = 'vasily-forced-labour-1942',
+  GrigoryMissing1944 = 'grigory-missing-1944',
+  VasilyLiberated1945 = 'vasily-liberated-1945',
+  VasilyOrder1985 = 'vasily-order-1985',
+}
+
+export type Ids = {
+  person: PersonId
+  outsider: OutsiderId
+  event: EventId
+  family: Family
+  source: SourceId
+  scan: ScanId
+  place: PlaceId
+}

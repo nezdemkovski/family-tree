@@ -1,6 +1,6 @@
 import { ClaimKind, Status } from 'family-engine'
 import type { EvidenceData } from '../../tree/types'
-import { PersonId, SourceId, type Ids } from './ids'
+import { OutsiderId, PersonId, SourceId, type Ids } from './ids'
 
 // Why we believe that two people are related. The certainty shown on the tree, in the cards and in
 // the table of evidence all comes from here. An entry without a kind is about something else.
@@ -307,8 +307,8 @@ export const evidence: EvidenceData<Ids>[] = [
   },
   {
     title: {
-      ru: `Леонид (1899) и Захар (1900) ↔ [Григорий](${PersonId.Grigory})`,
-      en: `Leonid (1899) and Zakhar (1900) ↔ [Grigory](${PersonId.Grigory})`,
+      ru: `[Леонид](${OutsiderId.LeonidSerooki}) (1899) и [Захар](${OutsiderId.ZakharSerooki}) (1900) ↔ [Григорий](${PersonId.Grigory})`,
+      en: `[Leonid](${OutsiderId.LeonidSerooki}) (1899) and [Zakhar](${OutsiderId.ZakharSerooki}) (1900) ↔ [Grigory](${PersonId.Grigory})`,
     },
     reason: {
       ru: 'Оба Васильевичи Сероокие из того же села, обоих призвал один военкомат в Павлодарской области. Возможно, братья.',

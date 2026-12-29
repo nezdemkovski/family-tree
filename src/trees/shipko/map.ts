@@ -1,6 +1,6 @@
 import { MapView } from '../../lib/geo'
 import { Side, type MapData, type MapLabelData, type PlaceData, type RouteData } from '../../tree/types'
-import { Family, PersonId, PlaceId, SourceId, type Ids } from './ids'
+import { Family, OutsiderId, PersonId, PlaceId, SourceId, type Ids } from './ids'
 import { mapCells } from './mapCells'
 import { mapViews } from './mapViews'
 
@@ -95,8 +95,8 @@ const places: PlaceData<Ids>[] = [
     family: Family.Shentyabin,
     isDocumented: true,
     text: {
-      ru: `К этому селу был приписан [Пётр Авдеев](${PersonId.PyotrAvdeev}), отец [Агриппины](${PersonId.Agrippina}). Здесь же записан Иван Авдеев, переселенец из Курской губернии и, возможно, отец [Петра](${PersonId.PyotrAvdeev}).`,
-      en: `The village where [Pyotr Avdeev](${PersonId.PyotrAvdeev}), the father of [Agrippina](${PersonId.Agrippina}), was registered. Ivan Avdeev, a settler from Kursk province and possibly [Pyotr](${PersonId.PyotrAvdeev})’s father, was recorded here too.`,
+      ru: `К этому селу был приписан [Пётр Авдеев](${PersonId.PyotrAvdeev}), отец [Агриппины](${PersonId.Agrippina}). Здесь же записан [Иван Авдеев](${OutsiderId.IvanAvdeev}), переселенец из Курской губернии и, возможно, отец [Петра](${PersonId.PyotrAvdeev}).`,
+      en: `The village where [Pyotr Avdeev](${PersonId.PyotrAvdeev}), the father of [Agrippina](${PersonId.Agrippina}), was registered. [Ivan Avdeev](${OutsiderId.IvanAvdeev}), a settler from Kursk province and possibly [Pyotr](${PersonId.PyotrAvdeev})’s father, was recorded here too.`,
     },
     people: [PersonId.PyotrAvdeev],
     sources: [SourceId.Birth1881Lyubov, SourceId.Marriage1881Maria, SourceId.Birth1878Konstantin],
@@ -149,8 +149,8 @@ const places: PlaceData<Ids>[] = [
     family: Family.Shentyabin,
     isDocumented: true,
     text: {
-      ru: `Сюда были приписаны Ковалеридзе, возможные предки [Анны Авдеевой](${PersonId.AnnaAvdeeva}). Из этой же деревни родом скульптор Иван Кавалеридзе.`,
-      en: `The village where the Kovaleridze family, possible ancestors of [Anna Avdeeva](${PersonId.AnnaAvdeeva}), was registered. The sculptor Ivan Kavaleridze came from the same village.`,
+      ru: `Сюда были приписаны Ковалеридзе, возможные предки [Анны Авдеевой](${PersonId.AnnaAvdeeva}). Из этой же деревни родом скульптор [Иван Кавалеридзе](${OutsiderId.IvanKavaleridze}).`,
+      en: `The village where the Kovaleridze family, possible ancestors of [Anna Avdeeva](${PersonId.AnnaAvdeeva}), was registered. The sculptor [Ivan Kavaleridze](${OutsiderId.IvanKavaleridze}) came from the same village.`,
     },
     people: [PersonId.Kornily, PersonId.MariaPopova],
     sources: [SourceId.Marriage1881Maria, SourceId.Birth1888Georgy, SourceId.SculptorKavaleridze],
@@ -200,8 +200,8 @@ const places: PlaceData<Ids>[] = [
     family: Family.Lebedev,
     isDocumented: false,
     text: {
-      ru: `По данным семьи, [Мария Живжир](${PersonId.Maria}) родом из Гулькевичей или соседнего Кропоткина. В том же районе в 1912 году родился Алексей Ефремович Живжир, возможно, её брат.`,
-      en: `According to the family, [Maria Zhivzhir](${PersonId.Maria}) came from Gulkevichi or from neighbouring Kropotkin. Aleksey Efremovich Zhivzhir, possibly her brother, was born in the same district in 1912.`,
+      ru: `По данным семьи, [Мария Живжир](${PersonId.Maria}) родом из Гулькевичей или соседнего Кропоткина. В том же районе в 1912 году родился [Алексей Ефремович Живжир](${OutsiderId.AlekseyZhivzhir}), возможно, её брат.`,
+      en: `According to the family, [Maria Zhivzhir](${PersonId.Maria}) came from Gulkevichi or from neighbouring Kropotkin. [Aleksey Efremovich Zhivzhir](${OutsiderId.AlekseyZhivzhir}), possibly her brother, was born in the same district in 1912.`,
     },
     people: [PersonId.Maria, PersonId.Efrem],
     sources: [SourceId.FamilyAccount, SourceId.AlekseyZhivzhir],

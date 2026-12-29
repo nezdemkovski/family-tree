@@ -1,5 +1,5 @@
 import type { SourceData } from '../../tree/types'
-import { PersonId, SourceId } from './ids'
+import { OutsiderId, PersonId, SourceId } from './ids'
 
 // The number shown on the page is the place in this list.
 export const sources: Record<SourceId, SourceData> = {
@@ -33,8 +33,8 @@ export const sources: Record<SourceId, SourceData> = {
   },
   [SourceId.Birth1916Klavdia]: {
     text: {
-      ru: 'Метрическая запись о рождении Клавдии Шипки, 24 января 1916 года. Государственный архив Республики Крым, плёнка FamilySearch 007801415, кадр 1028.',
-      en: 'Birth record of Klavdia Shipka, 24 January 1916. State Archives of the Republic of Crimea, FamilySearch film 007801415, frame 1028.',
+      ru: `Метрическая запись о рождении [Клавдии Шипки](${OutsiderId.KlavdiaShipka}), 24 января 1916 года. Государственный архив Республики Крым, плёнка FamilySearch 007801415, кадр 1028.`,
+      en: `Birth record of [Klavdia Shipka](${OutsiderId.KlavdiaShipka}), 24 January 1916. State Archives of the Republic of Crimea, FamilySearch film 007801415, frame 1028.`,
     },
     links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9F-GQ3B-P', label: 'familysearch.org' }],
   },
@@ -105,15 +105,15 @@ export const sources: Record<SourceId, SourceData> = {
   },
   [SourceId.Birth1844Yakov]: {
     text: {
-      ru: 'Метрическая запись о рождении Якова, сына Ильи Шиндяпина, 15 октября 1844 года. Государственный архив Запорожской области, плёнка FamilySearch 007812468, кадр 391.',
-      en: 'Birth record of Yakov, son of Ilya Shindyapin, 15 October 1844. State Archives of Zaporizhzhia Region, FamilySearch film 007812468, frame 391.',
+      ru: `Метрическая запись о рождении Якова, сына [Ильи Шиндяпина](${OutsiderId.IlyaFyodorovich}), 15 октября 1844 года. Государственный архив Запорожской области, плёнка FamilySearch 007812468, кадр 391.`,
+      en: `Birth record of Yakov, son of [Ilya Shindyapin](${OutsiderId.IlyaFyodorovich}), 15 October 1844. State Archives of Zaporizhzhia Region, FamilySearch film 007812468, frame 391.`,
     },
     links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9Y-VSZQ-R', label: 'familysearch.org' }],
   },
   [SourceId.Birth1857Agafia]: {
     text: {
-      ru: 'Метрическая запись о рождении Агафии, дочери Ильи Шинтяпина, 10 февраля 1857 года. Государственный архив Запорожской области, плёнка FamilySearch 007789808, кадр 432.',
-      en: 'Birth record of Agafia, daughter of Ilya Shintyapin, 10 February 1857. State Archives of Zaporizhzhia Region, FamilySearch film 007789808, frame 432.',
+      ru: `Метрическая запись о рождении Агафии, дочери [Ильи Шинтяпина](${OutsiderId.IlyaFyodorovich}), 10 февраля 1857 года. Государственный архив Запорожской области, плёнка FamilySearch 007789808, кадр 432.`,
+      en: `Birth record of Agafia, daughter of [Ilya Shintyapin](${OutsiderId.IlyaFyodorovich}), 10 February 1857. State Archives of Zaporizhzhia Region, FamilySearch film 007789808, frame 432.`,
     },
     links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9M-QS67-B', label: 'familysearch.org' }],
   },
@@ -126,15 +126,15 @@ export const sources: Record<SourceId, SourceData> = {
   },
   [SourceId.Birth1875Agrippina]: {
     text: {
-      ru: 'Метрическая запись о рождении Агриппины, дочери Фёдора Шентябина, 22 июня 1875 года. Государственный архив Республики Крым, плёнка FamilySearch 007801266, кадр 86.',
-      en: 'Birth record of Agrippina, daughter of Fyodor Shentyabin, 22 June 1875. State Archives of the Republic of Crimea, FamilySearch film 007801266, frame 86.',
+      ru: `Метрическая запись о рождении Агриппины, дочери [Фёдора Шентябина](${OutsiderId.FyodorPetrovich}), 22 июня 1875 года. Государственный архив Республики Крым, плёнка FamilySearch 007801266, кадр 86.`,
+      en: `Birth record of Agrippina, daughter of [Fyodor Shentyabin](${OutsiderId.FyodorPetrovich}), 22 June 1875. State Archives of the Republic of Crimea, FamilySearch film 007801266, frame 86.`,
     },
     links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9F-RW5K-Q', label: 'familysearch.org' }],
   },
   [SourceId.Marriage1877Artemy]: {
     text: {
-      ru: 'Метрическая запись о браке Артемия Шентябина, 11 ноября 1877 года. Государственный архив Республики Крым, плёнка FamilySearch 007801271, кадр 195.',
-      en: 'Marriage record of Artemy Shentyabin, 11 November 1877. State Archives of the Republic of Crimea, FamilySearch film 007801271, frame 195.',
+      ru: `Метрическая запись о браке [Артемия Шентябина](${OutsiderId.ArtemyAndreevich}), 11 ноября 1877 года. Государственный архив Республики Крым, плёнка FamilySearch 007801271, кадр 195.`,
+      en: `Marriage record of [Artemy Shentyabin](${OutsiderId.ArtemyAndreevich}), 11 November 1877. State Archives of the Republic of Crimea, FamilySearch film 007801271, frame 195.`,
     },
     links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9N-XSM1-M', label: 'familysearch.org' }],
   },
@@ -154,29 +154,29 @@ export const sources: Record<SourceId, SourceData> = {
   },
   [SourceId.Birth1863Lyubov]: {
     text: {
-      ru: 'Метрическая запись о рождении Любови, дочери Ивана Авдеева, 6 марта 1863 года. Государственный архив Республики Крым, плёнка FamilySearch 007801254, кадр 379.',
-      en: 'Birth record of Lyubov, daughter of Ivan Avdeev, 6 March 1863. State Archives of the Republic of Crimea, FamilySearch film 007801254, frame 379.',
+      ru: `Метрическая запись о рождении Любови, дочери [Ивана Авдеева](${OutsiderId.IvanAvdeev}), 6 марта 1863 года. Государственный архив Республики Крым, плёнка FamilySearch 007801254, кадр 379.`,
+      en: `Birth record of Lyubov, daughter of [Ivan Avdeev](${OutsiderId.IvanAvdeev}), 6 March 1863. State Archives of the Republic of Crimea, FamilySearch film 007801254, frame 379.`,
     },
     links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9F-G3NP-Z', label: 'familysearch.org' }],
   },
   [SourceId.Marriage1871Yakov]: {
     text: {
-      ru: 'Метрическая запись о браке Якова Авдеева и Ирины Соколовской, 7 ноября 1871 года. Государственный архив Республики Крым, плёнка FamilySearch 007801255, кадр 31.',
-      en: 'Marriage record of Yakov Avdeev and Irina Sokolovskaya, 7 November 1871. State Archives of the Republic of Crimea, FamilySearch film 007801255, frame 31.',
+      ru: `Метрическая запись о браке [Якова Авдеева](${OutsiderId.YakovAvdeev}) и Ирины Соколовской, 7 ноября 1871 года. Государственный архив Республики Крым, плёнка FamilySearch 007801255, кадр 31.`,
+      en: `Marriage record of [Yakov Avdeev](${OutsiderId.YakovAvdeev}) and Irina Sokolovskaya, 7 November 1871. State Archives of the Republic of Crimea, FamilySearch film 007801255, frame 31.`,
     },
     links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9F-P7PV-N', label: 'familysearch.org' }],
   },
   [SourceId.Birth1878Konstantin]: {
     text: {
-      ru: 'Метрическая запись о рождении Константина, сына Ивана Авдеева, 7 августа 1878 года. Государственный архив Республики Крым, плёнка FamilySearch 007800915, кадр 963.',
-      en: 'Birth record of Konstantin, son of Ivan Avdeev, 7 August 1878. State Archives of the Republic of Crimea, FamilySearch film 007800915, frame 963.',
+      ru: `Метрическая запись о рождении Константина, сына [Ивана Авдеева](${OutsiderId.IvanAvdeev}), 7 августа 1878 года. Государственный архив Республики Крым, плёнка FamilySearch 007800915, кадр 963.`,
+      en: `Birth record of Konstantin, son of [Ivan Avdeev](${OutsiderId.IvanAvdeev}), 7 August 1878. State Archives of the Republic of Crimea, FamilySearch film 007800915, frame 963.`,
     },
     links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9F-2131', label: 'familysearch.org' }],
   },
   [SourceId.Marriage1878Pyotr]: {
     text: {
-      ru: 'Метрическая запись о браке Петра Авдеева и Елены Черноморцевой, 5 ноября 1878 года. Государственный архив Республики Крым, плёнка FamilySearch 007800916, кадр 198.',
-      en: 'Marriage record of Pyotr Avdeev and Elena Chernomortseva, 5 November 1878. State Archives of the Republic of Crimea, FamilySearch film 007800916, frame 198.',
+      ru: `Метрическая запись о браке [Петра Авдеева](${OutsiderId.PyotrIvanovichAvdeev}) и Елены Черноморцевой, 5 ноября 1878 года. Государственный архив Республики Крым, плёнка FamilySearch 007800916, кадр 198.`,
+      en: `Marriage record of [Pyotr Avdeev](${OutsiderId.PyotrIvanovichAvdeev}) and Elena Chernomortseva, 5 November 1878. State Archives of the Republic of Crimea, FamilySearch film 007800916, frame 198.`,
     },
     links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9F-LSTN-H', label: 'familysearch.org' }],
   },
@@ -189,8 +189,8 @@ export const sources: Record<SourceId, SourceData> = {
   },
   [SourceId.Marriage1881Maria]: {
     text: {
-      ru: `Метрическая запись о браке Петра Попова и [Марии Ковалеридзе](${PersonId.MariaPopova}), 26 апреля 1881 года. Государственный архив Республики Крым, плёнка FamilySearch 007800917, кадр 934.`,
-      en: `Marriage record of Pyotr Popov and [Maria Kovaleridze](${PersonId.MariaPopova}), 26 April 1881. State Archives of the Republic of Crimea, FamilySearch film 007800917, frame 934.`,
+      ru: `Метрическая запись о браке [Петра Попова](${OutsiderId.PyotrPopov}) и [Марии Ковалеридзе](${PersonId.MariaPopova}), 26 апреля 1881 года. Государственный архив Республики Крым, плёнка FamilySearch 007800917, кадр 934.`,
+      en: `Marriage record of [Pyotr Popov](${OutsiderId.PyotrPopov}) and [Maria Kovaleridze](${PersonId.MariaPopova}), 26 April 1881. State Archives of the Republic of Crimea, FamilySearch film 007800917, frame 934.`,
     },
     links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9F-5QG6-3', label: 'familysearch.org' }],
   },
@@ -248,8 +248,8 @@ export const sources: Record<SourceId, SourceData> = {
   },
   [SourceId.SculptorKavaleridze]: {
     text: {
-      ru: 'Википедия: Иван Кавалеридзе, скульптор и режиссёр.',
-      en: 'Wikipedia (in Ukrainian): Ivan Kavaleridze, sculptor and film director.',
+      ru: `Википедия: [Иван Кавалеридзе](${OutsiderId.IvanKavaleridze}), скульптор и режиссёр.`,
+      en: `Wikipedia (in Ukrainian): [Ivan Kavaleridze](${OutsiderId.IvanKavaleridze}), sculptor and film director.`,
     },
     links: [
       {
@@ -330,8 +330,8 @@ export const sources: Record<SourceId, SourceData> = {
   },
   [SourceId.KonstantinAntonovich]: {
     text: {
-      ru: '«Память народа»: Константин Антонович Шинтябин, 1910 года рождения, Джанкойский военкомат.',
-      en: 'Memory of the People database: Konstantin Antonovich Shintyabin, born in 1910, Dzhankoi military office.',
+      ru: `«Память народа»: [Константин Антонович Шинтябин](${OutsiderId.KonstantinAntonovich}), 1910 года рождения, Джанкойский военкомат.`,
+      en: `Memory of the People database: [Konstantin Antonovich Shintyabin](${OutsiderId.KonstantinAntonovich}), born in 1910, Dzhankoi military office.`,
     },
     links: [
       {
@@ -370,8 +370,8 @@ export const sources: Record<SourceId, SourceData> = {
   },
   [SourceId.AlekseyZhivzhir]: {
     text: {
-      ru: '«Память народа»: Живжир Алексей Ефремович, 1912 года рождения, Гулькевичский район.',
-      en: 'Memory of the People database: Aleksey Efremovich Zhivzhir, born in 1912, Gulkevichi district.',
+      ru: `«Память народа»: [Живжир Алексей Ефремович](${OutsiderId.AlekseyZhivzhir}), 1912 года рождения, Гулькевичский район.`,
+      en: `Memory of the People database: [Aleksey Efremovich Zhivzhir](${OutsiderId.AlekseyZhivzhir}), born in 1912, Gulkevichi district.`,
     },
     links: [{ href: 'https://pamyat-naroda.ru/heroes/person-hero98799999/', label: 'pamyat-naroda.ru' }],
   },

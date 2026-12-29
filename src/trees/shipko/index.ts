@@ -6,6 +6,7 @@ import { evidence } from './evidence'
 import { Family, PersonId, type Ids } from './ids'
 import { map } from './map'
 import { doubts, questions, todos } from './notes'
+import { outsiders } from './outsiders'
 import { people, unions } from './people'
 import { scans } from './scans'
 import { searches } from './searches'
@@ -34,6 +35,7 @@ export const shipko: TreeData<Ids> = {
     [Family.Nezdemkovski]: { name: { ru: 'Нездемковские', en: 'Nezdemkovski' }, colour: Colour.Blue },
   },
   people,
+  outsiders,
   unions,
   evidence,
   events,

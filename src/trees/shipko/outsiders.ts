@@ -1,0 +1,80 @@
+import type { OutsiderData } from '../../tree/types'
+import { OutsiderId } from './ids'
+
+// People who are named in the texts but have no place on the tree. The note says who they are.
+export const outsiders: Record<OutsiderId, OutsiderData> = {
+  [OutsiderId.KlavdiaShipka]: {
+    name: { ru: 'Клавдия Николаевна Шипка', en: 'Klavdia Nikolaevna Shipka' },
+    text: {
+      ru: 'Дочь Николая Константиновича. Её матерью в записи названа Анастасия Михайловна.',
+      en: 'Daughter of Nikolay Konstantinovich. The record names Anastasia Mikhailovna as her mother.',
+    },
+  },
+  [OutsiderId.PyotrPopov]: {
+    name: { ru: 'Пётр Попов', en: 'Pyotr Popov' },
+    text: { ru: 'Муж Марии Ковалеридзе.', en: 'Husband of Maria Kovaleridze.' },
+  },
+  [OutsiderId.IvanAvdeev]: {
+    name: { ru: 'Иван Евфимович Авдеев', en: 'Ivan Evfimovich Avdeev' },
+    text: {
+      ru: 'Житель села Салы, переселенец из Курской губернии. Возможно, отец Петра Авдеева.',
+      en: 'A resident of the village of Saly, a settler from Kursk province. Possibly the father of Pyotr Avdeev.',
+    },
+  },
+  [OutsiderId.YakovAvdeev]: {
+    name: { ru: 'Яков Евфимович Авдеев', en: 'Yakov Evfimovich Avdeev' },
+    text: {
+      ru: 'Вероятно, брат Ивана Евфимовича. Муж Ирины Соколовской.',
+      en: 'Probably a brother of Ivan Evfimovich. Husband of Irina Sokolovskaya.',
+    },
+  },
+  [OutsiderId.PyotrIvanovichAvdeev]: {
+    name: { ru: 'Пётр Иванович Авдеев', en: 'Pyotr Ivanovich Avdeev' },
+    text: {
+      ru: 'Муж Елены Черноморцевой. Либо это сам Пётр Авдеев в первом браке, либо его тёзка.',
+      en: 'Husband of Elena Chernomortseva. Either this is Pyotr Avdeev himself in a first marriage or a namesake.',
+    },
+  },
+  [OutsiderId.AlekseyZhivzhir]: {
+    name: { ru: 'Алексей Ефремович Живжир', en: 'Aleksey Efremovich Zhivzhir' },
+    text: {
+      ru: 'Родился в 1912 году в Гулькевичском районе. Возможно, старший брат Марии Живжир.',
+      en: 'Born in 1912 in Gulkevichi district. Possibly the elder brother of Maria Zhivzhir.',
+    },
+  },
+  [OutsiderId.KonstantinAntonovich]: {
+    name: { ru: 'Константин Антонович Шинтябин', en: 'Konstantin Antonovich Shintyabin' },
+    text: {
+      ru: 'Родился в 1910 году, из Джанкойского района. Тёзка Константина Ермолаевича Шентябина.',
+      en: 'Born in 1910, from Dzhankoi district. A namesake of Konstantin Ermolaevich Shentyabin.',
+    },
+  },
+  [OutsiderId.FyodorPetrovich]: {
+    name: { ru: 'Фёдор Петрович Шентябин', en: 'Fyodor Petrovich Shentyabin' },
+    text: {
+      ru: 'Мелитопольский мещанин. Родство с купцом Антоном Шентяпиным не установлено.',
+      en: 'A townsman of Melitopol. No kinship with the merchant Anton Shentyapin has been established.',
+    },
+  },
+  [OutsiderId.ArtemyAndreevich]: {
+    name: { ru: 'Артемий Андреевич Шентябин', en: 'Artemy Andreevich Shentyabin' },
+    text: {
+      ru: 'Мелитопольский мещанин, женился в 1877 году. Родство с купцом Антоном Шентяпиным не установлено.',
+      en: 'A townsman of Melitopol who married in 1877. No kinship with the merchant Anton Shentyapin has been established.',
+    },
+  },
+  [OutsiderId.IlyaFyodorovich]: {
+    name: { ru: 'Илья Фёдорович Шиндяпин', en: 'Ilya Fyodorovich Shindyapin' },
+    text: {
+      ru: 'Государственный крестьянин Мелитопольского уезда. Родство с купцом Антоном Шентяпиным не установлено.',
+      en: 'A state peasant of Melitopol district. No kinship with the merchant Anton Shentyapin has been established.',
+    },
+  },
+  [OutsiderId.IvanKavaleridze]: {
+    name: { ru: 'Иван Петрович Кавалеридзе', en: 'Ivan Petrovich Kavaleridze' },
+    text: {
+      ru: 'Скульптор и режиссёр родом из Новопетровки. Родство с Корнилием Ковалеридзе не проверено.',
+      en: 'A sculptor and film director born in Novopetrivka. Kinship with Kornily Kovaleridze has not been verified.',
+    },
+  },
+}

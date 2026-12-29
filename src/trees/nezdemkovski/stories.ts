@@ -1,5 +1,6 @@
+import { LifeEventKind } from 'family-engine'
 import type { StoryData } from '../../tree/types'
-import { Family, PersonId, ScanId, type Ids } from './ids'
+import { EventId, Family, PersonId, ScanId, type Ids } from './ids'
 
 export const stories: StoryData<Ids>[] = [
   {
@@ -10,39 +11,24 @@ export const stories: StoryData<Ids>[] = [
       en: `A peasant family from Verbliuzhka: [Gavrilo](${PersonId.Gavrilo}), [Ivan](${PersonId.Ivan}), [Rodion](${PersonId.Rodion}), [Pavel](${PersonId.Pavel}), [Klavdia](${PersonId.Klavdia}). By 1864 the surname Skrynychenko was being recorded as Skrynytsia, spelt “Скрыница” and later “Скриница”.`,
     },
     steps: [
+      { events: [EventId.GavriloMarriage1794] },
       {
-        year: '1794',
-        text: {
-          ru: `[Гаврило Скриниченко](${PersonId.Gavrilo}) обвенчался с [Марией Летой](${PersonId.Leta}).`,
-          en: `[Gavrilo Skrynychenko](${PersonId.Gavrilo}) married [Maria Leta](${PersonId.Leta}).`,
+        events: [EventId.IvanMarriage1821],
+        more: {
+          ru: `Он сын [Гаврилы](${PersonId.Gavrilo}) и [Марии](${PersonId.Leta}).`,
+          en: `He was the son of [Gavrilo](${PersonId.Gavrilo}) and [Maria](${PersonId.Leta}).`,
         },
       },
+      { events: [EventId.PelageyaDeath1864] },
       {
-        year: '1821',
-        text: {
-          ru: `Их сын [Иван](${PersonId.Ivan}) женился на [Пелагее Пилипас](${PersonId.Pelageya}).`,
-          en: `Their son [Ivan](${PersonId.Ivan}) married [Pelageya Pilipas](${PersonId.Pelageya}).`,
-        },
+        events: [EventId.PavelMarriage1908],
+        more: { ru: `Он сын [Родиона](${PersonId.Rodion}).`, en: `He was the son of [Rodion](${PersonId.Rodion}).` },
       },
       {
-        year: '1864',
-        text: {
-          ru: `Умерла [Пелагея](${PersonId.Pelageya}). Её муж записан уже под фамилией «Скринныця».`,
-          en: `[Pelageya](${PersonId.Pelageya}) died. Her husband was by now recorded under the surname “Скринныця” (Skrynnytsia).`,
-        },
-      },
-      {
-        year: '1908',
-        text: {
-          ru: `[Павел](${PersonId.Pavel}), сын [Родиона](${PersonId.Rodion}), обвенчался с [Параскевой Литвиновой](${PersonId.Paraskeva}).`,
-          en: `[Pavel](${PersonId.Pavel}), son of [Rodion](${PersonId.Rodion}), married [Paraskeva Litvinova](${PersonId.Paraskeva}).`,
-        },
-      },
-      {
-        year: '1922',
-        text: {
-          ru: `Родилась [Клавдия](${PersonId.Klavdia}), младшая сестра майора [Василия](${PersonId.VasilyPavlovich}) и лётчика [Константина](${PersonId.Konstantin}).`,
-          en: `[Klavdia](${PersonId.Klavdia}) was born, the younger sister of Major [Vasily](${PersonId.VasilyPavlovich}) and the pilot [Konstantin](${PersonId.Konstantin}).`,
+        events: [{ person: PersonId.Klavdia, kind: LifeEventKind.Birth }],
+        more: {
+          ru: `Она младшая сестра майора [Василия](${PersonId.VasilyPavlovich}) и лётчика [Константина](${PersonId.Konstantin}).`,
+          en: `She was the younger sister of Major [Vasily](${PersonId.VasilyPavlovich}) and the pilot [Konstantin](${PersonId.Konstantin}).`,
         },
       },
     ],
@@ -56,39 +42,15 @@ export const stories: StoryData<Ids>[] = [
       en: 'The family comes from the Poltava region, from the village of Soloshyne and the neighbouring hamlet of Isaivka. In 1923 the hamlet had thirty registered voters.',
     },
     steps: [
+      { events: [EventId.YakovHospital1915], more: { ru: 'Ему было 20 лет.', en: 'He was 20 years old.' } },
+      { events: [EventId.VasilyBirth1919] },
+      { events: [EventId.VasilyForcedLabour1942] },
+      { events: [EventId.VasilyLiberated1945] },
       {
-        year: '1915',
-        text: {
-          ru: `Рядовой [Яков Нездемковский](${PersonId.Yakov}), 20 лет, поступил в госпиталь с брюшным тифом.`,
-          en: `Private [Yakov Nezdemkovski](${PersonId.Yakov}), aged 20, was admitted to hospital with typhoid fever.`,
-        },
-      },
-      {
-        year: '1919',
-        text: {
-          ru: `В Солошине родился [Василий](${PersonId.Vasily}).`,
-          en: `[Vasily](${PersonId.Vasily}) was born in Soloshyne.`,
-        },
-      },
-      {
-        year: '1942',
-        text: {
-          ru: `17 марта [Василий](${PersonId.Vasily}) угнан немцами на принудительные работы.`,
-          en: `On 17 March [Vasily](${PersonId.Vasily}) was taken by the Germans for forced labour.`,
-        },
-      },
-      {
-        year: '1945',
-        text: {
-          ru: '7 апреля освобождён в Австрии и зачислен в запасной стрелковый полк.',
-          en: 'On 7 April he was liberated in Austria and enlisted in a reserve rifle regiment.',
-        },
-      },
-      {
-        year: '1985',
-        text: {
-          ru: 'Награждён орденом Отечественной войны II степени. Жил в это время в Сарыагаче.',
-          en: 'He was awarded the Order of the Patriotic War, 2nd Class. He was living in Saryagach (modern Saryagash) at the time.',
+        events: [EventId.VasilyOrder1985],
+        more: {
+          ru: 'Он жил в это время в Сарыагаче.',
+          en: 'He was living in Saryagach (modern Saryagash) at the time.',
         },
       },
     ],
@@ -106,33 +68,21 @@ export const stories: StoryData<Ids>[] = [
     },
     steps: [
       {
-        year: '1923',
-        text: {
-          ru: `[Василий Степанович](${PersonId.VasilyStepanovich}) лишён избирательных прав, в списке назван «спекулянтом».`,
-          en: `[Vasily Stepanovich](${PersonId.VasilyStepanovich}) was deprived of voting rights and listed as a “спекулянт” (speculator).`,
-        },
+        events: [EventId.RightsLost1923],
+        more: { ru: 'В списке он назван «спекулянтом».', en: 'The list calls him a “спекулянт” (speculator).' },
       },
       {
-        year: '1927',
-        text: {
-          ru: 'После первого отказа права возвращены ему, а затем и жене.',
-          en: 'After an initial refusal, voting rights were restored to him and then to his wife.',
-        },
+        events: [EventId.RightsRestored1927],
+        more: { ru: 'До этого он получил отказ.', en: 'An earlier request had been refused.' },
       },
       {
-        year: '1930',
-        text: {
-          ru: `Вновь лишён прав вместе с сыном [Григорием](${PersonId.Grigory}).`,
-          en: `He was again deprived of voting rights, together with his son [Grigory](${PersonId.Grigory}).`,
+        events: [EventId.RightsLost1930],
+        more: {
+          ru: `[Григорий](${PersonId.Grigory}) был его сыном.`,
+          en: `[Grigory](${PersonId.Grigory}) was his son.`,
         },
       },
-      {
-        year: '1944',
-        text: {
-          ru: `[Григорий](${PersonId.Grigory}) пропал без вести. Его разыскивала мать из Кривого Рога.`,
-          en: `[Grigory](${PersonId.Grigory}) went missing in action. His mother searched for him from Kryvyi Rih.`,
-        },
-      },
+      { events: [EventId.GrigoryMissing1944] },
     ],
     scan: ScanId.VasilyStepanovichKramar1930,
   },

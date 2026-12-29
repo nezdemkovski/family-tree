@@ -1,10 +1,10 @@
 import type { FamilyEventData } from '../../tree/types'
-import { Family, PersonId, SourceId, type Ids } from './ids'
+import { EventId, Family, OutsiderId, PersonId, SourceId, type Ids } from './ids'
 
 // Births and deaths of people on the tree are added from `life` in people.ts. An event marked with
 // `birthOf` or `deathOf` says more and takes the place of the automatic one.
-export const events: FamilyEventData<Ids>[] = [
-  {
+export const events: Record<EventId, FamilyEventData<Ids>> = {
+  [EventId.GavriloMarriage1794]: {
     date: '1794-05-23',
     text: {
       ru: `Вдовец [Гаврило Скриниченко](${PersonId.Gavrilo}) обвенчался с [Марией Летой](${PersonId.Leta}) в Верблюжке`,
@@ -14,21 +14,21 @@ export const events: FamilyEventData<Ids>[] = [
     people: [PersonId.Gavrilo, PersonId.Leta],
     sources: [SourceId.Reg1794Marriage18],
   },
-  {
+  [EventId.EvdokiaBaptism1796]: {
     date: '1796-01-31',
     text: { ru: 'Крестили их дочь Евдокию', en: 'Their daughter Evdokia was baptised' },
     family: Family.Skrynytsia,
     people: [PersonId.Gavrilo, PersonId.Leta],
     sources: [SourceId.Reg1799Baptism52],
   },
-  {
+  [EventId.AnnaBaptism1799]: {
     date: '1799-07-06',
     text: { ru: 'Крестили их дочь Анну', en: 'Their daughter Anna was baptised' },
     family: Family.Skrynytsia,
     people: [PersonId.Gavrilo, PersonId.Leta],
     sources: [SourceId.Reg1799Baptism52],
   },
-  {
+  [EventId.IvanBaptism1802]: {
     date: '1802-05-08',
     birthOf: PersonId.Ivan,
     text: { ru: `Крестили их сына [Ивана](${PersonId.Ivan})`, en: `Their son [Ivan](${PersonId.Ivan}) was baptised` },
@@ -36,7 +36,7 @@ export const events: FamilyEventData<Ids>[] = [
     people: [PersonId.Ivan, PersonId.Gavrilo, PersonId.Leta],
     sources: [SourceId.Reg1802Baptism29],
   },
-  {
+  [EventId.GavriloGodfather1808]: {
     date: '1808-05-17',
     text: {
       ru: `[Гаврило](${PersonId.Gavrilo}) стал крёстным у соседей`,
@@ -46,7 +46,7 @@ export const events: FamilyEventData<Ids>[] = [
     people: [PersonId.Gavrilo],
     sources: [SourceId.Reg1808Godfather],
   },
-  {
+  [EventId.IvanMarriage1821]: {
     date: '1821-02-06?',
     text: {
       ru: `[Иван Скриниченко](${PersonId.Ivan}) обвенчался с [Пелагеей Пилипас](${PersonId.Pelageya})`,
@@ -56,17 +56,17 @@ export const events: FamilyEventData<Ids>[] = [
     people: [PersonId.Ivan, PersonId.Pelageya],
     sources: [SourceId.Reg1821Marriage11],
   },
-  {
+  [EventId.FeodosiaMarriage1826]: {
     date: '1826-01-29',
     text: {
-      ru: `[Феодосия](${PersonId.Feodosia}), сестра [Ивана](${PersonId.Ivan}), вышла замуж за Онуфрия Безродного`,
-      en: `[Feodosia](${PersonId.Feodosia}), [Ivan](${PersonId.Ivan})’s sister, married Onufry Bezrodny`,
+      ru: `[Феодосия](${PersonId.Feodosia}), сестра [Ивана](${PersonId.Ivan}), вышла замуж за [Онуфрия Безродного](${OutsiderId.OnufryBezrodny})`,
+      en: `[Feodosia](${PersonId.Feodosia}), [Ivan](${PersonId.Ivan})’s sister, married [Onufry Bezrodny](${OutsiderId.OnufryBezrodny})`,
     },
     family: Family.Skrynytsia,
     people: [PersonId.Feodosia],
     sources: [SourceId.Reg1826Marriage10],
   },
-  {
+  [EventId.AnnaBirth1829]: {
     date: '1829-07-25',
     text: {
       ru: `У [Ивана](${PersonId.Ivan}) и [Пелагеи](${PersonId.Pelageya}) родилась Анна. Она умерла в 1831 году`,
@@ -76,21 +76,21 @@ export const events: FamilyEventData<Ids>[] = [
     people: [PersonId.Ivan, PersonId.Pelageya],
     sources: [SourceId.IvanChildren],
   },
-  {
+  [EventId.LyubovBirth1833]: {
     date: '1833-09-17',
     text: { ru: 'Родилась их дочь Любовь', en: 'Their daughter Lyubov was born' },
     family: Family.Skrynytsia,
     people: [PersonId.Ivan, PersonId.Pelageya],
     sources: [SourceId.IvanChildren],
   },
-  {
+  [EventId.KseniaBirth1836]: {
     date: '1836-01-20',
     text: { ru: 'Родилась дочь Ксения', en: 'Their daughter Ksenia was born' },
     family: Family.Skrynytsia,
     people: [PersonId.Ivan, PersonId.Pelageya],
     sources: [SourceId.Reg1836Birth3],
   },
-  {
+  [EventId.IrodionBirth1842]: {
     date: '1842-04-08',
     text: {
       ru: `Родился Иродион, возможно, [Родион Иванович](${PersonId.Rodion})`,
@@ -100,17 +100,17 @@ export const events: FamilyEventData<Ids>[] = [
     people: [PersonId.Rodion, PersonId.Ivan, PersonId.Pelageya],
     sources: [SourceId.Reg1842Birth22],
   },
-  {
+  [EventId.DionisiyMarriage1851]: {
     date: '1851-11-04',
     text: {
-      ru: `[Дионисий Скриниченко](${PersonId.Dionisiy}), 20 лет, обвенчался с Александрой Кучер`,
-      en: `[Dionisy Skrynychenko](${PersonId.Dionisiy}), aged 20, married Aleksandra Kucher`,
+      ru: `[Дионисий Скриниченко](${PersonId.Dionisiy}), 20 лет, обвенчался с [Александрой Кучер](${OutsiderId.AleksandraKucher})`,
+      en: `[Dionisy Skrynychenko](${PersonId.Dionisiy}), aged 20, married [Aleksandra Kucher](${OutsiderId.AleksandraKucher})`,
     },
     family: Family.Skrynytsia,
     people: [PersonId.Dionisiy],
     sources: [SourceId.Reg1851Marriage],
   },
-  {
+  [EventId.PelageyaDeath1864]: {
     date: '1864-07-03',
     deathOf: PersonId.Pelageya,
     text: {
@@ -121,7 +121,7 @@ export const events: FamilyEventData<Ids>[] = [
     people: [PersonId.Pelageya, PersonId.Ivan],
     sources: [SourceId.Reg1864Death12],
   },
-  {
+  [EventId.RodionWitness1889]: {
     date: '1889-10-20',
     text: {
       ru: `[Родион](${PersonId.Rodion}) был поручителем на свадьбе. В ноябре умерла его дочь София, 7 лет`,
@@ -131,7 +131,7 @@ export const events: FamilyEventData<Ids>[] = [
     people: [PersonId.Rodion],
     sources: [SourceId.RodionWitness, SourceId.Reg1889DeathSofia],
   },
-  {
+  [EventId.EvdokiaBirth1895]: {
     date: '1895-07-06',
     text: {
       ru: `У [Максима Родионовича](${PersonId.Maxim}) родилась дочь Евдокия`,
@@ -141,17 +141,17 @@ export const events: FamilyEventData<Ids>[] = [
     people: [PersonId.Maxim],
     sources: [SourceId.Reg1895Birth53],
   },
-  {
+  [EventId.AkilinaMarriage1905]: {
     date: '1905-10-26',
     text: {
-      ru: `[Акилина](${PersonId.Akilina}) вышла замуж за Карпа Поворознюка`,
-      en: `[Akilina](${PersonId.Akilina}) married Karp Povorozniuk`,
+      ru: `[Акилина](${PersonId.Akilina}) вышла замуж за [Карпа Поворознюка](${OutsiderId.KarpPovorozniuk})`,
+      en: `[Akilina](${PersonId.Akilina}) married [Karp Povorozniuk](${OutsiderId.KarpPovorozniuk})`,
     },
     family: Family.Skrynytsia,
     people: [PersonId.Akilina],
     sources: [SourceId.Reg1905Marriage42],
   },
-  {
+  [EventId.PavelMarriage1908]: {
     date: '1908-01-16',
     text: {
       ru: `[Павел Скриница](${PersonId.Pavel}) обвенчался с [Параскевой Литвиновой](${PersonId.Paraskeva})`,
@@ -161,7 +161,7 @@ export const events: FamilyEventData<Ids>[] = [
     people: [PersonId.Pavel, PersonId.Paraskeva],
     sources: [SourceId.Reg1908Marriage2],
   },
-  {
+  [EventId.MariaBirth1908]: {
     date: '1908-11-16',
     birthOf: PersonId.Maria,
     text: {
@@ -172,7 +172,7 @@ export const events: FamilyEventData<Ids>[] = [
     people: [PersonId.Maria, PersonId.Pavel, PersonId.Paraskeva],
     sources: [SourceId.Reg1908Birth84],
   },
-  {
+  [EventId.PavelService1912]: {
     date: '1912-03',
     text: {
       ru: `[Павел](${PersonId.Pavel}) служил рядовым, [Параскева](${PersonId.Paraskeva}) стала крёстной сыну Литвиновых`,
@@ -182,7 +182,7 @@ export const events: FamilyEventData<Ids>[] = [
     people: [PersonId.Pavel, PersonId.Paraskeva],
     sources: [SourceId.Reg1912Birth21],
   },
-  {
+  [EventId.YakovHospital1915]: {
     date: '1915-10-04',
     text: {
       ru: `Рядовой [Яков Нездемковский](${PersonId.Yakov}) с хутора Исаевка попал в госпиталь с тифом`,
@@ -192,7 +192,7 @@ export const events: FamilyEventData<Ids>[] = [
     people: [PersonId.Yakov],
     sources: [SourceId.YakovHospital1915],
   },
-  {
+  [EventId.VasilyBirth1919]: {
     date: '1919-02-20',
     birthOf: PersonId.Vasily,
     text: {
@@ -203,7 +203,7 @@ export const events: FamilyEventData<Ids>[] = [
     people: [PersonId.Vasily],
     sources: [SourceId.Gravestones, SourceId.Repatriated1945],
   },
-  {
+  [EventId.RightsLost1923]: {
     date: '1923-10-21',
     text: {
       ru: `Торговца [Василия Степановича Сероокого](${PersonId.VasilyStepanovich}) лишили избирательных прав`,
@@ -213,7 +213,7 @@ export const events: FamilyEventData<Ids>[] = [
     people: [PersonId.VasilyStepanovich],
     sources: [SourceId.SoloshyneCouncil1923],
   },
-  {
+  [EventId.RightsRestored1927]: {
     date: '1927-05-31',
     text: {
       ru: `[Василию Степановичу](${PersonId.VasilyStepanovich}) вернули избирательные права, позже и его жене`,
@@ -223,7 +223,7 @@ export const events: FamilyEventData<Ids>[] = [
     people: [PersonId.VasilyStepanovich, PersonId.Efrosinya],
     sources: [SourceId.Rights1927],
   },
-  {
+  [EventId.RightsLost1930]: {
     date: '1930-09-11',
     text: {
       ru: `[Василия Степановича](${PersonId.VasilyStepanovich}) и [Григория](${PersonId.Grigory}) с женой оставили без избирательных прав`,
@@ -233,7 +233,7 @@ export const events: FamilyEventData<Ids>[] = [
     people: [PersonId.VasilyStepanovich, PersonId.Grigory],
     sources: [SourceId.Rights1930],
   },
-  {
+  [EventId.VasilyPavlovichCallUp1941]: {
     date: '1941-06-22',
     text: {
       ru: `[Василия Скриницу](${PersonId.VasilyPavlovich}) призвали в Кривом Роге`,
@@ -243,7 +243,7 @@ export const events: FamilyEventData<Ids>[] = [
     people: [PersonId.VasilyPavlovich],
     sources: [SourceId.VasilyPavlovichImmortalRegiment],
   },
-  {
+  [EventId.VasilyForcedLabour1942]: {
     date: '1942-03-17',
     text: {
       ru: `[Василий Нездемковский](${PersonId.Vasily}) угнан немцами на принудительные работы`,
@@ -253,7 +253,7 @@ export const events: FamilyEventData<Ids>[] = [
     people: [PersonId.Vasily],
     sources: [SourceId.Repatriated1945],
   },
-  {
+  [EventId.GrigoryMissing1944]: {
     date: '1944-06',
     deathOf: PersonId.Grigory,
     text: {
@@ -264,7 +264,7 @@ export const events: FamilyEventData<Ids>[] = [
     people: [PersonId.Grigory, PersonId.Efrosinya],
     sources: [SourceId.GrigoryLosses],
   },
-  {
+  [EventId.VasilyLiberated1945]: {
     date: '1945-04-07',
     text: {
       ru: `[Василия](${PersonId.Vasily}) освободили в Австрии и зачислили в 235-й запасной стрелковый полк`,
@@ -274,7 +274,7 @@ export const events: FamilyEventData<Ids>[] = [
     people: [PersonId.Vasily],
     sources: [SourceId.Repatriated1945],
   },
-  {
+  [EventId.VasilyOrder1985]: {
     date: '1985-04-06',
     text: {
       ru: `[Василия Нездемковского](${PersonId.Vasily}) наградили орденом Отечественной войны II степени`,
@@ -284,4 +284,4 @@ export const events: FamilyEventData<Ids>[] = [
     people: [PersonId.Vasily],
     sources: [SourceId.VasilyJubilee1985],
   },
-]
+}

@@ -7,7 +7,7 @@ import type { FamilyTree } from './tree'
 
 /** A tree as a GEDCOM file in the language of the page. */
 export function gedcomOf({ data, family, people, personIds, root, sources, sourceIds }: FamilyTree): string {
-  const { unions, events = [], evidence = [] } = data
+  const { unions, events = {}, evidence = [] } = data
 
   function groundsFor(parent: string, child: string): string | undefined {
     const status = family.linkStatus(parent, child)
@@ -26,7 +26,7 @@ export function gedcomOf({ data, family, people, personIds, root, sources, sourc
     submitter: people[root].name,
     people: personIds.map((id) => {
       const { name, born, sex, life, text, sources: from } = people[id]
-      const own = localize(events.filter((e) => e.people.includes(id))).map((e) => ({
+      const own = localize(Object.values(events).filter((e) => e.people.includes(id))).map((e) => ({
         ...e,
         text: withoutLinks(e.text),
       }))

@@ -1,6 +1,6 @@
 import { ClaimKind, Status } from 'family-engine'
 import type { EvidenceData } from '../../tree/types'
-import { PersonId, SourceId, type Ids } from './ids'
+import { OutsiderId, PersonId, SourceId, type Ids } from './ids'
 
 // Why we believe that two people are related. An entry without a kind is about something else.
 export const evidence: EvidenceData<Ids>[] = [
@@ -362,8 +362,8 @@ export const evidence: EvidenceData<Ids>[] = [
   },
   {
     title: {
-      ru: `Иван Евфимович Авдеев ↔ [Пётр](${PersonId.PyotrAvdeev})`,
-      en: `Ivan Evfimovich Avdeev ↔ [Pyotr](${PersonId.PyotrAvdeev})`,
+      ru: `[Иван Евфимович Авдеев](${OutsiderId.IvanAvdeev}) ↔ [Пётр](${PersonId.PyotrAvdeev})`,
+      en: `[Ivan Evfimovich Avdeev](${OutsiderId.IvanAvdeev}) ↔ [Pyotr](${PersonId.PyotrAvdeev})`,
     },
     reason: {
       ru: `Совпадают фамилия, отчество и село Салы. В 1863 году Иван записан переселенцем из Курской губернии. Возможно, отец [Петра](${PersonId.PyotrAvdeev}), но у Ивана мог быть и другой сын Пётр.`,
@@ -374,8 +374,8 @@ export const evidence: EvidenceData<Ids>[] = [
   },
   {
     title: {
-      ru: `Алексей Живжир (1912) ↔ [Мария](${PersonId.Maria})`,
-      en: `Aleksey Zhivzhir (1912) ↔ [Maria](${PersonId.Maria})`,
+      ru: `[Алексей Живжир](${OutsiderId.AlekseyZhivzhir}) (1912) ↔ [Мария](${PersonId.Maria})`,
+      en: `[Aleksey Zhivzhir](${OutsiderId.AlekseyZhivzhir}) (1912) ↔ [Maria](${PersonId.Maria})`,
     },
     reason: {
       ru: 'Редкая фамилия, то же отчество Ефремович и тот же район Кубани. Возможно, старший брат.',

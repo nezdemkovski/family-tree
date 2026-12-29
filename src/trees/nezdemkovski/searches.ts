@@ -1,5 +1,5 @@
 import type { SearchData } from '../../tree/types'
-import { PersonId } from './ids'
+import { OutsiderId, PersonId } from './ids'
 
 const scan = (name: string) =>
   `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(`ДАПО_Р-9126-20-${name}.pdf`)}`
@@ -436,8 +436,8 @@ export const searches: SearchData[] = [
       en: 'Memory of the People database',
     },
     what: {
-      ru: `Степан Есин, отец [Валентины Степановны](${PersonId.Valentina}), все 7 страниц выдачи`,
-      en: `Stepan Esin, father of [Valentina Stepanovna](${PersonId.Valentina}), all 7 pages of results`,
+      ru: `[Степан Есин](${OutsiderId.StepanEsin}), отец [Валентины Степановны](${PersonId.Valentina}), все 7 страниц выдачи`,
+      en: `[Stepan Esin](${OutsiderId.StepanEsin}), father of [Valentina Stepanovna](${PersonId.Valentina}), all 7 pages of results`,
     },
     result: {
       ru: 'Надёжного кандидата нет, уроженцев Украины среди записей с местом рождения нет',
@@ -456,8 +456,8 @@ export const searches: SearchData[] = [
       en: 'The Open List of victims of repression',
     },
     what: {
-      ru: 'Степан Есин, первые 100 из 325 записей на «Есин»',
-      en: 'Stepan Esin, the first 100 of 325 entries for “Esin”',
+      ru: `[Степан Есин](${OutsiderId.StepanEsin}), первые 100 из 325 записей на «Есин»`,
+      en: `[Stepan Esin](${OutsiderId.StepanEsin}), the first 100 of 325 entries for “Esin”`,
     },
     result: {
       ru: 'Один Степан, из Рязанской области, связи не видно',
