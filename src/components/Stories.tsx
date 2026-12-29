@@ -1,4 +1,4 @@
-import { familyField } from '../data/labels'
+import { families } from '../data/labels'
 import { scans } from '../data/scans'
 import { stories } from '../data/stories'
 import { scanIndex, scanUrl } from '../lib/scans'
@@ -10,7 +10,7 @@ export function Stories({ onScan }: { onScan: (index: number) => void }) {
         const index = scanIndex(story.scan)
         const scan = scans[index]
         return (
-          <section key={story.family} className={`band text-white ${familyField[story.family]}`}>
+          <section key={story.family} className={`band text-white ${families[story.family].field}`}>
             <div className="content grid items-start gap-x-16 gap-y-7 min-[821px]:grid-cols-[1fr_1.15fr]">
               <div>
                 <h2 className="heading">{story.title}</h2>

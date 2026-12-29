@@ -15,7 +15,7 @@ import type { PersonId } from './data/types'
 
 const nav = [
   ['tree', 'Дерево'],
-  ['stories', 'Три семьи'],
+  ['stories', 'Истории семей'],
   ['map', 'Карта'],
   ['years', 'По годам'],
   ['scans', 'Сканы'],

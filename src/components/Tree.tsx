@@ -1,16 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { familyFilters, type FamilyFilter } from '../data/labels'
-import { getPerson, personIds } from '../data/people'
+import { families, familyFilters, type FamilyFilter } from '../data/labels'
+import { getPerson, personIds, rootId } from '../data/people'
 import type { Family, PersonId } from '../data/types'
-import { CELL, embroidery, flowers, patternPath, ROW, TREE_HEIGHT, TREE_WIDTH } from '../lib/embroidery'
+import { CELL, columnOf, embroidery, flowers, patternPath, ROW, TREE_HEIGHT, TREE_WIDTH } from '../lib/embroidery'
 import { faceUrl } from '../lib/scans'
 import { Chips } from './ui'
 
-const thread: Record<Family, string> = {
-  skrynytsia: 'stroke-red',
-  nezdemkovski: 'stroke-blue',
-  serooki: 'stroke-black',
-}
 const legend = [
   { pattern: flowers.sure, label: 'известно точно' },
   { pattern: flowers.likely, label: 'вероятно' },
@@ -22,10 +17,10 @@ export function Tree({ onPerson }: { onPerson: (id: PersonId) => void }) {
   const [family, setFamily] = useState<FamilyFilter>('all')
   const cloth = useRef<HTMLDivElement>(null)
 
-  // on narrow screens start from the middle of the tree
+  // on narrow screens start above the person the tree grows from
   useEffect(() => {
     const el = cloth.current
-    if (el) el.scrollLeft = Math.max(0, 86 * CELL - el.clientWidth / 2)
+    if (el) el.scrollLeft = Math.max(0, columnOf(getPerson(rootId)) * CELL - el.clientWidth / 2)
   }, [])
 
   const dim = (f: Family) => (family !== 'all' && family !== f ? 'opacity-[.14]' : '')
@@ -36,11 +31,11 @@ export function Tree({ onPerson }: { onPerson: (id: PersonId) => void }) {
         id="tree"
         className="gutter grid items-end gap-x-12 gap-y-5 pt-[clamp(24px,4vw,44px)] pb-[22px] min-[821px]:grid-cols-[1.25fr_1fr]"
       >
-        <h1 className="text-[clamp(34px,5vw,52px)]">Скриницы, Нездемковские и Сероокие</h1>
+        <h1 className="text-[clamp(34px,5vw,52px)]">Моя семья</h1>
         <div>
           <p className="max-w-[56ch]">
-            Семья мамы по документам, от свадьбы 1794 года в Верблюжке. Нажми на цветок: откроются человек, его сканы и
-            то, на чём держится связь.
+            Дерево растёт от меня вверх. Сейчас на нём мамина сторона: Скриницы, Нездемковские и Сероокие, по документам
+            с 1794 года. Нажми на цветок: откроются человек, его сканы и то, на чём держится связь.
           </p>
           <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-soft">
             {legend.map(({ pattern, label }) => (
@@ -89,7 +84,7 @@ export function Tree({ onPerson }: { onPerson: (id: PersonId) => void }) {
               <path
                 key={l.kind + l.family}
                 d={l.d}
-                className={`transition-opacity duration-250 ${thread[l.family]} ${dim(l.family) || (l.kind === 'line' ? 'opacity-[.62]' : '')}`}
+                className={`transition-opacity duration-250 ${families[l.family].stroke} ${dim(l.family) || (l.kind === 'line' ? 'opacity-[.62]' : '')}`}
               />
             ))}
           </svg>
@@ -101,14 +96,14 @@ export function Tree({ onPerson }: { onPerson: (id: PersonId) => void }) {
                 key={id}
                 type="button"
                 onClick={() => onPerson(id)}
-                style={{ left: (p.x + 0.5) * CELL, top: p.generation * ROW * CELL }}
-                className={`group absolute w-[104px] -translate-x-1/2 rounded-md pt-[66px] text-center leading-[1.22] transition-opacity duration-250 ${id === 'mama' ? 'text-base' : `text-[13px] ${dim(p.family)}`}`}
+                style={{ left: (columnOf(p) + 0.5) * CELL, top: p.generation * ROW * CELL }}
+                className={`group absolute w-[104px] -translate-x-1/2 rounded-md pt-[66px] text-center leading-[1.22] transition-opacity duration-250 ${p.generation >= getPerson(rootId).generation - 1 ? 'text-base' : `text-[13px] ${dim(p.family)}`}`}
               >
                 {face && (
                   <img
                     src={face}
                     alt=""
-                    className="absolute top-1 left-1/2 h-[58px] w-[50px] -translate-x-1/2 border-2 border-red object-cover"
+                    className={`absolute top-1 left-1/2 h-[58px] w-[50px] -translate-x-1/2 border-2 object-cover ${families[p.family].border}`}
                   />
                 )}
                 <b className="block bg-linen font-semibold underline-offset-3 group-hover:underline group-hover:decoration-2">

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { familyText } from '../data/labels'
+import { families } from '../data/labels'
 import { mapCells } from '../data/mapCells'
 import { getPerson } from '../data/people'
 import { homeland, mapLabels, places, routes, type Place } from '../data/places'
@@ -11,11 +11,6 @@ import { Chips, Refs, SectionHead } from './ui'
 const WIDTH = MAP_COLS * MAP_CELL
 const HEIGHT = MAP_ROWS * MAP_CELL
 const viewNames: Record<MapView, string> = { home: 'Родные места', far: 'Весь путь' }
-const thread: Record<Family, string> = {
-  skrynytsia: 'stroke-red',
-  nezdemkovski: 'stroke-blue',
-  serooki: 'stroke-black',
-}
 const sides = {
   left: 'right-full mr-1 text-end',
   right: 'left-full ml-1 text-start',
@@ -114,7 +109,7 @@ export function FamilyMap({ onPerson }: { onPerson: (id: PersonId) => void }) {
                 <path
                   key={r.view + r.family + r.label}
                   d={arcPath(routeArcs(view, r.stops, r.bend))}
-                  className={`fill-none stroke-[2.6] [stroke-dasharray:9_6] ${thread[r.family]}`}
+                  className={`fill-none stroke-[2.6] [stroke-dasharray:9_6] ${families[r.family].stroke}`}
                 />
               ))}
           </svg>
@@ -141,7 +136,7 @@ export function FamilyMap({ onPerson }: { onPerson: (id: PersonId) => void }) {
                 <span
                   key={r.view + r.family + r.label}
                   style={{ left: mix('x'), top: mix('y') }}
-                  className={`absolute -translate-1/2 bg-linen px-1.5 text-[13px] leading-tight font-medium whitespace-nowrap ${familyText[r.family]}`}
+                  className={`absolute -translate-1/2 bg-linen px-1.5 text-[13px] leading-tight font-medium whitespace-nowrap ${families[r.family].text}`}
                 >
                   {r.label}
                 </span>
@@ -203,7 +198,7 @@ function Bloom({ family, certainty }: { family: Family; certainty: Place['certai
       aria-hidden="true"
       width={size}
       height={size}
-      className={`block rounded-full bg-linen fill-none stroke-[1.7] [stroke-linecap:round] ${thread[family]}`}
+      className={`block rounded-full bg-linen fill-none stroke-[1.7] [stroke-linecap:round] ${families[family].stroke}`}
     >
       <path d={patternPath(pattern, 4, 0.7)} />
     </svg>

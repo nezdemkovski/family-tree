@@ -1,6 +1,6 @@
 # Nezdemkovski family tree
 
-The family of my mother's parents, told through documents: the Skrynytsia, Nezdemkovski and Serooki families from central Ukraine, from a wedding in 1794 to the present day.
+My family, told through documents. The tree grows from me. So far it holds my mother's side: the Skrynytsia, Nezdemkovski and Serooki families from central Ukraine, back to a wedding in 1794. My father's side comes next.
 
 The page looks like a rushnyk, a Ukrainian embroidered towel. Every line, flower and coastline is drawn in cross-stitch. The interface and the texts are in Russian, for the family who reads them.
 
@@ -11,7 +11,7 @@ The page looks like a rushnyk, a Ukrainian embroidered towel. Every line, flower
 ## What is on the page
 
 - **Family tree.** Click a flower to open a person: relatives, dates, scans and sources. The flower shows how certain we are: full, open or barely stitched.
-- **Three families.** A short story of each line.
+- **Family stories.** A short story of each line.
 - **Map.** The home villages and the long way to Prague, Austria and Kazakhstan.
 - **Timeline.** Dated events since 1794.
 - **Photos and scans.** Portraits and archive records. Many open as a whole page of the original book.
@@ -45,7 +45,8 @@ All content lives in `src/data`, apart from the markup.
 | --- | --- |
 | `people.ts` | People, their place on the tree (`x`, `generation`) and who is whose parent (`unions`) |
 | `events.ts` | Timeline |
-| `stories.ts` | The three family stories |
+| `stories.ts` | Family stories |
+| `labels.ts` | Families with their names and colours, and the certainty labels |
 | `places.ts` | Places and routes on the map |
 | `scans.ts` | Photos and scans |
 | `relations.ts` | Evidence for each family link |
@@ -61,6 +62,15 @@ Images are matched by file name:
 - `src/assets/faces/` holds the small portraits on the tree, named after the person's key in `people.ts`.
 
 The embroidery is generated in `src/lib/embroidery.ts`. The sea, rivers and borders of the map are precomputed by `bun scripts/build-map.mjs`, which is only needed after changing the map edges in `src/lib/geo.ts`.
+
+### Adding another side of the family
+
+1. Add each new family to `families` in `src/data/labels.ts`, and its colours to `src/index.css`.
+2. Add the people to `people.ts`. Take `x` from the free columns to the left or right of the existing tree. Negative numbers work too: the cloth grows to fit.
+3. Add the father to the union that leads to `me`: `{ parents: ['papa', 'mama'], children: ['me'] }`.
+4. Add a story to `stories.ts`, and dates, places and scans as they turn up.
+
+The filters, the map and the person cards pick up a new family on their own.
 
 ## How certainty is marked
 

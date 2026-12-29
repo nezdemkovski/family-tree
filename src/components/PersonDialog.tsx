@@ -1,6 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { events } from '../data/events'
-import { familyField } from '../data/labels'
+import { families } from '../data/labels'
 import { getPerson } from '../data/people'
 import { scans } from '../data/scans'
 import type { PersonId } from '../data/types'
@@ -51,7 +51,7 @@ export function PersonDialog({ id, onPerson, onScan, onClose }: Props) {
       onClick={(e) => e.target === e.currentTarget && onClose()}
       className="fixed inset-y-0 right-0 left-auto h-dvh w-[min(560px,100vw)] overflow-y-auto bg-linen"
     >
-      <header className={`px-6 pt-5 pb-6 text-white ${familyField[p.family]}`}>
+      <header className={`px-6 pt-5 pb-6 text-white ${families[p.family].field}`}>
         <button
           type="button"
           onClick={onClose}
@@ -70,9 +70,11 @@ export function PersonDialog({ id, onPerson, onScan, onClose }: Props) {
             <img src={scanUrl(portrait.file)} alt={scanAlt(portrait)} className="max-h-[420px] max-w-full" />
           </button>
         )}
-        <p className="mb-3">
-          <Tag status={p.status} />
-        </p>
+        {p.sources.length > 0 && (
+          <p className="mb-3">
+            <Tag status={p.status} />
+          </p>
+        )}
         <p>{p.text}</p>
       </Part>
       {kin.length > 0 && (
@@ -122,15 +124,17 @@ export function PersonDialog({ id, onPerson, onScan, onClose }: Props) {
           </div>
         </Part>
       )}
-      <Part title="Источники">
-        <ul>
-          {p.sources.map((n) => (
-            <li key={n} className="py-[7px]">
-              <SourceText source={sourceByNumber(n)} />
-            </li>
-          ))}
-        </ul>
-      </Part>
+      {p.sources.length > 0 && (
+        <Part title="Источники">
+          <ul>
+            {p.sources.map((n) => (
+              <li key={n} className="py-[7px]">
+                <SourceText source={sourceByNumber(n)} />
+              </li>
+            ))}
+          </ul>
+        </Part>
+      )}
     </dialog>
   )
 }

@@ -1,7 +1,8 @@
+import type { families } from './labels'
 import type { people } from './people'
 
 export type PersonId = keyof typeof people
-export type Family = 'skrynytsia' | 'nezdemkovski' | 'serooki'
+export type Family = keyof typeof families
 export type Status = 'ok' | 'doc' | 'fam' | 'maybe' | 'hyp' | 'open'
 
 export type Person = {

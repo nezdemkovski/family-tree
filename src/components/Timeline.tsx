@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { events } from '../data/events'
-import { familyFilters, familyText, type FamilyFilter } from '../data/labels'
+import { familyFilters, families, type FamilyFilter } from '../data/labels'
 import { Chips, SectionHead } from './ui'
 
 export function Timeline() {
@@ -20,7 +20,7 @@ export function Timeline() {
                 key={e.year + e.text}
                 className="grid break-inside-avoid grid-cols-[84px_1fr] gap-4 border-t border-line py-3"
               >
-                <strong className={`font-display text-2xl leading-[1.15] font-normal ${familyText[e.family]}`}>
+                <strong className={`font-display text-2xl leading-[1.15] font-normal ${families[e.family].text}`}>
                   {e.year}
                 </strong>
                 <div>
