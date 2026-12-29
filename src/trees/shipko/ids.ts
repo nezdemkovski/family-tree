@@ -158,6 +158,8 @@ export enum SourceId {
   Birth1924Maria = 'birth-1924-maria',
   Marriage1946Maria = 'marriage-1946-maria',
   Passport1980Maria = 'passport-1980-maria',
+  LowisWikipedia = 'lowis-wikipedia',
+  LowisForum = 'lowis-forum',
 }
 
 /** The value is the file name in images/scans. */

@@ -125,6 +125,14 @@ export const doubts: DoubtData<Ids>[] = [
     sources: [SourceId.Birth1873Anna, SourceId.Birth1881Konstantin, SourceId.Marriage1909, SourceId.NobleFamilies],
   },
   {
+    title: { ru: 'Родство с Натальей Гончаровой.', en: 'Kinship with Natalia Goncharova.' },
+    text: {
+      ru: `По семейному преданию, Шентябины связаны с Евфросинией Ульрикой фон Липхарт, бабушкой жены Пушкина, через её дочь Жаннет. Подтверждения не найдено. Жаннет, Иоганна Вильгельмина фон Поссе, вышла замуж за генерала Фёдора Левиза. Взрослыми стали пятеро их детей, и среди известных супругов этих детей Шентябиных нет. Предание могло вырасти из совпадений: жену [Ермолая](${PersonId.Ermolay}) звали [Евфросинией](${PersonId.Evfrosinia}), а его сын [Георгий](${PersonId.GeorgyErmolaevich}) женился на Домнике Гончаровой. Это лишь догадка.`,
+      en: `According to a family legend, the Shentyabins are connected with Euphrosyne Ulrike von Liphart, grandmother of Pushkin’s wife, through her daughter Jeannette. No confirmation has been found. Jeannette, Johanna Wilhelmine von Posse, married General Friedrich von Löwis of Menar. Five of their children reached adulthood, and there are no Shentyabins among the known spouses of these children. The legend may have grown out of coincidences: the wife of [Ermolay](${PersonId.Ermolay}) was called [Evfrosinia](${PersonId.Evfrosinia}), and his son [Georgy](${PersonId.GeorgyErmolaevich}) married Domnika Goncharova. This is only a guess.`,
+    },
+    sources: [SourceId.FamilyAccount, SourceId.LowisWikipedia, SourceId.LowisForum, SourceId.IndexShentyapin],
+  },
+  {
     title: { ru: 'Другие Шентяпины.', en: 'Other Shentyapins.' },
     text: {
       ru: `К Мелитополю были приписаны и мещане [Фёдор Петрович](${OutsiderId.FyodorPetrovich}) и [Артемий Андреевич](${OutsiderId.ArtemyAndreevich}) Шентябины. В Мелитопольском уезде жил государственный крестьянин [Илья Фёдорович](${OutsiderId.IlyaFyodorovich}), записанный в 1844 году Шиндяпиным, а в 1857 году Шинтяпиным. Фамилия редкая, но родство с купцом [Антоном](${PersonId.AntonShentyapin}) не установлено.`,

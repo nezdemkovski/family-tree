@@ -282,4 +282,23 @@ export const searches: SearchData[] = [
     },
     date: '2026-12-29',
   },
+  {
+    where: {
+      ru: 'Русская и немецкая Википедия, форум ВГД, 1812w.ru, von-meck.info, общий поиск в интернете',
+      en: 'Russian and German Wikipedia, the VGD forum, 1812w.ru, von-meck.info, general web search',
+    },
+    what: {
+      ru: 'Шентябины среди потомков Жаннет (Иоганны Вильгельмины) фон Поссе, дочери Евфросинии Ульрики фон Липхарт',
+      en: 'Shentyabins among the descendants of Jeannette (Johanna Wilhelmine) von Posse, daughter of Euphrosyne Ulrike von Liphart',
+    },
+    result: {
+      ru: 'Не найдены ни под одним написанием фамилии. Нет и связи с Мелитополем или Крымом. Известные потомки жили в основном в Прибалтике, их супруги: Левиз, Энгельгардт, Пфайль, Вёрман, Цёккель, фон Мекк, Глазенап',
+      en: 'None were found under any spelling of the surname, and no link with Melitopol or Crimea either. The known descendants lived mostly in the Baltic provinces, and their spouses were Löwis, Engelhardt, Pfeil, Wöhrmann, Zoeckell, von Meck and Glasenapp',
+    },
+    left: {
+      ru: `Дети Александра, Анны Юлианны и Елизаветы Левиз не прослежены. Родовод и Geni не открылись, справочник балтийских рыцарств не прочитан. Не известны жена [Антона Шентяпина](${PersonId.AntonShentyapin}) и девичья фамилия [Евфросинии Илларионовны](${PersonId.Evfrosinia})`,
+      en: `The children of Alexander, Anna Juliane and Elisabeth von Löwis have not been traced. Rodovid and Geni did not open, and the handbook of the Baltic nobility has not been read. The wife of [Anton Shentyapin](${PersonId.AntonShentyapin}) and the maiden name of [Evfrosinia Illarionovna](${PersonId.Evfrosinia}) are unknown`,
+    },
+    date: '2026-12-30',
+  },
 ]
