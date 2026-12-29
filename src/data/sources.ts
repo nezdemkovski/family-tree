@@ -471,6 +471,25 @@ const data: Record<SourceId, SourceData> = {
     },
     links: [],
   },
+  [SourceId.OmskApplication2017]: {
+    text: {
+      ru: 'Заявление о справке о рождении Николая Александровича Яковлева в Исторический архив Омской области, 4 мая 2017 года. Семейный архив.',
+      en: 'Application to the Historical Archive of Omsk Region for a certificate of the birth of Nikolai Aleksandrovich Yakovlev, 4 May 2017. Family archive.',
+    },
+    links: [],
+  },
+  [SourceId.Rakitinka]: {
+    text: {
+      ru: 'Ракитинка Пушкинского сельского поселения: основана в 1922 году, в 1928 году 27 хозяйств. Русская Википедия.',
+      en: 'Rakitinka in the Pushkino rural settlement: founded in 1922, 27 households in 1928. Russian Wikipedia.',
+    },
+    links: [
+      {
+        href: 'https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D0%BA%D0%B8%D1%82%D0%B8%D0%BD%D0%BA%D0%B0_(%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD%D1%81%D0%BA%D0%BE%D0%B5_%D1%81%D0%B5%D0%BB%D1%8C%D1%81%D0%BA%D0%BE%D0%B5_%D0%BF%D0%BE%D1%81%D0%B5%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5)',
+        label: 'ru.wikipedia.org',
+      },
+    ],
+  },
 }
 
 export const sourceIds = Object.keys(data) as SourceId[]

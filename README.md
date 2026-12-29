@@ -1,6 +1,6 @@
 # Family tree
 
-My family, told through documents. The tree grows from me. So far it holds my mother's side: the Skrynytsia, Nezdemkovski and Serooki families from central Ukraine, back to a wedding in 1794. My father's side, the Yakovlev family, has just begun.
+My family, told through documents. The tree grows from me. So far it holds my mother's side: the Skrynytsia, Nezdemkovski and Serooki families from central Ukraine, back to a wedding in 1794. My father's side, the Yakovlev family from near Omsk, goes back to 1899.
 
 The page looks like a rushnyk, a Ukrainian embroidered towel. Every line, flower and coastline is drawn in cross-stitch. The page comes in Russian, the default, and in English.
 
@@ -12,7 +12,7 @@ The page looks like a rushnyk, a Ukrainian embroidered towel. Every line, flower
 
 - **Family tree.** Click a flower to open a person: relatives, dates, scans and sources. The flower shows how certain we are: full, open or barely stitched.
 - **Family stories.** A short story of each line.
-- **Map.** The home villages and the long way to Prague, Austria and Kazakhstan.
+- **Map.** The home villages and the long way to Prague, Austria, Omsk and Kazakhstan.
 - **Timeline.** Dated events since 1794.
 - **Photos and scans.** Portraits and archive records. Many open as a whole page of the original book.
 - **Evidence.** What each family link rests on, and how reliable it is.

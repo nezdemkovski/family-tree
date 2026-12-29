@@ -36,6 +36,8 @@ export enum PersonId {
   VasilyPavlovich = 'vasp',
   Konstantin = 'konst',
   Ekaterina = 'ekat',
+  AleksandrPavlovich = 'aleksandr-pavlovich',
+  Varvara = 'varvara',
   Nikolai = 'nikolai',
   Valentina = 'valentina',
   Aleksandr = 'papa',
@@ -103,6 +105,8 @@ export enum SourceId {
   SoloshyneResettlement = 'soloshyne-resettlement',
   NikolaiDeath1982 = 'nikolai-death-1982',
   AleksandrBirth1958 = 'aleksandr-birth-1958',
+  OmskApplication2017 = 'omsk-application-2017',
+  Rakitinka = 'rakitinka',
 }
 
 /** The value is the file name in src/assets/scans and src/assets/pages. */
@@ -153,5 +157,7 @@ export enum PlaceId {
   Prague = 'prague',
   Austria = 'austria',
   Saryagash = 'saryagash',
+  Rakitinka = 'rakitinka',
+  Almaty = 'almaty',
   Homeland = 'homeland',
 }

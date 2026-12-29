@@ -217,6 +217,40 @@ export const places: Place[] = localize<PlaceData[]>([
     sources: [SourceId.Gravestones, SourceId.NatalyaAccount, SourceId.VasilyJubilee1985],
     on: { [MapView.Far]: { side: Side.Top } },
   },
+  {
+    id: PlaceId.Rakitinka,
+    name: { ru: 'Ракитинка', en: 'Rakitinka' },
+    now: { ru: 'Омский район, Омская область, Россия', en: 'Omsk district, Omsk region, Russia' },
+    years: { ru: '1931', en: '1931' },
+    lat: 55.0981,
+    lon: 73.4189,
+    family: Family.Yakovlev,
+    isDocumented: false,
+    text: {
+      ru: 'По данным семьи, здесь у Александра Павловича и Варвары Сергеевны Яковлевых родился сын Николай. Деревню основали в 1922 году.',
+      en: 'According to the family, Nikolai, the son of Aleksandr Pavlovich and Varvara Sergeevna Yakovlev, was born here. The village was founded in 1922.',
+    },
+    people: [PersonId.AleksandrPavlovich, PersonId.Varvara, PersonId.Nikolai],
+    sources: [SourceId.OmskApplication2017, SourceId.Rakitinka],
+    on: { [MapView.Far]: { side: Side.Left } },
+  },
+  {
+    id: PlaceId.Almaty,
+    name: { ru: 'Алматы', en: 'Almaty' },
+    now: { ru: 'Казахстан, до 1993 года Алма-Ата', en: 'Kazakhstan, called Alma-Ata until 1993' },
+    years: { ru: 'с 1958 года или раньше', en: 'from 1958 or earlier' },
+    lat: 43.2567,
+    lon: 76.9286,
+    family: Family.Yakovlev,
+    isDocumented: true,
+    text: {
+      ru: 'Здесь жили Николай Александрович и Валентина Степановна Яковлевы. В 1958 году у них родился сын Александр. В 1982 году здесь умер Николай Александрович, а в 1989 году родился Юрий Нездемковский.',
+      en: 'Nikolai Aleksandrovich and Valentina Stepanovna Yakovlev lived here. Their son Aleksandr was born in 1958. Nikolai Aleksandrovich died here in 1982, and Yuri Nezdemkovski was born here in 1989.',
+    },
+    people: [PersonId.Nikolai, PersonId.Valentina, PersonId.Aleksandr, PersonId.Yuri],
+    sources: [SourceId.AleksandrBirth1958, SourceId.NikolaiDeath1982],
+    on: { [MapView.Far]: { side: Side.Top } },
+  },
 ])
 
 /** Centre of the home villages: on the far map they merge into one flower. */
@@ -278,6 +312,15 @@ export const routes: Route[] = localize<RouteData[]>([
     labelAt: 0.55,
     stops: [PlaceId.Homeland, PlaceId.Saryagash],
     bend: -0.12,
+  },
+  {
+    view: MapView.Far,
+    family: Family.Yakovlev,
+    label: { ru: 'Николай Яковлев', en: 'Nikolai Yakovlev' },
+    labelOn: 0,
+    labelAt: 0.45,
+    stops: [PlaceId.Rakitinka, PlaceId.Almaty],
+    bend: 0.12,
   },
 ])
 

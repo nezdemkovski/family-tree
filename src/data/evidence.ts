@@ -28,6 +28,17 @@ export const evidenceData: EvidenceData[] = [
     sources: [SourceId.AleksandrBirth1958],
   },
   {
+    kind: ClaimKind.Parents,
+    parents: [PersonId.AleksandrPavlovich, PersonId.Varvara],
+    child: PersonId.Nikolai,
+    reason: {
+      ru: 'Названы в заявлении, которое семья подала в Исторический архив Омской области в 2017 году. Отчество и возраст Николая совпадают со свидетельством о смерти. Подтвердить родителей может запись о его рождении.',
+      en: 'Named in the application the family made to the Historical Archive of Omsk Region in 2017. Nikolai’s patronymic and age agree with his death certificate. The record of his birth could confirm the parents.',
+    },
+    status: Status.Family,
+    sources: [SourceId.OmskApplication2017, SourceId.NikolaiDeath1982],
+  },
+  {
     kind: ClaimKind.Siblings,
     siblings: [PersonId.VasilyPavlovich, PersonId.Klavdia],
     reason: {

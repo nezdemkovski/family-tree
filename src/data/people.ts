@@ -302,19 +302,42 @@ export const people: Record<PersonId, PersonData> = {
     text: { ru: 'Известна со слов матери.', en: 'Known from Natalya Yakovleva’s account.' },
     sources: [SourceId.NatalyaAccount],
   },
-  [PersonId.Nikolai]: {
-    name: { ru: 'Николай Александрович Яковлев', en: 'Nikolai Aleksandrovich Yakovlev' },
-    life: { birth: '1931', death: '1982-10-06' },
+  [PersonId.AleksandrPavlovich]: {
+    name: { ru: 'Александр Павлович Яковлев', en: 'Aleksandr Pavlovich Yakovlev' },
+    life: { birth: '1899-08-18' },
     sex: Sex.Male,
     family: Family.Yakovlev,
     text: {
-      ru: 'Умер 6 октября 1982 года в Алма-Ате, ему был 51 год. По данным семьи, родом из Томска или Омска.',
-      en: 'Died on 6 October 1982 in Alma-Ata (now Almaty), aged 51. According to the family, he came from Tomsk or Omsk.',
+      ru: 'Самый ранний известный предок в роду Яковлевых. По данным семьи, родился 18 августа 1899 года. В 1931 году семья жила в деревне Ракитинка под Омском. Деревню основали в 1922 году, поэтому место его рождения предстоит установить.',
+      en: 'The earliest known ancestor in the Yakovlev family. According to the family, he was born on 18 August 1899. In 1931 the family lived in the village of Rakitinka near Omsk. The village was founded in 1922, so his place of birth remains to be established.',
     },
-    sources: [SourceId.NikolaiDeath1982, SourceId.AleksandrBirth1958],
+    sources: [SourceId.OmskApplication2017, SourceId.Rakitinka],
+  },
+  [PersonId.Varvara]: {
+    name: { ru: 'Варвара Сергеевна Яковлева', en: 'Varvara Sergeevna Yakovleva' },
+    born: { ru: 'Мельникова', en: 'Melnikova' },
+    life: { birth: '1900-12-16' },
+    sex: Sex.Female,
+    family: Family.Yakovlev,
+    text: {
+      ru: 'По данным семьи, родилась 16 декабря 1900 года, девичья фамилия Мельникова. Место её рождения предстоит установить.',
+      en: 'According to the family, she was born on 16 December 1900, and her maiden name was Melnikova. Her place of birth remains to be established.',
+    },
+    sources: [SourceId.OmskApplication2017],
+  },
+  [PersonId.Nikolai]: {
+    name: { ru: 'Николай Александрович Яковлев', en: 'Nikolai Aleksandrovich Yakovlev' },
+    life: { birth: '1931-07-18', death: '1982-10-06' },
+    sex: Sex.Male,
+    family: Family.Yakovlev,
+    text: {
+      ru: 'По данным семьи, родился 18 июля 1931 года в деревне Ракитинка Пушкинского сельсовета, под Омском. К 1958 году жил в Алма-Ате. Умер там 6 октября 1982 года, ему был 51 год.',
+      en: 'According to the family, he was born on 18 July 1931 in the village of Rakitinka, Pushkino village council, near Omsk. By 1958 he was living in Alma-Ata (now Almaty). He died there on 6 October 1982, aged 51.',
+    },
+    sources: [SourceId.OmskApplication2017, SourceId.NikolaiDeath1982, SourceId.AleksandrBirth1958],
   },
   [PersonId.Valentina]: {
-    name: { ru: 'Валентина Степановна Яковлева', en: 'Valentina Stepanovna Yakovlev' },
+    name: { ru: 'Валентина Степановна Яковлева', en: 'Valentina Stepanovna Yakovleva' },
     born: { ru: '', en: '' },
     life: {},
     sex: Sex.Female,
@@ -329,10 +352,10 @@ export const people: Record<PersonId, PersonData> = {
     sex: Sex.Male,
     family: Family.Yakovlev,
     text: {
-      ru: 'Отцовская линия родословной будет дополнена.',
-      en: 'The paternal line of the genealogy is to be extended.',
+      ru: 'Сын Николая Александровича и Валентины Степановны Яковлевых.',
+      en: 'Son of Nikolai Aleksandrovich Yakovlev and Valentina Stepanovna Yakovleva.',
     },
-    sources: [],
+    sources: [SourceId.AleksandrBirth1958],
   },
   [PersonId.NatalyaYakovleva]: {
     name: { ru: 'Наталья Яковлева (Нездемковская)', en: 'Natalya Yakovleva (née\u00a0Nezdemkovski)' },
@@ -368,6 +391,7 @@ export const getPerson = (id: PersonId): Person => localized[id]
 export const unions: Union<PersonId>[] = [
   { parents: [PersonId.Aleksandr, PersonId.NatalyaYakovleva], children: [PersonId.Yuri] },
   { parents: [PersonId.Nikolai, PersonId.Valentina], children: [PersonId.Aleksandr] },
+  { parents: [PersonId.AleksandrPavlovich, PersonId.Varvara], children: [PersonId.Nikolai] },
   { parents: [PersonId.Vasily, PersonId.Klavdia], children: [PersonId.NatalyaYakovleva] },
   { parents: [PersonId.Yakov, PersonId.Natalya], children: [PersonId.Vasily, PersonId.Vladimir] },
   { parents: [PersonId.VasilyStepanovich, PersonId.Efrosinya], children: [PersonId.Natalya, PersonId.Grigory] },

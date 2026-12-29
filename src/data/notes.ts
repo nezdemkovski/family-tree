@@ -31,6 +31,10 @@ export const questions: string[] = localize<Both[]>([
     ru: 'Сохранились ли их свидетельства о рождении, браке и смерти, военный билет?',
     en: 'Have their birth, marriage and death certificates or his military service book survived?',
   },
+  {
+    ru: 'Откуда Яковлевы и Мельниковы приехали в Ракитинку? Из какого документа известны даты рождения Александра Павловича и Варвары Сергеевны?',
+    en: 'Where did the Yakovlev and Melnikov families come to Rakitinka from? Which document gave the dates of birth of Aleksandr Pavlovich and Varvara Sergeevna?',
+  },
 ])
 
 export const todos: Todo[] = localize<TodoData[]>([
@@ -63,6 +67,24 @@ export const todos: Todo[] = localize<TodoData[]>([
     text: {
       ru: 'Личные дела Василия и Константина Скриниц. В анкетах там указаны родители.',
       en: 'The personal files of Vasily and Konstantin Skrynytsia. The questionnaires in them name the parents.',
+    },
+  },
+  {
+    title: { ru: 'ЗАГС Омской области', en: 'Civil registry of Omsk Region' },
+    text: {
+      ru: 'Запись о рождении Николая Яковлева 18 июля 1931 года в Ракитинке назовёт его родителей. Архив хранит такие записи только по 1925 год.',
+      en: 'The record of Nikolai Yakovlev’s birth on 18 July 1931 in Rakitinka will name his parents. The archive holds such records only up to 1925.',
+    },
+  },
+  {
+    title: { ru: 'Исторический архив Омской области', en: 'Historical Archive of Omsk Region' },
+    text: {
+      ru: 'Личное дело Александра Павловича Яковлева с омского паровозовагоноремонтного завода, 1938–1941 годы, фонд Р-1211, опись 2, дело 12468. По году рождения станет ясно, о нём ли оно.',
+      en: 'The personal file of an Aleksandr Pavlovich Yakovlev from the Omsk locomotive and carriage repair works, 1938–1941, fond R-1211, inv. 2, file 12468. The year of birth will show whether it is his.',
+    },
+    link: {
+      href: 'https://lk.iaoo.ru/archive1/unit/1143861',
+      label: { ru: 'Дело в каталоге архива', en: 'The file in the archive catalogue' },
     },
   },
   {
@@ -204,6 +226,17 @@ export const searches: Search[] = localize<SearchData[]>([
     result: {
       ru: 'Сайты с книгой были недоступны, поиск предстоит повторить',
       en: 'The websites hosting the book were unavailable, and the search has yet to be repeated',
+    },
+  },
+  {
+    where: {
+      ru: 'Омские книги памяти: репрессированные и фронтовики, 32 района и город',
+      en: 'Omsk memorial books: victims of repression and soldiers, 32 districts and the city',
+    },
+    what: { ru: 'Александр Павлович Яковлев', en: 'Aleksandr Pavlovich Yakovlev' },
+    result: {
+      ru: 'Не нашёлся. Книги составлены не полностью, искали по тексту',
+      en: 'Not found. The books are incomplete, and only their text was searched',
     },
   },
 ])

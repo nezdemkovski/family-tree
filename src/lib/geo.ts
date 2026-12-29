@@ -10,7 +10,7 @@ export enum MapView {
 /** West and east edges and the latitude of the top edge. The bottom follows from the proportions. */
 const views: Record<MapView, { west: number; east: number; north: number }> = {
   [MapView.Home]: { west: 27.6, east: 38.2, north: 49.7 },
-  [MapView.Far]: { west: 10, east: 72.5, north: 57 },
+  [MapView.Far]: { west: 10, east: 81, north: 58 },
 }
 
 const mercator = (lat: number) => (Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)) * 180) / Math.PI
