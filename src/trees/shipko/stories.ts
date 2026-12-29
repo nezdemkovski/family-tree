@@ -23,9 +23,9 @@ export const stories: StoryData<Ids>[] = [
           { person: PersonId.Emelyan, kind: LifeEventKind.Birth },
           { person: PersonId.Dmitry, kind: LifeEventKind.Birth },
         ],
-        more: {
-          ru: `[Емельян](${PersonId.Emelyan}) — сын [Николая Константиновича](${PersonId.Nikolay}), [Дмитрий](${PersonId.Dmitry}) — сын [Федота](${PersonId.Fedot}).`,
-          en: `[Emelyan](${PersonId.Emelyan}) was the son of [Nikolay Konstantinovich](${PersonId.Nikolay}), and [Dmitry](${PersonId.Dmitry}) of [Fedot](${PersonId.Fedot}).`,
+        text: {
+          ru: `У [Николая Константиновича](${PersonId.Nikolay}) родился [Емельян](${PersonId.Emelyan}), у [Федота](${PersonId.Fedot}) [Дмитрий](${PersonId.Dmitry}).`,
+          en: `[Emelyan](${PersonId.Emelyan}) was born to [Nikolay Konstantinovich](${PersonId.Nikolay}), and [Dmitry](${PersonId.Dmitry}) to [Fedot](${PersonId.Fedot}).`,
         },
       },
       { events: [EventId.KlavdiaBirth1916] },
@@ -35,12 +35,20 @@ export const stories: StoryData<Ids>[] = [
           { person: PersonId.FyodorFyodorovich, kind: LifeEventKind.Missing },
           EventId.GeorgyCallUp1941,
         ],
+        text: {
+          ru: `Призвали [Емельяна](${PersonId.Emelyan}) и [Георгия](${PersonId.Georgy}). Пропал без вести [Фёдор Фёдорович](${PersonId.FyodorFyodorovich}).`,
+          en: `[Emelyan](${PersonId.Emelyan}) and [Georgy](${PersonId.Georgy}) were called up. [Fyodor Fyodorovich](${PersonId.FyodorFyodorovich}) went missing.`,
+        },
       },
       {
         events: [
           { person: PersonId.Georgy, kind: LifeEventKind.Missing },
           { person: PersonId.Dmitry, kind: LifeEventKind.Missing },
         ],
+        text: {
+          ru: `Пропали без вести [Георгий](${PersonId.Georgy}) и [Дмитрий](${PersonId.Dmitry}).`,
+          en: `[Georgy](${PersonId.Georgy}) and [Dmitry](${PersonId.Dmitry}) went missing.`,
+        },
       },
       { events: [EventId.EmelyanBerlin1945] },
     ],

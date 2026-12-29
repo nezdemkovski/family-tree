@@ -55,7 +55,7 @@ Each tree has a folder in `src/trees` with its content, apart from the markup. O
 | `people.ts` | People, and who is whose parent (`unions`) |
 | `outsiders.ts` | People named in the texts who are not on the tree, each with a short note |
 | `events.ts` | Events told in full, each with its sources; births and deaths come from `people.ts`, their sources from `lifeSources` |
-| `stories.ts` | Family stories. Each step refers to events or to births and deaths, and adds only what they do not say |
+| `stories.ts` | Family stories. Each step refers to events or to births and deaths, and adds only what they do not say, or puts several of them into one sentence without the dates |
 | `index.ts` | The title of the page, the root, and the families with their names and colours |
 | `map.ts` | Places and routes on the map |
 | `scans.ts` | Photos and scans |

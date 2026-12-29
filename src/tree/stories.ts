@@ -14,8 +14,9 @@ export function storiesOf(stories: StoryData[], events: FamilyEvent[]): Story[] 
     family,
     title: localize(title),
     lead: localize(lead),
-    steps: steps.map(({ events: refs, more }) => {
+    steps: steps.map(({ events: refs, more, text }) => {
       const told = refs.map(find)
+      if (text) return { year: told[0].year, text: localize(text) }
       const sentences = told.map((e) => `${e.text}.`)
       return { year: told[0].year, text: [...sentences, ...(more ? [localize(more)] : [])].join(' ') }
     }),

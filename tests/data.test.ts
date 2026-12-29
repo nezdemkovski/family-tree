@@ -54,10 +54,10 @@ describe.each(trees)('the facts of %s make sense', (_, data) => {
     for (const [i, { steps }] of tree.stories.entries()) {
       const years = steps.map((s) => s.year)
       expect(years).toEqual([...new Set(years)].toSorted())
-      for (const [n, { events: refs, more }] of stories[i].steps.entries()) {
+      for (const [n, { events: refs, more, text }] of stories[i].steps.entries()) {
         const told = refs.map((ref) => tree.events.find((e) => e.id === eventId(ref))?.year)
         expect(new Set(told), years[n]).toEqual(new Set([years[n]]))
-        expect(`${more?.ru} ${more?.en}`).not.toMatch(/\d{4}/)
+        expect([more?.ru, more?.en, text?.ru, text?.en].join(' ')).not.toMatch(/\d{4}/)
       }
     }
   })

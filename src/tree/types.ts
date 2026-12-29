@@ -74,8 +74,11 @@ export type StoryData<I extends Ids = Ids> = {
   family: I['family']
   title: Both
   lead: Both
-  /** The year and the facts come from the events, `more` adds what they do not say. */
-  steps: { events: EventRef<I>[]; more?: Both }[]
+  /**
+   * The year comes from the events, and so do the words. `more` adds what they do not say.
+   * `text` replaces them where several events read better as one sentence.
+   */
+  steps: ({ events: EventRef<I>[] } & ({ more?: Both; text?: undefined } | { text: Both; more?: undefined }))[]
   scan: I['scan']
 }
 export type Link = { href: string; label: string }
