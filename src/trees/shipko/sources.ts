@@ -743,6 +743,38 @@ export const sources: Record<SourceId, SourceData> = {
     },
     links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9G-MCNQ', label: 'familysearch.org' }],
   },
+  [SourceId.MikhailCard1989]: {
+    text: {
+      ru: `Алфавитная карточка учёта участника войны: Живжир Михаил Тимофеевич, 1918 года рождения. Красносельский военкомат Ленинграда, 15 марта 1989 года. «Память народа».`,
+      en: `Index card of a war veteran: Mikhail Timofeevich Zhivzhir, born in 1918. Krasnoselsky enlistment office, Leningrad, 15 March 1989. Memory of the People database.`,
+    },
+    links: [
+      { href: 'https://pamyat-naroda.ru/heroes/rvk-chelovek_voenkomat30311967/', label: 'pamyat-naroda.ru' },
+      { href: 'https://blockade.spb.ru/card/?id=10950944&source=main', label: 'blockade.spb.ru' },
+    ],
+  },
+  [SourceId.MikhailAward1985]: {
+    text: {
+      ru: `Живжир Михаил Тимофеевич, 1918 года рождения, село Бересняги: орден Отечественной войны II степени, № 80 от 6 апреля 1985 года. ЦАМО, юбилейная картотека награждений, шкаф 18, ящик 9.`,
+      en: `Mikhail Timofeevich Zhivzhir, born in 1918, village of Beresnyagi: Order of the Patriotic War, 2nd class, no. 80 of 6 April 1985. TsAMO, jubilee award index, cabinet 18, drawer 9.`,
+    },
+    links: [
+      {
+        href: 'https://pamyat-naroda.ru/heroes/podvig-chelovek_yubileinaya_kartoteka1511967760/',
+        label: 'pamyat-naroda.ru',
+      },
+    ],
+  },
+  [SourceId.MikhailGallery]: {
+    text: {
+      ru: `Галерея «Дорога памяти»: Живжир Михаил Тимофеевич, 21 ноября 1918 – 14 июля 2012, фотография и рассказ о жизни. Прислано в галерею, вероятно, его семьёй.`,
+      en: `Road of Memory gallery: Mikhail Timofeevich Zhivzhir, 21 November 1918 – 14 July 2012, a photograph and an account of his life. Probably sent to the gallery by his family.`,
+    },
+    links: [
+      { href: 'https://1418museum.ru/heroes/70236639/', label: '1418museum.ru' },
+      { href: 'https://pamyat-naroda.ru/heroes/sm-person_doroga70236639/', label: 'pamyat-naroda.ru' },
+    ],
+  },
   [SourceId.BirthsBeresnyagi1901]: {
     text: {
       ru: `Рождения прихода Бересняг за 1901–1918 годы, прочитаны подряд. Государственный архив Черкасской области, ф. 931, оп. 1, д. 1898, 1915, 1928, 1938, 1959а и 2131. Артемий, сын Тимофея Живжира, 20 июня 1910 года, д. 1959а, снимок 448. Адриан, его брат, 26 августа 1912 года, там же, снимок 486.`,

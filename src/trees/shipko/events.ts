@@ -163,6 +163,16 @@ export const events: Record<EventId, FamilyEventData<Ids>> = {
     people: [PersonId.TrofimZhivzhir],
     sources: [SourceId.Award1944Trofim],
   },
+  [EventId.MikhailOrder1985]: {
+    date: '1985-04-06',
+    text: {
+      ru: `[Михаил Живжир](${PersonId.MikhailZhivzhir}) из Ленинграда награждён орденом Отечественной войны II степени`,
+      en: `[Mikhail Zhivzhir](${PersonId.MikhailZhivzhir}) of Leningrad was awarded the Order of the Patriotic War, 2nd class`,
+    },
+    family: Family.Lebedev,
+    people: [PersonId.MikhailZhivzhir],
+    sources: [SourceId.MikhailAward1985],
+  },
   [EventId.LidiaOrder1985]: {
     date: '1985-04-06',
     text: {

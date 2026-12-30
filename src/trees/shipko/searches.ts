@@ -322,6 +322,25 @@ export const searches: SearchData[] = [
   },
   {
     where: {
+      ru: '«Память народа», галерея «Дорога памяти» и Книга памяти блокадного Ленинграда',
+      en: 'Memory of the People, the Road of Memory gallery and the Book of Memory of besieged Leningrad',
+    },
+    what: {
+      ru: `Сыновья [Тимофея Живжира](${PersonId.TimofeyZhivzhir}): Артемий, Адриан, Фёдор, Афанасий и [Михаил](${PersonId.MikhailZhivzhir})`,
+      en: `The sons of [Timofey Zhivzhir](${PersonId.TimofeyZhivzhir}): Artemy, Adrian, Fyodor, Afanasy and [Mikhail](${PersonId.MikhailZhivzhir})`,
+    },
+    result: {
+      ru: `Найден Михаил: карточка военкомата, орден 1985 года, фотография и рассказ о жизни. День рождения, село и отчество совпали с метрикой. Просмотрены все 45 результатов на фамилию Живжир, уроженцы Бересняг с этой фамилией и все Тимофеевичи из Бересняг, а также написания Живжиров, Живжиренко и Жевжир с отчеством Тимофеевич. Других сыновей Тимофея нет. Из Бересняг есть ещё Антон Иванович (1904), Пётр Павлович (1911), Николай Демидович (1907) и Кирилл Павлович (1894) из других семей`,
+      en: `Mikhail was found: an enlistment office card, an order of 1985, a photograph and an account of his life. The birthday, village and patronymic agree with the register. All 45 results for the surname Zhivzhir were checked, along with everyone of that surname born in Beresnyagi, every Timofeevich born there, and the spellings Zhivzhirov, Zhivzhirenko and Zhevzhir with the patronymic Timofeevich. Timofey’s other sons are not there. Others from Beresnyagi are Anton Ivanovich (1904), Pyotr Pavlovich (1911), Nikolay Demidovich (1907) and Kirill Pavlovich (1894), from other families`,
+    },
+    left: {
+      ru: 'Не установлено, у какого именно брата отца рос Михаил и кто прислал рассказ в галерею. Из восьми сыновей, о которых там сказано, в метриках найдены пять',
+      en: 'It is not established which of his father’s brothers Mikhail grew up with, or who sent the account to the gallery. Of the eight sons it mentions, five have been found in the registers',
+    },
+    date: '2026-12-30',
+  },
+  {
+    where: {
       ru: 'Рождения Бересняг за 1901–1918 годы: Государственный архив Черкасской области, ф. 931, оп. 1, д. 1898, 1915, 1928, 1938, 1959а и 2131, и книга Шандры за 1914 год: ЦГИАК, ф. 127, оп. 1079, д. 633',
       en: 'Births of Beresnyagi for 1901–1918: State Archives of Cherkasy Region, fond 931, opis 1, dela 1898, 1915, 1928, 1938, 1959а and 2131, and the Shandra register for 1914: TsDIAK, fond 127, opis 1079, delo 633',
     },
@@ -353,8 +372,8 @@ export const searches: SearchData[] = [
       en: 'The village page has a comment of 2014 by a great-granddaughter of Zhivzhirs of Beresnyagi. Which of the families she belongs to is not established. Nothing turned up on Trofim or the children of Efrem',
     },
     left: {
-      ru: 'Рождения с 1901 года прочитаны, они описаны отдельной записью. «Память народа» не открылась без капчи: там не проверены сыновья Тимофея',
-      en: 'The births from 1901 on have been read and have an entry of their own. Memory of the People did not open without a captcha: Timofey’s sons have not been checked there',
+      ru: 'Рождения с 1901 года прочитаны, они описаны отдельной записью. Сыновья Тимофея проверены в «Памяти народа», об этом отдельная запись',
+      en: 'The births from 1901 on have been read and have an entry of their own. Timofey’s sons have been checked in Memory of the People and have an entry of their own',
     },
     date: '2026-12-30',
   },

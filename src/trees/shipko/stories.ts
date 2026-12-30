@@ -191,6 +191,13 @@ export const stories: StoryData<Ids>[] = [
         },
       },
       {
+        events: [{ person: PersonId.MikhailZhivzhir, kind: LifeEventKind.Birth }],
+        more: {
+          ru: `Он сын [Тимофея](${PersonId.TimofeyZhivzhir}), старшего брата Ефрема. С шести лет рос в Краснодаре у брата отца, вероятно, у [Трофима](${PersonId.TrofimZhivzhir}), а после войны 60 лет жил в Ленинграде.`,
+          en: `He was a son of [Timofey](${PersonId.TimofeyZhivzhir}), Efrem’s elder brother. From the age of six he grew up in Krasnodar with his father’s brother, probably [Trofim](${PersonId.TrofimZhivzhir}), and after the war lived in Leningrad for 60 years.`,
+        },
+      },
+      {
         events: [{ person: PersonId.Maria, kind: LifeEventKind.Birth }],
         more: {
           ru: `Её родители Ефрем и [Евдокия Ивановна](${PersonId.Evdokia}).`,

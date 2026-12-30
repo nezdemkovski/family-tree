@@ -289,6 +289,28 @@ export const evidence: EvidenceData<Ids>[] = [
     ],
   },
   {
+    kind: ClaimKind.Parents,
+    parents: [PersonId.MitrofanZhivzhir, PersonId.MariaTkachenko],
+    child: PersonId.TimofeyZhivzhir,
+    reason: {
+      ru: `В указателе Тимофей, сын Митрофана и Марии, родился в 1885 году, а отцом пятерых детей в тех же Береснягах с 1910 года записан Тимофей Митрофанов Живжир. Рассказ семьи [Михаила](${PersonId.MikhailZhivzhir}) подтверждает это со стороны: у его отца был брат в Краснодаре, а там жил [Трофим Митрофанович](${PersonId.TrofimZhivzhir}).`,
+      en: `The index has Timofey, son of Mitrofan and Maria, born in 1885, and from 1910 Timofey Mitrofanov Zhivzhir is recorded in the same village as the father of five children. The account of [Mikhail](${PersonId.MikhailZhivzhir})’s family supports this independently: his father had a brother in Krasnodar, where [Trofim Mitrofanovich](${PersonId.TrofimZhivzhir}) lived.`,
+    },
+    status: Status.Confirmed,
+    sources: [SourceId.IndexZhivzhir, SourceId.BirthsBeresnyagi1901, SourceId.MikhailGallery, SourceId.FamilyAccount],
+  },
+  {
+    kind: ClaimKind.Parents,
+    parents: [PersonId.TimofeyZhivzhir],
+    child: PersonId.MikhailZhivzhir,
+    reason: {
+      ru: `Метрика Бересняг от 21 ноября 1918 года называет отцом Тимофея Митрофанова Живжира. В галерее «Дорога памяти» у Михаила Тимофеевича те же день рождения, село и отчество.`,
+      en: `The Beresnyagi register for 21 November 1918 names the father as Timofey Mitrofanov Zhivzhir. The Road of Memory gallery gives Mikhail Timofeevich the same birthday, village and patronymic.`,
+    },
+    status: Status.Document,
+    sources: [SourceId.Birth1918Mikhail, SourceId.MikhailGallery],
+  },
+  {
     kind: ClaimKind.Couple,
     couple: [PersonId.MitrofanZhivzhir, PersonId.MariaTkachenko],
     reason: {
@@ -757,6 +779,18 @@ export const evidence: EvidenceData<Ids>[] = [
     },
     status: Status.Hypothesis,
     sources: [SourceId.AlekseyZhivzhir],
+  },
+  {
+    title: {
+      ru: `[Михаил Живжир](${PersonId.MikhailZhivzhir}) ↔ «брат» [Марии](${PersonId.Maria}), который уехал в Петербург`,
+      en: `[Mikhail Zhivzhir](${PersonId.MikhailZhivzhir}) ↔ [Maria](${PersonId.Maria})’s “brother” who moved to St Petersburg`,
+    },
+    reason: {
+      ru: `Михаил вырос в Краснодаре у брата отца, а после войны 60 лет жил в Ленинграде. Марии он двоюродный брат, и семья могла запомнить его просто как брата. Но по рассказу тот был родным и вырос вместе с Марией, так что это мог быть и другой человек.`,
+      en: `Mikhail grew up in Krasnodar with his father’s brother and after the war lived in Leningrad for 60 years. He was Maria’s cousin, and the family may have remembered him simply as a brother. But the family account speaks of a full brother who grew up with Maria, so it may have been someone else.`,
+    },
+    status: Status.Hypothesis,
+    sources: [SourceId.MikhailGallery, SourceId.FamilyAccount],
   },
   {
     title: {
