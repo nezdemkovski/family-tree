@@ -178,6 +178,9 @@ export enum SourceId {
   Birth1889Efrem = 'birth-1889-efrem',
   Death1896Mitrofan = 'death-1896-mitrofan',
   Birth1899Trofim = 'birth-1899-trofim',
+  Marriage1910Maria = 'marriage-1910-maria',
+  MarriagesBeresnyagi1907 = 'marriages-beresnyagi-1907-1918',
+  Birth1916Afanasy = 'birth-1916-afanasy',
   BirthsBeresnyagi1889 = 'births-beresnyagi-1889-1896',
   Bogoroditskoe1908 = 'bogoroditskoe-1908',
   Birth1924Maria = 'birth-1924-maria',
@@ -275,6 +278,7 @@ export enum ScanId {
   Efrem1889 = '1889-efrem-zhivzhir',
   Mitrofan1896 = '1896-mitrofan-zhivzhir',
   TrofimBirth1899 = '1899-trofim-zhivzhir',
+  MariaDerevyanko1910 = '1910-maria-derevyanko-marriage',
   Arsenty1943 = '1943-arsenty-zaryankin',
   Lidia1943 = '1943-lidia-zaryankina',
   LidiaGrave = '2016-lidia-bareeva-mogila',
@@ -302,6 +306,7 @@ export enum PlaceId {
 
 /** People outside the tree who are named in the texts. */
 export enum OutsiderId {
+  VasilyDerevyanko = 'vasily-derevyanko',
   TamaraTodorova = 'tamara-todorova',
   KlavdiaShipka = 'klavdia-shipka',
   IvanFyodorovich = 'ivan-fyodorovich',

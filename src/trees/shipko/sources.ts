@@ -703,6 +703,32 @@ export const sources: Record<SourceId, SourceData> = {
       { href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9G-W98D-4', label: '1899' },
     ],
   },
+  [SourceId.Marriage1910Maria]: {
+    text: {
+      ru: `Второй брак Марии Филипповой Живжир с Василием Лаврентьевым Деревянко, Бересняги, 10 ноября 1910 года, № 6. Государственный архив Черкасской области, ф. 931, оп. 1, д. 1959а, снимок 455.`,
+      en: `Second marriage of Maria Filippova Zhivzhir, to Vasily Lavrentyev Derevyanko, Beresnyagi, 10 November 1910, no. 6. State Archives of Cherkasy Region, fond 931, opis 1, delo 1959а, image 455.`,
+    },
+    links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9G-M8ZT', label: 'familysearch.org' }],
+  },
+  [SourceId.MarriagesBeresnyagi1907]: {
+    text: {
+      ru: `Браки прихода Бересняг за 1907–1918 годы, прочитаны подряд. Государственный архив Черкасской области, ф. 931, оп. 1, д. 1959а, 2017, 2033, 2065, 2077, 2093, 2110 и 2131.`,
+      en: `Marriages in the parish of Beresnyagi for 1907–1918, read page by page. State Archives of Cherkasy Region, fond 931, opis 1, dela 1959а, 2017, 2033, 2065, 2077, 2093, 2110 and 2131.`,
+    },
+    links: [
+      { href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9G-MCBG', label: '1907' },
+      { href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9G-MCN3', label: '1917' },
+      { href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9G-MCFY', label: '1918' },
+      { href: 'https://www.familysearch.org/en/search/catalog/koha:829124', label: 'catalog' },
+    ],
+  },
+  [SourceId.Birth1916Afanasy]: {
+    text: {
+      ru: `Рождение Афанасия, сына Тимофея Митрофанова Живжира и Софии Павловой, Бересняги, 24 октября 1916 года, № 12. Государственный архив Черкасской области, ф. 931, оп. 1, д. 2131, плёнка 7807868, снимок 922.`,
+      en: `Birth of Afanasy, son of Timofey Mitrofanov Zhivzhir and Sofia Pavlova, Beresnyagi, 24 October 1916, no. 12. State Archives of Cherkasy Region, fond 931, opis 1, delo 2131, film 7807868, image 922.`,
+    },
+    links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9G-HS2G-1', label: 'familysearch.org' }],
+  },
   [SourceId.Bogoroditskoe1908]: {
     text: {
       ru: `Богородицкое товарищество 67 домохозяев у селения Новомихайловского, 1908 год, среди фамилий Деревянко и Ткаченко. РГИА, ф. 592, оп. 15, д. 1835, по описи.`,

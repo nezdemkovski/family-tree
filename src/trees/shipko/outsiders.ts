@@ -56,6 +56,13 @@ export const outsiders: Record<OutsiderId, OutsiderData> = {
       en: 'Born in 1912 in Gulkevichi district. Possibly the elder brother of Maria Zhivzhir.',
     },
   },
+  [OutsiderId.VasilyDerevyanko]: {
+    name: { ru: 'Василий Лаврентьевич Деревянко', en: 'Vasily Lavrentyevich Derevyanko' },
+    text: {
+      ru: 'Крестьянин Бересняг, родился около 1863 года. С ноября 1910 года второй муж Марии Филипповны Живжир и отчим Ефрема.',
+      en: 'A peasant of Beresnyagi, born about 1863. From November 1910 the second husband of Maria Filippovna Zhivzhir and stepfather of Efrem.',
+    },
+  },
   [OutsiderId.TamaraTodorova]: {
     name: { ru: 'Тамара Тодорова', en: 'Tamara Todorova' },
     text: { ru: 'Двоюродная сестра Аллы Егоровны.', en: 'A cousin of Alla Egorovna.' },

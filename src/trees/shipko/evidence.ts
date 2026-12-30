@@ -276,11 +276,17 @@ export const evidence: EvidenceData<Ids>[] = [
     parents: [PersonId.MitrofanZhivzhir, PersonId.MariaTkachenko],
     child: PersonId.Efrem,
     reason: {
-      ru: `Отчество Митрофанович стоит в свидетельстве о рождении [Марии](${PersonId.Maria}). Ефрем Митрофанов Живжир в указателе один. На его записи о рождении отмечено, что в 1911 году метрику выслали на Кубань, в село Ново-Михайловку. Село Новомихайловское находится в том же нынешнем Гулькевичском районе, где в 1924 году родилась Мария.`,
-      en: `The birth certificate of [Maria](${PersonId.Maria}) gives the patronymic Mitrofanovich. The index has only one Efrem Mitrofanov Zhivzhir. A note on his birth record says that in 1911 a certificate was sent to Kuban, to the village of Novo-Mikhailovka. The village of Novomikhailovskoe lies in the present Gulkevichi district, where Maria was born in 1924.`,
+      ru: `Отчество Митрофанович стоит в свидетельстве о рождении [Марии](${PersonId.Maria}). Ефрем Митрофанов Живжир в указателе один. На его записи о рождении отмечено, что в 1911 году метрику выслали на Кубань, в село Ново-Михайловку. Село Новомихайловское находится в том же нынешнем Гулькевичском районе, где в 1924 году родилась Мария. Метрику выдали на имя Василия Деревянки, а мать Ефрема за год до этого вышла замуж за [Василия Деревянко](${OutsiderId.VasilyDerevyanko}).`,
+      en: `The birth certificate of [Maria](${PersonId.Maria}) gives the patronymic Mitrofanovich. The index has only one Efrem Mitrofanov Zhivzhir. A note on his birth record says that in 1911 a certificate was sent to Kuban, to the village of Novo-Mikhailovka. The village of Novomikhailovskoe lies in the present Gulkevichi district, where Maria was born in 1924. The certificate was issued in the name of Vasily Derevyanka, and a year earlier Efrem’s mother had married [Vasily Derevyanko](${OutsiderId.VasilyDerevyanko}).`,
     },
     status: Status.Confirmed,
-    sources: [SourceId.Birth1889Efrem, SourceId.Birth1924Maria, SourceId.Bogoroditskoe1908, SourceId.IndexZhivzhir],
+    sources: [
+      SourceId.Birth1889Efrem,
+      SourceId.Marriage1910Maria,
+      SourceId.Birth1924Maria,
+      SourceId.Bogoroditskoe1908,
+      SourceId.IndexZhivzhir,
+    ],
   },
   {
     kind: ClaimKind.Couple,

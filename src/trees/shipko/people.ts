@@ -566,8 +566,8 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Male,
     family: Family.Lebedev,
     text: {
-      ru: `Сын [Игната](${PersonId.IgnatZhivzhir}) и [Харитины](${PersonId.KharitinaZhivzhir}) из Бересняг. 24 октября 1882 года женился на [Марии Ткаченко](${PersonId.MariaTkachenko}). По указателю, их дети Тимофей (1885), Самуил (1886), [Ефрем](${PersonId.Efrem}) (1889), Неонила, Григорий (1894) и Ефросиния (1895). Самуил, Неонила, Григорий и Ефросиния умерли маленькими. Сам Митрофан умер в 33 года, в книге записано 36. Причина читается как «от чахотки».`,
-      en: `Son of [Ignat](${PersonId.IgnatZhivzhir}) and [Kharitina](${PersonId.KharitinaZhivzhir}) of Beresnyagi. On 24 October 1882 he married [Maria Tkachenko](${PersonId.MariaTkachenko}). According to the index their children were Timofey (1885), Samuil (1886), [Efrem](${PersonId.Efrem}) (1889), Neonila, Grigory (1894) and Efrosinia (1895). Samuil, Neonila, Grigory and Efrosinia died young. Mitrofan himself died at 33, though the register says 36. The cause appears to read “от чахотки” (of consumption).`,
+      ru: `Сын [Игната](${PersonId.IgnatZhivzhir}) и [Харитины](${PersonId.KharitinaZhivzhir}) из Бересняг. 24 октября 1882 года женился на [Марии Ткаченко](${PersonId.MariaTkachenko}). По указателю, их дети Тимофей (1885), Самуил (1886), [Ефрем](${PersonId.Efrem}) (1889), Неонила, Григорий (1894) и Ефросиния (1895). Самуил, Неонила, Григорий и Ефросиния умерли маленькими. Тимофей, вероятно, остался в селе: 24 октября 1916 года у Тимофея Митрофанова Живжира и Софии Павловой родился сын Афанасий. Сам Митрофан умер в 33 года, в книге записано 36. Причина читается как «от чахотки».`,
+      en: `Son of [Ignat](${PersonId.IgnatZhivzhir}) and [Kharitina](${PersonId.KharitinaZhivzhir}) of Beresnyagi. On 24 October 1882 he married [Maria Tkachenko](${PersonId.MariaTkachenko}). According to the index their children were Timofey (1885), Samuil (1886), [Efrem](${PersonId.Efrem}) (1889), Neonila, Grigory (1894) and Efrosinia (1895). Samuil, Neonila, Grigory and Efrosinia died young. Timofey probably stayed in the village: on 24 October 1916 Timofey Mitrofanov Zhivzhir and Sofia Pavlova had a son, Afanasy. Mitrofan himself died at 33, though the register says 36. The cause appears to read “от чахотки” (of consumption).`,
     },
     lifeSources: {
       [LifeEventKind.Birth]: [SourceId.Birth1862Mitrofan],
@@ -578,20 +578,27 @@ export const people: Record<PersonId, PersonData<Ids>> = {
       SourceId.Marriage1882Mitrofan,
       SourceId.List1882Zhivzhir,
       SourceId.Death1896Mitrofan,
+      SourceId.Birth1916Afanasy,
       SourceId.IndexZhivzhir,
     ],
   },
   [PersonId.MariaTkachenko]: {
     name: { ru: 'Мария Филипповна Живжир (Ткаченко)', en: 'Maria Filippovna Zhivzhir (née\u00a0Tkachenko)' },
-    life: { birth: '1861~', mentioned: '1882/1899' },
+    life: { birth: '1861~', mentioned: '1882/1910' },
     sex: Sex.Female,
     family: Family.Lebedev,
     text: {
-      ru: `Крестьянка Бересняг, жена [Митрофана](${PersonId.MitrofanZhivzhir}), мать [Ефрема](${PersonId.Efrem}). В записи о браке 1882 года ей 21 год, фамилия стоит в форме Ткаченкова. Овдовела в феврале 1896 года. 19 сентября 1899 года у неё родился сын [Трофим](${PersonId.TrofimZhivzhir}), в метрике он записан незаконнорождённым, отец не назван.`,
-      en: `A peasant of Beresnyagi, wife of [Mitrofan](${PersonId.MitrofanZhivzhir}) and mother of [Efrem](${PersonId.Efrem}). The marriage record of 1882 gives her age as 21 and her surname in the form Tkachenkova. She was widowed in February 1896. On 19 September 1899 she had a son, [Trofim](${PersonId.TrofimZhivzhir}); the register records him as illegitimate and does not name the father.`,
+      ru: `Крестьянка Бересняг, жена [Митрофана](${PersonId.MitrofanZhivzhir}), мать [Ефрема](${PersonId.Efrem}). В записи о браке 1882 года ей 21 год, фамилия стоит в форме Ткаченкова. Овдовела в феврале 1896 года. 19 сентября 1899 года у неё родился сын [Трофим](${PersonId.TrofimZhivzhir}), в метрике он записан незаконнорождённым, отец не назван. 10 ноября 1910 года вышла замуж второй раз, за односельчанина [Василия Лаврентьевича Деревянко](${OutsiderId.VasilyDerevyanko}). В записи ей 46 лет, ему 47, для обоих брак второй. Одним из поручителей был Григорий Филиппов Ткаченко, возможно, её брат. Через год метрику [Ефрема](${PersonId.Efrem}) выдали на Кубань на имя Василия Деревянки, так что семья, вероятно, переселилась туда.`,
+      en: `A peasant of Beresnyagi, wife of [Mitrofan](${PersonId.MitrofanZhivzhir}) and mother of [Efrem](${PersonId.Efrem}). The marriage record of 1882 gives her age as 21 and her surname in the form Tkachenkova. She was widowed in February 1896. On 19 September 1899 she had a son, [Trofim](${PersonId.TrofimZhivzhir}); the register records him as illegitimate and does not name the father. On 10 November 1910 she married again, to [Vasily Lavrentyevich Derevyanko](${OutsiderId.VasilyDerevyanko}) of the same village. The record gives her age as 46 and his as 47; it was a second marriage for both. One of the sureties was Grigory Filippov Tkachenko, possibly her brother. A year later [Efrem](${PersonId.Efrem})’s birth certificate was issued to Kuban in the name of Vasily Derevyanka, so the family had probably moved there.`,
     },
     lifeSources: { [LifeEventKind.Birth]: [SourceId.Marriage1882Mitrofan] },
-    sources: [SourceId.Marriage1882Mitrofan, SourceId.Birth1889Efrem, SourceId.Birth1899Trofim, SourceId.IndexZhivzhir],
+    sources: [
+      SourceId.Marriage1882Mitrofan,
+      SourceId.Birth1889Efrem,
+      SourceId.Birth1899Trofim,
+      SourceId.Marriage1910Maria,
+      SourceId.IndexZhivzhir,
+    ],
   },
   [PersonId.Efrem]: {
     name: { ru: 'Ефрем Митрофанович Живжир', en: 'Efrem Mitrofanovich Zhivzhir' },
@@ -599,12 +606,14 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Male,
     family: Family.Lebedev,
     text: {
-      ru: `Родился в селе Бересняги Каневского уезда, сын [Митрофана](${PersonId.MitrofanZhivzhir}) и [Марии Ткаченко](${PersonId.MariaTkachenko}). Отца потерял в семь лет. На полях записи о рождении стоит пометка: метрика выдана 25 октября 1911 года в Кубанскую область, в Богородицкое товарищество и село Ново-Михайловку, на имя Василия Деревянки. Вероятно, Ефрем тогда уже жил на Кубани. В свидетельстве о рождении [Марии](${PersonId.Maria}) записан как Живжиронко, русский. Жена [Евдокия Ивановна](${PersonId.Evdokia}). По рассказу семьи, у них родилось 13 детей, но большинство умерли маленькими. Выросли трое: [Мария](${PersonId.Maria}), [Прасковья](${PersonId.Praskovya}) и брат, который уехал в Петербург, его имя забыто.`,
-      en: `Born in the village of Beresnyagi, Kanev district, son of [Mitrofan](${PersonId.MitrofanZhivzhir}) and [Maria Tkachenko](${PersonId.MariaTkachenko}). He lost his father at seven. A note in the margin of his birth record says that a certificate was issued on 25 October 1911 to Kuban region, the Bogoroditskoe partnership and the village of Novo-Mikhailovka, in the name of Vasily Derevyanka. Efrem was probably already living in Kuban by then. The birth certificate of [Maria](${PersonId.Maria}) gives his surname as Zhivzhironko and records him as Russian. His wife was [Evdokia Ivanovna](${PersonId.Evdokia}). According to the family, they had 13 children, but most died young. Three grew up: [Maria](${PersonId.Maria}), [Praskovya](${PersonId.Praskovya}) and a brother who moved to St Petersburg and whose name is forgotten.`,
+      ru: `Родился в селе Бересняги Каневского уезда, сын [Митрофана](${PersonId.MitrofanZhivzhir}) и [Марии Ткаченко](${PersonId.MariaTkachenko}). Отца потерял в семь лет. На полях записи о рождении стоит пометка: метрика выдана 25 октября 1911 года в Кубанскую область, в Богородицкое товарищество и село Ново-Михайловку, на имя Василия Деревянки. Это, вероятно, его отчим [Василий Деревянко](${OutsiderId.VasilyDerevyanko}), за которого мать вышла в ноябре 1910 года. Скорее всего, Ефрем тогда уже жил на Кубани. В свидетельстве о рождении [Марии](${PersonId.Maria}) записан как Живжиронко, русский. Жена [Евдокия Ивановна](${PersonId.Evdokia}), их брака в Береснягах за 1907–1918 годы нет. По рассказу семьи, у них родилось 13 детей, но большинство умерли маленькими. Выросли трое: [Мария](${PersonId.Maria}), [Прасковья](${PersonId.Praskovya}) и брат, который уехал в Петербург, его имя забыто.`,
+      en: `Born in the village of Beresnyagi, Kanev district, son of [Mitrofan](${PersonId.MitrofanZhivzhir}) and [Maria Tkachenko](${PersonId.MariaTkachenko}). He lost his father at seven. A note in the margin of his birth record says that a certificate was issued on 25 October 1911 to Kuban region, the Bogoroditskoe partnership and the village of Novo-Mikhailovka, in the name of Vasily Derevyanka. This was probably his stepfather [Vasily Derevyanko](${OutsiderId.VasilyDerevyanko}), whom his mother had married in November 1910. Efrem was most likely already living in Kuban by then. The birth certificate of [Maria](${PersonId.Maria}) gives his surname as Zhivzhironko and records him as Russian. His wife was [Evdokia Ivanovna](${PersonId.Evdokia}); their marriage is not in the Beresnyagi registers for 1907–1918. According to the family, they had 13 children, but most died young. Three grew up: [Maria](${PersonId.Maria}), [Praskovya](${PersonId.Praskovya}) and a brother who moved to St Petersburg and whose name is forgotten.`,
     },
     lifeSources: { [LifeEventKind.Birth]: [SourceId.Birth1889Efrem] },
     sources: [
       SourceId.Birth1889Efrem,
+      SourceId.Marriage1910Maria,
+      SourceId.MarriagesBeresnyagi1907,
       SourceId.Bogoroditskoe1908,
       SourceId.Birth1924Maria,
       SourceId.FamilyAccount,
@@ -629,10 +638,10 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Female,
     family: Family.Lebedev,
     text: {
-      ru: `Жена [Ефрема](${PersonId.Efrem}). Названа матерью в свидетельстве о рождении [Марии](${PersonId.Maria}) под фамилией Живжиронко, русская. Девичью фамилию предстоит найти.`,
-      en: `Wife of [Efrem](${PersonId.Efrem}). The birth certificate of [Maria](${PersonId.Maria}) names her as the mother, with the surname Zhivzhironko, and records her as Russian. Her maiden name has yet to be found.`,
+      ru: `Жена [Ефрема](${PersonId.Efrem}). Названа матерью в свидетельстве о рождении [Марии](${PersonId.Maria}) под фамилией Живжиронко, русская. Девичья фамилия неизвестна. Венчания с Ефремом нет в книгах Бересняг за 1907–1918 годы, поэтому искать его стоит на Кубани, у села Новомихайловского.`,
+      en: `Wife of [Efrem](${PersonId.Efrem}). The birth certificate of [Maria](${PersonId.Maria}) names her as the mother, with the surname Zhivzhironko, and records her as Russian. Her maiden name is unknown. Her wedding to Efrem is not in the Beresnyagi registers for 1907–1918, so the place to look is Kuban, near the village of Novomikhailovskoe.`,
     },
-    sources: [SourceId.Birth1924Maria],
+    sources: [SourceId.Birth1924Maria, SourceId.MarriagesBeresnyagi1907],
   },
   [PersonId.Maria]: {
     name: { ru: 'Мария Ефремовна Лебедева (Живжир)', en: 'Maria Efremovna Lebedeva (née\u00a0Zhivzhir)' },

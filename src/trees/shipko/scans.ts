@@ -906,6 +906,18 @@ export const scans: ScanData<Ids>[] = [
     people: [PersonId.TrofimZhivzhir, PersonId.MariaTkachenko],
   },
   {
+    file: ScanId.MariaDerevyanko1910,
+    year: '1910',
+    title: { ru: 'Второй брак Марии Живжир', en: 'Second marriage of Maria Zhivzhir' },
+    caption: {
+      ru: `10 ноября, № 6. [Василий Лаврентьев Деревянко](${OutsiderId.VasilyDerevyanko}), 47 лет, и [Мария Филиппова Живжирова](${PersonId.MariaTkachenko}), 46 лет, оба из Бересняг, оба вторым браком. Поручители Григорий Филиппов Ткаченко, Павел Артёмов Осередько, Никифор Лаврентьев Деревянко и Киприан Сергеев Бабенко.`,
+      en: `10 November, no. 6. [Vasily Lavrentyev Derevyanko](${OutsiderId.VasilyDerevyanko}), 47, and [Maria Filippova Zhivzhirova](${PersonId.MariaTkachenko}), 46, both of Beresnyagi, a second marriage for both. Sureties Grigory Filippov Tkachenko, Pavel Artyomov Oseredko, Nikifor Lavrentyev Derevyanko and Kiprian Sergeev Babenko.`,
+    },
+    source: SourceId.Marriage1910Maria,
+    family: Family.Lebedev,
+    people: [PersonId.MariaTkachenko],
+  },
+  {
     file: ScanId.Trofim1944,
     year: '1944',
     title: { ru: 'Трофим Живжиренко, медаль «За боевые заслуги»', en: 'Trofim Zhivzhirenko, medal For Battle Merit' },
