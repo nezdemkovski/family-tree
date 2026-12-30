@@ -257,11 +257,17 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Male,
     family: Family.Nezdemkovski,
     text: {
-      ru: 'Родом из Солошина на Полтавщине. 17 марта 1942 года угнан немцами на принудительные работы. 7 апреля 1945 года освобождён в Австрии и зачислен рядовым. По рассказам дочери, после войны работал агрономом: приехал с Украины в Пахтаарал, а в начале 1960-х его перевели в Сарыагач. В 1985 году награждён орденом Отечественной войны II степени.',
-      en: 'Came from Soloshyne in the Poltava region. On 17 March 1942 he was taken by the Germans for forced labour. On 7 April 1945 he was liberated in Austria and enlisted as a private. According to his daughter, he worked as an agronomist after the war: he came from Ukraine to Pakhtaaral and was transferred to Saryagach (modern Saryagash) in the early 1960s. In 1985 he was awarded the Order of the Patriotic War, 2nd Class.',
+      ru: 'Родом из Солошина на Полтавщине. 17 марта 1942 года угнан немцами на принудительные работы. 7 апреля 1945 года освобождён в Австрии и зачислен рядовым 235-го запасного полка, а 4 июня направлен в 223-ю дивизию. Возможно, его родственником был «Нездымковский» 1925 года рождения, которого 2 мая отправили из того же полка в 49-ю дивизию. По рассказам дочери, после войны работал агрономом: приехал с Украины в Пахтаарал, а в начале 1960-х его перевели в Сарыагач. В 1985 году награждён орденом Отечественной войны II степени.',
+      en: 'Came from Soloshyne in the Poltava region. On 17 March 1942 he was taken by the Germans for forced labour. On 7 April 1945 he was liberated in Austria and enlisted as a private in the 235th Reserve Regiment, and on 4 June he was sent to the 223rd Division. A “Нездымковский” (Nezdymkovski) born in 1925, sent from the same regiment to the 49th Division on 2 May, may have been a relative. According to his daughter, he worked as an agronomist after the war: he came from Ukraine to Pakhtaaral and was transferred to Saryagach (modern Saryagash) in the early 1960s. In 1985 he was awarded the Order of the Patriotic War, 2nd Class.',
     },
     lifeSources: { [LifeEventKind.Death]: [SourceId.Gravestones] },
-    sources: [SourceId.Gravestones, SourceId.VasilyJubilee1985, SourceId.Repatriated1945, SourceId.NatalyaAccount],
+    sources: [
+      SourceId.Gravestones,
+      SourceId.VasilyJubilee1985,
+      SourceId.Repatriated1945,
+      SourceId.ReserveList1945,
+      SourceId.NatalyaAccount,
+    ],
   },
   [PersonId.Maria]: {
     name: { ru: 'Мария Павловна Прокопенко', en: 'Maria Pavlovna Prokopenko' },

@@ -309,6 +309,13 @@ export const sources: Record<SourceId, SourceData> = {
       },
     ],
   },
+  [SourceId.ViktorNezdiykovskiRecords]: {
+    text: {
+      ru: `[Нездийковский Виктор Яковлевич](${OutsiderId.ViktorNezdiykovski}): письмо отдела кадров войск связи от октября 1950 года, ЦАМО, ф. 33, оп. 594262, д. 92, и карточка награждения 1985 года.`,
+      en: `[Viktor Yakovlevich Nezdiykovski](${OutsiderId.ViktorNezdiykovski}): a letter from the Signal Troops personnel department, October 1950, Central Archives of the Russian Ministry of Defence (TsAMO), fond 33, inv. 594262, file 92, and the award card of 1985.`,
+    },
+    links: [{ href: 'https://pamyat-naroda.ru/heroes/person-hero93442938/', label: 'pamyat-naroda.ru' }],
+  },
   [SourceId.Medal1945]: {
     text: {
       ru: `Нездамковский [Василий Яковлевич](${PersonId.Vasily}), медаль «За победу над Германией», 619-й полк 203-й дивизии.`,

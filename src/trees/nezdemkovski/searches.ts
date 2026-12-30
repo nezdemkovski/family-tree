@@ -244,16 +244,16 @@ export const searches: SearchData[] = [
       en: 'Memory of the People database',
     },
     what: {
-      ru: 'Написания Нездемковский, Нездымковский и Нездамковский',
-      en: 'The spellings Nezdemkovskiy, Nezdymkovski and Nezdamkovski',
+      ru: 'Написания Нездемковский, Нездымковский, Нездамковский, Нездимковский и Нездийковский',
+      en: 'The spellings Nezdemkovskiy, Nezdymkovski, Nezdamkovski, Nezdimkovski and Nezdiykovski',
     },
     result: {
-      ru: `Кроме уже учтённых документов [Василия](${PersonId.Vasily}), нашёлся «Нездымковский» 1925 года рождения без имени. Он выбыл 2 мая 1945 года из того же 235-го запасного полка. Остальные в выдаче носят другие фамилии: Нездымовский, Недамковский.`,
-      en: `Besides the documents of [Vasily](${PersonId.Vasily}) already recorded, there is a “Нездымковский” (Nezdymkovski) born in 1925, with no first name. He left the same 235th Reserve Regiment on 2 May 1945. The others in the results have different surnames: Nezdymovski, Nedamkovski.`,
+      ru: `Кроме уже учтённых документов [Василия](${PersonId.Vasily}), нашёлся «Нездымковский» 1925 года рождения без имени. Он выбыл 2 мая 1945 года из того же 235-го запасного полка. Ещё один возможный родственник — офицер связи [Виктор Яковлевич Нездийковский](${OutsiderId.ViktorNezdiykovski}), уроженец Солошина 1919 года рождения. Прочитаны письмо 1950 года и приказ об исключении из списков, родители в них не названы. Остальные в выдаче носят другие фамилии: Нездымовский, Недамковский.`,
+      en: `Besides the documents of [Vasily](${PersonId.Vasily}) already recorded, there is a “Нездымковский” (Nezdymkovski) born in 1925, with no first name. He left the same 235th Reserve Regiment on 2 May 1945. Another possible relative is the signals officer [Viktor Yakovlevich Nezdiykovski](${OutsiderId.ViktorNezdiykovski}), born in Soloshyne in 1919. A letter of 1950 and the order striking him off the rolls were read, and neither names his parents. The others in the results have different surnames: Nezdymovski, Nedamkovski.`,
     },
     left: {
-      ru: 'Другие листы дела 9, где могло быть записано имя',
-      en: 'The other pages of file 9, which may give his first name',
+      ru: 'Другие листы дела 9, где могло быть записано имя. Учётно-послужные карточки Виктора: на сайте их снимков нет, они хранятся в ЦАМО',
+      en: 'The other pages of file 9, which may give his first name. Viktor’s service record cards: the website has no images of them, they are held at TsAMO',
     },
     link: 'https://pamyat-naroda.ru/heroes/?last_name=Нездымковский',
     date: '2026-12-30',
@@ -448,6 +448,42 @@ export const searches: SearchData[] = [
       en: 'The cards were not opened. The Ukrainian spelling “Єсін” cannot be searched: the website drops Ukrainian letters',
     },
     link: 'https://pamyat-naroda.ru/heroes/?last_name=Есин&first_name=Степан',
+    date: '2026-12-30',
+  },
+  {
+    where: {
+      ru: '«Память народа»',
+      en: 'Memory of the People database',
+    },
+    what: {
+      ru: `[Клавдия Павловна](${PersonId.Klavdia}), фамилии Скриница, Скрыница и Нездемковская`,
+      en: `[Klavdia Pavlovna](${PersonId.Klavdia}), under the surnames Skrynytsia (two Russian spellings) and Nezdemkovskaya`,
+    },
+    result: {
+      ru: `Записей нет. Клавдия Васильевна Нездийковская из письма 1950 года — жена [Виктора Нездийковского](${OutsiderId.ViktorNezdiykovski}), это другой человек`,
+      en: `No entries. Klavdia Vasilievna Nezdiykovskaya in the letter of 1950 is the wife of [Viktor Nezdiykovski](${OutsiderId.ViktorNezdiykovski}), a different person`,
+    },
+    link: 'https://pamyat-naroda.ru/heroes/?last_name=Скриница&first_name=Клавдия',
+    date: '2026-12-30',
+  },
+  {
+    where: {
+      ru: '«Память народа»',
+      en: 'Memory of the People database',
+    },
+    what: {
+      ru: `Возможные братья [Валентины Степановны](${PersonId.Valentina}): Есины Степановичи, призванные в Казахстане или родившиеся в Казахстане и на Украине`,
+      en: `Possible brothers of [Valentina Stepanovna](${PersonId.Valentina}): Esins with the patronymic Stepanovich, called up in Kazakhstan or born in Kazakhstan or Ukraine`,
+    },
+    result: {
+      ru: 'Подходящих нет. Из Алматинской области не призван ни один. Владимир Степанович, 1920 года рождения, с хутора Солнцева в Днепропетровской области, не подходит: его мать жила в Донбассе',
+      en: 'No match. None was called up in Almaty region. Vladimir Stepanovich, born in 1920 at the Solntsev khutor in Dnipropetrovsk region, does not fit: his mother lived in the Donbas',
+    },
+    left: {
+      ru: 'Записи, где место рождения или призыва не указано',
+      en: 'Entries that give no place of birth or call-up',
+    },
+    link: 'https://pamyat-naroda.ru/heroes/?last_name=Есин&middle_name=Степанович',
     date: '2026-12-30',
   },
   {
