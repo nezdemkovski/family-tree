@@ -297,11 +297,18 @@ export const evidence: EvidenceData<Ids>[] = [
     parents: [PersonId.MitrofanZhivzhir, PersonId.MariaTkachenko],
     child: PersonId.TrofimZhivzhir,
     reason: {
-      ru: `Семья помнит дядю Трофима из Краснодара. У призванного там Трофима Живжиренко совпадают с [Ефремом](${PersonId.Efrem}) редкая фамилия, отчество и родное село. Против говорит год рождения, 1897 или 1899: [Митрофан](${PersonId.MitrofanZhivzhir}) умер в феврале 1896 года. Записи о рождении Трофима нет.`,
-      en: `The family remembers an uncle Trofim in Krasnodar. Trofim Zhivzhirenko, called up there, shares with [Efrem](${PersonId.Efrem}) a rare surname, the patronymic and the home village. His year of birth, 1897 or 1899, speaks against it, as [Mitrofan](${PersonId.MitrofanZhivzhir}) died in February 1896. Trofim’s birth record has not been found.`,
+      ru: `Семья помнит дядю Трофима из Краснодара. У призванного там Трофима Живжиренко совпадают с [Ефремом](${PersonId.Efrem}) редкая фамилия, отчество и родное село. Против говорит год рождения, 1897 или 1899: [Митрофан](${PersonId.MitrofanZhivzhir}) умер в феврале 1896 года. Рождения Трофима нет и в метриках Бересняг за 1889–1894 и 1896 годы, хотя книги не полны для этой семьи: рождения Неонилы, дочери Митрофана, умершей в 1894 году в два года, там тоже нет. Поэтому родство вероятно, но не доказано.`,
+      en: `The family remembers an uncle Trofim in Krasnodar. Trofim Zhivzhirenko, called up there, shares with [Efrem](${PersonId.Efrem}) a rare surname, the patronymic and the home village. His year of birth, 1897 or 1899, speaks against it, as [Mitrofan](${PersonId.MitrofanZhivzhir}) died in February 1896. The registers of Beresnyagi for 1889–1894 and 1896 do not have Trofim’s birth either, though they are incomplete for this family: the birth of the couple’s daughter Neonila, who died in 1894 aged two, is missing too. The link is therefore likely but not proven.`,
     },
     status: Status.Likely,
-    sources: [SourceId.Award1944Trofim, SourceId.Death1896Mitrofan, SourceId.Birth1889Efrem, SourceId.FamilyAccount],
+    sources: [
+      SourceId.Award1944Trofim,
+      SourceId.Death1896Mitrofan,
+      SourceId.BirthsBeresnyagi1889,
+      SourceId.Birth1889Efrem,
+      SourceId.IndexZhivzhir,
+      SourceId.FamilyAccount,
+    ],
   },
   {
     kind: ClaimKind.Parents,

@@ -683,6 +683,16 @@ export const sources: Record<SourceId, SourceData> = {
     },
     links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9L-R378-3', label: 'familysearch.org' }],
   },
+  [SourceId.BirthsBeresnyagi1889]: {
+    text: {
+      ru: `Рождения прихода Бересняг с января 1889 по 13 сентября 1894 года и с февраля по декабрь 1896 года, прочитаны подряд. Государственный архив Черкасской области, ф. 931, оп. 1, д. 1555, снимки 154–236, и д. 1814, снимки 139–150.`,
+      en: `Births in the parish of Beresnyagi from January 1889 to 13 September 1894 and from February to December 1896, read page by page. State Archives of Cherkasy Region, fond 931, opis 1, delo 1555, images 154–236, and delo 1814, images 139–150.`,
+    },
+    links: [
+      { href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9T-X9MD-1', label: '1889–1894' },
+      { href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9L-R3SY-2', label: '1896' },
+    ],
+  },
   [SourceId.Bogoroditskoe1908]: {
     text: {
       ru: `Богородицкое товарищество 67 домохозяев у селения Новомихайловского, 1908 год, среди фамилий Деревянко и Ткаченко. РГИА, ф. 592, оп. 15, д. 1835, по описи.`,

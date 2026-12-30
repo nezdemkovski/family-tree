@@ -177,6 +177,7 @@ export enum SourceId {
   Marriage1882Mitrofan = 'marriage-1882-mitrofan',
   Birth1889Efrem = 'birth-1889-efrem',
   Death1896Mitrofan = 'death-1896-mitrofan',
+  BirthsBeresnyagi1889 = 'births-beresnyagi-1889-1896',
   Bogoroditskoe1908 = 'bogoroditskoe-1908',
   Birth1924Maria = 'birth-1924-maria',
   Marriage1946Maria = 'marriage-1946-maria',
