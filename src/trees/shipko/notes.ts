@@ -8,7 +8,7 @@ export const todos: TodoData[] = [
       ru: `Похозяйственные книги Бельского сельсовета за 1944–1960 годы, фонд 763. В них семьи записаны по дворам, с годами рождения. Там могут быть [Евфимия](${PersonId.EvfimiaZaryankina}), [Евгений](${PersonId.EvgenyZaryankin}) и [Фёдор Зарянкин](${PersonId.FyodorZaryankin}).`,
       en: `Household books of the Bel village council for 1944–1960, fond 763. They list families by household with years of birth, and may include [Evfimia](${PersonId.EvfimiaZaryankina}), [Evgeny](${PersonId.EvgenyZaryankin}) and [Fyodor Zaryankin](${PersonId.FyodorZaryankin}).`,
     },
-    link: { href: 'https://fk.archives.gov.by/fond/15460/', label: { ru: 'Фонд 763:', en: 'Fond 763:' } },
+    link: { href: 'https://fk.archives.gov.by/fond/15460/', label: { ru: 'Фонд 763', en: 'Fond 763' } },
   },
   {
     title: { ru: 'Метрические книги Хоминской церкви', en: 'Parish registers of the Khomino church' },
@@ -18,7 +18,7 @@ export const todos: TodoData[] = [
     },
     link: {
       href: 'https://yandex.ru/archive/catalog/55fead46-3552-4cf3-89da-eb4b914704aa/794',
-      label: { ru: 'Книга 1891 года:', en: 'Register of 1891:' },
+      label: { ru: 'Книга 1891 года', en: 'Register of 1891' },
     },
   },
   {
@@ -29,7 +29,7 @@ export const todos: TodoData[] = [
     },
     link: {
       href: 'https://www.radzima.net/ru/miejsce/bel_1.html',
-      label: { ru: 'Страница деревни:', en: 'Village page:' },
+      label: { ru: 'Страница деревни', en: 'Village page' },
     },
   },
   {
@@ -61,7 +61,7 @@ export const todos: TodoData[] = [
     },
     link: {
       href: 'https://archivzp.gov.ua/?option=com_content&view=article&id=789',
-      label: { ru: 'Описи:', en: 'Inventories:' },
+      label: { ru: 'Описи', en: 'Inventories' },
     },
   },
   {

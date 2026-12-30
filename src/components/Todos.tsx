@@ -13,13 +13,12 @@ export function Todos() {
         <ul className="mt-[22px] gap-x-14 min-[821px]:columns-2">
           {todos.map((t) => (
             <li key={t.title} className="break-inside-avoid border-t border-line py-[13px]">
-              <b>{t.title}.</b>{' '}
+              <b>{t.title}.</b> <LinkedText text={first(t.text)} />{' '}
               {t.link && (
                 <a href={t.link.href} target="_blank" rel="noreferrer" className="underline underline-offset-3">
                   {t.link.label}
                 </a>
-              )}{' '}
-              <LinkedText text={first(t.text)} />
+              )}
             </li>
           ))}
         </ul>

@@ -75,12 +75,12 @@ export const todos: TodoData[] = [
   {
     title: { ru: 'Автор страницы Василия', en: 'The author of Vasily’s page' },
     text: {
-      ru: 'ведёт женщина по фамилии Скриница. Связаться с ней можно через сайт.',
-      en: 'is maintained by a woman with the surname Skrynytsia. She can be contacted through the website.',
+      ru: 'Страницу на «Бессмертном полку» ведёт женщина по фамилии Скриница. Связаться с ней можно через сайт.',
+      en: 'The page on the Immortal Regiment website is maintained by a woman with the surname Skrynytsia. She can be contacted through the website.',
     },
     link: {
       href: 'https://www.moypolk.ru/soldier/skrinica-vasiliy-pavlovich-1',
-      label: { ru: 'Страницу на «Бессмертном полку»', en: 'The page on the Immortal Regiment website' },
+      label: { ru: 'Страница на «Бессмертном полку»', en: 'The page on the Immortal Regiment website' },
     },
   },
 ]
