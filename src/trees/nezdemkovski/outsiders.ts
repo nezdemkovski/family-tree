@@ -59,11 +59,4 @@ export const outsiders: Record<OutsiderId, OutsiderData> = {
       en: 'Father of Valentina Stepanovna Yakovleva. Known only from her patronymic and birth surname.',
     },
   },
-  [OutsiderId.ViktorNezdiykovski]: {
-    name: { ru: 'Виктор Яковлевич Нездийковский', en: 'Viktor Yakovlevich Nezdiykovski' },
-    text: {
-      ru: 'Офицер связи, родился в 1919 году в Солошине, как и Василий Нездемковский. Возможно, родственник.',
-      en: 'A signals officer born in 1919 in Soloshyne, like Vasily Nezdemkovskiy. Possibly a relative.',
-    },
-  },
 }

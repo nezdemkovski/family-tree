@@ -31,6 +31,7 @@ export enum PersonId {
   Pavel = 'pavel',
   Paraskeva = 'paraskeva',
   Vladimir = 'vladimir',
+  ViktorYakovlevich = 'viktor-yakovlevich',
   Vasily = 'vasily',
   Maria = 'maria',
   Klavdia = 'klavdia',
@@ -176,6 +177,7 @@ export enum ScanId {
   MedalNezdamkovsky1945 = '1945-medal-nezdamkovsky',
   VasilyPavlovich = 'vasily-pavlovich',
   KonstantinPavlovich = 'konstantin-pavlovich',
+  ViktorYakovlevich = 'viktor-yakovlevich',
   KlavdiaPamyatnik2011 = '2011-klavdia-pamyatnik',
   VasilyPamyatnik2011 = '2011-vasily-pamyatnik',
   VladimirPamyatnik2011 = '2011-vladimir-pamyatnik',
@@ -208,7 +210,6 @@ export enum OutsiderId {
   LeonidSerooki = 'leonid-serooki',
   ZakharSerooki = 'zakhar-serooki',
   StepanEsin = 'stepan-esin',
-  ViktorNezdiykovski = 'viktor-nezdiykovski',
 }
 
 /** Events told in full. Family stories refer to them. */

@@ -519,6 +519,18 @@ export const scans: ScanData<Ids>[] = [
     people: [PersonId.Konstantin],
   },
   {
+    file: ScanId.ViktorYakovlevich,
+    kind: ScanKind.Portrait,
+    title: { ru: 'Виктор Яковлевич Нездийковский', en: 'Viktor Yakovlevich Nezdiykovski' },
+    caption: {
+      ru: `Брат [Василия](${PersonId.Vasily}), офицер связи. [Наталья Яковлева](${PersonId.NatalyaYakovleva}) узнала в нём своего дядю Витю.`,
+      en: `Brother of [Vasily](${PersonId.Vasily}), a signals officer. [Natalya Yakovleva](${PersonId.NatalyaYakovleva}) recognised him as her uncle Vitya.`,
+    },
+    source: SourceId.ViktorNezdiykovskiRecords,
+    family: Family.Nezdemkovski,
+    people: [PersonId.ViktorYakovlevich],
+  },
+  {
     file: ScanId.KlavdiaPamyatnik2011,
     kind: ScanKind.Photo,
     year: '2011',

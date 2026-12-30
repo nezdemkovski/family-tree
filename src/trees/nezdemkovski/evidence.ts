@@ -404,11 +404,21 @@ export const evidence: EvidenceData<Ids>[] = [
     kind: ClaimKind.Siblings,
     siblings: [PersonId.Vladimir, PersonId.Vasily],
     reason: {
-      ru: 'У них редкая фамилия, одно отчество и похожие таблички на памятниках.',
-      en: 'They share a rare surname and a patronymic, and the plaques on their gravestones are similar.',
+      ru: `По рассказам [Натальи Яковлевой](${PersonId.NatalyaYakovleva}), [Владимир](${PersonId.Vladimir}) — брат её отца, её родители его воспитывали. Редкая фамилия и отчество на памятниках совпадают.`,
+      en: `According to [Natalya Yakovleva](${PersonId.NatalyaYakovleva})’s account, [Vladimir](${PersonId.Vladimir}) was her father’s brother, and her parents raised him. The rare surname and the patronymic on the gravestones agree.`,
     },
-    status: Status.Likely,
-    sources: [SourceId.Gravestones],
+    status: Status.Family,
+    sources: [SourceId.NatalyaAccount, SourceId.Gravestones],
+  },
+  {
+    kind: ClaimKind.Siblings,
+    siblings: [PersonId.ViktorYakovlevich, PersonId.Vasily],
+    reason: {
+      ru: `[Наталья Яковлева](${PersonId.NatalyaYakovleva}) узнала в офицере из военной базы своего дядю Витю, брата отца. Отчество и родное село совпадают, фамилия в документах немного другая. Даты рождения братьев противоречат друг другу.`,
+      en: `[Natalya Yakovleva](${PersonId.NatalyaYakovleva}) recognised the officer in the military database as her uncle Vitya, her father’s brother. The patronymic and the home village agree, while the surname in the records is slightly different. The brothers’ dates of birth contradict each other.`,
+    },
+    status: Status.Family,
+    sources: [SourceId.NatalyaAccount, SourceId.ViktorNezdiykovskiRecords, SourceId.Repatriated1945],
   },
   {
     kind: ClaimKind.Parents,

@@ -34,6 +34,17 @@ export const todos: TodoData[] = [
     },
   },
   {
+    title: { ru: 'Служебные карточки Виктора в ЦАМО', en: 'Viktor’s service record cards at TsAMO' },
+    text: {
+      ru: `Учётно-послужные карточки [Виктора Нездийковского](${PersonId.ViktorYakovlevich}). Они могут прояснить дату и место рождения и назвать родных. Снимков на сайте «Память народа» нет.`,
+      en: `The service record cards of [Viktor Nezdiykovski](${PersonId.ViktorYakovlevich}). They may settle his date and place of birth and name his relatives. The Memory of the People website has no images of them.`,
+    },
+    link: {
+      href: 'https://pamyat-naroda.ru/heroes/person-hero93442938/',
+      label: { ru: 'Страница на сайте «Память народа»', en: 'The page on the Memory of the People website' },
+    },
+  },
+  {
     title: { ru: 'ЗАГС Омской области', en: 'Civil registry of Omsk Region' },
     text: {
       ru: `Запись о рождении [Николая Яковлева](${PersonId.Nikolai}) 18 июля 1931 года в Ракитинке назовёт его родителей. Архив хранит такие записи только по 1925 год.`,
@@ -131,18 +142,26 @@ export const doubts: DoubtData<Ids>[] = [
   {
     title: { ru: 'Нездымковский 1925 года рождения.', en: 'A Nezdymkovski born in 1925.' },
     text: {
-      ru: `2 мая 1945 года из 235-го запасного полка в 49-ю дивизию отправили рядового по фамилии «Нездымковский», украинца 1925 года рождения. Имя и адрес не записаны. В том же полку и под той же фамилией числился [Василий Яковлевич](${PersonId.Vasily}), но его направили в 223-ю дивизию только 4 июня. Значит, это, скорее всего, другой человек, возможно, родственник.`,
-      en: `On 2 May 1945 a private named “Нездымковский” (Nezdymkovski), a Ukrainian born in 1925, was sent from the 235th Reserve Regiment to the 49th Division. His first name and address were not recorded. [Vasily Yakovlevich](${PersonId.Vasily}) was listed in the same regiment under the same spelling, but he was sent to the 223rd Division only on 4 June. This is therefore most likely someone else, possibly a relative.`,
+      ru: `2 мая 1945 года из 235-го запасного полка в 49-ю дивизию отправили рядового по фамилии «Нездымковский», украинца 1925 года рождения. Имя и адрес не записаны. В том же полку и под той же фамилией числился [Василий Яковлевич](${PersonId.Vasily}), но его направили в 223-ю дивизию только 4 июня. Значит, это, скорее всего, другой человек, возможно, родственник. Братьев, по рассказам [Натальи Яковлевой](${PersonId.NatalyaYakovleva}), было трое, и родившегося в 1925 году среди них нет.`,
+      en: `On 2 May 1945 a private named “Нездымковский” (Nezdymkovski), a Ukrainian born in 1925, was sent from the 235th Reserve Regiment to the 49th Division. His first name and address were not recorded. [Vasily Yakovlevich](${PersonId.Vasily}) was listed in the same regiment under the same spelling, but he was sent to the 223rd Division only on 4 June. This is therefore most likely someone else, possibly a relative. According to [Natalya Yakovleva](${PersonId.NatalyaYakovleva})’s account there were three brothers, none of them born in 1925.`,
     },
-    sources: [SourceId.ReserveList1945, SourceId.Repatriated1945],
+    sources: [SourceId.ReserveList1945, SourceId.Repatriated1945, SourceId.NatalyaAccount],
   },
   {
-    title: { ru: 'Виктор Яковлевич из Солошина.', en: 'Viktor Yakovlevich from Soloshyne.' },
-    text: {
-      ru: `Офицер связи [Виктор Нездийковский](${OutsiderId.ViktorNezdiykovski}) родился 25 июня 1919 года в том же селе, что и [Василий](${PersonId.Vasily}). Отчество у них одно, фамилии похожи. Но Василий родился 20 февраля 1919 года, поэтому родными братьями они быть не могли, если обе даты верны. Виктор мог быть сыном другого Якова или носить другую фамилию. Солошино названо в письме 1950 года и в карточке награждения, а в одной из служебных карточек местом рождения указан Сахновщинский район Харьковской области.`,
-      en: `The signals officer [Viktor Nezdiykovski](${OutsiderId.ViktorNezdiykovski}) was born on 25 June 1919 in the same village as [Vasily](${PersonId.Vasily}). They share a patronymic, and their surnames are similar. But Vasily was born on 20 February 1919, so they cannot have been full brothers if both dates are right. Viktor may have been the son of another Yakov, or his surname may be a different one. Soloshyne is named in the letter of 1950 and on the award card, while one of his service record cards gives Sakhnovshchyna district of Kharkiv region as his birthplace.`,
+    title: {
+      ru: `Дата рождения [Василия](${PersonId.Vasily}) или [Виктора](${PersonId.ViktorYakovlevich}).`,
+      en: `The date of birth of [Vasily](${PersonId.Vasily}) or [Viktor](${PersonId.ViktorYakovlevich}).`,
     },
-    sources: [SourceId.ViktorNezdiykovskiRecords, SourceId.VasilyJubilee1985],
+    text: {
+      ru: `По рассказам [Натальи Яковлевой](${PersonId.NatalyaYakovleva}), они братья. Но [Василий](${PersonId.Vasily}) записан родившимся 20 февраля 1919 года, а [Виктор](${PersonId.ViktorYakovlevich}) 25 июня того же года. У одной матери так быть не могло, значит, одна из дат неверна. С местом рождения Виктора тоже не всё ясно: в письме 1950 года и в карточке награждения это Солошино, а в одной из служебных карточек Сахновщинский район Харьковской области.`,
+      en: `According to [Natalya Yakovleva](${PersonId.NatalyaYakovleva})’s account, they were brothers. But [Vasily](${PersonId.Vasily}) is recorded as born on 20 February 1919 and [Viktor](${PersonId.ViktorYakovlevich}) on 25 June of the same year. One mother could not have had both, so one of the dates is wrong. Viktor’s birthplace is not quite clear either: the letter of 1950 and the award card give Soloshyne, while one of his service record cards gives Sakhnovshchyna district of Kharkiv region.`,
+    },
+    sources: [
+      SourceId.NatalyaAccount,
+      SourceId.ViktorNezdiykovskiRecords,
+      SourceId.VasilyJubilee1985,
+      SourceId.Gravestones,
+    ],
   },
   {
     title: {

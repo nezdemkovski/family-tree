@@ -171,8 +171,8 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Female,
     family: Family.Serooki,
     text: {
-      ru: `В 1945 году [Василий](${PersonId.Vasily}) назвал матерью Наталию Васильевну, то же имя помнит его дочь, [Наталья Яковлева](${PersonId.NatalyaYakovleva}). Девичья фамилия известна с её слов. С мужем жила в Кривом Роге.`,
-      en: `In 1945 [Vasily](${PersonId.Vasily}) named his mother as Natalya Vasilievna, and his daughter, [Natalya Yakovleva](${PersonId.NatalyaYakovleva}), remembers the same name. The maiden name is known from her account. She and her husband lived in Kryvyi Rih.`,
+      ru: `В 1945 году [Василий](${PersonId.Vasily}) назвал матерью Наталию Васильевну, то же имя помнит его дочь, [Наталья Яковлева](${PersonId.NatalyaYakovleva}). Девичья фамилия известна с её слов. С мужем жила в Кривом Роге. Младшего сына, [Владимира](${PersonId.Vladimir}), подростком отправила к Василию.`,
+      en: `In 1945 [Vasily](${PersonId.Vasily}) named his mother as Natalya Vasilievna, and his daughter, [Natalya Yakovleva](${PersonId.NatalyaYakovleva}), remembers the same name. The maiden name is known from her account. She and her husband lived in Kryvyi Rih. She sent her youngest son, [Vladimir](${PersonId.Vladimir}), to live with Vasily as a teenager.`,
     },
     sources: [SourceId.NatalyaAccount, SourceId.Repatriated1945],
   },
@@ -245,11 +245,23 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Male,
     family: Family.Nezdemkovski,
     text: {
-      ru: `Похоронен в Сарыагаче. Вероятно, брат [Василия](${PersonId.Vasily}): та же редкая фамилия, то же отчество и похожие таблички на памятниках.`,
-      en: `Buried in Saryagach (modern Saryagash). Probably [Vasily](${PersonId.Vasily})’s brother: the same rare surname, the same patronymic and similar plaques on the gravestones.`,
+      ru: `Младший брат [Василия](${PersonId.Vasily}) и [Виктора](${PersonId.ViktorYakovlevich}). По рассказам [Натальи Яковлевой](${PersonId.NatalyaYakovleva}), подростком мать отправила его к Василию и [Клавдии](${PersonId.Klavdia}), и они его воспитывали. Погиб в 1961 году, похоронен в Сарыагаче.`,
+      en: `Younger brother of [Vasily](${PersonId.Vasily}) and [Viktor](${PersonId.ViktorYakovlevich}). According to [Natalya Yakovleva](${PersonId.NatalyaYakovleva})’s account, his mother sent him as a teenager to Vasily and [Klavdia](${PersonId.Klavdia}), who raised him. He lost his life in 1961 and is buried in Saryagach (modern Saryagash).`,
     },
     lifeSources: { [LifeEventKind.Birth]: [SourceId.Gravestones], [LifeEventKind.Death]: [SourceId.Gravestones] },
-    sources: [SourceId.Gravestones],
+    sources: [SourceId.Gravestones, SourceId.NatalyaAccount],
+  },
+  [PersonId.ViktorYakovlevich]: {
+    name: { ru: 'Виктор Яковлевич Нездийковский', en: 'Viktor Yakovlevich Nezdiykovski' },
+    life: { birth: '1919-06-25' },
+    sex: Sex.Male,
+    family: Family.Nezdemkovski,
+    text: {
+      ru: `Брат [Василия](${PersonId.Vasily}) и [Владимира](${PersonId.Vladimir}), офицер связи. Родился в Солошине. [Наталья Яковлева](${PersonId.NatalyaYakovleva}) узнала в нём своего дядю Витю. По её рассказам, он жил рядом, вероятно, с Василием и [Клавдией](${PersonId.Klavdia}). В военных документах его фамилия записана иначе, чем у братьев. Награждён орденом Отечественной войны I степени.`,
+      en: `Brother of [Vasily](${PersonId.Vasily}) and [Vladimir](${PersonId.Vladimir}), a signals officer. Born in Soloshyne. [Natalya Yakovleva](${PersonId.NatalyaYakovleva}) recognised him as her uncle Vitya. According to her account he lived nearby, probably close to Vasily and [Klavdia](${PersonId.Klavdia}). Military records spell his surname differently from his brothers’. He was awarded the Order of the Patriotic War, 1st Class.`,
+    },
+    lifeSources: { [LifeEventKind.Birth]: [SourceId.ViktorNezdiykovskiRecords] },
+    sources: [SourceId.ViktorNezdiykovskiRecords, SourceId.NatalyaAccount],
   },
   [PersonId.Vasily]: {
     name: { ru: 'Василий Яковлевич Нездемковский', en: 'Vasily Yakovlevich Nezdemkovskiy' },
@@ -692,7 +704,10 @@ export const unions: Union<PersonId>[] = [
     parents: [PersonId.AleksandrViktorovich, PersonId.Asel],
     children: [PersonId.Ilya, PersonId.Timur, PersonId.Iskander],
   },
-  { parents: [PersonId.Yakov, PersonId.Natalya], children: [PersonId.Vasily, PersonId.Vladimir] },
+  {
+    parents: [PersonId.Yakov, PersonId.Natalya],
+    children: [PersonId.Vasily, PersonId.ViktorYakovlevich, PersonId.Vladimir],
+  },
   { parents: [PersonId.VasilyStepanovich, PersonId.Efrosinya], children: [PersonId.Natalya, PersonId.Grigory] },
   {
     parents: [PersonId.Pavel, PersonId.Paraskeva],

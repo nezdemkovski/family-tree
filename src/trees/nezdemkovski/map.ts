@@ -45,7 +45,7 @@ const places: PlaceData<Ids>[] = [
       ru: `В списке 1945 года Солошино названо родным селом [Василия](${PersonId.Vasily}), а его отец [Яков](${PersonId.Yakov}) записан с хутора Исаевка. Солошино упоминается и в рассказах [Натальи Яковлевой](${PersonId.NatalyaYakovleva}). Хутор был в солошинском приходе. Старое Солошино затопило водохранилище, и в начале 1960-х село построили заново у Исаевки. Отмечено современное село.`,
       en: `The 1945 list names Soloshyne as [Vasily](${PersonId.Vasily})’s home village, while his father [Yakov](${PersonId.Yakov}) is recorded as coming from the hamlet of Isaivka. Soloshyne is also mentioned in [Natalya Yakovleva](${PersonId.NatalyaYakovleva})’s account. The hamlet belonged to the parish of Soloshyne. Old Soloshyne was flooded by a reservoir, and in the early 1960s the village was rebuilt near Isaivka. The present-day village is marked.`,
     },
-    people: [PersonId.Yakov, PersonId.Natalya, PersonId.Vasily],
+    people: [PersonId.Yakov, PersonId.Natalya, PersonId.Vasily, PersonId.ViktorYakovlevich],
     sources: [
       SourceId.NatalyaAccount,
       SourceId.YakovHospital1915,

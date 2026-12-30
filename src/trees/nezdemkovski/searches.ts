@@ -220,6 +220,312 @@ export const searches: SearchData[] = [
   },
   {
     where: {
+      ru: 'Рождения 1945, Полтавский архив, ф. Р-9126, оп. 20, д. 50',
+      en: 'Births, 1945, Poltava archives, fond R-9126, series 20, file 50',
+    },
+    what: {
+      ru: 'Нездемковские, Нездийковские и Сероокие. Солошино, с. 292–340, акты 1–25, лицевые стороны',
+      en: 'The Nezdemkovskiy, Nezdiykovski and Serooki families. Soloshyne, pp. 292–340, records 1–25, front sides',
+    },
+    result: { ru: 'Не нашлись', en: 'Not found' },
+    left: {
+      ru: 'Остальные сельсоветы и обороты, где записаны заявители',
+      en: 'The other village councils, and the reverse sides, which name the informants',
+    },
+    link: scan('50_Книга_реєстрації_актових_записів_про_народження_Старо-Орлицький,_Ново-Орлицький,..._(1945)'),
+    date: '2026-12-30',
+  },
+  {
+    where: {
+      ru: 'Смерти 1944–1945, Полтавский архив, ф. Р-9126, оп. 20, д. 63',
+      en: 'Deaths, 1944–1945, Poltava archives, fond R-9126, series 20, file 63',
+    },
+    what: {
+      ru: 'Нездемковские, Нездийковские и Сероокие. Солошино, с. 197–229, акты 1–17 за 1945 год, лицевые стороны',
+      en: 'The Nezdemkovskiy, Nezdiykovski and Serooki families. Soloshyne, pp. 197–229, records 1–17 of 1945, front sides',
+    },
+    result: { ru: 'Не нашлись', en: 'Not found' },
+    left: {
+      ru: 'Остальные сельсоветы и обороты, где записаны заявители',
+      en: 'The other village councils, and the reverse sides, which name the informants',
+    },
+    link: scan('63_Книга_реєстрації_актових_записів_про_смерть_(1944-1945)'),
+    date: '2026-12-30',
+  },
+  {
+    where: {
+      ru: 'Браки 1945, Полтавский архив, ф. Р-9126, оп. 20, д. 67',
+      en: 'Marriages, 1945, Poltava archives, fond R-9126, series 20, file 67',
+    },
+    what: {
+      ru: 'Нездемковские, Нездийковские и Сероокие. Солошино, с. 202–216, все восемь браков, лицевые стороны',
+      en: 'The Nezdemkovskiy, Nezdiykovski and Serooki families. Soloshyne, pp. 202–216, all eight marriages, front sides',
+    },
+    result: { ru: 'Не нашлись', en: 'Not found' },
+    left: {
+      ru: 'Остальные сельсоветы и обороты, где записаны заявители',
+      en: 'The other village councils, and the reverse sides, which name the informants',
+    },
+    link: scan('67_Книга_реєстрації_актових_записів_про_шлюб_(1945)'),
+    date: '2026-12-30',
+  },
+  {
+    where: {
+      ru: 'Рождения 1946, Полтавский архив, ф. Р-9126, оп. 20, д. 72',
+      en: 'Births, 1946, Poltava archives, fond R-9126, series 20, file 72',
+    },
+    what: {
+      ru: 'Нездемковские, Нездийковские и Сероокие. Солошино, с. 244–306, акты 1–32, лицевые стороны',
+      en: 'The Nezdemkovskiy, Nezdiykovski and Serooki families. Soloshyne, pp. 244–306, records 1–32, front sides',
+    },
+    result: { ru: 'Не нашлись', en: 'Not found' },
+    left: {
+      ru: 'Остальные сельсоветы и обороты, где записаны заявители',
+      en: 'The other village councils, and the reverse sides, which name the informants',
+    },
+    link: scan('72_Книга_реєстрації_актових_записів_про_народження_(1946)'),
+    date: '2026-12-30',
+  },
+  {
+    where: {
+      ru: 'Смерти 1946, Полтавский архив, ф. Р-9126, оп. 20, д. 90',
+      en: 'Deaths, 1946, Poltava archives, fond R-9126, series 20, file 90',
+    },
+    what: {
+      ru: 'Нездемковские, Нездийковские и Сероокие. Солошино, с. 282–304, акты 1–12, лицевые стороны',
+      en: 'The Nezdemkovskiy, Nezdiykovski and Serooki families. Soloshyne, pp. 282–304, records 1–12, front sides',
+    },
+    result: { ru: 'Не нашлись', en: 'Not found' },
+    left: {
+      ru: 'Остальные сельсоветы и обороты, где записаны заявители',
+      en: 'The other village councils, and the reverse sides, which name the informants',
+    },
+    link: scan('90_Книга_реєстрації_актових_записів_про_смерть_(1946)'),
+    date: '2026-12-30',
+  },
+  {
+    where: {
+      ru: 'Браки 1946, Полтавский архив, ф. Р-9126, оп. 20, д. 93',
+      en: 'Marriages, 1946, Poltava archives, fond R-9126, series 20, file 93',
+    },
+    what: {
+      ru: 'Нездемковские, Нездийковские и Сероокие. Солошино, с. 384–416, акты 1–17, лицевые стороны',
+      en: 'The Nezdemkovskiy, Nezdiykovski and Serooki families. Soloshyne, pp. 384–416, records 1–17, front sides',
+    },
+    result: { ru: 'Не нашлись', en: 'Not found' },
+    left: {
+      ru: 'Остальные сельсоветы и обороты, где записаны заявители',
+      en: 'The other village councils, and the reverse sides, which name the informants',
+    },
+    link: scan('93_Книга_реєстрації_актових_записів_про_шлюб_(1946)'),
+    date: '2026-12-30',
+  },
+  {
+    where: {
+      ru: 'Рождения 1947, Полтавский архив, ф. Р-9126, оп. 20, д. 98',
+      en: 'Births, 1947, Poltava archives, fond R-9126, series 20, file 98',
+    },
+    what: {
+      ru: 'Нездемковские, Нездийковские и Сероокие. Солошино, с. 274–316, акты 1–22, лицевые стороны',
+      en: 'The Nezdemkovskiy, Nezdiykovski and Serooki families. Soloshyne, pp. 274–316, records 1–22, front sides',
+    },
+    result: { ru: 'Не нашлись', en: 'Not found' },
+    left: {
+      ru: 'Остальные сельсоветы и обороты, где записаны заявители',
+      en: 'The other village councils, and the reverse sides, which name the informants',
+    },
+    link: scan('98_Книга_реєстрації_актових_записів_про_народження_Ст.-Орлицький,_Н.-Орлицький,..._(1947)'),
+    date: '2026-12-30',
+  },
+  {
+    where: {
+      ru: 'Смерти 1947, Полтавский архив, ф. Р-9126, оп. 20, д. 109',
+      en: 'Deaths, 1947, Poltava archives, fond R-9126, series 20, file 109',
+    },
+    what: {
+      ru: 'Нездемковские, Нездийковские и Сероокие. Солошино, с. 182–258, акты 1–39, лицевые стороны',
+      en: 'The Nezdemkovskiy, Nezdiykovski and Serooki families. Soloshyne, pp. 182–258, records 1–39, front sides',
+    },
+    result: { ru: 'Не нашлись', en: 'Not found' },
+    left: {
+      ru: 'Остальные сельсоветы и обороты, где записаны заявители',
+      en: 'The other village councils, and the reverse sides, which name the informants',
+    },
+    link: scan('109_Книга_реєстрації_актових_записів_про_смерть_(1947)'),
+    date: '2026-12-30',
+  },
+  {
+    where: {
+      ru: 'Браки 1947, Полтавский архив, ф. Р-9126, оп. 20, д. 115',
+      en: 'Marriages, 1947, Poltava archives, fond R-9126, series 20, file 115',
+    },
+    what: {
+      ru: 'Нездемковские, Нездийковские и Сероокие. Солошино, с. 540–587, акты 1–20 и 22–25, лицевые стороны',
+      en: 'The Nezdemkovskiy, Nezdiykovski and Serooki families. Soloshyne, pp. 540–587, records 1–20 and 22–25, front sides',
+    },
+    result: { ru: 'Не нашлись', en: 'Not found' },
+    left: {
+      ru: 'Акт 21: первой страницы нет в скане, есть только вторая, фамилии на ней видны лишь в подписях. Остальные сельсоветы и обороты, где записаны заявители',
+      en: 'Record 21: its first page is missing from the scan, and the second shows the surnames only as signatures. The other village councils, and the reverse sides, which name the informants',
+    },
+    link: scan('115_Книга_реєстрації_актових_записів_про_шлюб_(1947)'),
+    date: '2026-12-30',
+  },
+  {
+    where: {
+      ru: 'Рождения 1948, Полтавский архив, ф. Р-9126, оп. 20, д. 120',
+      en: 'Births, 1948, Poltava archives, fond R-9126, series 20, file 120',
+    },
+    what: {
+      ru: 'Нездемковские, Нездийковские и Сероокие. Солошино, с. 348–392, акты 1–23, лицевые стороны',
+      en: 'The Nezdemkovskiy, Nezdiykovski and Serooki families. Soloshyne, pp. 348–392, records 1–23, front sides',
+    },
+    result: { ru: 'Не нашлись', en: 'Not found' },
+    left: {
+      ru: 'Остальные сельсоветы и обороты, где записаны заявители',
+      en: 'The other village councils, and the reverse sides, which name the informants',
+    },
+    link: scan('120_Книга_реєстрації_актів_про_народження_Кобеляцький_район_(1948)'),
+    date: '2026-12-30',
+  },
+  {
+    where: {
+      ru: 'Смерти 1948, Полтавский архив, ф. Р-9126, оп. 20, д. 133',
+      en: 'Deaths, 1948, Poltava archives, fond R-9126, series 20, file 133',
+    },
+    what: {
+      ru: 'Нездемковские, Нездийковские и Сероокие. Солошино, с. 262–288, акты 1–14, лицевые стороны',
+      en: 'The Nezdemkovskiy, Nezdiykovski and Serooki families. Soloshyne, pp. 262–288, records 1–14, front sides',
+    },
+    result: { ru: 'Не нашлись', en: 'Not found' },
+    left: {
+      ru: 'Остальные сельсоветы и обороты, где записаны заявители',
+      en: 'The other village councils, and the reverse sides, which name the informants',
+    },
+    link: scan('133_Книга_реєстрації_актів_про_смерть_Кобеляцький_район_(1948)'),
+    date: '2026-12-30',
+  },
+  {
+    where: {
+      ru: 'Браки 1948, Полтавский архив, ф. Р-9126, оп. 20, д. 136',
+      en: 'Marriages, 1948, Poltava archives, fond R-9126, series 20, file 136',
+    },
+    what: {
+      ru: 'Нездемковские, Нездийковские и Сероокие. Солошино, с. 546–586, акты 1–21, лицевые стороны',
+      en: 'The Nezdemkovskiy, Nezdiykovski and Serooki families. Soloshyne, pp. 546–586, records 1–21, front sides',
+    },
+    result: { ru: 'Не нашлись', en: 'Not found' },
+    left: {
+      ru: 'Остальные сельсоветы и обороты, где записаны заявители',
+      en: 'The other village councils, and the reverse sides, which name the informants',
+    },
+    link: scan('136_Книга_реєстрації_актів_про_шлюб_Кобеляцький_район_(1948)'),
+    date: '2026-12-30',
+  },
+  {
+    where: {
+      ru: 'Рождения 1949, Полтавский архив, ф. Р-9126, оп. 20, д. 141',
+      en: 'Births, 1949, Poltava archives, fond R-9126, series 20, file 141',
+    },
+    what: {
+      ru: 'Нездемковские, Нездийковские и Сероокие. Солошино, с. 318–366, акты 1–25, лицевые стороны',
+      en: 'The Nezdemkovskiy, Nezdiykovski and Serooki families. Soloshyne, pp. 318–366, records 1–25, front sides',
+    },
+    result: { ru: 'Не нашлись', en: 'Not found' },
+    left: {
+      ru: 'Остальные сельсоветы и обороты, где записаны заявители',
+      en: 'The other village councils, and the reverse sides, which name the informants',
+    },
+    link: scan('141_Книга_реєстрації_актів_про_народження_Кишеньківський_район_(1949)'),
+    date: '2026-12-30',
+  },
+  {
+    where: {
+      ru: 'Смерти 1949, Полтавский архив, ф. Р-9126, оп. 20, д. 169',
+      en: 'Deaths, 1949, Poltava archives, fond R-9126, series 20, file 169',
+    },
+    what: {
+      ru: 'Нездемковские, Нездийковские и Сероокие. Солошино, с. 490–528, акты 1–20, лицевые стороны',
+      en: 'The Nezdemkovskiy, Nezdiykovski and Serooki families. Soloshyne, pp. 490–528, records 1–20, front sides',
+    },
+    result: { ru: 'Не нашлись', en: 'Not found' },
+    left: {
+      ru: 'Остальные сельсоветы и обороты, где записаны заявители',
+      en: 'The other village councils, and the reverse sides, which name the informants',
+    },
+    link: scan('169_Книга_реєстрації_актів_про_смерть_Кишеньківський_район_(1949)'),
+    date: '2026-12-30',
+  },
+  {
+    where: {
+      ru: 'Браки 1949, Полтавский архив, ф. Р-9126, оп. 20, д. 172',
+      en: 'Marriages, 1949, Poltava archives, fond R-9126, series 20, file 172',
+    },
+    what: {
+      ru: 'Нездемковские, Нездийковские и Сероокие. Солошино, с. 562–578, акты 1–9, лицевые стороны',
+      en: 'The Nezdemkovskiy, Nezdiykovski and Serooki families. Soloshyne, pp. 562–578, records 1–9, front sides',
+    },
+    result: { ru: 'Не нашлись', en: 'Not found' },
+    left: {
+      ru: 'Остальные сельсоветы и обороты, где записаны заявители',
+      en: 'The other village councils, and the reverse sides, which name the informants',
+    },
+    link: scan('172_Книга_реєстрації_актів_про_шлюб_Кишеньківський_район_(1949)'),
+    date: '2026-12-30',
+  },
+  {
+    where: {
+      ru: 'Рождения 1950, Полтавский архив, ф. Р-9126, оп. 20, д. 177',
+      en: 'Births, 1950, Poltava archives, fond R-9126, series 20, file 177',
+    },
+    what: {
+      ru: 'Нездемковские, Нездийковские и Сероокие. Солошино, с. 284–328, акты 1–23, лицевые стороны',
+      en: 'The Nezdemkovskiy, Nezdiykovski and Serooki families. Soloshyne, pp. 284–328, records 1–23, front sides',
+    },
+    result: { ru: 'Не нашлись', en: 'Not found' },
+    left: {
+      ru: 'Остальные сельсоветы и обороты, где записаны заявители',
+      en: 'The other village councils, and the reverse sides, which name the informants',
+    },
+    link: scan('177_Книга_реєстрації_актових_записів_про_народження_Н.-Орлицька,_Переволочанська…_(1950)'),
+    date: '2026-12-30',
+  },
+  {
+    where: {
+      ru: 'Смерти 1950, Полтавский архив, ф. Р-9126, оп. 20, д. 202',
+      en: 'Deaths, 1950, Poltava archives, fond R-9126, series 20, file 202',
+    },
+    what: {
+      ru: 'Нездемковские, Нездийковские и Сероокие. Солошино, с. 536–558, акты 1–12, лицевые стороны',
+      en: 'The Nezdemkovskiy, Nezdiykovski and Serooki families. Soloshyne, pp. 536–558, records 1–12, front sides',
+    },
+    result: { ru: 'Не нашлись', en: 'Not found' },
+    left: {
+      ru: 'Остальные сельсоветы и обороты, где записаны заявители',
+      en: 'The other village councils, and the reverse sides, which name the informants',
+    },
+    link: scan('202_Книга_реєстрації_поновлених_актових_записів_про_смерть_та_актових_записів_про_смерть…_(1950)'),
+    date: '2026-12-30',
+  },
+  {
+    where: {
+      ru: 'Браки 1950, Полтавский архив, ф. Р-9126, оп. 20, д. 205',
+      en: 'Marriages, 1950, Poltava archives, fond R-9126, series 20, file 205',
+    },
+    what: {
+      ru: 'Нездемковские, Нездийковские и Сероокие. Солошино, с. 538–556, акты 1–10, лицевые стороны',
+      en: 'The Nezdemkovskiy, Nezdiykovski and Serooki families. Soloshyne, pp. 538–556, records 1–10, front sides',
+    },
+    result: { ru: 'Не нашлись', en: 'Not found' },
+    left: {
+      ru: 'Остальные сельсоветы и обороты, где записаны заявители',
+      en: 'The other village councils, and the reverse sides, which name the informants',
+    },
+    link: scan('205_Книга_реєстрації_актів_про_шлюб_Кишеньківське_районне_бюро_ЗАГС,_Вільховатська…_(1950)'),
+    date: '2026-12-30',
+  },
+  {
+    where: {
       ru: 'Картотека Первой мировой войны',
       en: 'First World War card index',
     },
@@ -248,8 +554,8 @@ export const searches: SearchData[] = [
       en: 'The spellings Nezdemkovskiy, Nezdymkovski, Nezdamkovski, Nezdimkovski and Nezdiykovski',
     },
     result: {
-      ru: `Кроме уже учтённых документов [Василия](${PersonId.Vasily}), нашёлся «Нездымковский» 1925 года рождения без имени. Он выбыл 2 мая 1945 года из того же 235-го запасного полка. Ещё один возможный родственник — офицер связи [Виктор Яковлевич Нездийковский](${OutsiderId.ViktorNezdiykovski}), уроженец Солошина 1919 года рождения. Прочитаны письмо 1950 года и приказ об исключении из списков, родители в них не названы. Остальные в выдаче носят другие фамилии: Нездымовский, Недамковский.`,
-      en: `Besides the documents of [Vasily](${PersonId.Vasily}) already recorded, there is a “Нездымковский” (Nezdymkovski) born in 1925, with no first name. He left the same 235th Reserve Regiment on 2 May 1945. Another possible relative is the signals officer [Viktor Yakovlevich Nezdiykovski](${OutsiderId.ViktorNezdiykovski}), born in Soloshyne in 1919. A letter of 1950 and the order striking him off the rolls were read, and neither names his parents. The others in the results have different surnames: Nezdymovski, Nedamkovski.`,
+      ru: `Кроме уже учтённых документов [Василия](${PersonId.Vasily}), нашёлся «Нездымковский» 1925 года рождения без имени. Он выбыл 2 мая 1945 года из того же 235-го запасного полка. Нашёлся и офицер связи [Виктор Яковлевич Нездийковский](${PersonId.ViktorYakovlevich}), уроженец Солошина 1919 года рождения. [Наталья Яковлева](${PersonId.NatalyaYakovleva}) узнала в нём брата отца. Прочитаны письмо 1950 года и приказ об исключении из списков, родители в них не названы. Остальные в выдаче носят другие фамилии: Нездымовский, Недамковский.`,
+      en: `Besides the documents of [Vasily](${PersonId.Vasily}) already recorded, there is a “Нездымковский” (Nezdymkovski) born in 1925, with no first name. He left the same 235th Reserve Regiment on 2 May 1945. The signals officer [Viktor Yakovlevich Nezdiykovski](${PersonId.ViktorYakovlevich}), born in Soloshyne in 1919, was also found. [Natalya Yakovleva](${PersonId.NatalyaYakovleva}) recognised him as her father’s brother. A letter of 1950 and the order striking him off the rolls were read, and neither names his parents. The others in the results have different surnames: Nezdymovski, Nedamkovski.`,
     },
     left: {
       ru: 'Другие листы дела 9, где могло быть записано имя. Учётно-послужные карточки Виктора: на сайте их снимков нет, они хранятся в ЦАМО',
@@ -323,14 +629,14 @@ export const searches: SearchData[] = [
       en: 'Information about the parish of Soloshyne',
     },
     result: {
-      ru: 'Страница открылась пустой',
-      en: 'The page came up empty',
+      ru: 'Сначала страница открылась пустой, потом браузер не пустил на сайт из-за недействительного сертификата',
+      en: 'The page first came up empty, then the browser blocked the website because of an invalid certificate',
     },
     left: {
-      ru: 'Открыть её ещё раз',
-      en: 'Open it again',
+      ru: 'Открыть её, когда сайт обновит сертификат',
+      en: 'Open it once the website renews its certificate',
     },
-    date: '2026-12-29',
+    date: '2026-12-30',
   },
   {
     where: { ru: 'Книги Верблюжки 1889–1916', en: 'Verbliuzhka registers, 1889–1916' },
@@ -355,6 +661,22 @@ export const searches: SearchData[] = [
       ru: 'Несколько выцветших страниц. Книги сохранились за часть лет',
       en: 'Several faded pages. The registers survive for only some of the years',
     },
+  },
+  {
+    where: {
+      ru: 'Перечень метрических книг Кобелякского района на genealogia.com.ua',
+      en: 'List of the registers of Kobeliaky district on genealogia.com.ua',
+    },
+    what: {
+      ru: `Книги Солошина с рождением [Виктора Нездийковского](${PersonId.ViktorYakovlevich}) в 1919 году`,
+      en: `Soloshyne registers covering the birth of [Viktor Nezdiykovski](${PersonId.ViktorYakovlevich}) in 1919`,
+    },
+    result: {
+      ru: 'Книг Солошина старше 1935 года в перечне нет, есть 27 дел за 1935–1950 годы',
+      en: 'The list has no Soloshyne registers earlier than 1935, only 27 files for 1935–1950',
+    },
+    link: 'https://genealogia.com.ua/metrychni-knyhy/poltavska-oblast/kobeliatskyi-raion/',
+    date: '2026-12-30',
   },
   {
     where: {
@@ -460,8 +782,8 @@ export const searches: SearchData[] = [
       en: `[Klavdia Pavlovna](${PersonId.Klavdia}), under the surnames Skrynytsia (two Russian spellings) and Nezdemkovskaya`,
     },
     result: {
-      ru: `Записей нет. Клавдия Васильевна Нездийковская из письма 1950 года — жена [Виктора Нездийковского](${OutsiderId.ViktorNezdiykovski}), это другой человек`,
-      en: `No entries. Klavdia Vasilievna Nezdiykovskaya in the letter of 1950 is the wife of [Viktor Nezdiykovski](${OutsiderId.ViktorNezdiykovski}), a different person`,
+      ru: `Записей нет. Клавдия Васильевна Нездийковская из письма 1950 года — жена [Виктора Нездийковского](${PersonId.ViktorYakovlevich}), это другой человек`,
+      en: `No entries. Klavdia Vasilievna Nezdiykovskaya in the letter of 1950 is the wife of [Viktor Nezdiykovski](${PersonId.ViktorYakovlevich}), a different person`,
     },
     link: 'https://pamyat-naroda.ru/heroes/?last_name=Скриница&first_name=Клавдия',
     date: '2026-12-30',
@@ -652,12 +974,12 @@ export const searches: SearchData[] = [
       en: 'FamilySearch, index and full-text search',
     },
     what: {
-      ru: 'Нездемковские, Сероокие и Есины из Богдановки',
-      en: 'The Nezdemkovskiy and Serooki families, and the Esins of Bohdanivka',
+      ru: 'Нездемковские, Нездийковские, Сероокие и Есины из Богдановки',
+      en: 'The Nezdemkovskiy, Nezdiykovski and Serooki families, and the Esins of Bohdanivka',
     },
     result: {
-      ru: 'Нездемковских нет. На «Сероокий» и «Сероокая» 50 записей: Минская, Николаевская, Черниговская, Харьковская, Донецкая, Запорожская и Одесская области. Наших среди них не видно. Есины с пометкой «Богдановка» только из Томской и Олонецкой губерний',
-      en: 'No Nezdemkovskiy entries. There are 50 for Serooki, from the Minsk, Mykolaiv, Chernihiv, Kharkiv, Donetsk, Zaporizhzhia and Odesa regions, with none recognisable as ours. The Esins found with “Bohdanivka” are only from Tomsk and Olonets provinces',
+      ru: 'Нездемковских и Нездийковских нет. На «Сероокий» и «Сероокая» 50 записей: Минская, Николаевская, Черниговская, Харьковская, Донецкая, Запорожская и Одесская области. Наших среди них не видно. Есины с пометкой «Богдановка» только из Томской и Олонецкой губерний',
+      en: 'No Nezdemkovskiy or Nezdiykovski entries. There are 50 for Serooki, from the Minsk, Mykolaiv, Chernihiv, Kharkiv, Donetsk, Zaporizhzhia and Odesa regions, with none recognisable as ours. The Esins found with “Bohdanivka” are only from Tomsk and Olonets provinces',
     },
     left: {
       ru: 'Написания Нездымковский и Нездамковский, книги без указателя',
@@ -672,8 +994,8 @@ export const searches: SearchData[] = [
       en: 'Web search engines',
     },
     what: {
-      ru: `Ссылка семьи [Степана Есина](${OutsiderId.StepanEsin}), [Яков](${PersonId.Yakov}) и [Наталья](${PersonId.Natalya}) в Кривом Роге, [Василий](${PersonId.Vasily}) в Пахтаарале и Сарыагаше`,
-      en: `The exile of [Stepan Esin](${OutsiderId.StepanEsin})’s family, [Yakov](${PersonId.Yakov}) and [Natalya](${PersonId.Natalya}) in Kryvyi Rih, [Vasily](${PersonId.Vasily}) in Pakhtaaral and Saryagash`,
+      ru: `Ссылка семьи [Степана Есина](${OutsiderId.StepanEsin}), [Яков](${PersonId.Yakov}) и [Наталья](${PersonId.Natalya}) в Кривом Роге, [Василий](${PersonId.Vasily}) в Пахтаарале и Сарыагаше, Нездийковские в Солошине`,
+      en: `The exile of [Stepan Esin](${OutsiderId.StepanEsin})’s family, [Yakov](${PersonId.Yakov}) and [Natalya](${PersonId.Natalya}) in Kryvyi Rih, [Vasily](${PersonId.Vasily}) in Pakhtaaral and Saryagash, the Nezdiykovski family in Soloshyne`,
     },
     result: {
       ru: 'Упоминаний о них нет',
