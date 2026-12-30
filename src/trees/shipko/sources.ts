@@ -683,14 +683,24 @@ export const sources: Record<SourceId, SourceData> = {
     },
     links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9L-R378-3', label: 'familysearch.org' }],
   },
+  [SourceId.Birth1899Trofim]: {
+    text: {
+      ru: `Рождение Трофима, незаконнорождённого сына Марии Филипповой Живжир, Бересняги, 19 сентября 1899 года, № 20. Государственный архив Черкасской области, ф. 931, оп. 1, д. 1867, снимок 16.`,
+      en: `Birth of Trofim, illegitimate son of Maria Filippova Zhivzhir, Beresnyagi, 19 September 1899, no. 20. State Archives of Cherkasy Region, fond 931, opis 1, delo 1867, image 16.`,
+    },
+    links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9G-W9ZW-B', label: 'familysearch.org' }],
+  },
   [SourceId.BirthsBeresnyagi1889]: {
     text: {
-      ru: `Рождения прихода Бересняг с января 1889 по 13 сентября 1894 года и с февраля по декабрь 1896 года, прочитаны подряд. Государственный архив Черкасской области, ф. 931, оп. 1, д. 1555, снимки 154–236, и д. 1814, снимки 139–150.`,
-      en: `Births in the parish of Beresnyagi from January 1889 to 13 September 1894 and from February to December 1896, read page by page. State Archives of Cherkasy Region, fond 931, opis 1, delo 1555, images 154–236, and delo 1814, images 139–150.`,
+      ru: `Рождения прихода Бересняг с января 1889 по 13 сентября 1894 года и с февраля 1896 по декабрь 1899 года, прочитаны подряд. Государственный архив Черкасской области, ф. 931, оп. 1, д. 1555, снимки 154–236, д. 1814, снимки 139–150, д. 1839, снимки 4–21, д. 1855, снимки 4–19, и д. 1867, снимки 3–20.`,
+      en: `Births in the parish of Beresnyagi from January 1889 to 13 September 1894 and from February 1896 to December 1899, read page by page. State Archives of Cherkasy Region, fond 931, opis 1, delo 1555, images 154–236, delo 1814, images 139–150, delo 1839, images 4–21, delo 1855, images 4–19, and delo 1867, images 3–20.`,
     },
     links: [
       { href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9T-X9MD-1', label: '1889–1894' },
       { href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9L-R3SY-2', label: '1896' },
+      { href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9L-1QXP-H', label: '1897' },
+      { href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9G-79F8-R', label: '1898' },
+      { href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9G-W98D-4', label: '1899' },
     ],
   },
   [SourceId.Bogoroditskoe1908]: {

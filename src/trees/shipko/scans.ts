@@ -894,12 +894,24 @@ export const scans: ScanData<Ids>[] = [
     people: [PersonId.MitrofanZhivzhir],
   },
   {
+    file: ScanId.TrofimBirth1899,
+    year: '1899',
+    title: { ru: 'Рождение Трофима Живжира', en: 'Birth of Trofim Zhivzhir' },
+    caption: {
+      ru: `19 сентября, крещён в тот же день, № 20. [Трофим](${PersonId.TrofimZhivzhir}), незаконнорождённый сын крестьянки Бересняг [Марии Филипповой Живжир](${PersonId.MariaTkachenko}).`,
+      en: `19 September, baptised the same day, no. 20. [Trofim](${PersonId.TrofimZhivzhir}), illegitimate son of [Maria Filippova Zhivzhir](${PersonId.MariaTkachenko}), a peasant of Beresnyagi.`,
+    },
+    source: SourceId.Birth1899Trofim,
+    family: Family.Lebedev,
+    people: [PersonId.TrofimZhivzhir, PersonId.MariaTkachenko],
+  },
+  {
     file: ScanId.Trofim1944,
     year: '1944',
     title: { ru: 'Трофим Живжиренко, медаль «За боевые заслуги»', en: 'Trofim Zhivzhirenko, medal For Battle Merit' },
     caption: {
-      ru: `[Трофим Митрофанович](${PersonId.TrofimZhivzhir}), вероятный брат [Ефрема](${PersonId.Efrem}). В приказе он назван связным штаба полка с тылом, на войне с 1941 года, два ранения, 1897 года рождения, украинец. Домашний адрес закрыт в самой базе.`,
-      en: `[Trofim Mitrofanovich](${PersonId.TrofimZhivzhir}), probable brother of [Efrem](${PersonId.Efrem}). The order calls him a messenger between regimental headquarters and the rear, in the war since 1941, twice wounded, born in 1897, Ukrainian. The home address is covered in the database itself.`,
+      ru: `[Трофим Митрофанович](${PersonId.TrofimZhivzhir}), единоутробный брат [Ефрема](${PersonId.Efrem}). В приказе он назван связным штаба полка с тылом, на войне с 1941 года, два ранения, 1897 года рождения, украинец. Домашний адрес закрыт в самой базе.`,
+      en: `[Trofim Mitrofanovich](${PersonId.TrofimZhivzhir}), maternal half-brother of [Efrem](${PersonId.Efrem}). The order calls him a messenger between regimental headquarters and the rear, in the war since 1941, twice wounded, born in 1897, Ukrainian. The home address is covered in the database itself.`,
     },
     source: SourceId.Award1944Trofim,
     family: Family.Lebedev,

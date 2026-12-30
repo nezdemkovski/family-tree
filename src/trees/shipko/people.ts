@@ -583,15 +583,15 @@ export const people: Record<PersonId, PersonData<Ids>> = {
   },
   [PersonId.MariaTkachenko]: {
     name: { ru: 'Мария Филипповна Живжир (Ткаченко)', en: 'Maria Filippovna Zhivzhir (née\u00a0Tkachenko)' },
-    life: { birth: '1861~', mentioned: '1882/1895' },
+    life: { birth: '1861~', mentioned: '1882/1899' },
     sex: Sex.Female,
     family: Family.Lebedev,
     text: {
-      ru: `Крестьянка Бересняг, жена [Митрофана](${PersonId.MitrofanZhivzhir}), мать [Ефрема](${PersonId.Efrem}). В записи о браке 1882 года ей 21 год, фамилия стоит в форме Ткаченкова. Овдовела в 1896 году.`,
-      en: `A peasant of Beresnyagi, wife of [Mitrofan](${PersonId.MitrofanZhivzhir}) and mother of [Efrem](${PersonId.Efrem}). The marriage record of 1882 gives her age as 21 and her surname in the form Tkachenkova. She was widowed in 1896.`,
+      ru: `Крестьянка Бересняг, жена [Митрофана](${PersonId.MitrofanZhivzhir}), мать [Ефрема](${PersonId.Efrem}). В записи о браке 1882 года ей 21 год, фамилия стоит в форме Ткаченкова. Овдовела в феврале 1896 года. 19 сентября 1899 года у неё родился сын [Трофим](${PersonId.TrofimZhivzhir}), в метрике он записан незаконнорождённым, отец не назван.`,
+      en: `A peasant of Beresnyagi, wife of [Mitrofan](${PersonId.MitrofanZhivzhir}) and mother of [Efrem](${PersonId.Efrem}). The marriage record of 1882 gives her age as 21 and her surname in the form Tkachenkova. She was widowed in February 1896. On 19 September 1899 she had a son, [Trofim](${PersonId.TrofimZhivzhir}); the register records him as illegitimate and does not name the father.`,
     },
     lifeSources: { [LifeEventKind.Birth]: [SourceId.Marriage1882Mitrofan] },
-    sources: [SourceId.Marriage1882Mitrofan, SourceId.Birth1889Efrem, SourceId.IndexZhivzhir],
+    sources: [SourceId.Marriage1882Mitrofan, SourceId.Birth1889Efrem, SourceId.Birth1899Trofim, SourceId.IndexZhivzhir],
   },
   [PersonId.Efrem]: {
     name: { ru: 'Ефрем Митрофанович Живжир', en: 'Efrem Mitrofanovich Zhivzhir' },
@@ -613,19 +613,15 @@ export const people: Record<PersonId, PersonData<Ids>> = {
   },
   [PersonId.TrofimZhivzhir]: {
     name: { ru: 'Трофим Митрофанович Живжиренко', en: 'Trofim Mitrofanovich Zhivzhirenko' },
-    life: { birth: '1897/1899' },
+    life: { birth: '1899-09-19' },
     sex: Sex.Male,
     family: Family.Lebedev,
     text: {
-      ru: `Семья помнит дядю [Марии](${PersonId.Maria}) Трофима из Краснодара. Вероятно, это он: в военных документах отчество то же, что у [Ефрема](${PersonId.Efrem}), место рождения Бересняги, призван Краснодарским военкоматом в 1941 году. Год рождения записан как 1897 и как 1899. Стрелок и связной 256-го стрелкового полка, сержант, дважды ранен. Награждён медалью «За боевые заслуги» 14 февраля 1944 года, двумя медалями «За отвагу» 13 ноября 1944 года и 25 мая 1945 года и медалью «За оборону Кавказа». В 1942 году его числили пропавшим без вести, но войну он пережил. Есть неувязка: [Митрофан](${PersonId.MitrofanZhivzhir}), отец Ефрема, умер в феврале 1896 года. Если Трофим его сын, он родился не позже осени 1896 года, а год в военных бумагах неточен. В прочитанных метриках Бересняг за 1889–1894 и 1896 годы его рождения нет.`,
-      en: `The family remembers [Maria](${PersonId.Maria})’s uncle Trofim of Krasnodar. This is probably him: in military documents his patronymic is the same as [Efrem](${PersonId.Efrem})’s, his birthplace is Beresnyagi, and he was called up by the Krasnodar enlistment office in 1941. His year of birth is given as both 1897 and 1899. A rifleman and messenger of the 256th Rifle Regiment, a sergeant, twice wounded. He received the medal For Battle Merit on 14 February 1944, two medals For Courage on 13 November 1944 and 25 May 1945, and the medal For the Defence of the Caucasus. In 1942 he was listed as missing, but he survived the war. One thing does not fit: [Mitrofan](${PersonId.MitrofanZhivzhir}), Efrem’s father, died in February 1896. If Trofim was his son, he was born no later than the autumn of 1896, and the year in the military papers is wrong. The registers of Beresnyagi read for 1889–1894 and 1896 do not have his birth.`,
+      ru: `Родился в Береснягах, единоутробный брат [Ефрема](${PersonId.Efrem}). В метрике записан незаконнорождённым сыном [Марии Филипповны Живжир](${PersonId.MariaTkachenko}), отец не назван. Её муж [Митрофан](${PersonId.MitrofanZhivzhir}) умер за три с половиной года до этого, но Трофим носил отчество Митрофанович. Семья помнит его как дядю [Марии](${PersonId.Maria}) из Краснодара. Краснодарский военкомат призвал его в 1941 году, в военных документах год рождения записан как 1897 и как 1899. Стрелок и связной 256-го стрелкового полка, сержант, дважды ранен. Награждён медалью «За боевые заслуги» 14 февраля 1944 года, двумя медалями «За отвагу» 13 ноября 1944 года и 25 мая 1945 года и медалью «За оборону Кавказа». В 1942 году его числили пропавшим без вести, но войну он пережил.`,
+      en: `Born in Beresnyagi, a half-brother of [Efrem](${PersonId.Efrem}) on their mother’s side. The register records him as the illegitimate son of [Maria Filippovna Zhivzhir](${PersonId.MariaTkachenko}) and does not name the father. Her husband [Mitrofan](${PersonId.MitrofanZhivzhir}) had died three and a half years earlier, yet Trofim bore the patronymic Mitrofanovich. The family remembers him as [Maria](${PersonId.Maria})’s uncle from Krasnodar. The Krasnodar enlistment office called him up in 1941; military documents give his year of birth as both 1897 and 1899. A rifleman and messenger of the 256th Rifle Regiment, a sergeant, twice wounded. He received the medal For Battle Merit on 14 February 1944, two medals For Courage on 13 November 1944 and 25 May 1945, and the medal For the Defence of the Caucasus. In 1942 he was listed as missing, but he survived the war.`,
     },
-    sources: [
-      SourceId.Award1944Trofim,
-      SourceId.Death1896Mitrofan,
-      SourceId.BirthsBeresnyagi1889,
-      SourceId.FamilyAccount,
-    ],
+    lifeSources: { [LifeEventKind.Birth]: [SourceId.Birth1899Trofim] },
+    sources: [SourceId.Birth1899Trofim, SourceId.Award1944Trofim, SourceId.Death1896Mitrofan, SourceId.FamilyAccount],
   },
   [PersonId.Evdokia]: {
     name: { ru: 'Евдокия Ивановна Живжир', en: 'Evdokia Ivanovna Zhivzhir' },
@@ -1049,8 +1045,9 @@ export const unions: Union<PersonId>[] = [
   { parents: [PersonId.Efrem, PersonId.Evdokia], children: [PersonId.Maria, PersonId.Praskovya] },
   {
     parents: [PersonId.MitrofanZhivzhir, PersonId.MariaTkachenko],
-    children: [PersonId.Efrem, PersonId.TrofimZhivzhir],
+    children: [PersonId.Efrem],
   },
+  { parents: [PersonId.MariaTkachenko], children: [PersonId.TrofimZhivzhir] },
   { parents: [PersonId.IgnatZhivzhir, PersonId.KharitinaZhivzhir], children: [PersonId.MitrofanZhivzhir] },
   { parents: [PersonId.PavelZhivzhir, PersonId.AnnaZhivzhir], children: [PersonId.IgnatZhivzhir] },
   { parents: [PersonId.MaximZhivzhir, PersonId.PelagiaZhivzhir], children: [PersonId.PavelZhivzhir] },
