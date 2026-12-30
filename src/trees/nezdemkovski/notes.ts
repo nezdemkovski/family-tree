@@ -61,15 +61,30 @@ export const todos: TodoData[] = [
   {
     title: { ru: 'Дело о высылке семьи Есиных', en: 'The Esin family’s exile file' },
     text: {
-      ru: `По рассказам [Натальи Яковлевой](${PersonId.NatalyaYakovleva}), семью [Валентины Степановны](${PersonId.Valentina}) сослали как кулаков в табаксовхоз недалеко от Алматы. Дело назвало бы её родителей и село, откуда их выслали. Сначала предстоит узнать, какой архив его хранит.`,
-      en: `According to [Natalya Yakovleva](${PersonId.NatalyaYakovleva})’s account, [Valentina Stepanovna](${PersonId.Valentina})’s family were exiled as kulaks to a tobacco state farm near Almaty. The file would name her parents and the village they were exiled from. The first step is to find out which archive holds it.`,
+      ru: `По рассказам [Натальи Яковлевой](${PersonId.NatalyaYakovleva}), семью [Валентины Степановны](${PersonId.Valentina}) сослали как кулаков в табаксовхоз недалеко от Алматы. Дело назвало бы её родителей и село, откуда их выслали. Первый табаксовхоз под Алматы основали в 1930 году, теперь это село Панфилово, и речь, вероятно, о нём. Дела спецпереселенцев хранит алматинское управление Комитета по правовой статистике и специальным учётам. Ранние дела могли не сохраниться: в Акмолинской области дела 1930–1935 годов уничтожили.`,
+      en: `According to [Natalya Yakovleva](${PersonId.NatalyaYakovleva})’s account, [Valentina Stepanovna](${PersonId.Valentina})’s family were exiled as kulaks to a tobacco state farm near Almaty. The file would name her parents and the village they were exiled from. The first tobacco farm near Almaty was founded in 1930 and is now the village of Panfilovo, which is probably the one meant. Files on exiled settlers are held by the Almaty department of the Committee on Legal Statistics and Special Records. The early files may be lost: in Akmola region those of 1930–1935 were destroyed.`,
+    },
+    link: {
+      href: 'https://kazpravda.kz/n/rassekrechivanie-soten-tysyach-dokumentov-stalo-ishodnym-momentom-dlya-protsedury-reabilitatsii-repressirovannyh/',
+      label: { ru: 'О рассекреченных делах', en: 'About the declassified files' },
     },
   },
   {
     title: { ru: 'Архивы Пахтаарала и Сарыагаша', en: 'Archives of Pakhtaaral and Saryagash' },
     text: {
-      ru: `Личное дело [Василия Яковлевича](${PersonId.Vasily}), агронома. В нём могут быть место рождения, родители и год приезда в Казахстан.`,
-      en: `The personnel file of [Vasily Yakovlevich](${PersonId.Vasily}), an agronomist. It may give his place of birth, his parents and the year he came to Kazakhstan.`,
+      ru: `Личное дело [Василия Яковлевича](${PersonId.Vasily}), агронома. В нём могут быть место рождения, родители и год приезда в Казахстан. По сведениям форума ВГД, документы совхоза «Пахта-Арал» есть в областном архиве в Шымкенте и районном архиве в Жетысае.`,
+      en: `The personnel file of [Vasily Yakovlevich](${PersonId.Vasily}), an agronomist. It may give his place of birth, his parents and the year he came to Kazakhstan. According to the VGD genealogy forum, papers of the Pakhta-Aral state farm are held in the regional archive in Shymkent and the district archive in Zhetysai.`,
+    },
+    link: {
+      href: 'https://forum.vgd.ru/post/485/23488/p2201957.htm',
+      label: { ru: 'Обсуждение на форуме ВГД', en: 'The discussion on the VGD forum' },
+    },
+  },
+  {
+    title: { ru: 'ЗАГС Кривого Рога', en: 'Civil registry of Kryvyi Rih' },
+    text: {
+      ru: `Записи о смерти [Якова](${PersonId.Yakov}) и [Натальи Нездемковских](${PersonId.Natalya}). Они подтвердили бы, что супруги жили в городе. Годы смерти неизвестны.`,
+      en: `The death records of [Yakov](${PersonId.Yakov}) and [Natalya Nezdemkovskiy](${PersonId.Natalya}). They would confirm that the couple lived in the city. The years of their deaths are unknown.`,
     },
   },
   {
@@ -112,6 +127,14 @@ export const doubts: DoubtData<Ids>[] = [
       en: 'It was awarded to “Нездамковский” (Nezdamkovski) of the 203rd Division, while the 1945 list gives the division as the 223rd.',
     },
     sources: [SourceId.Repatriated1945, SourceId.Medal1945],
+  },
+  {
+    title: { ru: 'Нездымковский 1925 года рождения.', en: 'A Nezdymkovski born in 1925.' },
+    text: {
+      ru: `2 мая 1945 года из 235-го запасного полка в 49-ю дивизию отправили рядового по фамилии «Нездымковский», украинца 1925 года рождения. Имя и адрес не записаны. В том же полку и под той же фамилией числился [Василий Яковлевич](${PersonId.Vasily}). Это может быть он сам с ошибкой в годе рождения или его родственник.`,
+      en: `On 2 May 1945 a private named “Нездымковский” (Nezdymkovski), a Ukrainian born in 1925, was sent from the 235th Reserve Regiment to the 49th Division. His first name and address were not recorded. [Vasily Yakovlevich](${PersonId.Vasily}) was listed in the same regiment under the same spelling. This may be Vasily himself with the wrong year of birth, or a relative.`,
+    },
+    sources: [SourceId.ReserveList1945, SourceId.Repatriated1945],
   },
   {
     title: {

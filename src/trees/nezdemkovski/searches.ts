@@ -244,19 +244,19 @@ export const searches: SearchData[] = [
       en: 'Memory of the People database',
     },
     what: {
-      ru: 'Нездемковский, точное написание',
-      en: 'Nezdemkovskiy, exact spelling',
+      ru: 'Написания Нездемковский, Нездымковский и Нездамковский',
+      en: 'The spellings Nezdemkovskiy, Nezdymkovski and Nezdamkovski',
     },
     result: {
-      ru: `Только [Василий](${PersonId.Vasily}), два документа, оба учтены`,
-      en: `Only [Vasily](${PersonId.Vasily}), with two documents, both already recorded`,
+      ru: `Кроме уже учтённых документов [Василия](${PersonId.Vasily}), нашёлся «Нездымковский» 1925 года рождения без имени. Он выбыл 2 мая 1945 года из того же 235-го запасного полка. Остальные в выдаче носят другие фамилии: Нездымовский, Недамковский.`,
+      en: `Besides the documents of [Vasily](${PersonId.Vasily}) already recorded, there is a “Нездымковский” (Nezdymkovski) born in 1925, with no first name. He left the same 235th Reserve Regiment on 2 May 1945. The others in the results have different surnames: Nezdymovski, Nedamkovski.`,
     },
     left: {
-      ru: 'Написания Нездымковский, Нездамковский',
-      en: 'The spellings Nezdymkovski and Nezdamkovski',
+      ru: 'Другие листы дела 9, где могло быть записано имя',
+      en: 'The other pages of file 9, which may give his first name',
     },
-    link: 'https://pamyat-naroda.ru',
-    date: '2026-12-29',
+    link: 'https://pamyat-naroda.ru/heroes/?last_name=Нездымковский',
+    date: '2026-12-30',
   },
   {
     where: {
@@ -444,11 +444,11 @@ export const searches: SearchData[] = [
       en: 'No reliable candidate, and nobody born in Ukraine among the entries that give a birthplace',
     },
     left: {
-      ru: 'Карточки не открывали, написание «Єсін» не проверено',
-      en: 'The cards were not opened, and the spelling “Yesin” in Ukrainian was not checked',
+      ru: 'Карточки не открывали. Искать «Єсін» нельзя: сайт отбрасывает украинские буквы',
+      en: 'The cards were not opened. The Ukrainian spelling “Єсін” cannot be searched: the website drops Ukrainian letters',
     },
     link: 'https://pamyat-naroda.ru/heroes/?last_name=Есин&first_name=Степан',
-    date: '2026-12-29',
+    date: '2026-12-30',
   },
   {
     where: {
@@ -456,19 +456,19 @@ export const searches: SearchData[] = [
       en: 'The Open List of victims of repression',
     },
     what: {
-      ru: `[Степан Есин](${OutsiderId.StepanEsin}), первые 100 из 325 записей на «Есин»`,
-      en: `[Stepan Esin](${OutsiderId.StepanEsin}), the first 100 of 325 entries for “Esin”`,
+      ru: `[Степан Есин](${OutsiderId.StepanEsin}), заголовки всех 275 статей на «Есин» и «Есина»`,
+      en: `[Stepan Esin](${OutsiderId.StepanEsin}), the titles of all 275 articles for “Esin” and “Esina”`,
     },
     result: {
-      ru: 'Один Степан, из Рязанской области, связи не видно',
-      en: 'One Stepan, from Ryazan region, with no visible connection',
+      ru: 'В заголовках один Степан: Степан Григорьевич, 1906 года рождения. Среди первых 100 записей, прочитанных раньше, был Степан из Рязанской области. Связи не видно',
+      en: 'The titles include one Stepan: Stepan Grigorievich, born in 1906. The first 100 entries, read earlier, included a Stepan from Ryazan region. No visible connection',
     },
     left: {
-      ru: 'Остальные 225 записей',
-      en: 'The other 225 entries',
+      ru: 'Сами статьи: сайт временно ограничил чтение. В них могут быть Есины, высланные в Казахстан',
+      en: 'The articles themselves: the website has temporarily limited reading. They may include Esins exiled to Kazakhstan',
     },
     link: 'https://ru.openlist.wiki',
-    date: '2026-12-29',
+    date: '2026-12-30',
   },
   {
     where: {
@@ -588,6 +588,61 @@ export const searches: SearchData[] = [
       en: `Other entries in the act were not transcribed.`,
     },
     link: 'https://podvignaroda.ru/#id=1535052742&tab=navDetailManAward',
+    date: '2026-12-30',
+  },
+  {
+    where: {
+      ru: 'Национальный банк репрессированных Украины',
+      en: 'National Bank of the Repressed, Ukraine',
+    },
+    what: {
+      ru: `[Степан Есин](${OutsiderId.StepanEsin}), Нездемковские, Сероокие и Скриницы. Написания «Єсін», «Єсіна», «Нездемковський», «Нездимковський», «Сероокий», «Сіроокий», «Скриниця»`,
+      en: `[Stepan Esin](${OutsiderId.StepanEsin}), the Nezdemkovskiy, Serooki and Skrynytsia families, in Ukrainian spellings`,
+    },
+    result: {
+      ru: 'Пять записей на «Єсін». Среди них Степан Захарович, 1896 года рождения, из Богдановки в Днепропетровской области. В 1937 году он жил в Донбассе и получил 10 лет лагерей, так что в казахстанскую ссылку не попадает. Семья в карточке не указана. Нездемковских, Серооких и Скриниц нет, единственный Сіроокий из Винницкой области',
+      en: 'Five entries for “Єсін”. One is Stepan Zakharovich, born in 1896, from Bohdanivka in Dnipropetrovsk region. In 1937 he was living in the Donbas and was sentenced to 10 years in the camps, which does not fit exile in Kazakhstan. The card says nothing about his family. There are no Nezdemkovskiy, Serooki or Skrynytsia entries, and the only “Сіроокий” is from Vinnytsia region',
+    },
+    left: {
+      ru: 'База неполная. Родство с Есиными из Богдановки не проверено',
+      en: 'The database is incomplete. A link to the Esins of Bohdanivka has not been checked',
+    },
+    link: 'https://www.reabit.org.ua/nbr/?ID=228359',
+    date: '2026-12-30',
+  },
+  {
+    where: {
+      ru: 'FamilySearch, указатель и поиск по тексту',
+      en: 'FamilySearch, index and full-text search',
+    },
+    what: {
+      ru: 'Нездемковские, Сероокие и Есины из Богдановки',
+      en: 'The Nezdemkovskiy and Serooki families, and the Esins of Bohdanivka',
+    },
+    result: {
+      ru: 'Нездемковских нет. На «Сероокий» и «Сероокая» 50 записей: Минская, Николаевская, Черниговская, Харьковская, Донецкая, Запорожская и Одесская области. Наших среди них не видно. Есины с пометкой «Богдановка» только из Томской и Олонецкой губерний',
+      en: 'No Nezdemkovskiy entries. There are 50 for Serooki, from the Minsk, Mykolaiv, Chernihiv, Kharkiv, Donetsk, Zaporizhzhia and Odesa regions, with none recognisable as ours. The Esins found with “Bohdanivka” are only from Tomsk and Olonets provinces',
+    },
+    left: {
+      ru: 'Написания Нездымковский и Нездамковский, книги без указателя',
+      en: 'The spellings Nezdymkovski and Nezdamkovski, and registers that are not indexed',
+    },
+    link: 'https://www.familysearch.org/en/search/record/results?q.surname=Сероокий&q.surname.exact=on',
+    date: '2026-12-30',
+  },
+  {
+    where: {
+      ru: 'Поисковые системы',
+      en: 'Web search engines',
+    },
+    what: {
+      ru: `Ссылка семьи [Степана Есина](${OutsiderId.StepanEsin}), [Яков](${PersonId.Yakov}) и [Наталья](${PersonId.Natalya}) в Кривом Роге, [Василий](${PersonId.Vasily}) в Пахтаарале и Сарыагаше`,
+      en: `The exile of [Stepan Esin](${OutsiderId.StepanEsin})’s family, [Yakov](${PersonId.Yakov}) and [Natalya](${PersonId.Natalya}) in Kryvyi Rih, [Vasily](${PersonId.Vasily}) in Pakhtaaral and Saryagash`,
+    },
+    result: {
+      ru: 'Упоминаний о них нет',
+      en: 'No mention of them',
+    },
     date: '2026-12-30',
   },
 ]

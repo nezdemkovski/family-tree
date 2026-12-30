@@ -297,6 +297,18 @@ export const sources: Record<SourceId, SourceData> = {
       },
     ],
   },
+  [SourceId.ReserveList1945]: {
+    text: {
+      ru: 'Именной список выбывших из 235-го запасного стрелкового полка в 49-ю дивизию, 2 мая 1945 года, № 7. ЦАМО, ф. 8528, оп. 251265, д. 9.',
+      en: 'Nominal roll of men sent from the 235th Reserve Rifle Regiment to the 49th Division, 2 May 1945, no. 7. Central Archives of the Russian Ministry of Defence (TsAMO), fond 8528, inv. 251265, file 9.',
+    },
+    links: [
+      {
+        href: 'https://pamyat-naroda.ru/heroes/memorial-chelovek_vpp2001819794/',
+        label: 'pamyat-naroda.ru',
+      },
+    ],
+  },
   [SourceId.Medal1945]: {
     text: {
       ru: `Нездамковский [Василий Яковлевич](${PersonId.Vasily}), медаль «За победу над Германией», 619-й полк 203-й дивизии.`,

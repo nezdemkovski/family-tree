@@ -107,6 +107,7 @@ export enum SourceId {
   Reg1851Marriage = 'reg-1851-marriage',
   Reg1864Marriage22 = 'reg-1864-marriage-22',
   Repatriated1945 = 'repatriated-1945',
+  ReserveList1945 = 'reserve-list-1945',
   SoloshyneParish = 'soloshyne-parish',
   Medal1945 = 'medal-1945',
   PoltavaSovietFonds = 'poltava-soviet-fonds',
