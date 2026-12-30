@@ -188,6 +188,7 @@ export enum SourceId {
   MikhailCard1989 = 'mikhail-card-1989',
   MikhailAward1985 = 'mikhail-award-1985',
   MikhailGallery = 'mikhail-gallery',
+  MikhailVeterans2005 = 'mikhail-veterans-2005',
   BirthsBeresnyagi1901 = 'births-beresnyagi-1901-1918',
   BirthsBeresnyagi1889 = 'births-beresnyagi-1889-1896',
   Bogoroditskoe1908 = 'bogoroditskoe-1908',

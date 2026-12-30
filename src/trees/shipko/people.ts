@@ -656,8 +656,8 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Male,
     family: Family.Lebedev,
     text: {
-      ru: `Сын [Тимофея](${PersonId.TimofeyZhivzhir}) из Бересняг, двоюродный брат [Марии Живжир](${PersonId.Maria}). По рассказу его семьи, был младшим из восьми сыновей и с шести лет жил в Краснодаре у брата отца. Вероятно, это [Трофим](${PersonId.TrofimZhivzhir}). В армии с июня 1940 года, хотя в рассказе назван 1938-й. Служил во 2-м отдельном восстановительном железнодорожном батальоне, командовал отделением связи, демобилизован 19 марта 1948 года. В учётной карточке он младший сержант, в рассказе сержант. Потом 60 лет жил в Ленинграде, работал слесарем машиносборочных работ, получал премии как рационализатор. В 1985 году награждён орденом Отечественной войны II степени. Женился в 1961 году, у него есть потомки.`,
-      en: `Son of [Timofey](${PersonId.TimofeyZhivzhir}) of Beresnyagi and a cousin of [Maria Zhivzhir](${PersonId.Maria}). According to his family, he was the youngest of eight sons and from the age of six lived in Krasnodar with his father’s brother. That was probably [Trofim](${PersonId.TrofimZhivzhir}). He was in the army from June 1940, though the account says 1938. He served in the 2nd Separate Railway Restoration Battalion, commanded a signals section and was demobilised on 19 March 1948. His index card calls him a junior sergeant, the account a sergeant. He then lived in Leningrad for 60 years, worked as a machine assembly fitter and won bonuses for his workplace improvements. In 1985 he received the Order of the Patriotic War, 2nd class. He married in 1961 and has descendants.`,
+      ru: `Сын [Тимофея](${PersonId.TimofeyZhivzhir}) из Бересняг, двоюродный брат [Марии Живжир](${PersonId.Maria}). По рассказу его семьи, был младшим из восьми сыновей и с шести лет жил в Краснодаре у брата отца. Вероятно, это [Трофим](${PersonId.TrofimZhivzhir}). В армии с июня 1940 года, хотя в рассказе назван 1938-й. Служил во 2-м отдельном восстановительном железнодорожном батальоне, командовал отделением связи, демобилизован 19 марта 1948 года. В учётной карточке он младший сержант, в рассказе сержант. Потом 60 лет жил в Ленинграде, работал слесарем машиносборочных работ, получал премии как рационализатор. В 1985 году награждён орденом Отечественной войны II степени. В списках ветеранов Санкт-Петербурга он есть и в 2005 году. Женился в 1961 году, у него есть потомки.`,
+      en: `Son of [Timofey](${PersonId.TimofeyZhivzhir}) of Beresnyagi and a cousin of [Maria Zhivzhir](${PersonId.Maria}). According to his family, he was the youngest of eight sons and from the age of six lived in Krasnodar with his father’s brother. That was probably [Trofim](${PersonId.TrofimZhivzhir}). He was in the army from June 1940, though the account says 1938. He served in the 2nd Separate Railway Restoration Battalion, commanded a signals section and was demobilised on 19 March 1948. His index card calls him a junior sergeant, the account a sergeant. He then lived in Leningrad for 60 years, worked as a machine assembly fitter and won bonuses for his workplace improvements. In 1985 he received the Order of the Patriotic War, 2nd class. The lists of St Petersburg veterans still include him in 2005. He married in 1961 and has descendants.`,
     },
     lifeSources: {
       [LifeEventKind.Birth]: [SourceId.Birth1918Mikhail, SourceId.MikhailGallery],
@@ -668,6 +668,7 @@ export const people: Record<PersonId, PersonData<Ids>> = {
       SourceId.MikhailGallery,
       SourceId.MikhailCard1989,
       SourceId.MikhailAward1985,
+      SourceId.MikhailVeterans2005,
     ],
   },
   [PersonId.Evdokia]: {

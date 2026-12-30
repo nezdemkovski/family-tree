@@ -322,6 +322,25 @@ export const searches: SearchData[] = [
   },
   {
     where: {
+      ru: 'Общий поиск в интернете, «Победители» и база могил gravlov.com',
+      en: 'General web search, Pobediteli (“The Victors”) and the grave database gravlov.com',
+    },
+    what: {
+      ru: `Публикации о [Михаиле Живжире](${PersonId.MikhailZhivzhir}) и место его захоронения`,
+      en: `Publications about [Mikhail Zhivzhir](${PersonId.MikhailZhivzhir}) and his place of burial`,
+    },
+    result: {
+      ru: 'Он есть в списках ветеранов Санкт-Петербурга на начало 2005 года, день рождения тот же. Статей, некролога и авторских свидетельств на его имя поиск не дал. На gravlov.com фамилии Живжир нет, но там только четыре кладбища Петербурга, это проект «Еврейское кладбище»',
+      en: 'He is in the lists of St Petersburg veterans as of early 2005, with the same birthday. The search turned up no articles, obituary or inventor’s certificates in his name. The surname Zhivzhir is not on gravlov.com, but that covers only four cemeteries of St Petersburg, as part of a Jewish cemetery project',
+    },
+    left: {
+      ru: 'Место захоронения неизвестно, открытого общего реестра кладбищ Петербурга не нашлось. Сайт «кладбищароссии.рф» не открылся. Поиск на сайте «Бессмертного полка» не выполнен: он требует согласия на обработку данных. Боевой путь 2-го отдельного восстановительного железнодорожного батальона в «Памяти народа» не открыт из-за капчи',
+      en: 'The place of burial is unknown, and no open general register of St Petersburg cemeteries was found. The site кладбищароссии.рф did not open. The search on the Immortal Regiment site was not run because it requires consent to data processing. The war path of the 2nd Separate Railway Restoration Battalion in Memory of the People was not opened because of a captcha',
+    },
+    date: '2026-12-30',
+  },
+  {
+    where: {
       ru: '«Память народа», галерея «Дорога памяти» и Книга памяти блокадного Ленинграда',
       en: 'Memory of the People, the Road of Memory gallery and the Book of Memory of besieged Leningrad',
     },

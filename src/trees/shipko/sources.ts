@@ -775,6 +775,18 @@ export const sources: Record<SourceId, SourceData> = {
       { href: 'https://pamyat-naroda.ru/heroes/sm-person_doroga70236639/', label: 'pamyat-naroda.ru' },
     ],
   },
+  [SourceId.MikhailVeterans2005]: {
+    text: {
+      ru: '«Победители», списки ветеранов Санкт-Петербурга на начало 2005 года: Живжир Михаил Тимофеевич, 21 ноября 1918 года рождения.',
+      en: 'Pobediteli (“The Victors”), lists of St Petersburg veterans as of early 2005: Mikhail Timofeevich Zhivzhir, born on 21 November 1918.',
+    },
+    links: [
+      {
+        href: 'https://www.pobediteli.ru/russia/severo-zapad/st-peterburg/zh/zhech-zhim/index.html',
+        label: 'pobediteli.ru',
+      },
+    ],
+  },
   [SourceId.BirthsBeresnyagi1901]: {
     text: {
       ru: `Рождения прихода Бересняг за 1901–1918 годы, прочитаны подряд. Государственный архив Черкасской области, ф. 931, оп. 1, д. 1898, 1915, 1928, 1938, 1959а и 2131. Артемий, сын Тимофея Живжира, 20 июня 1910 года, д. 1959а, снимок 448. Адриан, его брат, 26 августа 1912 года, там же, снимок 486.`,
