@@ -335,6 +335,13 @@ export enum EventId {
   EmelyanVistula1944 = 'emelyan-vistula-1944',
   EmelyanBerlin1945 = 'emelyan-berlin-1945',
   MariaMarriage1946 = 'maria-marriage-1946',
+  MitrofanMarriage1882 = 'mitrofan-marriage-1882',
+  MariaDerevyankoMarriage1910 = 'maria-derevyanko-marriage-1910',
+  EfremCertificate1911 = 'efrem-certificate-1911',
+  TrofimMedal1944 = 'trofim-medal-1944',
+  TimofeyMarriage1915 = 'timofey-marriage-1915',
+  LidiaCallUp1943 = 'lidia-call-up-1943',
+  LidiaOrder1985 = 'lidia-order-1985',
 }
 
 export type Ids = {
