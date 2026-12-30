@@ -1018,8 +1018,8 @@ export const scans: ScanData<Ids>[] = [
     kind: ScanKind.Portrait,
     title: { ru: 'Иван Шипко, вероятный родственник', en: 'Ivan Shipko, a probable relative' },
     caption: {
-      ru: `[Иван Фёдорович Шипко](${OutsiderId.IvanFyodorovich}), 1921–2001. Вероятно, младший брат [Фёдора Фёдоровича](${PersonId.FyodorFyodorovich}). В базе снимок растянут в ширину, здесь пропорции исправлены.`,
-      en: `[Ivan Fyodorovich Shipko](${OutsiderId.IvanFyodorovich}), 1921–2001. Probably a younger brother of [Fyodor Fyodorovich](${PersonId.FyodorFyodorovich}). The database shows the photograph stretched in width. Here the proportions are corrected.`,
+      ru: `[Иван Фёдорович Шипко](${OutsiderId.IvanFyodorovich}), 1921–2001. Вероятно, младший брат [Фёдора Фёдоровича](${PersonId.FyodorFyodorovich}).`,
+      en: `[Ivan Fyodorovich Shipko](${OutsiderId.IvanFyodorovich}), 1921–2001. Probably a younger brother of [Fyodor Fyodorovich](${PersonId.FyodorFyodorovich}).`,
     },
     source: SourceId.IvanPortrait,
     family: Family.Shipko,
