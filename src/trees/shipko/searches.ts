@@ -395,12 +395,12 @@ export const searches: SearchData[] = [
       en: `Ancestors of [Arsenty](${PersonId.ArsentyZaryankin}), his father [Ipat](${PersonId.IpatZaryankin})`,
     },
     result: {
-      ru: `Бель относилась к Хоминскому приходу. Его книги за 1877, 1881 и 1885 годы лежат в Национальном историческом архиве Беларуси (ф. 2301, оп. 2, д. 33, 35, 148), снимков в сети не нашлось. В указателе FamilySearch Зарянкиных из Могилёвской губернии нет`,
-      en: `Bel belonged to the Khomino parish. Its registers for 1877, 1881 and 1885 are in the National Historical Archives of Belarus (fond 2301, opis 2, files 33, 35, 148); no images were found online. The FamilySearch index has no Zaryankins of Mogilev province`,
+      ru: `Бель относилась к Хоминскому приходу. По описям фонда 2301 Национального исторического архива Беларуси, в Минске лежат его браки за 1825–1860 годы (оп. 2, д. 178), рождения за 1849–1859 годы (д. 179) и книги 1875–1885 годов (д. 32–35, 147, 148). Снимков в сети не нашлось. В указателе FamilySearch Зарянкиных из Могилёвской губернии нет`,
+      en: `Bel belonged to the Khomino parish. According to the inventories of fond 2301 of the National Historical Archives of Belarus, Minsk holds its marriages for 1825–1860 (opis 2, file 178), births for 1849–1859 (file 179) and the registers of 1875–1885 (files 32–35, 147, 148). No images were found online. The FamilySearch index has no Zaryankins of Mogilev province`,
     },
     left: {
-      ru: `Ревизские сказки и перепись 1925 года не прочитаны. Метрики за 1884–1915 годы нашлись в Смоленском архиве`,
-      en: `The census lists and the 1925 census have not been read. Registers for 1884–1915 turned up in the Smolensk archives`,
+      ru: `Сами книги в Минске, ревизские сказки и перепись 1925 года не прочитаны. Метрики за 1884–1915 годы нашлись в Смоленском архиве`,
+      en: `The registers in Minsk, the census lists and the 1925 census have not been read. Registers for 1884–1915 turned up in the Smolensk archives`,
     },
     date: '2026-12-30',
   },
@@ -486,6 +486,26 @@ export const searches: SearchData[] = [
       en: `Repeat the Arolsen search once it is repaired, with the spellings Sarjankin, Sarankin and Zarankin`,
     },
     link: 'https://collections.arolsen-archives.org/',
+    date: '2026-12-30',
+  },
+  {
+    where: {
+      ru: `Метрики Хоминской церкви вне Яндекса: каталог FamilySearch, hryc.by, nashipredki.com, сайт Смоленского архива`,
+      en: `Khomino church registers outside Yandex: the FamilySearch catalogue, hryc.by, nashipredki.com, the Smolensk archives’ website`,
+    },
+    what: {
+      ru: `Снимки книг о семье [Ипатия](${PersonId.IpatZaryankin}) и книги за 1894, 1895 и 1897 годы`,
+      en: `Images of the registers about the family of [Ipaty](${PersonId.IpatZaryankin}) and the registers for 1894, 1895 and 1897`,
+    },
+    result: {
+      ru: `Снимков нет. Из православных приходов Горецкого уезда в FamilySearch нашлись только Ничипоровичи. На hryc.by Зарянкиных из Бели нет, есть лишь описания минских дел. Смоленский архив показывает оцифрованные книги в читальном зале и перечисляет годы: 1877–1887, 1890, 1891, 1893, 1896, 1898, 1900, 1902, 1903, 1905, 1907, 1914 и 1915. Книг за 1894, 1895 и 1897 годы в перечне нет`,
+      en: `No images. Of the Orthodox parishes of Gorki district, FamilySearch showed only Nichiporovichi. hryc.by has no Zaryankins of Bel, only descriptions of the Minsk files. The Smolensk archives show the digitised registers in their reading room and list the years: 1877–1887, 1890, 1891, 1893, 1896, 1898, 1900, 1902, 1903, 1905, 1907, 1914 and 1915. The registers for 1894, 1895 and 1897 are not on the list`,
+    },
+    left: {
+      ru: `Часть сведений hryc.by видна только после входа на сайт`,
+      en: `Some details on hryc.by are visible only after signing in`,
+    },
+    link: 'https://gaso-smolensk.ru/chitalnyj-zal/porjadok-ispolzovanija-arhivnyh-dokumentov/',
     date: '2026-12-30',
   },
 ]
