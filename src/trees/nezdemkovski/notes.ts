@@ -1,41 +1,5 @@
-import type { Both } from '../../i18n'
 import type { DoubtData, TodoData } from '../../tree/types'
 import { OutsiderId, PersonId, SourceId, type Ids } from './ids'
-
-export const questions: Both[] = [
-  {
-    ru: `Чьи родители жили в Кривом Роге: [Василия](${PersonId.Vasily}) ([Яков](${PersonId.Yakov}) и [Наталья Нездемковские](${PersonId.Natalya})) или [Клавдии](${PersonId.Klavdia}) ([Павел](${PersonId.Pavel}) и [Параскева Скриницы](${PersonId.Paraskeva}))? В какие годы и где они похоронены?`,
-    en: `Whose parents lived in Kryvyi Rih: [Vasily](${PersonId.Vasily})’s ([Yakov](${PersonId.Yakov}) and [Natalya Nezdemkovskaya](${PersonId.Natalya})) or [Klavdia](${PersonId.Klavdia})’s ([Pavel](${PersonId.Pavel}) and [Paraskeva Skrynytsia](${PersonId.Paraskeva}))? In which years, and where are they buried?`,
-  },
-  {
-    ru: `Известны ли в семье [Василий Степанович Сероокий](${PersonId.VasilyStepanovich}), торговец, и его жена [Ефросинья Максимовна](${PersonId.Efrosinya})? В документе 1927 года она названа Пріськой, дома её могли звать и Фросей.`,
-    en: `Does the family know of [Vasily Stepanovich Serooki](${PersonId.VasilyStepanovich}), a trader, and his wife [Efrosinya Maksimovna](${PersonId.Efrosinya})? A document of 1927 calls her Priska, and at home she may also have been called Frosya.`,
-  },
-  {
-    ru: `Что известно о семье сына [Василия Скриницы](${PersonId.VasilyPavlovich})? Сохранились ли фотографии, письма, анкеты?`,
-    en: `What is known about the family of [Vasily Skrynytsia](${PersonId.VasilyPavlovich})’s son? Have any photographs, letters or personal record forms survived?`,
-  },
-  {
-    ru: `Кто жил в Белгороде-Днестровском: [Василий Скриница](${PersonId.VasilyPavlovich}) или его сын?`,
-    en: `Who lived in Bilhorod-Dnistrovskyi: [Vasily Skrynytsia](${PersonId.VasilyPavlovich}) or his son?`,
-  },
-  {
-    ru: `Упоминалась ли в семье [Параскева Литвинова](${PersonId.Paraskeva}), жена [Павла Скриницы](${PersonId.Pavel})? Её могли звать Прасковьей, Параской или Пашей.`,
-    en: `Was [Paraskeva Litvinova](${PersonId.Paraskeva}), the wife of [Pavel Skrynytsia](${PersonId.Pavel}), ever mentioned in the family? She may have been called Praskovya, Paraska or Pasha.`,
-  },
-  {
-    ru: `Когда и откуда [Василий](${PersonId.Vasily}) и [Клавдия](${PersonId.Klavdia}) приехали в Сарыагач?`,
-    en: `When did [Vasily](${PersonId.Vasily}) and [Klavdia](${PersonId.Klavdia}) come to Saryagach, and from where?`,
-  },
-  {
-    ru: 'Сохранились ли их свидетельства о рождении, браке и смерти, военный билет?',
-    en: 'Have their birth, marriage and death certificates or his military service book survived?',
-  },
-  {
-    ru: `Откуда Яковлевы и Мельниковы приехали в Ракитинку? Из какого документа известны даты рождения [Александра Павловича](${PersonId.AleksandrPavlovich}) и [Варвары Сергеевны](${PersonId.Varvara})?`,
-    en: `Where did the Yakovlev and Melnikov families come to Rakitinka from? Which document gave the dates of birth of [Aleksandr Pavlovich](${PersonId.AleksandrPavlovich}) and [Varvara Sergeevna](${PersonId.Varvara})?`,
-  },
-]
 
 export const todos: TodoData[] = [
   {

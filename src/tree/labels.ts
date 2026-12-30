@@ -7,5 +7,5 @@ export const statusNames = localize<Record<Status, Both>>({
   [Status.Family]: { ru: 'По данным семьи', en: 'Family testimony' },
   [Status.Likely]: { ru: 'Вероятно', en: 'Likely' },
   [Status.Hypothesis]: { ru: 'Предположение', en: 'Hypothesis' },
-  [Status.Open]: { ru: 'Открытый вопрос', en: 'Open question' },
+  [Status.Open]: { ru: 'Не установлено', en: 'Unresolved' },
 })

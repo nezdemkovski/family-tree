@@ -1,5 +1,4 @@
 import { Fragment, useState, type ReactNode } from 'react'
-import { Ask } from './components/Ask'
 import { Doubts } from './components/Doubts'
 import { FamilyMap } from './components/FamilyMap'
 import { PersonDialog } from './components/PersonDialog'
@@ -10,6 +9,7 @@ import { Scans } from './components/Scans'
 import { Sources } from './components/Sources'
 import { Stories } from './components/Stories'
 import { Timeline } from './components/Timeline'
+import { Todos } from './components/Todos'
 import { Tree } from './components/Tree'
 import { Rushnyk } from './components/ui'
 import { lang, Lang } from './i18n'
@@ -28,7 +28,7 @@ const contentOf = (tree: FamilyTree): Record<Section, unknown[]> => ({
   [Section.Years]: tree.events,
   [Section.Scans]: tree.scans,
   [Section.Proof]: tree.relations,
-  [Section.Ask]: tree.questions,
+  [Section.Todos]: tree.todos,
   [Section.Doubts]: tree.doubts,
   [Section.Sources]: tree.sourceIds,
 })
@@ -61,7 +61,7 @@ export function App() {
     [Section.Years, <Timeline />],
     [Section.Scans, <Scans onScan={setScan} />],
     [Section.Proof, <Proof />],
-    [Section.Ask, <Ask />],
+    [Section.Todos, <Todos />],
     [Section.Doubts, <Doubts />],
     [Section.Sources, <Sources />],
   ]

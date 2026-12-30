@@ -175,7 +175,6 @@ export type TreeData<I extends Ids = Ids> = {
   scans?: ScanData<I>[]
   /** the numbers on the page come from the order */
   sources?: Record<I['source'], SourceData>
-  questions?: Both[]
   todos?: TodoData[]
   doubts?: DoubtData<I>[]
   searches?: SearchData[]

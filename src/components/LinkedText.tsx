@@ -82,7 +82,7 @@ function usePreview() {
 /** Not a button: a name wraps and is copied together with the text around it. */
 const asButton = (onPress: (e: SyntheticEvent<HTMLElement>) => void) => {
   const press = (e: SyntheticEvent<HTMLElement>) => {
-    // the space bar would scroll the page, and a click would tick the question around the name
+    // keep the space bar from scrolling the page
     e.preventDefault()
     onPress(e)
   }

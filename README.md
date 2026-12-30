@@ -17,7 +17,7 @@ The page looks like a rushnyk, a Ukrainian embroidered towel. Every line, flower
 - **Timeline.** Dated events since 1794.
 - **Photos and scans.** Portraits and archive records. Many open as a whole page of the original book.
 - **Evidence.** What each family link rests on, and how reliable it is.
-- **Open questions.** What to ask, where sources disagree, and where we have already searched.
+- **Research.** Records to request, discrepancies between sources and the search log.
 
 ![The cross-stitched map](docs/map.jpg)
 
@@ -61,7 +61,7 @@ Each tree has a folder in `src/trees` with its content, apart from the markup. O
 | `map.ts` | Places and routes on the map |
 | `scans.ts` | Photos and scans |
 | `evidence.ts` | Why each family link is believed, and how certain it is |
-| `notes.ts` | Questions and doubts |
+| `notes.ts` | Records to request and discrepancies |
 | `searches.ts` | Where we have searched, what turned up and what is left. Check it before a new search |
 | `sources.ts` | Sources, each under a permanent name |
 

@@ -84,7 +84,6 @@ export function createTree(data: TreeData, images = noImages) {
     scans: localize(data.scans ?? []),
     sources,
     sourceIds: Object.keys(sources),
-    questions: localize(data.questions ?? []),
     todos: localize(data.todos ?? []),
     doubts: localize(data.doubts ?? []),
     searches: localize(data.searches ?? []),
