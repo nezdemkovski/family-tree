@@ -669,16 +669,67 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     },
     sources: [SourceId.FamilyAccount],
   },
-  [PersonId.IpatZaryankin]: {
-    name: { ru: 'Ипат Зарянкин', en: 'Ipat Zaryankin' },
+  [PersonId.PorfiryZaryankin]: {
+    name: { ru: 'Порфирий Зарянкин', en: 'Porfiry Zaryankin' },
     life: {},
     sex: Sex.Male,
     family: Family.Zaryankin,
     text: {
-      ru: `Отец [Арсентия](${PersonId.ArsentyZaryankin}). Известен только по отчеству сына, которое одинаково записано в двух военных документах.`,
-      en: `Father of [Arsenty](${PersonId.ArsentyZaryankin}). Known only from his son’s patronymic, given alike in two war documents.`,
+      ru: `Отец [Ипатия](${PersonId.IpatZaryankin}). Известен по отчеству сына в метрических книгах. То же отчество у другого крестьянина Бели, Сергея Порфирьева, дети которого тоже стали Зарянкиными. Вероятно, Сергей был братом Ипатия.`,
+      en: `Father of [Ipaty](${PersonId.IpatZaryankin}). Known from his son’s patronymic in parish registers. Another peasant of Bel, Sergey Porfiryev, had the same patronymic, and his children also became Zaryankins. Sergey was probably Ipaty’s brother.`,
     },
-    sources: [SourceId.ArsentyLosses1943, SourceId.ArsenLosses],
+    sources: [SourceId.Birth1891Timofey, SourceId.Birth1893Prokhor, SourceId.Birth1891Pyotr],
+  },
+  [PersonId.IpatZaryankin]: {
+    name: { ru: 'Ипатий Порфирьевич Зарянкин', en: 'Ipaty Porfiryevich Zaryankin' },
+    life: { mentioned: '1886/1907' },
+    sex: Sex.Male,
+    family: Family.Zaryankin,
+    text: {
+      ru: `Крестьянин деревни Бель Холбнянской волости Горецкого уезда, муж [Варвары](${PersonId.VarvaraZaryankina}), отец [Арсентия](${PersonId.ArsentyZaryankin}). В метрических книгах Хоминской церкви записан без фамилии, как Ипатий Порфирьев. Его фамилию показывает брак сына [Тимофея](${PersonId.TimofeyZaryankin}). В 1886 году у него родился ребёнок, имя которого не прочитано, в 1893 году сын Прохор, проживший около полугода.`,
+      en: `A peasant of the village of Bel, Kholbnya volost, Gorki district, husband of [Varvara](${PersonId.VarvaraZaryankina}) and father of [Arsenty](${PersonId.ArsentyZaryankin}). The registers of the Khomino church give no surname and call him Ipaty Porfiryev. His surname is shown by the marriage of his son [Timofey](${PersonId.TimofeyZaryankin}). In 1886 he had a child whose name has not been read, and in 1893 a son, Prokhor, who lived about six months.`,
+    },
+    sources: [
+      SourceId.Birth1886Ipaty,
+      SourceId.Birth1891Timofey,
+      SourceId.Birth1893Prokhor,
+      SourceId.Marriage1915Timofey,
+      SourceId.ArsentyLosses1943,
+    ],
+  },
+  [PersonId.VarvaraZaryankina]: {
+    name: { ru: 'Варвара Васильевна Зарянкина', en: 'Varvara Vasilyevna Zaryankina' },
+    life: { mentioned: '1886/1893' },
+    sex: Sex.Female,
+    family: Family.Zaryankin,
+    text: {
+      ru: `Жена [Ипатия](${PersonId.IpatZaryankin}). В метрических книгах 1886, 1891 и 1893 годов названа его законной женой Варварой Васильевой. Вероятно, мать [Арсентия](${PersonId.ArsentyZaryankin}). Девичья фамилия неизвестна.`,
+      en: `Wife of [Ipaty](${PersonId.IpatZaryankin}). The parish registers of 1886, 1891 and 1893 call her his lawful wife, Varvara Vasilyeva. Probably the mother of [Arsenty](${PersonId.ArsentyZaryankin}). Her maiden name is not known.`,
+    },
+    sources: [SourceId.Birth1886Ipaty, SourceId.Birth1891Timofey, SourceId.Birth1893Prokhor],
+  },
+  [PersonId.EvfimyZaryankin]: {
+    name: { ru: 'Евфимий Ипатович Зарянкин', en: 'Evfimy Ipatovich Zaryankin' },
+    life: { mentioned: '1903/1907' },
+    sex: Sex.Male,
+    family: Family.Zaryankin,
+    text: {
+      ru: `Вероятно, старший сын [Ипатия](${PersonId.IpatZaryankin}). В 1907 году у Евфимия Ипатова и Агафии Григорьевой из Бели родился сын Иоанн. Возможно, его сыновьями были и воевавшие Зарянкины из Бели, Семён, Иван и Василий Ефимовичи, 1907, 1909 и 1914 годов рождения.`,
+      en: `Probably the eldest son of [Ipaty](${PersonId.IpatZaryankin}). In 1907 a son, Ioann, was born to Evfimy Ipatov and Agafia Grigoryeva of Bel. The Zaryankins of Bel who fought in the war, Semyon, Ivan and Vasily Efimovich, born in 1907, 1909 and 1914, may also have been his sons.`,
+    },
+    sources: [SourceId.Birth1907Evfimy, SourceId.DubrovnoMemory],
+  },
+  [PersonId.TimofeyZaryankin]: {
+    name: { ru: 'Тимофей Ипатович Зарянкин', en: 'Timofey Ipatovich Zaryankin' },
+    life: { birth: '1891' },
+    sex: Sex.Male,
+    family: Family.Zaryankin,
+    text: {
+      ru: `Сын [Ипатия](${PersonId.IpatZaryankin}) и [Варвары](${PersonId.VarvaraZaryankina}), вероятно, старший брат [Арсентия](${PersonId.ArsentyZaryankin}). В июле 1915 года, в 24 года, женился первым браком, в книге он «Зырянкин». В том же году был поручителем на чужой свадьбе, уже как Зарянкин. Имя жены не прочитано.`,
+      en: `Son of [Ipaty](${PersonId.IpatZaryankin}) and [Varvara](${PersonId.VarvaraZaryankina}), probably an elder brother of [Arsenty](${PersonId.ArsentyZaryankin}). In July 1915, aged 24, he married for the first time, and the register calls him “Зырянкин” (Zyryankin). The same year he was a witness at another wedding, this time as Zaryankin. His wife’s name has not been read.`,
+    },
+    lifeSources: { [LifeEventKind.Birth]: [SourceId.Birth1891Timofey, SourceId.Marriage1915Timofey] },
+    sources: [SourceId.Birth1891Timofey, SourceId.Marriage1915Timofey],
   },
   [PersonId.ArsentyZaryankin]: {
     name: { ru: 'Арсентий Ипатович Зарянкин', en: 'Arsenty Ipatovich Zaryankin' },
@@ -686,8 +737,8 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Male,
     family: Family.Zaryankin,
     text: {
-      ru: `Из деревни Бель Дубровенского района, муж [Евфимии](${PersonId.EvfimiaZaryankina}). Призван в июне 1941 года. Красноармеец, ездовой батареи 45-миллиметровых пушек 800-го стрелкового полка 143-й стрелковой дивизии. Убит 16 июля 1943 года, во время Курской битвы, похоронен в километре западнее деревни Фёдоровка Малоархангельского района. Дома об этом, видимо, не знали: послевоенный список района считает его пропавшим без вести в мае 1944 года. Год рождения в одном документе 1897, в другом 1895.`,
-      en: `Of the village of Bel, Dubrovno district, husband of [Evfimia](${PersonId.EvfimiaZaryankina}). Called up in June 1941. A Red Army private, driver in the battery of 45-mm guns of the 800th Rifle Regiment, 143rd Rifle Division. Killed on 16 July 1943, during the Battle of Kursk, and buried a kilometre west of the village of Fyodorovka, Maloarkhangelsk district. His home district apparently did not know: its post-war list counts him as missing since May 1944. One document gives 1897 as his year of birth, the other 1895.`,
+      ru: `Сын [Ипатия](${PersonId.IpatZaryankin}), из деревни Бель Дубровенского района, муж [Евфимии](${PersonId.EvfimiaZaryankina}). Призван в июне 1941 года. Красноармеец, ездовой батареи 45-миллиметровых пушек 800-го стрелкового полка 143-й стрелковой дивизии. Убит 16 июля 1943 года, во время Курской битвы, похоронен в километре западнее деревни Фёдоровка Малоархангельского района. Дома об этом, видимо, не знали: послевоенный список района считает его пропавшим без вести в мае 1944 года. Год рождения в одном документе 1897, в другом 1895.`,
+      en: `Son of [Ipaty](${PersonId.IpatZaryankin}), of the village of Bel, Dubrovno district, husband of [Evfimia](${PersonId.EvfimiaZaryankina}). Called up in June 1941. A Red Army private, driver in the battery of 45-mm guns of the 800th Rifle Regiment, 143rd Rifle Division. Killed on 16 July 1943, during the Battle of Kursk, and buried a kilometre west of the village of Fyodorovka, Maloarkhangelsk district. His home district apparently did not know: its post-war list counts him as missing since May 1944. One document gives 1897 as his year of birth, the other 1895.`,
     },
     lifeSources: {
       [LifeEventKind.Birth]: [SourceId.ArsentyLosses1943, SourceId.ArsenLosses],
@@ -870,7 +921,11 @@ export const unions: Union<PersonId>[] = [
   { parents: [PersonId.Andrey, PersonId.Natalya], children: [PersonId.Ekaterina] },
   { parents: [PersonId.Anatoly, PersonId.Alla], children: [PersonId.Andrey] },
   { parents: [PersonId.FyodorZaryankin, PersonId.Elena], children: [PersonId.Natalya] },
-  { parents: [PersonId.IpatZaryankin], children: [PersonId.ArsentyZaryankin] },
+  {
+    parents: [PersonId.IpatZaryankin, PersonId.VarvaraZaryankina],
+    children: [PersonId.EvfimyZaryankin, PersonId.TimofeyZaryankin, PersonId.ArsentyZaryankin],
+  },
+  { parents: [PersonId.PorfiryZaryankin], children: [PersonId.IpatZaryankin] },
   { parents: [PersonId.EvgenyZaryankin, PersonId.SofyaZaryankina], children: [PersonId.FyodorZaryankin] },
   {
     parents: [PersonId.ArsentyZaryankin, PersonId.EvfimiaZaryankina],

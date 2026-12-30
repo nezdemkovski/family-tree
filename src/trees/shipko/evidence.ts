@@ -108,14 +108,62 @@ export const evidence: EvidenceData<Ids>[] = [
   },
   {
     kind: ClaimKind.Parents,
-    parents: [PersonId.IpatZaryankin],
+    parents: [PersonId.IpatZaryankin, PersonId.VarvaraZaryankina],
     child: PersonId.ArsentyZaryankin,
     reason: {
-      ru: `Имя отца взято из отчества [Арсентия](${PersonId.ArsentyZaryankin}), записанного в двух военных документах.`,
-      en: `The father’s first name is taken from [Arsenty](${PersonId.ArsentyZaryankin})’s patronymic, given in two war documents.`,
+      ru: `Отчество [Арсентия](${PersonId.ArsentyZaryankin}) записано в двух военных документах. Из крестьян Бели с именем Ипатий в найденных метриках есть только Ипатий Порфирьев, и его сын [Тимофей](${PersonId.TimofeyZaryankin}) носил ту же фамилию. Записи о рождении самого Арсентия нет.`,
+      en: `[Arsenty](${PersonId.ArsentyZaryankin})’s patronymic is given in two war documents. The only peasant of Bel named Ipaty in the registers found is Ipaty Porfiryev, and his son [Timofey](${PersonId.TimofeyZaryankin}) had the same surname. Arsenty’s own birth record has not been found.`,
+    },
+    status: Status.Likely,
+    sources: [
+      SourceId.ArsentyLosses1943,
+      SourceId.ArsenLosses,
+      SourceId.Birth1891Timofey,
+      SourceId.Marriage1915Timofey,
+    ],
+  },
+  {
+    kind: ClaimKind.Couple,
+    couple: [PersonId.IpatZaryankin, PersonId.VarvaraZaryankina],
+    reason: {
+      ru: `Названы законными супругами в записях о рождении детей 1886, 1891 и 1893 годов.`,
+      en: `Named as lawful spouses in the birth records of their children of 1886, 1891 and 1893.`,
     },
     status: Status.Document,
-    sources: [SourceId.ArsentyLosses1943, SourceId.ArsenLosses],
+    sources: [SourceId.Birth1886Ipaty, SourceId.Birth1891Timofey, SourceId.Birth1893Prokhor],
+  },
+  {
+    kind: ClaimKind.Parents,
+    parents: [PersonId.IpatZaryankin, PersonId.VarvaraZaryankina],
+    child: PersonId.TimofeyZaryankin,
+    reason: {
+      ru: `Запись о рождении 1891 года. В июле 1915 года Тимофею Ипатову Зырянкину из Бели 24 года, возраст совпадает.`,
+      en: `The birth record of 1891. In July 1915 Timofey Ipatov Zyryankin of Bel is 24, so the age agrees.`,
+    },
+    status: Status.Document,
+    sources: [SourceId.Birth1891Timofey, SourceId.Marriage1915Timofey],
+  },
+  {
+    kind: ClaimKind.Parents,
+    parents: [PersonId.IpatZaryankin, PersonId.VarvaraZaryankina],
+    child: PersonId.EvfimyZaryankin,
+    reason: {
+      ru: `Отчество Ипатов и деревня Бель совпадают, а другого Ипатия в Бели в найденных метриках нет. Записи о его рождении нет.`,
+      en: `The patronymic Ipatov and the village of Bel agree, and the registers found show no other Ipaty in Bel. His birth record has not been found.`,
+    },
+    status: Status.Likely,
+    sources: [SourceId.Birth1907Evfimy, SourceId.Birth1891Timofey],
+  },
+  {
+    kind: ClaimKind.Parents,
+    parents: [PersonId.PorfiryZaryankin],
+    child: PersonId.IpatZaryankin,
+    reason: {
+      ru: `Имя отца взято из отчества [Ипатия](${PersonId.IpatZaryankin}) в метрических книгах 1891, 1893 и 1907 годов.`,
+      en: `The father’s first name is taken from [Ipaty](${PersonId.IpatZaryankin})’s patronymic in the parish registers of 1891, 1893 and 1907.`,
+    },
+    status: Status.Document,
+    sources: [SourceId.Birth1891Timofey, SourceId.Birth1893Prokhor],
   },
   {
     kind: ClaimKind.Parents,

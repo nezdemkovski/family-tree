@@ -67,13 +67,14 @@ export const todos: TodoData[] = [
     link: { href: 'https://fk.archives.gov.by/fond/15460/', label: { ru: 'Фонд 763:', en: 'Fond 763:' } },
   },
   {
-    title: {
-      ru: 'Национальный исторический архив Беларуси в Минске',
-      en: 'National Historical Archives of Belarus in Minsk',
-    },
+    title: { ru: 'Метрические книги Хоминской церкви', en: 'Parish registers of the Khomino church' },
     text: {
-      ru: `Метрические книги Хоминской церкви Горецкого уезда, фонд 2301, опись 2, дела 33, 35 и 148 за 1877, 1881 и 1885 годы, и книги разных церквей уезда, опись 1. В них могут быть брак [Ипата](${PersonId.IpatZaryankin}) и рождение [Арсентия](${PersonId.ArsentyZaryankin}), 1895–1897 годы. Есть ли книга за эти годы, нужно спросить в архиве.`,
-      en: `Parish registers of the Khomino church, Gorki district, fond 2301, opis 2, files 33, 35 and 148 for 1877, 1881 and 1885, and the registers of various churches of the district, opis 1. They may hold the marriage of [Ipat](${PersonId.IpatZaryankin}) and the birth of [Arsenty](${PersonId.ArsentyZaryankin}), 1895–1897. The archives should be asked whether a register for those years survives.`,
+      ru: `Сами страницы о семье [Ипатия](${PersonId.IpatZaryankin}) за 1886–1915 годы лежат в архиве Яндекса, для просмотра нужен вход в аккаунт. На них есть имя ребёнка 1886 года, точный день рождения [Тимофея](${PersonId.TimofeyZaryankin}) и имя его жены. Книг за 1894, 1895 и 1897 годы, где может быть рождение [Арсентия](${PersonId.ArsentyZaryankin}), в открытом поиске не видно. Их нужно искать в Государственном архиве Смоленской области, фонд 48, и в Минске, в Национальном историческом архиве Беларуси. Там же, в Минске, книги за 1877, 1881 и 1885 годы: фонд 2301, опись 2, дела 33, 35 и 148.`,
+      en: `The pages about the family of [Ipaty](${PersonId.IpatZaryankin}) for 1886–1915 are in the Yandex archive, which requires an account to view them. They give the name of the child of 1886, the exact birthday of [Timofey](${PersonId.TimofeyZaryankin}) and his wife’s name. The registers for 1894, 1895 and 1897, which may hold the birth of [Arsenty](${PersonId.ArsentyZaryankin}), do not appear in the open search. They should be looked for in the State Archives of Smolensk Region, fond 48, and in Minsk, in the National Historical Archives of Belarus. The registers for 1877, 1881 and 1885 are also in Minsk: fond 2301, opis 2, files 33, 35 and 148.`,
+    },
+    link: {
+      href: 'https://yandex.ru/archive/catalog/55fead46-3552-4cf3-89da-eb4b914704aa/794',
+      label: { ru: 'Книга 1891 года:', en: 'Register of 1891:' },
     },
   },
   {

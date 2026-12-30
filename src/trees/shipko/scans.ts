@@ -819,6 +819,18 @@ export const scans: ScanData<Ids>[] = [
     people: [PersonId.TrofimZhivzhir],
   },
   {
+    file: ScanId.DubrovnoMemory1997,
+    year: '1997',
+    title: { ru: 'Зарянкины в книге «Память»', en: 'The Zaryankins in the book “Memory”' },
+    caption: {
+      ru: `Погибшие деревни Бель. [Арсентий Ипатович](${PersonId.ArsentyZaryankin}), 1895 года рождения, рядовой. Книга считает его пропавшим в мае 1945 года, список района говорит о мае 1944 года, а донесение дивизии о гибели в июле 1943 года. Рядом другие Зарянкины: Василий и Семён Ефимовичи, Илья Николаевич.`,
+      en: `The fallen of the village of Bel. [Arsenty Ipatovich](${PersonId.ArsentyZaryankin}), born in 1895, private. The book counts him as missing in May 1945, the district list gives May 1944, and his division’s report says he was killed in July 1943. Next to him are other Zaryankins: Vasily and Semyon Efimovich and Ilya Nikolaevich.`,
+    },
+    source: SourceId.DubrovnoMemory,
+    family: Family.Zaryankin,
+    people: [PersonId.ArsentyZaryankin],
+  },
+  {
     file: ScanId.LidiaGrave,
     year: '2016',
     title: { ru: 'Могила Лидии Бареевой в Риге', en: 'Grave of Lidia Bareeva in Riga' },

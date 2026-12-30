@@ -61,7 +61,11 @@ export enum PersonId {
   Vladimir = 'vladimir',
   ElenaLyudmilas = 'elena-daughter-of-lyudmila',
   Alla = 'alla',
+  PorfiryZaryankin = 'porfiry-zaryankin',
   IpatZaryankin = 'ipat-zaryankin',
+  VarvaraZaryankina = 'varvara-zaryankina',
+  EvfimyZaryankin = 'evfimy-zaryankin',
+  TimofeyZaryankin = 'timofey-zaryankin',
   ArsentyZaryankin = 'arsenty-zaryankin',
   EvfimiaZaryankina = 'evfimia-zaryankina',
   EvgenyZaryankin = 'evgeny-zaryankin',
@@ -169,6 +173,13 @@ export enum SourceId {
   LidiaAward1985 = 'lidia-award-1985',
   LidiaGrave = 'lidia-grave',
   BelParish = 'bel-parish',
+  Birth1886Ipaty = 'birth-1886-ipaty',
+  Birth1891Timofey = 'birth-1891-timofey',
+  Birth1893Prokhor = 'birth-1893-prokhor',
+  Birth1907Evfimy = 'birth-1907-evfimy',
+  Marriage1915Timofey = 'marriage-1915-timofey',
+  Birth1891Pyotr = 'birth-1891-pyotr',
+  DubrovnoMemory = 'dubrovno-memory',
 }
 
 /** The value is the file name in images/scans. */
@@ -241,6 +252,7 @@ export enum ScanId {
   Arsenty1943 = '1943-arsenty-zaryankin',
   Lidia1943 = '1943-lidia-zaryankina',
   LidiaGrave = '2016-lidia-bareeva-mogila',
+  DubrovnoMemory1997 = '1997-pamyat-bel',
   IvanFyodorovich = 'ivan-fyodorovich',
 }
 

@@ -399,8 +399,8 @@ export const searches: SearchData[] = [
       en: `Bel belonged to the Khomino parish. Its registers for 1877, 1881 and 1885 are in the National Historical Archives of Belarus (fond 2301, opis 2, files 33, 35, 148); no images were found online. The FamilySearch index has no Zaryankins of Mogilev province`,
     },
     left: {
-      ru: `Сами книги, ревизские сказки и перепись 1925 года не прочитаны`,
-      en: `The registers themselves, the census lists and the 1925 census have not been read`,
+      ru: `Ревизские сказки и перепись 1925 года не прочитаны. Метрики за 1884–1915 годы нашлись в Смоленском архиве`,
+      en: `The census lists and the 1925 census have not been read. Registers for 1884–1915 turned up in the Smolensk archives`,
     },
     date: '2026-12-30',
   },
@@ -428,13 +428,64 @@ export const searches: SearchData[] = [
     },
     what: { ru: `Зарянкины из деревни Бель`, en: `Zaryankins of the village of Bel` },
     result: {
-      ru: `Поиск в сети о репрессированных Зарянкиных ничего не дал`,
-      en: `A web search for repressed Zaryankins gave nothing`,
+      ru: `В тексте книги 1 (1997) Зарянкины есть только среди погибших: [Арсентий](${PersonId.ArsentyZaryankin}), Василий и Семён Ефимовичи, Илья Николаевич (стр. 379), и Александр Гаврилович, умерший от ран в 1940 году. Среди репрессированных района, в книге и в мартирологе сайта «Витебские Куропаты», их нет`,
+      en: `In the text of book 1 (1997) Zaryankins appear only among the fallen: [Arsenty](${PersonId.ArsentyZaryankin}), Vasily and Semyon Efimovich, Ilya Nikolaevich (p. 379), and Aleksandr Gavrilovich, who died of wounds in 1940. They are not among the repressed of the district, either in the book or in the list of the Vitebsk Kurapaty site`,
     },
     left: {
-      ru: `Обе книги «Память» (1996 и 1997) не прочитаны, база «Мемориала» не открылась`,
-      en: `Both volumes of “Memory” (1996 and 1997) have not been read, and the Memorial database did not open`,
+      ru: `Книга 2 (1996) не найдена в сети, база «Мемориала» не открылась`,
+      en: `Book 2 (1996) has not been found online, and the Memorial database did not open`,
     },
+    date: '2026-12-30',
+  },
+  {
+    where: {
+      ru: `Яндекс, поиск по архивам: метрики Оршанского уезда (ГАСО, ф. 48)`,
+      en: `Yandex archive search: parish registers of Orsha district (State Archives of Smolensk Region, fond 48)`,
+    },
+    what: {
+      ru: `Зарянкины из Бели, [Ипатий](${PersonId.IpatZaryankin}), [Арсентий](${PersonId.ArsentyZaryankin}), написания Зарянкин, Заранкин, Зорянкин и Зырянкин`,
+      en: `The Zaryankins of Bel, [Ipaty](${PersonId.IpatZaryankin}), [Arsenty](${PersonId.ArsentyZaryankin}), spellings Zaryankin, Zarankin, Zoryankin and Zyryankin`,
+    },
+    result: {
+      ru: `Найдены [Ипатий Порфирьев](${PersonId.IpatZaryankin}) с женой [Варварой Васильевой](${PersonId.VarvaraZaryankina}), их дети и брак [Тимофея](${PersonId.TimofeyZaryankin}) 1915 года. Прочитаны только расшифровки в поиске за 1884, 1886, 1887, 1890, 1891, 1893, 1896, 1898, 1900, 1903, 1905, 1907 и 1915 годы. Рождения и брака Арсентия в них нет`,
+      en: `Found [Ipaty Porfiryev](${PersonId.IpatZaryankin}) and his wife [Varvara Vasilyeva](${PersonId.VarvaraZaryankina}), their children and the marriage of [Timofey](${PersonId.TimofeyZaryankin}) in 1915. Only the transcriptions shown by the search were read, for 1884, 1886, 1887, 1890, 1891, 1893, 1896, 1898, 1900, 1903, 1905, 1907 and 1915. They do not show Arsenty’s birth or marriage`,
+    },
+    left: {
+      ru: `Сами снимки открываются только после входа в Яндекс. Книг за 1894, 1895 и 1897 годы в поиске не видно`,
+      en: `The images open only after signing in to Yandex. The registers for 1894, 1895 and 1897 do not appear in the search`,
+    },
+    link: 'https://yandex.ru/archive',
+    date: '2026-12-30',
+  },
+  {
+    where: { ru: `Партизаны Беларуси, partizany.by`, en: `Partisans of Belarus, partizany.by` },
+    what: { ru: `Зарянкины`, en: `Zaryankins` },
+    result: {
+      ru: `Среди 27 похожих фамилий на первой странице Зарянкиных из Бели нет`,
+      en: `No Zaryankins of Bel on the first page of 27 similar surnames`,
+    },
+    left: { ru: `База пополняется`, en: `The database is still growing` },
+    link: 'https://partizany.by/',
+    date: '2026-12-30',
+  },
+  {
+    where: {
+      ru: `Архив Аролзен и полнотекстовый поиск FamilySearch`,
+      en: `Arolsen Archives and FamilySearch full-text search`,
+    },
+    what: {
+      ru: `Зарянкины, угнанные в Германию или упомянутые в текстах`,
+      en: `Zaryankins taken to Germany or mentioned in texts`,
+    },
+    result: {
+      ru: `FamilySearch ничего не нашёл. Поиск Аролзена не сработал: сайт сообщает о неполадках`,
+      en: `FamilySearch found nothing. The Arolsen search did not work: the site reports technical problems`,
+    },
+    left: {
+      ru: `Повторить поиск в Аролзене, когда его починят, по написаниям Sarjankin, Sarankin и Zarankin`,
+      en: `Repeat the Arolsen search once it is repaired, with the spellings Sarjankin, Sarankin and Zarankin`,
+    },
+    link: 'https://collections.arolsen-archives.org/',
     date: '2026-12-30',
   },
 ]

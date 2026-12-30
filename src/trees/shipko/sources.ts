@@ -725,4 +725,88 @@ export const sources: Record<SourceId, SourceData> = {
     },
     links: [{ href: 'https://forum.vgd.ru/post/4409/117803/p3657607.htm', label: 'forum.vgd.ru' }],
   },
+  [SourceId.Birth1886Ipaty]: {
+    text: {
+      ru: `Запись о рождении 1886 года, родители Ипатий Парфенов и Варвара Васильева из Бели. ГАСО, ф. 48, оп. 2, д. 1945, скан 29, по расшифровке Яндекса.`,
+      en: `Birth record of 1886, parents Ipaty Parfenov and Varvara Vasilyeva of Bel. State Archives of Smolensk Region, fond 48, opis 2, delo 1945, scan 29, from the Yandex transcription.`,
+    },
+    links: [
+      { href: 'https://yandex.ru/archive/catalog/083f34d0-16e8-4d2c-8301-0781426593fc/29', label: 'yandex.ru/archive' },
+    ],
+  },
+  [SourceId.Birth1891Timofey]: {
+    text: {
+      ru: `Запись о рождении Тимофея, сына Ипатия Порфирьева и Варвары Васильевой, 1891 год, Хоминская церковь. ГАСО, ф. 48, оп. 3, д. 375, скан 794, по расшифровке Яндекса.`,
+      en: `Birth record of Timofey, son of Ipaty Porfiryev and Varvara Vasilyeva, 1891, Khomino church. State Archives of Smolensk Region, fond 48, opis 3, delo 375, scan 794, from the Yandex transcription.`,
+    },
+    links: [
+      {
+        href: 'https://yandex.ru/archive/catalog/55fead46-3552-4cf3-89da-eb4b914704aa/794',
+        label: 'yandex.ru/archive',
+      },
+    ],
+  },
+  [SourceId.Birth1893Prokhor]: {
+    text: {
+      ru: `Записи о рождении и смерти Прохора, сына Ипатия Порфирьева, 1893 год, Хоминская церковь. ГАСО, ф. 48, оп. 3, д. 377, скан 369, 396, по расшифровке Яндекса.`,
+      en: `Birth and death records of Prokhor, son of Ipaty Porfiryev, 1893, Khomino church. State Archives of Smolensk Region, fond 48, opis 3, delo 377, scan 369, 396, from the Yandex transcription.`,
+    },
+    links: [
+      {
+        href: 'https://yandex.ru/archive/catalog/0d030989-6f78-4a34-ab52-724bb1b0b1d3/369',
+        label: 'yandex.ru/archive',
+      },
+      {
+        href: 'https://yandex.ru/archive/catalog/0d030989-6f78-4a34-ab52-724bb1b0b1d3/396',
+        label: 'yandex.ru/archive',
+      },
+    ],
+  },
+  [SourceId.Birth1907Evfimy]: {
+    text: {
+      ru: `Запись о рождении Иоанна, сына Евфимия Ипатова и Агафии Григорьевой из Бели, 1907 год. ГАСО, ф. 48, оп. 4, д. 718, скан 479, по расшифровке Яндекса.`,
+      en: `Birth record of Ioann, son of Evfimy Ipatov and Agafia Grigoryeva of Bel, 1907. State Archives of Smolensk Region, fond 48, opis 4, delo 718, scan 479, from the Yandex transcription.`,
+    },
+    links: [
+      {
+        href: 'https://yandex.ru/archive/catalog/a2c8041e-d0b3-4b45-933d-62f1138a75ca/479',
+        label: 'yandex.ru/archive',
+      },
+    ],
+  },
+  [SourceId.Marriage1915Timofey]: {
+    text: {
+      ru: `Брак Тимофея Ипатова Зырянкина из Бели, июль 1915 года, и запись, где он поручитель. ГАСО, ф. 48, оп. 4, д. 720, скан 407, 405, по расшифровке Яндекса.`,
+      en: `Marriage of Timofey Ipatov Zyryankin of Bel, July 1915, and a record naming him as a witness. State Archives of Smolensk Region, fond 48, opis 4, delo 720, scan 407, 405, from the Yandex transcription.`,
+    },
+    links: [
+      {
+        href: 'https://yandex.ru/archive/catalog/606c5f15-9a44-4448-89d1-2524404f0d18/407',
+        label: 'yandex.ru/archive',
+      },
+      {
+        href: 'https://yandex.ru/archive/catalog/606c5f15-9a44-4448-89d1-2524404f0d18/405',
+        label: 'yandex.ru/archive',
+      },
+    ],
+  },
+  [SourceId.Birth1891Pyotr]: {
+    text: {
+      ru: `Запись о рождении Петра, сына Сергея Порфирова и Домникии Герасимовой из Бели, 1891 год, с пометкой 1909 года по прошению Петра Зарянкина. ГАСО, ф. 48, оп. 3, д. 375, скан 797, по расшифровке Яндекса.`,
+      en: `Birth record of Pyotr, son of Sergey Porfirov and Domnikia Gerasimova of Bel, 1891, with a note of 1909 at the request of Pyotr Zaryankin. State Archives of Smolensk Region, fond 48, opis 3, delo 375, scan 797, from the Yandex transcription.`,
+    },
+    links: [
+      {
+        href: 'https://yandex.ru/archive/catalog/55fead46-3552-4cf3-89da-eb4b914704aa/797',
+        label: 'yandex.ru/archive',
+      },
+    ],
+  },
+  [SourceId.DubrovnoMemory]: {
+    text: {
+      ru: `«Памяць. Дубровенскі раён», книга 1, Минск, 1997, стр. 379, список погибших деревни Бель.`,
+      en: `“Памяць. Дубровенскі раён” (Memory. Dubrovno District), book 1, Minsk, 1997, p. 379, list of the fallen of the village of Bel.`,
+    },
+    links: [{ href: 'https://archive.org/details/bel-enc-pamiac', label: 'archive.org' }],
+  },
 }
