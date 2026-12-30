@@ -322,6 +322,34 @@ export const searches: SearchData[] = [
   },
   {
     where: {
+      ru: '«Память народа» и книги о железнодорожных войсках на militera.lib.ru',
+      en: 'Memory of the People and books on the railway troops at militera.lib.ru',
+    },
+    what: {
+      ru: `Военный путь 2-го отдельного восстановительного железнодорожного батальона, где служил [Михаил Живжир](${PersonId.MikhailZhivzhir})`,
+      en: `The war path of the 2nd Separate Railway Restoration Battalion, in which [Mikhail Zhivzhir](${PersonId.MikhailZhivzhir}) served`,
+    },
+    result: {
+      ru: 'В «Памяти народа» батальон числится в действующей армии с 22 июня 1941 по 9 мая 1945 года, но точек на карте нет. Наградной лист 1942 года описывает подрыв путей на участке Сольцы – Батецкая и называет 11-ю железнодорожную бригаду. А. М. Крюков, командир батальона с февраля 1945 года, пишет о мосте через Дунай в Будапеште, Секешфехерваре, Лепшене и станции Кёрменд, где батальон встретил победу',
+      en: 'Memory of the People lists the battalion in the active army from 22 June 1941 to 9 May 1945, but shows no points on the map. An award sheet of 1942 describes the demolition of track on the Soltsy–Batetskaya section and names the 11th Railway Brigade. A. M. Kryukov, commander of the battalion from February 1945, writes of the Danube bridge in Budapest, of Székesfehérvár, Lepsény and Körmend station, where the battalion met victory',
+    },
+    left: {
+      ru: 'По батальону нашлась 81 запись о награждениях, прочитан один наградной лист. Где батальон был в 1943–1944 и в 1945–1948 годах, по документам не установлено',
+      en: 'There are 81 award entries for the battalion; one award sheet was read. Where the battalion was in 1943–1944 and in 1945–1948 is not established from documents',
+    },
+    date: '2026-12-30',
+  },
+  {
+    where: { ru: 'База «Бессмертного полка», moypolk.ru', en: 'Immortal Regiment database, moypolk.ru' },
+    what: { ru: 'Живжир, Живжиров, Живжиренко и Зарянкин', en: 'Zhivzhir, Zhivzhirov, Zhivzhirenko and Zaryankin' },
+    result: {
+      ru: 'Живжиров нет ни в одном написании. Из Зарянкиных есть Константин Михайлович (1911, Калуга), Яков Григорьевич (1904, Смоленская область) и Андрей Илларионович (1920, Ивантеевка). Никто из них не записан уроженцем Бели',
+      en: 'There are no Zhivzhirs in any spelling. The Zaryankins there are Konstantin Mikhailovich (1911, Kaluga), Yakov Grigoryevich (1904, Smolensk region) and Andrey Illarionovich (1920, Ivanteevka). None of them is recorded as born in Bel',
+    },
+    date: '2026-12-30',
+  },
+  {
+    where: {
       ru: 'Общий поиск в интернете, «Победители» и база могил gravlov.com',
       en: 'General web search, Pobediteli (“The Victors”) and the grave database gravlov.com',
     },
@@ -334,8 +362,8 @@ export const searches: SearchData[] = [
       en: 'He is in the lists of St Petersburg veterans as of early 2005, with the same birthday. The search turned up no articles, obituary or inventor’s certificates in his name. The surname Zhivzhir is not on gravlov.com, but that covers only four cemeteries of St Petersburg, as part of a Jewish cemetery project',
     },
     left: {
-      ru: 'Место захоронения неизвестно, открытого общего реестра кладбищ Петербурга не нашлось. Сайт «кладбищароссии.рф» не открылся. Поиск на сайте «Бессмертного полка» не выполнен: он требует согласия на обработку данных. Боевой путь 2-го отдельного восстановительного железнодорожного батальона в «Памяти народа» не открыт из-за капчи',
-      en: 'The place of burial is unknown, and no open general register of St Petersburg cemeteries was found. The site кладбищароссии.рф did not open. The search on the Immortal Regiment site was not run because it requires consent to data processing. The war path of the 2nd Separate Railway Restoration Battalion in Memory of the People was not opened because of a captcha',
+      ru: 'Место захоронения неизвестно, открытого общего реестра кладбищ Петербурга не нашлось. Сайт «кладбищароссии.рф» не открылся.',
+      en: 'The place of burial is unknown, and no open general register of St Petersburg cemeteries was found. The site кладбищароссии.рф did not open.',
     },
     date: '2026-12-30',
   },

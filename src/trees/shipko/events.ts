@@ -163,6 +163,16 @@ export const events: Record<EventId, FamilyEventData<Ids>> = {
     people: [PersonId.TrofimZhivzhir],
     sources: [SourceId.Award1944Trofim],
   },
+  [EventId.BattalionBudapest1945]: {
+    date: '1945-03-25',
+    text: {
+      ru: `По восстановленному мосту через Дунай в Будапеште прошёл первый поезд. Среди строителей был 2-й восстановительный железнодорожный батальон, где по учётной карточке служил [Михаил Живжир](${PersonId.MikhailZhivzhir})`,
+      en: `The first train crossed the rebuilt Danube bridge in Budapest. Among the builders was the 2nd Railway Restoration Battalion, in which [Mikhail Zhivzhir](${PersonId.MikhailZhivzhir}) served according to his index card`,
+    },
+    family: Family.Lebedev,
+    people: [PersonId.MikhailZhivzhir],
+    sources: [SourceId.BattalionKryukov, SourceId.MikhailCard1989],
+  },
   [EventId.MikhailOrder1985]: {
     date: '1985-04-06',
     text: {

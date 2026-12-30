@@ -787,6 +787,25 @@ export const sources: Record<SourceId, SourceData> = {
       },
     ],
   },
+  [SourceId.Battalion1942]: {
+    text: {
+      ru: 'Наградной лист старшего сержанта Григория Яковлевича Захорошко, помощника командира минно-подрывного взвода 2-го отдельного восстановительного железнодорожного батальона 11-й железнодорожной бригады, медаль «За отвагу», 24 ноября 1942 года. «Память народа».',
+      en: 'Award sheet of Senior Sergeant Grigory Yakovlevich Zakhoroshko, assistant commander of the demolition platoon of the 2nd Separate Railway Restoration Battalion, 11th Railway Brigade: medal “For Courage”, 24 November 1942. Memory of the People database.',
+    },
+    links: [
+      {
+        href: 'https://pamyat-naroda.ru/heroes/podvig-chelovek_nagrazhdenie12065358/',
+        label: 'pamyat-naroda.ru',
+      },
+    ],
+  },
+  [SourceId.BattalionKryukov]: {
+    text: {
+      ru: 'А. М. Крюков, «Пути и тревоги», глава «У синих вод Дуная». Воспоминания командира 2-го отдельного восстановительного железнодорожного батальона в 1945 году.',
+      en: 'A. M. Kryukov, “Puti i trevogi” (Tracks and Alarms), chapter “By the Blue Waters of the Danube”. Memoirs of the commander of the 2nd Separate Railway Restoration Battalion in 1945.',
+    },
+    links: [{ href: 'http://militera.lib.ru/memo/russian/krukov_am/10.html', label: 'militera.lib.ru' }],
+  },
   [SourceId.BirthsBeresnyagi1901]: {
     text: {
       ru: `Рождения прихода Бересняг за 1901–1918 годы, прочитаны подряд. Государственный архив Черкасской области, ф. 931, оп. 1, д. 1898, 1915, 1928, 1938, 1959а и 2131. Артемий, сын Тимофея Живжира, 20 июня 1910 года, д. 1959а, снимок 448. Адриан, его брат, 26 августа 1912 года, там же, снимок 486.`,
