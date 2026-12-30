@@ -18,8 +18,8 @@ export const shipko: TreeData<Ids> = {
   back: { page: Page.Nezdemkovski, label: { ru: 'К древу Нездемковских', en: 'To the Nezdemkovskiy tree' } },
   title: { ru: 'Семья Шипко', en: 'The Shipko Family' },
   intro: {
-    ru: 'Родословная Екатерины Нездемковски, урождённой Шипко. Составлена по рассказам семьи, метрическим книгам Крыма с 1873 года и военным документам. Нажмите на цветок, чтобы открыть биографию, документы и источники.',
-    en: 'The genealogy of Ekaterina Nezdemkovski, née Shipko, based on family accounts, Crimean parish registers from 1873 onwards and military documents. Select a flower to open a biography with its documents and sources.',
+    ru: 'Родословная Екатерины Нездемковски, урождённой Шипко. Составлена по рассказам семьи, метрическим книгам Крыма с 1873 года и села Бересняги под Каневом с 1798 года и военным документам. Нажмите на цветок, чтобы открыть биографию, документы и источники.',
+    en: 'The genealogy of Ekaterina Nezdemkovski, née Shipko, based on family accounts, parish registers of Crimea from 1873 and of the village of Beresnyagi near Kanev from 1798, and military documents. Select a flower to open a biography with its documents and sources.',
   },
   footer: {
     ru: 'Исследование продолжается: родство старших поколений отчасти держится на рассказах семьи. О ныне живущих родственниках, как правило, указаны только имя и родство. По состоянию на 29 декабря 2026 года.',

@@ -204,20 +204,43 @@ const places: PlaceData<Ids>[] = [
     on: { [MapView.Far]: { side: Side.Right } },
   },
   {
+    id: PlaceId.Beresnyagi,
+    name: { ru: 'Бересняги', en: 'Beresnyagi' },
+    now: { ru: 'Черкасская область, Украина', en: 'Cherkasy region, Ukraine' },
+    years: { ru: '1798–1896', en: '1798–1896' },
+    lat: 49.7929,
+    lon: 31.2093,
+    family: Family.Lebedev,
+    isDocumented: true,
+    text: {
+      ru: `Село Живжиров под Каневом. Здесь жили пять поколений, от [Максима](${PersonId.MaximZhivzhir}) до [Ефрема](${PersonId.Efrem}), который к 1911 году, вероятно, уже был на Кубани.`,
+      en: `The Zhivzhirs’ village near Kanev. Five generations lived here, from [Maxim](${PersonId.MaximZhivzhir}) to [Efrem](${PersonId.Efrem}), who was probably already in Kuban by 1911.`,
+    },
+    people: [
+      PersonId.MaximZhivzhir,
+      PersonId.PavelZhivzhir,
+      PersonId.IgnatZhivzhir,
+      PersonId.MitrofanZhivzhir,
+      PersonId.Efrem,
+    ],
+    sources: [SourceId.Birth1798Pavel, SourceId.List1853Zhivzhir, SourceId.Birth1862Mitrofan, SourceId.Birth1889Efrem],
+    on: { [MapView.Far]: { side: Side.Left } },
+  },
+  {
     id: PlaceId.Gulkevichi,
     name: { ru: 'Гулькевичи', en: 'Gulkevichi' },
     now: { ru: 'Краснодарский край, Россия', en: 'Krasnodar region, Russia' },
-    years: { ru: '1924', en: '1924' },
+    years: { ru: 'с 1911 года', en: 'from 1911' },
     lat: 45.3603,
     lon: 40.6944,
     family: Family.Lebedev,
     isDocumented: true,
     text: {
-      ru: `[Мария Живжир](${PersonId.Maria}) родилась в 1924 году на хуторе Подольском Гулькевичского района. В том же районе в 1912 году родился [Алексей Ефремович Живжир](${OutsiderId.AlekseyZhivzhir}), возможно, её брат.`,
-      en: `[Maria Zhivzhir](${PersonId.Maria}) was born in 1924 in the hamlet of Podolsky, Gulkevichi district. [Aleksey Efremovich Zhivzhir](${OutsiderId.AlekseyZhivzhir}), possibly her brother, was born in the same district in 1912.`,
+      ru: `В 1911 году метрику [Ефрема Живжира](${PersonId.Efrem}) выслали в соседнее село Ново-Михайловку. [Мария Живжир](${PersonId.Maria}) родилась в 1924 году на хуторе Подольском Гулькевичского района. В том же районе в 1912 году родился [Алексей Ефремович Живжир](${OutsiderId.AlekseyZhivzhir}), возможно, её брат.`,
+      en: `In 1911 the birth certificate of [Efrem Zhivzhir](${PersonId.Efrem}) was sent to the nearby village of Novo-Mikhailovka. [Maria Zhivzhir](${PersonId.Maria}) was born in 1924 in the hamlet of Podolsky, Gulkevichi district. [Aleksey Efremovich Zhivzhir](${OutsiderId.AlekseyZhivzhir}), possibly her brother, was born in the same district in 1912.`,
     },
     people: [PersonId.Maria, PersonId.Efrem, PersonId.Evdokia],
-    sources: [SourceId.Birth1924Maria, SourceId.AlekseyZhivzhir],
+    sources: [SourceId.Birth1924Maria, SourceId.Birth1889Efrem, SourceId.AlekseyZhivzhir],
     on: { [MapView.Far]: { side: Side.Bottom } },
   },
   {
@@ -268,6 +291,15 @@ const routes: RouteData<Ids>[] = [
     stops: [PlaceId.Homeland, PlaceId.Berlin],
     bend: -0.12,
   },
+  {
+    view: MapView.Far,
+    family: Family.Lebedev,
+    label: { ru: 'Живжиры', en: 'The Zhivzhirs' },
+    labelOn: 0,
+    labelAt: 0.3,
+    stops: [PlaceId.Beresnyagi, PlaceId.Gulkevichi],
+    bend: -0.14,
+  },
 ]
 
 const labels: Record<MapView, MapLabelData[]> = {
@@ -279,7 +311,7 @@ const labels: Record<MapView, MapLabelData[]> = {
   ],
   [MapView.Far]: [
     { text: { ru: 'Чёрное море', en: 'Black Sea' }, lat: 44.6, lon: 31.5, water: true },
-    { text: { ru: 'Украина', en: 'Ukraine' }, lat: 49.6, lon: 28.5 },
+    { text: { ru: 'Украина', en: 'Ukraine' }, lat: 50.4, lon: 27.2 },
     { text: { ru: 'Россия', en: 'Russia' }, lat: 52.5, lon: 40.5 },
     { text: { ru: 'Беларусь', en: 'Belarus' }, lat: 53.2, lon: 27.5 },
     { text: { ru: 'Польша', en: 'Poland' }, lat: 52.1, lon: 19.5 },

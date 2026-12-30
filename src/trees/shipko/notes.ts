@@ -133,10 +133,10 @@ export const doubts: DoubtData<Ids>[] = [
   {
     title: { ru: 'Живжир, Живжирова или Живжиронко.', en: 'Zhivzhir, Zhivzhirova or Zhivzhironko.' },
     text: {
-      ru: `Девичья фамилия [Марии](${PersonId.Maria}) записана в документах по-разному: в свидетельстве о рождении Живжиронко, в свидетельстве о браке Живжирова. В семье говорят Живжир. Год, место, имя и отчество указывают на одного человека. Искать семью нужно под всеми тремя вариантами.`,
-      en: `Documents record [Maria](${PersonId.Maria})’s maiden name differently: Zhivzhironko in the birth certificate and Zhivzhirova in the marriage certificate. The family says Zhivzhir. The year, place, first name and patronymic point to one person. The family should be searched for under all three spellings.`,
+      ru: `Девичья фамилия [Марии](${PersonId.Maria}) записана в документах по-разному: в свидетельстве о рождении Живжиронко, в свидетельстве о браке Живжирова. В семье говорят Живжир. Год, место, имя и отчество указывают на одного человека. В метриках Бересняг, откуда родом её отец [Ефрем](${PersonId.Efrem}), стоит Живжир, реже Жевжир и Жавжир.`,
+      en: `Documents record [Maria](${PersonId.Maria})’s maiden name differently: Zhivzhironko in the birth certificate and Zhivzhirova in the marriage certificate. The family says Zhivzhir. The year, place, first name and patronymic point to one person. The registers of Beresnyagi, the home village of her father [Efrem](${PersonId.Efrem}), have Zhivzhir and less often Zhevzhir and Zhavzhir.`,
     },
-    sources: [SourceId.Birth1924Maria, SourceId.Marriage1946Maria, SourceId.FamilyAccount],
+    sources: [SourceId.Birth1924Maria, SourceId.Marriage1946Maria, SourceId.Birth1889Efrem, SourceId.FamilyAccount],
   },
   {
     title: { ru: 'Сословие Шентябиных.', en: 'The estate of the Shentyabins.' },

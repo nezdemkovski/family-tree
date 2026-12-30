@@ -311,12 +311,12 @@ export const searches: SearchData[] = [
       en: `[Efrem](${PersonId.Efrem}) and uncle [Trofim](${PersonId.TrofimZhivzhir}), surnames Zhivzhir, Zhivzhirov, Zhivzhirenko and Zhivzhironko`,
     },
     result: {
-      ru: `Найден Трофим Митрофанович Живжиренко из Бересняг, призванный в Краснодаре. Рождения Ефрема и Трофима в указателе нет. В черкасских метриках есть Митрофан Игнатьев Живжир с женой Марией Филипповной, но он умер 15 февраля 1896 года. С годами рождения Трофима, 1897 или 1899, это не сходится`,
-      en: `Trofim Mitrofanovich Zhivzhirenko of Beresnyagi, called up in Krasnodar, was found. The index has no births of Efrem or Trofim. The Cherkasy registers have a Mitrofan Ignatyev Zhivzhir with his wife Maria Filippovna, but he died on 15 February 1896. That does not fit Trofim’s years of birth, 1897 or 1899`,
+      ru: `Найден Трофим Митрофанович Живжиренко из Бересняг, призванный в Краснодаре. Рождение Ефрема нашлось под искажённой фамилией Жугир: 28 января 1889 года, Бересняги, родители [Митрофан Игнатьев](${PersonId.MitrofanZhivzhir}) и [Мария Филиппова](${PersonId.MariaTkachenko}). На полях отметка о метрике, высланной в 1911 году на Кубань. По метрикам и росписям линия прослежена до [Максима Живжира](${PersonId.MaximZhivzhir}), родившегося около 1758 года. Рождения Трофима в указателе нет ни под одним из написаний Живжир, Жевжир, Жавжир и Жугир`,
+      en: `Trofim Mitrofanovich Zhivzhirenko of Beresnyagi, called up in Krasnodar, was found. Efrem’s birth turned up under the garbled surname Zhugir: 28 January 1889, Beresnyagi, parents [Mitrofan Ignatyev](${PersonId.MitrofanZhivzhir}) and [Maria Filippova](${PersonId.MariaTkachenko}). A note in the margin mentions a certificate sent to Kuban in 1911. Registers and confession lists trace the line back to [Maxim Zhivzhir](${PersonId.MaximZhivzhir}), born about 1758. The index has no birth of Trofim under any of the spellings Zhivzhir, Zhevzhir, Zhavzhir and Zhugir`,
     },
     left: {
-      ru: `Метрики Бересняг за 1880–1900 годы на снимках не прочитаны. Снимки двух других наградных приказов Трофима не прочитаны`,
-      en: `The registers of Beresnyagi for 1880–1900 have not been read on the scans, nor have the scans of Trofim’s two other award orders`,
+      ru: `Метрики Бересняг за 1889–1899 годы сплошь не прочитаны, рождение Трофима может найтись там. Не найдены брак Ефрема с [Евдокией Ивановной](${PersonId.Evdokia}), браки [Игната](${PersonId.IgnatZhivzhir}) и [Павла](${PersonId.PavelZhivzhir}). Росписи до 1801 года не просмотрены. Снимки двух других наградных приказов Трофима не прочитаны`,
+      en: `The registers of Beresnyagi for 1889–1899 have not been read page by page, and Trofim’s birth may be there. The marriage of Efrem and [Evdokia Ivanovna](${PersonId.Evdokia}) and the marriages of [Ignat](${PersonId.IgnatZhivzhir}) and [Pavel](${PersonId.PavelZhivzhir}) have not been found. Confession lists before 1801 have not been searched. The scans of Trofim’s two other award orders have not been read`,
     },
     date: '2026-12-30',
   },

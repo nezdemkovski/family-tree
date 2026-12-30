@@ -624,10 +624,76 @@ export const sources: Record<SourceId, SourceData> = {
     },
     links: [{ href: 'https://pamyat-naroda.ru/heroes/person-hero98799999/', label: 'pamyat-naroda.ru' }],
   },
+  [SourceId.Birth1798Pavel]: {
+    text: {
+      ru: `Рождение Павла, сына Максима Жавжира и Пелагии, Бересняги, 30 мая 1798 года, № 11. Метрическая книга 1798–1824 годов, шифр 155-1-1.`,
+      en: `Birth of Pavel, son of Maxim Zhavzhir and Pelagia, Beresnyagi, 30 May 1798, no. 11. Parish register of 1798–1824, reference 155-1-1.`,
+    },
+    links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSS3-BWHN-Y', label: 'familysearch.org' }],
+  },
+  [SourceId.List1801Zhivzhir]: {
+    text: {
+      ru: `Исповедная роспись Богуславского уезда за 1801 год, двор Максима Живжира. ЦГИАК Украины, ф. 127, оп. 1015, д. 140, снимки 570 и 571.`,
+      en: `Confession list of Boguslav district for 1801, household of Maxim Zhivzhir. Central State Historical Archives of Ukraine in Kyiv, fond 127, opis 1015, delo 140, images 570 and 571.`,
+    },
+    links: [
+      { href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9L-4QFF-K', label: 'familysearch.org' },
+      { href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9L-4QFK-N', label: 'familysearch.org' },
+    ],
+  },
+  [SourceId.List1853Zhivzhir]: {
+    text: {
+      ru: `Исповедная роспись Богуславского уезда за 1853 год, двор Павла Максимова Живжира. ЦГИАК Украины, ф. 127, оп. 1015, д. 464а, снимок 691.`,
+      en: `Confession list of Boguslav district for 1853, household of Pavel Maximov Zhivzhir. Central State Historical Archives of Ukraine in Kyiv, fond 127, opis 1015, delo 464a, image 691.`,
+    },
+    links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3QHJ-FQZR-NST8', label: 'familysearch.org' }],
+  },
+  [SourceId.Birth1862Mitrofan]: {
+    text: {
+      ru: `Рождение Митрофана, сына Игната Павлова Живжира и Харитины Тимофеевой, Бересняги, 4 июня 1862 года. ЦГИАК Украины, ф. 127, оп. 1012, д. 3414, снимок 28.`,
+      en: `Birth of Mitrofan, son of Ignat Pavlov Zhivzhir and Kharitina Timofeyeva, Beresnyagi, 4 June 1862. Central State Historical Archives of Ukraine in Kyiv, fond 127, opis 1012, delo 3414, image 28.`,
+    },
+    links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:9396-GPCC-G', label: 'familysearch.org' }],
+  },
+  [SourceId.List1882Zhivzhir]: {
+    text: {
+      ru: `Исповедная роспись Бересняг за 1882 год, семья Игната Павлова Живжира. ЦГИАК Украины, ф. 127, оп. 1015, д. 1205, снимок 17.`,
+      en: `Confession list of Beresnyagi for 1882, family of Ignat Pavlov Zhivzhir. Central State Historical Archives of Ukraine in Kyiv, fond 127, opis 1015, delo 1205, image 17.`,
+    },
+    links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3QS7-99V4-MGG9', label: 'familysearch.org' }],
+  },
+  [SourceId.Marriage1882Mitrofan]: {
+    text: {
+      ru: `Брак Митрофана Игнатьева Живжира и Марии Филипповой Ткаченковой, Бересняги, 24 октября 1882 года. Государственный архив Черкасской области, ф. 931, оп. 1, д. 1629, снимок 34.`,
+      en: `Marriage of Mitrofan Ignatyev Zhivzhir and Maria Filippova Tkachenkova, Beresnyagi, 24 October 1882. State Archives of Cherkasy Region, fond 931, opis 1, delo 1629, image 34.`,
+    },
+    links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9T-5QW5-V', label: 'familysearch.org' }],
+  },
+  [SourceId.Birth1889Efrem]: {
+    text: {
+      ru: `Рождение Ефрема, сына Митрофана Игнатьева и Марии Филипповой, Бересняги, 28 января 1889 года, с пометкой 1911 года. Государственный архив Черкасской области, ф. 931, оп. 1, д. 1555, снимок 154.`,
+      en: `Birth of Efrem, son of Mitrofan Ignatyev and Maria Filippova, Beresnyagi, 28 January 1889, with a note of 1911. State Archives of Cherkasy Region, fond 931, opis 1, delo 1555, image 154.`,
+    },
+    links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9T-X9MD-1', label: 'familysearch.org' }],
+  },
+  [SourceId.Death1896Mitrofan]: {
+    text: {
+      ru: `Смерть Митрофана Игнатьева Живжира, Бересняги, 15 февраля 1896 года. Государственный архив Черкасской области, ф. 931, оп. 1, д. 1814, снимок 157.`,
+      en: `Death of Mitrofan Ignatyev Zhivzhir, Beresnyagi, 15 February 1896. State Archives of Cherkasy Region, fond 931, opis 1, delo 1814, image 157.`,
+    },
+    links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9L-R378-3', label: 'familysearch.org' }],
+  },
+  [SourceId.Bogoroditskoe1908]: {
+    text: {
+      ru: `Богородицкое товарищество 67 домохозяев у селения Новомихайловского, 1908 год, среди фамилий Деревянко и Ткаченко. РГИА, ф. 592, оп. 15, д. 1835, по описи.`,
+      en: `Bogoroditskoe partnership of 67 householders near the village of Novomikhailovskoe, 1908, with Derevyanko and Tkachenko among the surnames. Russian State Historical Archive, fond 592, opis 15, delo 1835, from the inventory.`,
+    },
+    links: [{ href: 'https://inv.velikie.org/doc/did529/', label: 'inv.velikie.org' }],
+  },
   [SourceId.IndexZhivzhir]: {
     text: {
-      ru: 'Указатель киевских и черкасских метрик FamilySearch, фамилия Живжир: 180 записей.',
-      en: 'FamilySearch index of Kyiv and Cherkasy parish registers, surname Zhivzhir: 180 entries.',
+      ru: 'Указатель киевских и черкасских метрик FamilySearch, фамилия Живжир: 180 записей. Встречаются и написания Жевжир, Жавжир, Жугир, Живмюр.',
+      en: 'FamilySearch index of Kyiv and Cherkasy parish registers, surname Zhivzhir: 180 entries. The spellings Zhevzhir, Zhavzhir, Zhugir and Zhivmyur also occur.',
     },
     links: [
       {
