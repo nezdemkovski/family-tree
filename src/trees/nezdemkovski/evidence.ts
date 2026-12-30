@@ -195,11 +195,17 @@ export const evidence: EvidenceData<Ids>[] = [
     parents: [PersonId.Paraskeva],
     child: PersonId.Klavdia,
     reason: {
-      ru: `Жена [Павла](${PersonId.Pavel}) в 1908, 1912 и 1913 годах. Осталось проверить 1922 год.`,
-      en: `[Pavel](${PersonId.Pavel})’s wife in 1908, 1912 and 1913. The year 1922 remains to be checked.`,
+      ru: `Жена [Павла](${PersonId.Pavel}) в 1908, 1912 и 1913 годах. [Наталья Яковлева](${PersonId.NatalyaYakovleva}) помнит мать [Клавдии](${PersonId.Klavdia}) как бабу Пашу, а Паша — домашняя форма имени Параскева. Осталось проверить 1922 год.`,
+      en: `[Pavel](${PersonId.Pavel})’s wife in 1908, 1912 and 1913. [Natalya Yakovleva](${PersonId.NatalyaYakovleva}) remembers [Klavdia](${PersonId.Klavdia})’s mother as Baba Pasha, and Pasha is a familiar form of the name Paraskeva. The year 1922 remains to be checked.`,
     },
     status: Status.Likely,
-    sources: [SourceId.Reg1908Marriage2, SourceId.Reg1908Birth84, SourceId.Reg1912Birth21, SourceId.Reg1913Birth53],
+    sources: [
+      SourceId.Reg1908Marriage2,
+      SourceId.Reg1908Birth84,
+      SourceId.Reg1912Birth21,
+      SourceId.Reg1913Birth53,
+      SourceId.NatalyaAccount,
+    ],
   },
   {
     kind: ClaimKind.Parents,
@@ -409,11 +415,17 @@ export const evidence: EvidenceData<Ids>[] = [
     parents: [PersonId.VasilyStepanovich, PersonId.Efrosinya],
     child: PersonId.Natalya,
     reason: {
-      ru: 'Вывод из совпадений: редкая фамилия, отчество, возраст и сельсовет. Василиев Серооких в округе могло быть несколько.',
-      en: 'Inferred from matching details: a rare surname, the patronymic, the age and the village council. There may have been several men named Vasily Serooki in the area.',
+      ru: `Вывод из совпадений: редкая фамилия, отчество, возраст и сельсовет. По рассказам [Натальи Яковлевой](${PersonId.NatalyaYakovleva}), [Наталья](${PersonId.Natalya}) с мужем жила в Кривом Роге, и оттуда же [Ефросинья](${PersonId.Efrosinya}) разыскивала сына. Василиев Серооких в округе могло быть несколько.`,
+      en: `Inferred from matching details: a rare surname, the patronymic, the age and the village council. According to [Natalya Yakovleva](${PersonId.NatalyaYakovleva})’s account, [Natalya](${PersonId.Natalya}) and her husband lived in Kryvyi Rih, and it was from there that [Efrosinya](${PersonId.Efrosinya}) searched for her son. There may have been several men named Vasily Serooki in the area.`,
     },
     status: Status.Likely,
-    sources: [SourceId.NatalyaAccount, SourceId.Repatriated1945, SourceId.SoloshyneCouncil1923, SourceId.Rights1930],
+    sources: [
+      SourceId.NatalyaAccount,
+      SourceId.Repatriated1945,
+      SourceId.SoloshyneCouncil1923,
+      SourceId.Rights1930,
+      SourceId.GrigoryLosses,
+    ],
   },
   {
     kind: ClaimKind.Couple,

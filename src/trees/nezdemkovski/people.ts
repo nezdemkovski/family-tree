@@ -154,10 +154,15 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Male,
     family: Family.Nezdemkovski,
     text: {
-      ru: `Рядовой Первой мировой с хутора Исаевка. 4 октября 1915 года, в 20 лет, попал в госпиталь с брюшным тифом. Фамилия редчайшая, а хутор относился к Солошину, родному селу [Василия](${PersonId.Vasily}): общий приход и общий сельсовет.`,
-      en: `A private in the First World War, from the hamlet of Isaivka. On 4 October 1915, aged 20, he was admitted to hospital with typhoid fever. The surname is extremely rare, and the hamlet belonged to Soloshyne, [Vasily](${PersonId.Vasily})’s native village: they shared a parish and a village council.`,
+      ru: `Рядовой Первой мировой с хутора Исаевка. 4 октября 1915 года, в 20 лет, попал в госпиталь с брюшным тифом. Фамилия редчайшая, а хутор относился к Солошину, родному селу [Василия](${PersonId.Vasily}): общий приход и общий сельсовет. По рассказам [Натальи Яковлевой](${PersonId.NatalyaYakovleva}), позже он с женой жил в Кривом Роге.`,
+      en: `A private in the First World War, from the hamlet of Isaivka. On 4 October 1915, aged 20, he was admitted to hospital with typhoid fever. The surname is extremely rare, and the hamlet belonged to Soloshyne, [Vasily](${PersonId.Vasily})’s native village: they shared a parish and a village council. According to [Natalya Yakovleva](${PersonId.NatalyaYakovleva})’s account, he and his wife later lived in Kryvyi Rih.`,
     },
-    sources: [SourceId.YakovHospital1915, SourceId.SoloshyneCouncil1923, SourceId.SoloshyneResettlement],
+    sources: [
+      SourceId.YakovHospital1915,
+      SourceId.SoloshyneCouncil1923,
+      SourceId.SoloshyneResettlement,
+      SourceId.NatalyaAccount,
+    ],
   },
   [PersonId.Natalya]: {
     name: { ru: 'Наталья Васильевна Сироока', en: 'Natalya Vasilievna Sirooka' },
@@ -166,8 +171,8 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Female,
     family: Family.Serooki,
     text: {
-      ru: `В 1945 году [Василий](${PersonId.Vasily}) назвал матерью Наталию Васильевну, то же имя помнит его дочь, [Наталья Яковлева](${PersonId.NatalyaYakovleva}). Девичья фамилия известна с её слов.`,
-      en: `In 1945 [Vasily](${PersonId.Vasily}) named his mother as Natalya Vasilievna, and his daughter, [Natalya Yakovleva](${PersonId.NatalyaYakovleva}), remembers the same name. The maiden name is known from her account.`,
+      ru: `В 1945 году [Василий](${PersonId.Vasily}) назвал матерью Наталию Васильевну, то же имя помнит его дочь, [Наталья Яковлева](${PersonId.NatalyaYakovleva}). Девичья фамилия известна с её слов. С мужем жила в Кривом Роге.`,
+      en: `In 1945 [Vasily](${PersonId.Vasily}) named his mother as Natalya Vasilievna, and his daughter, [Natalya Yakovleva](${PersonId.NatalyaYakovleva}), remembers the same name. The maiden name is known from her account. She and her husband lived in Kryvyi Rih.`,
     },
     sources: [SourceId.NatalyaAccount, SourceId.Repatriated1945],
   },
@@ -223,10 +228,16 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Female,
     family: Family.Skrynytsia,
     text: {
-      ru: `Вышла за [Павла](${PersonId.Pavel}) в 20 лет. Женой [Павла](${PersonId.Pavel}) названа в записях 1908, 1912 и 1913 годов.`,
-      en: `Married [Pavel](${PersonId.Pavel}) at the age of 20. She is named as [Pavel](${PersonId.Pavel})’s wife in records of 1908, 1912 and 1913.`,
+      ru: `Вышла за [Павла](${PersonId.Pavel}) в 20 лет. Женой [Павла](${PersonId.Pavel}) названа в записях 1908, 1912 и 1913 годов. Внучка, [Наталья Яковлева](${PersonId.NatalyaYakovleva}), помнит её как бабу Пашу.`,
+      en: `Married [Pavel](${PersonId.Pavel}) at the age of 20. She is named as [Pavel](${PersonId.Pavel})’s wife in records of 1908, 1912 and 1913. Her granddaughter, [Natalya Yakovleva](${PersonId.NatalyaYakovleva}), remembers her as Baba Pasha.`,
     },
-    sources: [SourceId.Reg1908Marriage2, SourceId.Reg1908Birth84, SourceId.Reg1912Birth21, SourceId.Reg1913Birth53],
+    sources: [
+      SourceId.Reg1908Marriage2,
+      SourceId.Reg1908Birth84,
+      SourceId.Reg1912Birth21,
+      SourceId.Reg1913Birth53,
+      SourceId.NatalyaAccount,
+    ],
   },
   [PersonId.Vladimir]: {
     name: { ru: 'Владимир Яковлевич Нездемковский', en: 'Vladimir Yakovlevich Nezdemkovskiy' },
@@ -246,11 +257,11 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Male,
     family: Family.Nezdemkovski,
     text: {
-      ru: 'Родом из Солошина на Полтавщине. 17 марта 1942 года угнан немцами на принудительные работы. 7 апреля 1945 года освобождён в Австрии и зачислен рядовым. После войны жил в Сарыагаче. В 1985 году награждён орденом Отечественной войны II степени.',
-      en: 'Came from Soloshyne in the Poltava region. On 17 March 1942 he was taken by the Germans for forced labour. On 7 April 1945 he was liberated in Austria and enlisted as a private. After the war he lived in Saryagach (modern Saryagash). In 1985 he was awarded the Order of the Patriotic War, 2nd Class.',
+      ru: 'Родом из Солошина на Полтавщине. 17 марта 1942 года угнан немцами на принудительные работы. 7 апреля 1945 года освобождён в Австрии и зачислен рядовым. По рассказам дочери, после войны работал агрономом: приехал с Украины в Пахтаарал, а в начале 1960-х его перевели в Сарыагач. В 1985 году награждён орденом Отечественной войны II степени.',
+      en: 'Came from Soloshyne in the Poltava region. On 17 March 1942 he was taken by the Germans for forced labour. On 7 April 1945 he was liberated in Austria and enlisted as a private. According to his daughter, he worked as an agronomist after the war: he came from Ukraine to Pakhtaaral and was transferred to Saryagach (modern Saryagash) in the early 1960s. In 1985 he was awarded the Order of the Patriotic War, 2nd Class.',
     },
     lifeSources: { [LifeEventKind.Death]: [SourceId.Gravestones] },
-    sources: [SourceId.Gravestones, SourceId.VasilyJubilee1985, SourceId.Repatriated1945],
+    sources: [SourceId.Gravestones, SourceId.VasilyJubilee1985, SourceId.Repatriated1945, SourceId.NatalyaAccount],
   },
   [PersonId.Maria]: {
     name: { ru: 'Мария Павловна Прокопенко', en: 'Maria Pavlovna Prokopenko' },
@@ -270,8 +281,8 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Female,
     family: Family.Skrynytsia,
     text: {
-      ru: 'Родом из Верблюжки, жила в Сарыагаче. Запись о её рождении в 1922 году предстоит найти.',
-      en: 'Came from Verbliuzhka and lived in Saryagach (modern Saryagash). The record of her birth in 1922 has yet to be found.',
+      ru: 'Родом из Верблюжки. С мужем приехала с Украины в Пахтаарал, потом жила в Сарыагаче. Запись о её рождении в 1922 году предстоит найти.',
+      en: 'Came from Verbliuzhka. She and her husband moved from Ukraine to Pakhtaaral, and later she lived in Saryagach (modern Saryagash). The record of her birth in 1922 has yet to be found.',
     },
     lifeSources: { [LifeEventKind.Birth]: [SourceId.Gravestones], [LifeEventKind.Death]: [SourceId.Gravestones] },
     sources: [SourceId.Gravestones, SourceId.NatalyaAccount],
@@ -283,8 +294,8 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Male,
     family: Family.Skrynytsia,
     text: {
-      ru: `Майор интендантской службы. По данным «Бессмертного полка», призван в Кривом Роге 22 июня 1941 года, прошёл Одессу, Сталинград и Прагу. [Наталья Яковлева](${PersonId.NatalyaYakovleva}), дочь [Клавдии](${PersonId.Klavdia}), знала его сына, своего двоюродного брата.`,
-      en: `A major in the quartermaster service. According to the Immortal Regiment website, he was called up in Kryvyi Rih on 22 June 1941, and his service took him through Odesa, Stalingrad and Prague. [Natalya Yakovleva](${PersonId.NatalyaYakovleva}), [Klavdia](${PersonId.Klavdia})’s daughter, knew his son, her cousin.`,
+      ru: `Майор интендантской службы. По данным «Бессмертного полка», призван в Кривом Роге 22 июня 1941 года, прошёл Одессу, Сталинград и Прагу. [Наталья Яковлева](${PersonId.NatalyaYakovleva}), дочь [Клавдии](${PersonId.Klavdia}), знала его сына, своего двоюродного брата. По её рассказам, сыновей было двое.`,
+      en: `A major in the quartermaster service. According to the Immortal Regiment website, he was called up in Kryvyi Rih on 22 June 1941, and his service took him through Odesa, Stalingrad and Prague. [Natalya Yakovleva](${PersonId.NatalyaYakovleva}), [Klavdia](${PersonId.Klavdia})’s daughter, knew his son, her cousin. According to her, he had two sons.`,
     },
     lifeSources: {
       [LifeEventKind.Birth]: [SourceId.VasilyPavlovichOfficerCard, SourceId.VasilyPavlovichImmortalRegiment],
@@ -369,8 +380,8 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Female,
     family: Family.Yakovlev,
     text: {
-      ru: `В свидетельстве о рождении сына записана как Яковлева, украинка. Девичья фамилия Есина известна со слов [Натальи Яковлевой](${PersonId.NatalyaYakovleva}). Предположительно умерла в Алматы, документа об этом пока нет. Годы жизни уточняются.`,
-      en: `Her son’s birth certificate gives her surname as Yakovleva and records her as Ukrainian. Her maiden name, Esina, is known from [Natalya Yakovleva](${PersonId.NatalyaYakovleva})’s account. She is thought to have died in Almaty, but no document confirms this yet. Her dates are being clarified.`,
+      ru: `В свидетельстве о рождении сына записана как Яковлева, украинка. Девичья фамилия Есина известна со слов [Натальи Яковлевой](${PersonId.NatalyaYakovleva}). С её же слов, семью как кулаков сослали в Казахстан, в табаксовхоз недалеко от Алматы. Предположительно умерла в Алматы, документа об этом пока нет. Годы жизни уточняются.`,
+      en: `Her son’s birth certificate gives her surname as Yakovleva and records her as Ukrainian. Her maiden name, Esina, is known from [Natalya Yakovleva](${PersonId.NatalyaYakovleva})’s account. By the same account, the family were exiled to Kazakhstan as kulaks, to a tobacco state farm near Almaty. She is thought to have died in Almaty, but no document confirms this yet. Her dates are being clarified.`,
     },
     sources: [SourceId.AleksandrBirth1958, SourceId.NatalyaAccount],
   },

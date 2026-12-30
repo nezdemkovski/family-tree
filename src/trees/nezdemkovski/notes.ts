@@ -95,6 +95,20 @@ export const todos: TodoData[] = [
     },
   },
   {
+    title: { ru: 'Дело о высылке семьи Есиных', en: 'The Esin family’s exile file' },
+    text: {
+      ru: `По рассказам [Натальи Яковлевой](${PersonId.NatalyaYakovleva}), семью [Валентины Степановны](${PersonId.Valentina}) сослали как кулаков в табаксовхоз недалеко от Алматы. Дело назвало бы её родителей и село, откуда их выслали. Сначала предстоит узнать, какой архив его хранит.`,
+      en: `According to [Natalya Yakovleva](${PersonId.NatalyaYakovleva})’s account, [Valentina Stepanovna](${PersonId.Valentina})’s family were exiled as kulaks to a tobacco state farm near Almaty. The file would name her parents and the village they were exiled from. The first step is to find out which archive holds it.`,
+    },
+  },
+  {
+    title: { ru: 'Архивы Пахтаарала и Сарыагаша', en: 'Archives of Pakhtaaral and Saryagash' },
+    text: {
+      ru: `Личное дело [Василия Яковлевича](${PersonId.Vasily}), агронома. В нём могут быть место рождения, родители и год приезда в Казахстан.`,
+      en: `The personnel file of [Vasily Yakovlevich](${PersonId.Vasily}), an agronomist. It may give his place of birth, his parents and the year he came to Kazakhstan.`,
+    },
+  },
+  {
     title: { ru: 'Автор страницы Василия', en: 'The author of Vasily’s page' },
     text: {
       ru: 'ведёт женщина по фамилии Скриница. Связаться с ней можно через сайт.',
@@ -108,14 +122,6 @@ export const todos: TodoData[] = [
 ]
 
 export const doubts: DoubtData<Ids>[] = [
-  {
-    title: { ru: 'Кривой Рог.', en: 'Kryvyi Rih.' },
-    text: {
-      ru: `По рассказам [Натальи Яковлевой](${PersonId.NatalyaYakovleva}), там жили, вероятно, родители [Василия](${PersonId.Vasily}) или [Клавдии](${PersonId.Klavdia}). Если это [Яков](${PersonId.Yakov}) и [Наталья Нездемковские](${PersonId.Natalya}), версия о Серооких получит подтверждение: оттуда [Ефросинья Максимовна](${PersonId.Efrosinya}) разыскивала сына. В Кривом Роге был призван и [Василий Скриница](${PersonId.VasilyPavlovich}), поэтому речь может идти о [Павле](${PersonId.Pavel}) и [Параскеве](${PersonId.Paraskeva}).`,
-      en: `According to [Natalya Yakovleva](${PersonId.NatalyaYakovleva})’s account, it was probably the parents of [Vasily](${PersonId.Vasily}) or [Klavdia](${PersonId.Klavdia}) who lived there. If they were [Yakov](${PersonId.Yakov}) and [Natalya Nezdemkovskaya](${PersonId.Natalya}), the Serooki theory gains support: it was from there that [Efrosinya Maksimovna](${PersonId.Efrosinya}) searched for her son. [Vasily Skrynytsia](${PersonId.VasilyPavlovich}) was also called up in Kryvyi Rih, so the account may refer to [Pavel](${PersonId.Pavel}) and [Paraskeva](${PersonId.Paraskeva}).`,
-    },
-    sources: [SourceId.NatalyaAccount, SourceId.VasilyPavlovichImmortalRegiment, SourceId.GrigoryLosses],
-  },
   {
     title: { ru: 'Плен или угон.', en: 'Captivity or forced labour.' },
     text: {
