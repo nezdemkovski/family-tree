@@ -330,12 +330,12 @@ export const searches: SearchData[] = [
       en: `The war path of the 2nd Separate Railway Restoration Battalion, in which [Mikhail Zhivzhir](${PersonId.MikhailZhivzhir}) served`,
     },
     result: {
-      ru: 'В «Памяти народа» батальон числится в действующей армии с 22 июня 1941 по 9 мая 1945 года, но точек на карте нет. Наградной лист 1942 года описывает подрыв путей на участке Сольцы – Батецкая и называет 11-ю железнодорожную бригаду. А. М. Крюков, командир батальона с февраля 1945 года, пишет о мосте через Дунай в Будапеште, Секешфехерваре, Лепшене и станции Кёрменд, где батальон встретил победу',
-      en: 'Memory of the People lists the battalion in the active army from 22 June 1941 to 9 May 1945, but shows no points on the map. An award sheet of 1942 describes the demolition of track on the Soltsy–Batetskaya section and names the 11th Railway Brigade. A. M. Kryukov, commander of the battalion from February 1945, writes of the Danube bridge in Budapest, of Székesfehérvár, Lepsény and Körmend station, where the battalion met victory',
+      ru: 'В «Памяти народа» батальон числится в действующей армии с 22 июня 1941 по 9 мая 1945 года, но точек на карте нет. По наградным листам, в 1941 году батальон подрывал пути на участках Сольцы – Батецкая и Гряды – Большая Вишера. Весной 1942 года он был у Мясного Бора и строил узкоколейку до Новой Керести, с июня строил дорогу Любытино – Неболчи. В мае 1943 года его снайперы воевали в полосе 191-й дивизии, в октябре он восстанавливал линию Андреево – Ирса. В карточке награждения 1944 года назван 3-й Прибалтийский фронт. А. М. Крюков, командир батальона с февраля 1945 года, пишет о мосте через Дунай в Будапеште, Секешфехерваре, Лепшене и станции Кёрменд, где батальон встретил победу',
+      en: 'Memory of the People lists the battalion in the active army from 22 June 1941 to 9 May 1945, but shows no points on the map. According to the award sheets, in 1941 the battalion demolished track on the Soltsy–Batetskaya and Gryady–Bolshaya Vishera sections. In the spring of 1942 it was at Myasnoy Bor and built a narrow-gauge line to Novaya Kerest; from June it built the Lyubytino–Nebolchi railway. In May 1943 its snipers fought in the sector of the 191st Division, and in October it restored the Andreevo–Irsa line. An award record of 1944 names the 3rd Baltic Front. A. M. Kryukov, commander of the battalion from February 1945, writes of the Danube bridge in Budapest, of Székesfehérvár, Lepsény and Körmend station, where the battalion met victory',
     },
     left: {
-      ru: 'По батальону нашлась 81 запись о награждениях, прочитан один наградной лист. Где батальон был в 1943–1944 и в 1945–1948 годах, по документам не установлено',
-      en: 'There are 81 award entries for the battalion; one award sheet was read. Where the battalion was in 1943–1944 and in 1945–1948 is not established from documents',
+      ru: 'Просмотрен список всех 42 наградных документов, прочитано восемь листов. Листы 1944 года не выложены (ЦАМО, ф. 33, оп. 717028, д. 631, 634, 639, 641). Крюков пишет, что 11-я бригада в 1944 году восстанавливала линии Батецкая – Дно, Петсери – Тарту и Абрене – Гулбене, но какой участок достался 2-му батальону, неизвестно. О 1945–1948 годах сведений нет',
+      en: 'The list of all 42 award documents was viewed and eight sheets were read. The sheets of 1944 are not online (TsAMO, fond 33, opis 717028, dela 631, 634, 639, 641). Kryukov writes that in 1944 the 11th Brigade restored the Batetskaya–Dno, Petseri–Tartu and Abrene–Gulbene lines, but which section fell to the 2nd Battalion is unknown. There is nothing on 1945–1948',
     },
     date: '2026-12-30',
   },
@@ -629,6 +629,26 @@ export const searches: SearchData[] = [
       en: `Some details on hryc.by are visible only after signing in`,
     },
     link: 'https://gaso-smolensk.ru/chitalnyj-zal/porjadok-ispolzovanija-arhivnyh-dokumentov/',
+    date: '2026-12-30',
+  },
+  {
+    where: {
+      ru: 'ЦГИАК Украины, ф. 127, оп. 1015, д. 140. Исповедная роспись Богуславского уезда 1801 года',
+      en: 'TsDIAK of Ukraine, fond 127, opis 1015, file 140. Confession list of Boguslav district, 1801',
+    },
+    what: {
+      ru: `Продолжение записи о дворе [Максима Живжира](${PersonId.MaximZhivzhir})`,
+      en: `Continuation of [Maxim Zhivzhir](${PersonId.MaximZhivzhir})’s household entry`,
+    },
+    result: {
+      ru: `На снимке 565 справа внизу запись заканчивается Артёмом № 171. На снимке 566 слева вверху за ним идёт [Павел](${PersonId.PavelZhivzhir}) № 172. Обе части совпадают с прежней вырезкой. В FamilySearch им соответствуют снимки 570 и 571 по ссылкам семейного архива.`,
+      en: `Image 565 ends at lower right with Artyom, no. 171. Image 566 continues at upper left with [Pavel](${PersonId.PavelZhivzhir}), no. 172. Both parts match the earlier clipping. The family archive cites FamilySearch images 570 and 571.`,
+    },
+    left: {
+      ru: 'Снимки 562–575 проверены для поиска разворотов. Остальные дворы не разбирались.',
+      en: 'Images 562–575 were screened to locate the entry. Other households were not transcribed.',
+    },
+    link: 'https://archium.cdiak.archives.gov.ua/file-viewer/33938/#file-1605851',
     date: '2026-12-30',
   },
 ]

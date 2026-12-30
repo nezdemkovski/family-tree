@@ -799,6 +799,19 @@ export const sources: Record<SourceId, SourceData> = {
       },
     ],
   },
+  [SourceId.Battalion1943]: {
+    text: {
+      ru: 'Наградные листы 2-го отдельного восстановительного железнодорожного батальона: ефрейтор П. А. Шкарупа, красноармейцы В. М. Митин и П. Е. Паничев, приказ по 11-й железнодорожной бригаде № 10/н от 28 октября 1943 года, и лейтенант Т. Ф. Бучнев, приказ по 2-й ударной армии от 9 мая 1942 года. «Память народа».',
+      en: 'Award sheets of the 2nd Separate Railway Restoration Battalion: Corporal P. A. Shkarupa, Privates V. M. Mitin and P. E. Panichev, order of the 11th Railway Brigade no. 10/n of 28 October 1943, and Lieutenant T. F. Buchnev, order of the 2nd Shock Army of 9 May 1942. Memory of the People database.',
+    },
+    links: [
+      { href: 'https://pamyat-naroda.ru/heroes/podvig-chelovek_nagrazhdenie26695282/', label: 'Шкарупа' },
+      { href: 'https://pamyat-naroda.ru/heroes/podvig-chelovek_nagrazhdenie26695284/', label: 'Митин' },
+      { href: 'https://pamyat-naroda.ru/heroes/podvig-chelovek_nagrazhdenie26695285/', label: 'Паничев' },
+      { href: 'https://pamyat-naroda.ru/heroes/podvig-chelovek_nagrazhdenie10854544/', label: 'Бучнев' },
+      { href: 'https://pamyat-naroda.ru/heroes/podvig-chelovek_nagrazhdenie1563227407/', label: 'Дмитриченко, 1944' },
+    ],
+  },
   [SourceId.BattalionKryukov]: {
     text: {
       ru: 'А. М. Крюков, «Пути и тревоги», глава «У синих вод Дуная». Воспоминания командира 2-го отдельного восстановительного железнодорожного батальона в 1945 году.',

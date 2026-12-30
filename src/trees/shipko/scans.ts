@@ -954,6 +954,18 @@ export const scans: ScanData<Ids>[] = [
     people: [PersonId.TrofimZhivzhir],
   },
   {
+    file: ScanId.Battalion1943,
+    year: '1943',
+    title: { ru: 'Путь батальона Михаила Живжира', en: 'The path of Mikhail Zhivzhir’s battalion' },
+    caption: {
+      ru: `Часть наградного листа ефрейтора Петра Шкарупы, октябрь 1943 года. Он служил во 2-м отдельном восстановительном железнодорожном батальоне, как и [Михаил Тимофеевич](${PersonId.MikhailZhivzhir}), и тоже с июня 1940 года. В листе названы оборона Луцка в июне 1941 года, прорыв окружения у Мясного Бора в марте 1942 года и железные дороги Кобожа – Чагода, Любытино – Неболчи и Мясной Бор – Рогавка. Подписал командир батальона Архипов. Сам Михаил здесь не упомянут.`,
+      en: `Part of the award sheet of Corporal Pyotr Shkarupa, October 1943. He served in the 2nd Separate Railway Restoration Battalion, like [Mikhail Timofeevich](${PersonId.MikhailZhivzhir}), and also from June 1940. The sheet names the defence of Lutsk in June 1941, the breaking of the encirclement at Myasnoy Bor in March 1942 and the railways Kobozha–Chagoda, Lyubytino–Nebolchi and Myasnoy Bor–Rogavka. Signed by the battalion commander, Arkhipov. Mikhail himself is not mentioned.`,
+    },
+    source: SourceId.Battalion1943,
+    family: Family.Lebedev,
+    people: [PersonId.MikhailZhivzhir],
+  },
+  {
     file: ScanId.Mikhail1989,
     year: '1989',
     title: { ru: 'Михаил Живжир, карточка участника войны', en: 'Mikhail Zhivzhir, war veteran’s index card' },
