@@ -322,6 +322,25 @@ export const searches: SearchData[] = [
   },
   {
     where: {
+      ru: 'Страница села Бересняги на beket.com.ua, форум ВГД и общий поиск в интернете',
+      en: 'The page of Beresnyagi on beket.com.ua, the VGD forum and general web search',
+    },
+    what: {
+      ru: `Потомки боковых линий Живжиров: [Тимофея, сына Митрофана](${PersonId.MitrofanZhivzhir}), [Трофима](${PersonId.TrofimZhivzhir}) и детей [Ефрема](${PersonId.Efrem})`,
+      en: `Descendants of the side lines of the Zhivzhirs: [Timofey, son of Mitrofan](${PersonId.MitrofanZhivzhir}), [Trofim](${PersonId.TrofimZhivzhir}) and the children of [Efrem](${PersonId.Efrem})`,
+    },
+    result: {
+      ru: 'На странице села есть комментарий 2014 года от правнучки Живжиров из Бересняг. К какой из семей она относится, не установлено. По Трофиму и детям Ефрема ничего не нашлось',
+      en: 'The village page has a comment of 2014 by a great-granddaughter of Zhivzhirs of Beresnyagi. Which of the families she belongs to is not established. Nothing turned up on Trofim or the children of Efrem',
+    },
+    left: {
+      ru: 'Не прочитаны рождения Бересняг с 1900 года: по ним можно составить список детей Тимофея и других Живжиров. «Память народа» и FamilySearch в этот раз не открылись без капчи и входа',
+      en: 'The births of Beresnyagi from 1900 on have not been read: they would give the children of Timofey and of the other Zhivzhirs. Memory of the People and FamilySearch did not open this time without a captcha and a login',
+    },
+    date: '2026-12-30',
+  },
+  {
+    where: {
       ru: 'Каталог FamilySearch, сайт архива Гулькевичского района и электронный каталог Государственного архива Краснодарского края, ф. 801, оп. 2 и 11',
       en: 'The FamilySearch catalog, the website of the Gulkevichi district archive and the online catalog of the State Archives of Krasnodar Region, fond 801, opisi 2 and 11',
     },
