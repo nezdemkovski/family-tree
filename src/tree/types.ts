@@ -142,6 +142,8 @@ export type MapData<I extends Ids = Ids> = {
   labels: Record<MapView, MapLabelData[]>
   /** what each map shows */
   views: Record<MapView, MapEdges>
+  /** the map shown first */
+  opens: MapView
   /** centre of the home villages: on the far map they merge into one flower */
   homeland: { id: I['place']; lat: number; lon: number; family: I['family'] }
   /** the place a map opens with, and the one that phones scroll to */

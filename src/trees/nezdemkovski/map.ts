@@ -309,6 +309,7 @@ export const map: MapData<Ids> = {
   routes,
   labels,
   views: mapViews,
+  opens: MapView.Home,
   homeland: { id: PlaceId.Homeland, lat: 48.45, lon: 33.5, family: Family.Skrynytsia },
   first: { [MapView.Home]: PlaceId.Verblyuzhka, [MapView.Far]: PlaceId.Saryagash },
   centre: { [MapView.Home]: PlaceId.Verblyuzhka, [MapView.Far]: PlaceId.Homeland },

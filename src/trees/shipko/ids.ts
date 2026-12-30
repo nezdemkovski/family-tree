@@ -301,6 +301,9 @@ export enum PlaceId {
   Gulkevichi = 'gulkevichi',
   Beresnyagi = 'beresnyagi',
   Berlin = 'berlin',
+  Riga = 'riga',
+  Fyodorovka = 'fyodorovka',
+  KryvyiRih = 'kryvyi-rih',
   Homeland = 'homeland',
 }
 

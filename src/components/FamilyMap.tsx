@@ -64,7 +64,7 @@ function Stitches({ id, d, className }: { id: string; d: string; className: stri
 export function FamilyMap({ map }: { map: FamilyMapData }) {
   const { families } = useTree()
   const { places, routes, homeland } = map
-  const [view, setView] = useState<MapView>(MapView.Home)
+  const [view, setView] = useState<MapView>(map.opens)
   const [chosen, setChosen] = useState(map.first)
   const cloth = useRef<HTMLDivElement>(null)
   const place = places.find((p) => p.id === chosen[view]) ?? places[0]
