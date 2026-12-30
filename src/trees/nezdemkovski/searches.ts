@@ -228,15 +228,15 @@ export const searches: SearchData[] = [
       en: 'The Nezdemkovskiy and Serooki families, all 1,638 cards of Ozera volost',
     },
     result: {
-      ru: `Только те, кто уже учтён: [Яков Нездемковский](${PersonId.Yakov}) и трое Сирооких`,
-      en: `Only those already recorded: [Yakov Nezdemkovskiy](${PersonId.Yakov}) and three of the Serooki family`,
+      ru: `Только те, кто уже учтён: [Яков Нездемковский](${PersonId.Yakov}) и трое Сирооких. В РГВИА, ящик 2416-Н, сверена целиком карточка Якова от 4 октября 1915 года, файл 00002147.jpg.`,
+      en: `Only those already recorded: [Yakov Nezdemkovskiy](${PersonId.Yakov}) and three of the Serooki family. The complete hospital card dated 4 October 1915 was checked against RGVIA box 2416-N, image 00002147.jpg.`,
     },
     left: {
       ru: 'Другие волости. Примерно в 600 карточках село не указано',
       en: 'Other volosts. About 600 cards do not name the village',
     },
     link: 'https://gwar.mil.ru',
-    date: '2026-12-29',
+    date: '2026-12-30',
   },
   {
     where: {
@@ -529,5 +529,65 @@ export const searches: SearchData[] = [
     },
     link: 'https://www.familysearch.org/en/search/record/results?q.givenName=Александр&q.surname=Яковлев&q.fatherGivenName=Павел&q.birthLikeDate.from=1899&q.birthLikeDate.to=1899',
     date: '2026-12-29',
+  },
+  {
+    where: {
+      ru: `ДАОО, ф. 37, оп. 3, д. 59. Метрики Верблюжки за 1796 год`,
+      en: `Odesa State Archives, fond 37, opis 3, file 59. Verbliuzhka registers for 1796`,
+    },
+    what: {
+      ru: `Крещение Евдокии, дочери Гаврилы и Марии`,
+      en: `Baptism of Evdokia, daughter of Gavrilo and Maria`,
+    },
+    result: {
+      ru: `Запись № 12 от 31 января найдена на л. 286 об., слева внизу на странице 297 PDF. Для поиска сопоставлены изображения 279–300.`,
+      en: `Entry no. 12 dated 31 January is at the lower left of PDF page 297, folio 286v. Images 279–300 were compared to locate it.`,
+    },
+    left: {
+      ru: `Другие записи не разбирались. Кадр 298 на плёнке FamilySearch 005683338 отдельно не проверялся.`,
+      en: `Other entries were not transcribed. Frame 298 of FamilySearch film 005683338 was not checked separately.`,
+    },
+    link: 'https://upload.wikimedia.org/wikipedia/commons/b/bd/%D0%94%D0%90%D0%9E%D0%9E_37-3-59._1796._%D0%9C%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%BD%D1%96_%D0%BA%D0%BD%D0%B8%D0%B3%D0%B8_%D0%BF%D1%80%D0%B0%D0%B2%D0%BE%D1%81%D0%BB%D0%B0%D0%B2%D0%BD%D0%B8%D1%85_%D1%86%D0%B5%D1%80%D0%BA%D0%BE%D0%B2_%D0%84%D0%BB%D0%B8%D1%81%D0%B0%D0%B2%D0%B5%D1%82%D0%B3%D1%80%D0%B0%D0%B4%D1%81%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE_%D0%BF%D0%BE%D0%B2%D1%96%D1%82%D1%83.pdf#page=297',
+    date: '2026-12-30',
+  },
+  {
+    where: {
+      ru: `ОБД «Мемориал», ЦАМО, ф. 58, оп. 977520, д. 677`,
+      en: `OBD Memorial, TsAMO, fond 58, opis 977520, file 677`,
+    },
+    what: {
+      ru: `Григорий Васильевич Сероокий в уточнении потерь по Кривому Рогу`,
+      en: `Grigory Vasilyevich Serooki in the supplementary Kryvyi Rih casualty report`,
+    },
+    result: {
+      ru: `Строка № 75 сверена со снимком 370, запись 64252401.`,
+      en: `Row no. 75 was checked against image 370, record 64252401.`,
+    },
+    left: {
+      ru: `Другие строки донесения не разбирались.`,
+      en: `Other entries in the report were not transcribed.`,
+    },
+    link: 'https://obd-memorial.ru/html/info.htm?id=64252401',
+    date: '2026-12-30',
+  },
+  {
+    where: {
+      ru: `«Подвиг народа», ЦАМО, ф. 122, оп. 485181, д. 4`,
+      en: `Podvig Naroda, TsAMO, fond 122, opis 485181, file 4`,
+    },
+    what: {
+      ru: `Василий Яковлевич Нездамковский, медаль «За победу над Германией»`,
+      en: `Vasily Yakovlevich Nezdamkovsky, Medal for Victory over Germany`,
+    },
+    result: {
+      ru: `В акте № 276 от 20 мая 1946 года сверена строка № 100, снимок 256. Написание фамилии подтверждено, тождество с Василием из дерева остаётся предположением.`,
+      en: `Row no. 100 was verified on image 256 of act no. 276 dated 20 May 1946. The surname spelling is confirmed. Identification with Vasily in the tree remains tentative.`,
+    },
+    left: {
+      ru: `Другие строки акта не разбирались.`,
+      en: `Other entries in the act were not transcribed.`,
+    },
+    link: 'https://podvignaroda.ru/#id=1535052742&tab=navDetailManAward',
+    date: '2026-12-30',
   },
 ]
