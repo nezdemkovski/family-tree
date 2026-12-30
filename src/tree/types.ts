@@ -81,7 +81,8 @@ export type StoryData<I extends Ids = Ids> = {
    * `text` replaces them where several events read better as one sentence.
    */
   steps: ({ events: EventRef<I>[] } & ({ more?: Both; text?: undefined } | { text: Both; more?: undefined }))[]
-  scan: I['scan']
+  /** left out while the family has no document of its own */
+  scan?: I['scan']
 }
 export type Link = { href: string; label: string }
 export type SourceData = { text: Both; links: Link[] }
@@ -196,7 +197,7 @@ export type Story = {
   title: string
   lead: string
   steps: { year: string; text: string }[]
-  scan: string
+  scan?: string
 }
 export type Relation = { title: string; reason: string; status: Status; sources: string[] }
 export type Source = Localized<SourceData>
