@@ -566,8 +566,8 @@ export const people: Record<PersonId, PersonData<Ids>> = {
     sex: Sex.Male,
     family: Family.Lebedev,
     text: {
-      ru: `Сын [Игната](${PersonId.IgnatZhivzhir}) и [Харитины](${PersonId.KharitinaZhivzhir}) из Бересняг. 24 октября 1882 года женился на [Марии Ткаченко](${PersonId.MariaTkachenko}). По указателю, их дети Тимофей (1885), Самуил (1886), [Ефрем](${PersonId.Efrem}) (1889), Неонила, Григорий (1894) и Ефросиния (1895). Самуил, Неонила, Григорий и Ефросиния умерли маленькими. Тимофей, вероятно, остался в селе: 24 октября 1916 года у Тимофея Митрофанова Живжира и Софии Павловой родился сын Афанасий. Сам Митрофан умер в 33 года, в книге записано 36. Причина читается как «от чахотки».`,
-      en: `Son of [Ignat](${PersonId.IgnatZhivzhir}) and [Kharitina](${PersonId.KharitinaZhivzhir}) of Beresnyagi. On 24 October 1882 he married [Maria Tkachenko](${PersonId.MariaTkachenko}). According to the index their children were Timofey (1885), Samuil (1886), [Efrem](${PersonId.Efrem}) (1889), Neonila, Grigory (1894) and Efrosinia (1895). Samuil, Neonila, Grigory and Efrosinia died young. Timofey probably stayed in the village: on 24 October 1916 Timofey Mitrofanov Zhivzhir and Sofia Pavlova had a son, Afanasy. Mitrofan himself died at 33, though the register says 36. The cause appears to read “от чахотки” (of consumption).`,
+      ru: `Сын [Игната](${PersonId.IgnatZhivzhir}) и [Харитины](${PersonId.KharitinaZhivzhir}) из Бересняг. 24 октября 1882 года женился на [Марии Ткаченко](${PersonId.MariaTkachenko}). По указателю, их дети Тимофей (1885), Самуил (1886), [Ефрем](${PersonId.Efrem}) (1889), Неонила, Григорий (1894) и Ефросиния (1895). Самуил, Неонила, Григорий и Ефросиния умерли маленькими. Тимофей, вероятно, остался в селе: у Тимофея Митрофанова Живжира и Софии Павловой родились Артемий (1910), Адриан (1912), Фёдор (1914), Афанасий (1916) и Михаил (1918). На полях у Фёдора отмечена справка, выданная, по-видимому, в 1934 году, у Михаила свидетельство 1954 года. Сам Митрофан умер в 33 года, в книге записано 36. Причина читается как «от чахотки».`,
+      en: `Son of [Ignat](${PersonId.IgnatZhivzhir}) and [Kharitina](${PersonId.KharitinaZhivzhir}) of Beresnyagi. On 24 October 1882 he married [Maria Tkachenko](${PersonId.MariaTkachenko}). According to the index their children were Timofey (1885), Samuil (1886), [Efrem](${PersonId.Efrem}) (1889), Neonila, Grigory (1894) and Efrosinia (1895). Samuil, Neonila, Grigory and Efrosinia died young. Timofey probably stayed in the village: Timofey Mitrofanov Zhivzhir and Sofia Pavlova had Artemy (1910), Adrian (1912), Fyodor (1914), Afanasy (1916) and Mikhail (1918). Margin notes record a certificate issued for Fyodor, apparently in 1934, and one for Mikhail in 1954. Mitrofan himself died at 33, though the register says 36. The cause appears to read “от чахотки” (of consumption).`,
     },
     lifeSources: {
       [LifeEventKind.Birth]: [SourceId.Birth1862Mitrofan],
@@ -578,7 +578,10 @@ export const people: Record<PersonId, PersonData<Ids>> = {
       SourceId.Marriage1882Mitrofan,
       SourceId.List1882Zhivzhir,
       SourceId.Death1896Mitrofan,
+      SourceId.BirthsBeresnyagi1901,
+      SourceId.Birth1914Fyodor,
       SourceId.Birth1916Afanasy,
+      SourceId.Birth1918Mikhail,
       SourceId.IndexZhivzhir,
     ],
   },

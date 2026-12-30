@@ -918,6 +918,30 @@ export const scans: ScanData<Ids>[] = [
     people: [PersonId.MariaTkachenko],
   },
   {
+    file: ScanId.Fyodor1914,
+    year: '1914',
+    title: { ru: 'Рождение Фёдора Живжира', en: 'Birth of Fyodor Zhivzhir' },
+    caption: {
+      ru: `2 сентября, крещён 3 сентября в соседней Шандре, № 32. Родители: крестьянин Бересняг Тимофей Митрофанов Живжир, вероятно, сын [Митрофана](${PersonId.MitrofanZhivzhir}), и София Павлова. Справа отметка о выдаче, год читается как 1934.`,
+      en: `2 September, baptised on 3 September in neighbouring Shandra, no. 32. Parents: Timofey Mitrofanov Zhivzhir, a peasant of Beresnyagi, probably a son of [Mitrofan](${PersonId.MitrofanZhivzhir}), and Sofia Pavlova. A note on the right says a certificate was issued; the year reads as 1934.`,
+    },
+    source: SourceId.Birth1914Fyodor,
+    family: Family.Lebedev,
+    people: [PersonId.MitrofanZhivzhir],
+  },
+  {
+    file: ScanId.Mikhail1918,
+    year: '1918',
+    title: { ru: 'Рождение Михаила Живжира', en: 'Birth of Mikhail Zhivzhir' },
+    caption: {
+      ru: `21 ноября, крещён 22 ноября в Береснягах, № 20. Отец Тимофей Митрофанов Живжир, вероятно, сын [Митрофана](${PersonId.MitrofanZhivzhir}). Мать София здесь записана Антоновой, а не Павловой. Под датой отметка о свидетельстве от 31 мая 1954 года.`,
+      en: `21 November, baptised on 22 November in Beresnyagi, no. 20. The father is Timofey Mitrofanov Zhivzhir, probably a son of [Mitrofan](${PersonId.MitrofanZhivzhir}). The mother, Sofia, is recorded here as Antonova, not Pavlova. A note under the date mentions a certificate of 31 May 1954.`,
+    },
+    source: SourceId.Birth1918Mikhail,
+    family: Family.Lebedev,
+    people: [PersonId.MitrofanZhivzhir],
+  },
+  {
     file: ScanId.Trofim1944,
     year: '1944',
     title: { ru: 'Трофим Живжиренко, медаль «За боевые заслуги»', en: 'Trofim Zhivzhirenko, medal For Battle Merit' },

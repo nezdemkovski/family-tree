@@ -729,6 +729,31 @@ export const sources: Record<SourceId, SourceData> = {
     },
     links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9G-HS2G-1', label: 'familysearch.org' }],
   },
+  [SourceId.Birth1914Fyodor]: {
+    text: {
+      ru: `Рождение Фёдора, сына Тимофея Митрофанова Живжира из Бересняг и Софии Павловой, Михайловская церковь села Шандра, 2 сентября 1914 года, № 32. Центральный государственный исторический архив Украины в Киеве, ф. 127, оп. 1079, д. 633, плёнка 5682211, снимок 197.`,
+      en: `Birth of Fyodor, son of Timofey Mitrofanov Zhivzhir of Beresnyagi and Sofia Pavlova, church of St Michael in the village of Shandra, 2 September 1914, no. 32. Central State Historical Archives of Ukraine in Kyiv, fond 127, opis 1079, delo 633, film 5682211, image 197.`,
+    },
+    links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3QS7-L937-MXJN', label: 'familysearch.org' }],
+  },
+  [SourceId.Birth1918Mikhail]: {
+    text: {
+      ru: `Рождение Михаила, сына Тимофея Митрофанова Живжира и Софии, Бересняги, 21 ноября 1918 года, № 20. Государственный архив Черкасской области, ф. 931, оп. 1, д. 1959а, плёнка 7807845, снимок 586.`,
+      en: `Birth of Mikhail, son of Timofey Mitrofanov Zhivzhir and Sofia, Beresnyagi, 21 November 1918, no. 20. State Archives of Cherkasy Region, fond 931, opis 1, delo 1959а, film 7807845, image 586.`,
+    },
+    links: [{ href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9G-MCNQ', label: 'familysearch.org' }],
+  },
+  [SourceId.BirthsBeresnyagi1901]: {
+    text: {
+      ru: `Рождения прихода Бересняг за 1901–1918 годы, прочитаны подряд. Государственный архив Черкасской области, ф. 931, оп. 1, д. 1898, 1915, 1928, 1938, 1959а и 2131. Артемий, сын Тимофея Живжира, 20 июня 1910 года, д. 1959а, снимок 448. Адриан, его брат, 26 августа 1912 года, там же, снимок 486.`,
+      en: `Births in the parish of Beresnyagi for 1901–1918, read page by page. State Archives of Cherkasy Region, fond 931, opis 1, dela 1898, 1915, 1928, 1938, 1959а and 2131. Artemy, son of Timofey Zhivzhir, 20 June 1910, delo 1959а, image 448. Adrian, his brother, 26 August 1912, same delo, image 486.`,
+    },
+    links: [
+      { href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9G-M88B', label: '1910' },
+      { href: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9G-MCPD', label: '1912' },
+      { href: 'https://www.familysearch.org/en/search/catalog/koha:829124', label: 'catalog' },
+    ],
+  },
   [SourceId.Bogoroditskoe1908]: {
     text: {
       ru: `Богородицкое товарищество 67 домохозяев у селения Новомихайловского, 1908 год, среди фамилий Деревянко и Ткаченко. РГИА, ф. 592, оп. 15, д. 1835, по описи.`,
